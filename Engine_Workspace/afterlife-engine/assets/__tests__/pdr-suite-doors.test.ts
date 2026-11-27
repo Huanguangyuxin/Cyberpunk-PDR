@@ -63,11 +63,11 @@ describe('sliding suite panels',()=>{
       expect(doors.nearby(room)?.label).toBe(id+' 包厢门');
       expect(doors.nearby([x+sign*3.10,.89,z])).toBeUndefined();
       expect(doors.nearby([x,.89,z+1.75])).toBeUndefined();
-      if(id==='W04'){expect(doors.nearby(hall)?.open).toBe(true);doors.toggle(hall);settle(hall);}
+      expect(doors.nearby(hall)?.open).toBe(false);
       const blocked:[number,number,number]=[sign*1.8,0,0];
       doors.constrain([x-sign,.89,z+.25],blocked);
       expect(Math.abs(blocked[0])).toBeCloseTo(1-.036-capsule,5);
-      expect(doors.toggle(hall)).toBe(true);settle(hall);
+      settle(hall);
       expect(doors.nearby(room)?.open).toBe(true);
       for(let i=0;i<2;i++)for(const suffix of ['','_LOWER_INSERT','_PANEL_SEAM']){
         const pos=positions.get('PDR/P2R_VIP_'+id[0]+'_'+id+'_LEAF_'+i+suffix)!;
@@ -75,14 +75,21 @@ describe('sliding suite panels',()=>{
       }
       const through:[number,number,number]=[sign*2,0,0];
       doors.constrain([x-sign,.89,z],through);expect(Math.abs(through[0])).toBe(2);
-      expect(doors.toggle(room)).toBe(true);settle(room);expect(doors.nearby(hall)?.fraction).toBe(0);
+      const outside=[x+sign*3.7,.89,z];
+      settle(outside);expect(doors.nearby(hall)?.open).toBe(true);
+      settle(outside);settle(outside);expect(doors.nearby(hall)?.fraction).toBe(0);
+      settle(room);expect(doors.nearby(room)?.fraction).toBe(1);
+      settle([x,5,z]);settle([x,5,z]);settle([x,5,z]);
+      expect(doors.nearby(hall)?.fraction).toBe(0);
     }
   });
   it('holds open at the threshold and reverses closing when a person enters mid-travel',()=>{
     const {doors}=fixture(),{x,z}=rooms[0],clear=[x+2,.89,z],threshold=[x,.89,z];
-    doors.toggle(threshold);expect(doors.nearby(threshold)?.target).toBe(true);
+    for(let i=0;i<30;i++)doors.advance(.1,threshold);
+    expect(doors.nearby(threshold)?.open).toBe(true);
     expect(doors.nearby(threshold)?.closingObstructed).toBe(true);
-    doors.toggle(clear);doors.advance(.1,clear);
+    const far=[x+4,.89,z];
+    for(let i=0;i<20 && doors.nearby(clear)?.target;i++)doors.advance(.1,far);
     expect(doors.nearby(clear)?.fraction).toBeCloseTo(.85,6);
     doors.advance(.1,threshold);expect(doors.nearby(clear)?.target).toBe(true);
     expect(doors.nearby(clear)?.fraction).toBeCloseTo(1,6);

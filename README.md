@@ -6,6 +6,10 @@
 
 [宣传图原图](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png) · [吧台正面验收实拍](Deliverables/R8-AFTERIMAGE/bar-accepted.png) · [可运行发行包](Engine_Workspace/afterlife-engine/dist) · [可编辑场景资产](Engine_Workspace/afterlife-engine/assets) · [Blender 制作源](Engine_Workspace/afterlife-engine/art-source)
 
+默认使用高画质与 SMAA 抗锯齿。20 个可切换机位共用这套设置，右上角可以调整或恢复默认。实际渲染像素预算最高相当于 1920×1080，支持的设备上启用高档环境光遮蔽、体积雾和反射。
+
+四间 VIP 包厢均使用双向感应滑门。第一人称从走廊或包厢内靠近时，两扇门会自动滑开。停在门洞中会保持开启，离开感应区后延时 1.2 秒关门。
+
 ## 本机预览
 
 安装 Git LFS 并克隆仓库。在具备项目所用 ForgeaX 0.5.1 工具链的环境中，从仓库根目录运行以下命令。
@@ -14,11 +18,11 @@
 git lfs pull
 cd Engine_Workspace/afterlife-engine
 pnpm install --frozen-lockfile
-node scripts/forgeax-native.mjs project preview --dist dist --port 64857 --json
+node scripts/forgeax-native.mjs project preview --dist dist --port 64859 --json
 ```
 
-在支持 WebGPU 的桌面 Chrome 中打开[吧台正面](http://127.0.0.1:64857/?view=bar-wall-sign)、[舞台](http://127.0.0.1:64857/?view=stage)或[走廊](http://127.0.0.1:64857/?view=walk-gallery)。点击场景后按 R 回到第一人称入口，使用 WASD 行走。画质与灯光设置位于右上角。
+在支持 WebGPU 的桌面 Chrome 中打开[吧台正面](http://127.0.0.1:64859/?view=bar-wall-sign)、[舞台](http://127.0.0.1:64859/?view=stage)或[走廊](http://127.0.0.1:64859/?view=walk-gallery)。点击场景后按 R 回到第一人称入口，使用 WASD 行走。画质与灯光设置位于右上角。
 
-[发行清单](Engine_Workspace/afterlife-engine/dist/forgeax-dist.json)包含 300 个运行文件，其中有 143 个资源束。清单 SHA-256 为 `5247e80935b3aad198dcd0c5bd0ec8858251f95927d85f1a4ada517d3c81e908`。
+[发行清单](Engine_Workspace/afterlife-engine/dist/forgeax-dist.json)包含 300 个运行文件，其中有 143 个资源束。清单 SHA-256 为 `1b14b15a9db0d54db06c71a83b2c0edbec72e298c23ebbcd2dc94b9b7d454a89`。
 
 Deliverables 中早期的单文件 HTML 及根目录原快照清单属于历史版本。

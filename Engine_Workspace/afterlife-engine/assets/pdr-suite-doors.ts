@@ -7,9 +7,9 @@ import {meshPositions} from './pdr-mesh-channels';
 
 type Box = {x0:number; x1:number; z0:number; z1:number};
 type Leaf = {sign:number; box:Box; parts:{entity:EntityHandle; base:number[]}[]};
-type Suite = {id:string; x:number; z:number; half:number; travel:number; fraction:number; target:boolean; leaves:Leaf[]};
+type Suite = {id:string; x:number; z:number; half:number; travel:number; fraction:number; target:boolean; holdSeconds:number; leaves:Leaf[]};
 export type SuiteDoorReadout = {
-  label:string; mounted:boolean; target:boolean; open:boolean; settled:boolean;
+  label:string; automatic:true; mounted:boolean; target:boolean; open:boolean; settled:boolean;
   nearby:boolean; closingObstructed:boolean; fraction:number;
 };
 const radius=BODY.radius+BODY.skin;
@@ -100,7 +100,7 @@ export function mountSuiteDoors(world:World,assets:AssetRegistry) {
     const match=/^PDR\/P2R_VIP_[WE]_([WE]0[1-4])_LEAF_([01])(_LOWER_INSERT|_PANEL_SEAM)?$/.exec(row.get(Name).value);
     if(!match)continue;
     const [,id,index]=match;
-    const suite=rooms.get(id)??{id,x:0,z:0,half:0,travel:0,fraction:id==='W04'?1:0,target:id==='W04',
+    const suite=rooms.get(id)??{id,x:0,z:0,half:0,travel:0,fraction:0,target:false,holdSeconds:0,
       leaves:[1,-1].map(sign=>({sign,box:emptyBox(),parts:[]}))} as Suite;
     rooms.set(id,suite);
     const leaf=suite.leaves[Number(index)],base=Array.from(row.get(Transform).pos);
@@ -133,23 +133,26 @@ export function mountSuiteDoors(world:World,assets:AssetRegistry) {
     return selected;
   }
   function state(s:Suite,p?:ArrayLike<number>):SuiteDoorReadout {
-    return {label:s.id+' 包厢门',mounted:true,target:s.target,open:s.fraction===1,
+    return {label:s.id+' 包厢门',automatic:true,mounted:true,target:s.target,open:s.fraction===1,
       settled:s.fraction===Number(s.target),nearby:!!p,closingObstructed:!!p&&occupied(s,p),fraction:s.fraction};
   }
   return {
     nearby(p?:ArrayLike<number>){const s=p&&nearest(p);return s?state(s,p):undefined;},
     read(){return Array.from(rooms.values(),s=>({...state(s),id:s.id,x:s.x,z:s.z}));},
-    toggle(p:ArrayLike<number>){
-      const s=nearest(p);
-      if(!s)return false;
-      if(!s.target||!occupied(s,p))s.target=!s.target;
-      return true;
-    },
     advance(dt:number,p?:ArrayLike<number>){
+      if(!p)return;
+      const elapsed=clip(dt,0,.25);
+      const sensed=nearest(p);
       for(const s of rooms.values()) {
+        if(s===sensed || occupied(s,p)){
+          s.target=true;
+          s.holdSeconds=1.2;
+        }else{
+          s.holdSeconds=Math.max(0,s.holdSeconds-elapsed);
+          s.target=s.holdSeconds>0;
+        }
         if(s.fraction===Number(s.target))continue;
-        if(!s.target&&p&&occupied(s,p))s.target=true;
-        const step=clip(dt,0,.1)*1.5;
+        const step=elapsed*1.5;
         const next=clip(s.fraction+(s.target?step:-step),0,1);
         if(p&&overlapsHeight(p)&&s.leaves.some(leaf=>
           distanceToBox(p,movingBox(leaf,s.travel,next))<radius &&

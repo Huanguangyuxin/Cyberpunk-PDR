@@ -65,15 +65,14 @@ export const CAMERA_BLOOM = {
 } as const satisfies Partial<CameraData>;
 
 /**
- * GTAO (real AMBIENT_OCCLUSION_GTAO; not SSAO). Quality and resolutionScale are unchanged, so cost is unchanged:
- * 24 candidates, half resolution.
+ * GTAO high uses 36 depth candidates at the bounded internal scene resolution.
  */
 export const GTAO = {
   algorithm: 1,            // AMBIENT_OCCLUSION_ALGORITHMS[1] === 'gtao'; integrator may use the existing AMBIENT_OCCLUSION_GTAO constant.
   application: 0,          // AMBIENT_OCCLUSION_LIGHTING (0.5.1 default)
   sceneColorStrength: 0.95, // 0.5.1 default
   sampleCount: 0,          // 0.5.1 default (0 = derived from quality)
-  quality: 1,              // 'medium' = 24 depth candidates (unchanged).
+  quality: 2,              // high = 36 depth candidates.
   radius: 0.3,             // unchanged: covers chair legs, stool bases, booth seats and table pedestals.
   intensity: 0.8,          // unchanged raw-visibility exponent.
   /**
@@ -81,13 +80,13 @@ export const GTAO = {
    * behind them. Main fix for dark AO halos ("contact shadows too black") without weakening true contact.
    */
   thickness: 0.35,
-  /** 1 -> 1.5. Concentrates the fixed 24 candidates near the pixel: crisper contact under feet/bases, softer far lift. */
+  /** 1 -> 1.5. Concentrates the depth candidates near the pixel: crisper contact under feet/bases, softer far lift. */
   distanceExponent: 1.5,
   distanceFallOff: 1,      // unchanged (Three r184 default).
   bias: 0,                 // unchanged; engine already compensates 12-bit octahedral normal quantisation.
   /** Kept 0: AO never darkens direct light, so neon/spot-lit areas keep their colour and contact is not crushed to black. */
   directLightingStrength: 0,
-  resolutionScale: 0.5,    // unchanged: full res would be 4x AO texels/raw+filter pixels.
+  resolutionScale: 1,      // Full resolution preserves small relief and furniture contact.
 } as const satisfies AmbientOcclusionData;
 
 /**

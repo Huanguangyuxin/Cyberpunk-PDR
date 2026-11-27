@@ -14,7 +14,9 @@ import {CAMERA_CONTROLS, type AntialiasMode, type CameraControl, type RenderSwit
 
 export const aaModes = {none:ANTIALIAS_NONE,fxaa:ANTIALIAS_FXAA,smaa:ANTIALIAS_SMAA,taa:ANTIALIAS_TAA,tsr:ANTIALIAS_TSR,msaa:ANTIALIAS_MSAA};
 const toneModes = {aces:TONEMAP_ACES_FILMIC,agx:TONEMAP_AGX,neutral:TONEMAP_NEUTRAL,reinhard:TONEMAP_REINHARD,linear:TONEMAP_LINEAR,none:TONEMAP_NONE};
-const fogProfiles = {low:{quality:'low',depth:48,tileSize:16},high:{quality:'high',depth:64,tileSize:4}} as const;
+// ForgeaX 0.5.1 physically halves the specified tile width. At 1080p the 16 lane
+// gives 240×135×64 froxels with eight lighting samples in the high profile.
+export const fogProfiles = {low:{quality:'low',depth:48,tileSize:16},high:{quality:'high',depth:64,tileSize:16}} as const;
 const giScene = {
   maxDistance:28, environment:[.025,.025,.045],
   region:{grid:{origin:[-16,-1,-46],dimensions:[64,24,96],spacing:.5,maxDistance:5,coverageDistance:1},
@@ -29,12 +31,21 @@ const optionalEffects = {
 };
 type Effect = keyof typeof optionalEffects;
 
+const presentationEffects: readonly Effect[] = ['planar','contactShadows','lensFlare','depthOfField','motionBlur',
+  'autoExposure','weightedTransparency','vignette','chromaticAberration','filmGrain','barrelDistortion'];
+
+// The engine converts the metered target with 2^EV. Keep each graded camera within ±0.16 stop.
+export function gradedAutoExposure(exposure:number) {
+  const ev=Math.log2(exposure);
+  return {compensationEv:ev,rangeEv:new Float32Array([ev-.16,ev+.16]),rates:new Float32Array([.65,.9])};
+}
+
 export function installCameraControls(world: World, cameras: readonly EntityHandle[], renderer: Renderer | undefined,
   bindPlanarFloor: (enabled:boolean)=>void, volumeFogEnabled:()=>boolean, drawingBuffer:()=>{width:number;height:number}|undefined) {
   const originals = cameras.map(entity=>({entity,camera:{...world.get(entity,Camera).unwrap()}}));
   const baseline = originals[0].camera;
   const originalProfile = renderer?.inspect({fields:['profile']}).profile;
-  const defaultAA = (Object.keys(aaModes) as AntialiasMode[]).find(mode=>aaModes[mode]===baseline.antialias) ?? 'taa';
+  const defaultAA = (Object.keys(aaModes) as AntialiasMode[]).find(mode=>aaModes[mode]===baseline.antialias) ?? 'smaa';
   const defaultTone = (Object.keys(toneModes) as Tonemap[]).find(mode=>toneModes[mode]===baseline.tonemap) ?? 'aces';
   const defaultFog = originalProfile?.volumetricFog?.quality ?? 'high';
   const enabled={...optionalEffects};
@@ -129,16 +140,22 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     if(id==='diffuseGi'||id==='tracedReflections'||id==='contactShadows')changeProfile(aa,next,fogQuality);
     if((id==='diffuseGi'||id==='tracedReflections')&&on)giFailure='';
     switch(id){
-      case 'depthOfField': companion(DepthOfField,{focusDistance:4,fStop:1.8,maxRadiusPixels:10,quality:DepthOfFieldQualityValue.low},on);break;
-      case 'motionBlur': companion(MotionBlur,{shutterAngle:110,maxRadiusPixels:12,sampleCount:6},on);break;
+      case 'depthOfField': companion(DepthOfField,{focusDistance:7,fStop:5.6,maxRadiusPixels:2.5,quality:DepthOfFieldQualityValue.high},on);break;
+      case 'motionBlur': companion(MotionBlur,{shutterAngle:50,maxRadiusPixels:3,sampleCount:8},on);break;
       case 'lensFlare': companion(LensFlare,{intensity:.12,threshold:3.5,bokehSize:3},on);break;
-      case 'barrelDistortion': companion(BarrelDistortion,{strength:.075},on);break;
-      case 'autoExposure': for(const {entity,camera} of originals)world.set(entity,Camera,{exposureMode:on?CAMERA_EXPOSURE_MODE_AUTO:camera.exposureMode}).unwrap();break;
+      case 'barrelDistortion': companion(BarrelDistortion,{strength:.012},on);break;
+      case 'autoExposure':
+        for(const {entity,camera} of originals) {
+          const authored=on?gradedAutoExposure(world.get(entity,Camera).unwrap().exposure):camera;
+          world.set(entity,Camera,{exposureMode:on?CAMERA_EXPOSURE_MODE_AUTO:camera.exposureMode,
+            compensationEv:authored.compensationEv,rangeEv:authored.rangeEv,rates:authored.rates}).unwrap();
+        }
+        break;
       case 'weightedTransparency': for(const {entity,camera} of originals)world.set(entity,Camera,{transparency:on?TRANSPARENCY_WEIGHTED_BLENDED:camera.transparency}).unwrap();break;
       case 'dynamicResolution': companion(DynamicResolution,{minScale:0.72,maxScale:1.0,targetGpuMs:22},on);patchCamera({},true);break;
       case 'stereo': companion(StereoCamera,{eyeSeparation:.064,convergence:4,layout:StereoLayoutValue['side-by-side']},on);break;
       case 'planar':
-        companion(PlanarReflection,{normal:[0,1,0],distance:.30,clipBias:.002,distortion:.15,resolutionScale:.35,updateIntervalFrames:2,generateMipmaps:true},on);
+        companion(PlanarReflection,{normal:[0,1,0],distance:.30,clipBias:.002,distortion:.15,resolutionScale:.5,updateIntervalFrames:2,generateMipmaps:true},on);
         bindPlanarFloor(on);
         break;
       case 'contactShadows':
@@ -147,8 +164,8 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
         else if(contactLight!==undefined){world.despawn(contactLight).unwrap();contactLight=undefined;}
         break;
       case 'vignette': case 'chromaticAberration': case 'filmGrain': {
-        companion(LensEffects,{vignetteIntensity:next.vignette ? .33 : 0,chromaticAberration:next.chromaticAberration ? .8 : 0,
-          grainIntensity:next.filmGrain ? .13 : 0},next.vignette||next.chromaticAberration||next.filmGrain);
+        companion(LensEffects,{vignetteIntensity:next.vignette ? .14 : 0,chromaticAberration:next.chromaticAberration ? .24 : 0,
+          grainIntensity:next.filmGrain ? .018 : 0},next.vignette||next.chromaticAberration||next.filmGrain);
         break;
       }
     }
@@ -166,18 +183,27 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
   const setFogQuality = (mode:typeof fogQuality) => {
     if(mode!==fogQuality){changeProfile(aa,enabled,mode);fogQuality=mode;}
   };
+  const setExposure = (exposure:number) => patchCamera({exposure,...enabled.autoExposure?gradedAutoExposure(exposure):{}});
   const setCamera = (id:CameraControl,value:number) => {
     const {min,max}=CAMERA_CONTROLS[id];
-    if(Number.isFinite(value)&&value>=min&&value<=max)patchCamera({[id]:value});
+    if(!Number.isFinite(value)||value<min||value>max)return;
+    if(id==='exposure')setExposure(value);
+    else patchCamera({[id]:value});
   };
   const reset = () => {
-    for (const id of Object.keys(enabled) as Effect[])setEffect(id,false);
+    for(const id of Object.keys(enabled) as Effect[])if(!presentationEffects.includes(id))setEffect(id,false);
     setAA(defaultAA);setFogQuality(defaultFog);setTone(defaultTone);giFailure='';
     for (const {entity,camera} of originals){
       const {exposure,temperature,tint,bloomIntensity}=camera;
-      world.set(entity,Camera,{exposure,temperature,tint,bloomIntensity}).unwrap();
+      world.set(entity,Camera,{exposure,temperature,tint,bloomIntensity,...enabled.autoExposure?gradedAutoExposure(exposure):{}}).unwrap();
     }
+    const {disabled}=support();
+    for(const id of presentationEffects)setEffect(id,!disabled[id]);
   };
+  const dispose = () => {
+    for(const id of Object.keys(enabled) as Effect[])setEffect(id,false);
+  };
+  reset();
   const inspectGi = () => {
     if(!enabled.diffuseGi)return;
     const gi=renderer?.inspect({fields:['diffuseGi']}).diffuseGi;
@@ -214,7 +240,7 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
       camera:{exposure,temperature,tint,bloomIntensity},unavailable:s.disabled,hardwareRayQuery:s.hardwareRayQuery,giState};
   };
   return {
-    read,inspectGi,setEffect,setAA,setTone,setFogQuality,setCamera,reset,ownsEffect:(id:string):id is Effect=>Object.hasOwn(enabled,id),
+    read,inspectGi,setEffect,setAA,setTone,setFogQuality,setCamera,setExposure,reset,dispose,ownsEffect:(id:string):id is Effect=>Object.hasOwn(enabled,id),
     setSceneLightsOn:(on:boolean)=>{
       if(on===sceneLightsOn)return;
       sceneLightsOn=on;

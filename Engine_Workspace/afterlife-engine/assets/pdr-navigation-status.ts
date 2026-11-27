@@ -2,7 +2,7 @@ export const NAV_CHANNEL='cyberpunk/navigation-hud/v1';
 export const ENTRY={eye:[0,1.64,-1.1] as const,yaw:0,pitch:0};
 /** D189 phase 2: live AFTERIMAGE inner-door state, published with every HUD tick. */
 export interface EntranceDoorReadout {
-  mounted:boolean;target:boolean;open:boolean;settled:boolean;angle?:number;label?:string;nearby:boolean;closingObstructed?:boolean;
+  mounted:boolean;target:boolean;open:boolean;settled:boolean;angle?:number;label?:string;automatic?:boolean;nearby:boolean;closingObstructed?:boolean;
 }
 export interface NavigationStatus {
   liquidDiagnostics?:unknown;renderDiagnostics?:unknown;entranceDoor?:EntranceDoorReadout|null;
@@ -24,6 +24,7 @@ export function doorStatus(door:EntranceDoorReadout|null|undefined):string {
   const state=door.settled?(door.open?'已开启 · 通道敞开':'已关闭')
     :(door.target?'开启中…':'关闭中…');
   if(!door.nearby)return `大门：${state}`;
+  if(door.automatic)return `${door.label}：${state} · 靠近自动开启，离开自动关闭`;
   const hint=door.target&&door.closingObstructed?'离开门扇范围再关门':`按 F ${door.target?'关门':'开门'}`;
   return `${door.label??'大门'}：${state} · ${hint}`;
 }

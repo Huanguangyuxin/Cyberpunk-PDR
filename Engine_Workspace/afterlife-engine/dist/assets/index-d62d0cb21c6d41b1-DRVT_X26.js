@@ -1,1 +1,0 @@
-import{jk as e}from"./engine-4f53cda18c2baa0c-ZzHA3X3s.js";try{await globalThis.__forgeaxStartup?.ready?.(),new URLSearchParams(globalThis.location?.search??``).get(`forgeax-startup-retry`)===`1`?await e(()=>import(`./main-DZux_wZj.js`),[]):await e(()=>import(`./main-DcPn0T1k.js`),[])}catch(e){globalThis.__forgeaxStartup?.fail?.(e)}

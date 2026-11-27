@@ -103,7 +103,7 @@ export function installRenderControls(world: World, cameras: EntityHandle[], own
   );
   for(let i=lights.length-1;i>=0;i--){
     const light=lights[i];
-    if(isMergedLight(light.name)||light.name.startsWith('L21_'))lights.splice(i,1);
+    if(isMergedLight(light.name)||light.name.startsWith('L21_')||light.name==='PDR/接触阴影测试光')lights.splice(i,1);
     else if(light.name.startsWith('L19_'))light.name='主舞台东侧蓝色洗地灯';
     else if(light.name.startsWith('L20_'))light.name='主舞台西侧蓝色洗地灯';
   }
@@ -190,7 +190,7 @@ export function installRenderControls(world: World, cameras: EntityHandle[], own
       }
       if (action === 'restore-render') {
         quality.reset();
-        for (const id of Object.keys(effects) as (keyof typeof effects)[]) effects[id](defaults.effects[id]);
+        for (const id of Object.keys(effects) as (keyof typeof effects)[]) effects[id](id==='ssr' || id==='gtao' || defaults.effects[id]);
       }
     } catch(error) {
       const label=typeof id==='string'&&Object.hasOwn(RENDER_SWITCHES,id)?RENDER_SWITCHES[id as RenderSwitch]:'画质设置';

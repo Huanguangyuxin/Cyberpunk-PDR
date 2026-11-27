@@ -28,10 +28,10 @@ describe('D189 phase 2 entrance door readout',()=>{
     expect(doorStatus({...door,target:false,open:false,angle:0})).toContain('按 F 开门');
   });
   it('identifies the nearby suite and explains why its open doorway must stay clear',()=>{
-    expect(doorStatus({...door,label:'E01 包厢门',target:false,open:false}))
-      .toBe('E01 包厢门：已关闭 · 按 F 开门');
-    expect(doorStatus({...door,label:'W04 包厢门',closingObstructed:true}))
-      .toBe('W04 包厢门：已开启 · 通道敞开 · 离开门扇范围再关门');
+    expect(doorStatus({...door,label:'E01 包厢门',automatic:true,target:false,open:false}))
+      .toBe('E01 包厢门：已关闭 · 靠近自动开启，离开自动关闭');
+    expect(doorStatus({...door,label:'W04 包厢门',automatic:true,closingObstructed:true}))
+      .toBe('W04 包厢门：已开启 · 通道敞开 · 靠近自动开启，离开自动关闭');
   });
   it('distinguishes an in-flight swing and stays readable from far away',()=>{
     expect(doorStatus({...door,target:false,open:false,settled:false,angle:1})).toContain('关闭中');

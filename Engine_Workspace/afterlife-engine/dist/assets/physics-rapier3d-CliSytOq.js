@@ -1,0 +1,1 @@
+export{t as PhysicsCollisionSync,n as PhysicsStepSimulation,r as PhysicsSyncBackend,i as RapierPhysicsWorld3D,a as createRapier3DPhysicsWorld,o as default,l as loadRapier3D,s as registerPhysicsSystems,c as runRapierSolverWorker}from"./engine-4f53cda18c2baa0c--VTAmgO9.js";

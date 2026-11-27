@@ -53,7 +53,7 @@ import {readDrinkOptics} from './pdr-optics-inspection';
 import {NAV_CHANNEL} from './pdr-navigation-status';
 import {RENDER_CONTROL_CHANNEL} from './pdr-render-controls-protocol';
 import {installRenderControls} from './pdr-render-controls';
-import {installCameraControls} from './pdr-camera-controls';
+import {installCameraControls, fogProfiles} from './pdr-camera-controls';
 import {installPhase2Ring, isRetiredStairVisual, PHASE2_SOLID_NAMES, PHASE2_RETIRED_COLLIDERS} from './pdr-phase2-ring';
 const ENTRY={eye:[0,1.64,-1.1] as const,yaw:0,pitch:0};
 const GLASS_GUID=AssetGuid.format(AssetGuid.derive(definePackageId('61898430-9733-4d13-820b-2c3599a8cab6'),'material/drink-shell-d052'));
@@ -73,7 +73,7 @@ import type { MeshAsset } from '@forgeax/engine/types';
 import { defineResource, defineSystem, Time, Update } from '@forgeax/engine/ecs';
 import { INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot } from '@forgeax/engine/input';
 import { euler, quat } from '@forgeax/engine/math';
-import { getActiveCamera, setActiveCamera, AmbientOcclusion, AMBIENT_OCCLUSION_GTAO, ANTIALIAS_TAA, ANTIALIAS_NONE, TONEMAP_ACES_FILMIC, Camera, CameraView, Skylight, ReflectionProbe, REFLECTION_PROBE_UPDATE_ONCE, MeshFilter, MeshRenderer, PointLight, RectAreaLight, SpotLight, ShadowParticipation, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
+import { getActiveCamera, setActiveCamera, AmbientOcclusion, ANTIALIAS_SMAA, ANTIALIAS_NONE, TONEMAP_ACES_FILMIC, Camera, CameraView, Skylight, ReflectionProbe, REFLECTION_PROBE_UPDATE_ONCE, MeshFilter, MeshRenderer, PointLight, RectAreaLight, SpotLight, ShadowParticipation, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
 import { Name, Transform, GlobalTransform, Children, ChildOf, worldDespawnScene } from '@forgeax/engine/scene';
 const CALIBRATION_RESOURCE = defineResource<Record<string, (...args: any[]) => any>>('cyberpunk.scale.calibration');
 
@@ -290,8 +290,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           world.addComponent(entity, { component: CameraView, data: { enabled: false } }).unwrap();
         } else world.set(entity, CameraView, { enabled: false }).unwrap();
         // Existing grade is a preview initial value; D095 sets exposure to 0.56 (slightly toned down from 0.60).
-        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_TAA, exposureMode: 0, exposure: 0.56,
+        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_SMAA, exposureMode: 0, exposure: 0.56,
           whitePoint: 4, ...CAMERA_BLOOM }).unwrap();
+        if(world.hasComponent(entity,AmbientOcclusion))world.set(entity,AmbientOcclusion,GTAO).unwrap();
+        else world.addComponent(entity,{component:AmbientOcclusion,data:GTAO}).unwrap();
         return { entity, name, saved, horizontalFov };
       });
       const cutaway = Array.from(world.query({ read: [Name] }).unwrap(), row => row.entity)
@@ -448,9 +450,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         if(m?.channel!==NAV_CHANNEL)return;
         if(m.kind==='render-diagnostic'&&['vip-direct-off','vip-emission-off','wall-specular-off','front-strips-baseline','fog-off','ssr-off','gtao-off','taa-off','bands-off','plaque-baseline'].includes(m.mode))isolationMode=m.mode;
         if(m.kind==='render-diagnostic'&&['bloom-on','bloom-off'].includes(m.mode))bloomOverride=m.mode==='bloom-on';
-        if(m.kind==='startup-occlusion' && m.enabled===true){
-          for(const {entity} of cameras)if(!world.hasComponent(entity,AmbientOcclusion))
-            world.addComponent(entity,{component:AmbientOcclusion,data:{...GTAO,algorithm:AMBIENT_OCCLUSION_GTAO}}).unwrap();
+        if(m.kind==='startup-occlusion' && m.enabled===false){
+          for(const {entity} of cameras)if(world.hasComponent(entity,AmbientOcclusion))world.removeComponent(entity,AmbientOcclusion).unwrap();
         }
         if(m.kind==='render-diagnostic'&&['shadow-on','shadow-off'].includes(m.mode))diagnosticShadowState=m.mode==='shadow-on';
         if(m.kind==='render-diagnostic'&&['head-left-lit','head-left-clear','head-right-lit','head-right-clear','head-sweep','head-sweep-no-taa'].includes(m.mode)){headTestMode=m.mode;diagnosticShadowState=!m.mode.endsWith('-clear');}
@@ -603,7 +604,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       if(renderer){
         const {profile}=renderer.inspect({fields:['profile']});
         // Native clustered lighting supports 256 simultaneous local lights (ForgeaX 0.5.1).
-        const result=renderer.setProfile({...profile,renderPath:'auto',lightCount:256,volumetricFog:{quality:'low',tileSize:16,depth:48}});
+        const result=renderer.setProfile({...profile,renderPath:'auto',lightCount:256,volumetricFog:fogProfiles.high});
         if(!result.ok)throw result.error;
       }
       const hqLights=installSuiteHqLights(world);
@@ -615,7 +616,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       const step1HighPoly = await installStep1HighPoly(world, assets, config.step1HighPolyMeshes);
       yield step1HighPoly.dispose;
       const quality=installCameraControls(world,cameraEntities,renderer,wetFloor.setPlanar,()=>stageMist.read().enabled,()=>ctx.gameHost?.drawingBufferSize?.());
-      yield quality.reset;
+      yield quality.dispose;
       const hallGrade = installHallGrade(world,assets);
       yield hallGrade.dispose;
       // Leave dynamicResolution off by default: changing renderExtent triggers a Render Graph rebuild in 0.5.1.
@@ -663,7 +664,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const eye=world.get(cameras[selected].entity,Transform).unwrap().pos;
           hallOcclusion.update(eye,selected===7);
           projection.update(dt,eye);
-          phase2.suites.advance(dt,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
+          phase2.suites.advance(world.getResource(Time).delta,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
           phase2.tickEntranceDoor(dt, collisionReady && doorFirstPerson ? physical!.position() : undefined);
           wetFloor.syncSSR();
           if(isolationMode&&!isolationApplied){
@@ -752,7 +753,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const doorDown = hotKey('KeyF');
           if (doorDown && !keys.get('KeyF') && collisionReady && freeMove && doorFirstPerson) {
             const door = phase2.readEntranceDoor(physical!.position());
-            if (!phase2.suites.toggle(physical!.position()) && door.nearby && (!door.target || !door.closingObstructed)) {
+            if (door.nearby && (!door.target || !door.closingObstructed)) {
               phase2.setEntranceDoor(!door.target);
             }
           }
@@ -877,7 +878,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         tuneLight: (name:string,data:any) => lighting.set(name,data),
         setEnvironment: (intensity:number) => {world.set(inspectionLight,Skylight,{intensity}).unwrap();return intensity;},
         setProbe: (intensity:number) => {world.set(roomProbe,ReflectionProbe,{intensity}).unwrap();return intensity;},
-        setExposure: (exposure:number) => {if(!Number.isFinite(exposure)||exposure<=0)throw new Error('positive exposure required');for(const c of cameras)world.set(c.entity,Camera,{exposure}).unwrap();return exposure;},
+        setExposure: (exposure:number) => {if(!Number.isFinite(exposure)||exposure<=0)throw new Error('positive exposure required');quality.setExposure(exposure);return exposure;},
         setAmbient: (rgb:number[]) => {if(rgb.length!==3||!rgb.every(x=>Number.isFinite(x)&&x>=0))throw new Error('finite irradiance required');world.set(inspectionLight,Skylight,{ambientIrradiance:rgb}).unwrap();return rgb;},
         readHallSurfaces: () => ({retired: retiredHall.read(), replacements: step1HighPoly.read().replaced, sapphireFoyer: sapphireFoyer.read(), hierarchy: hierarchy.read()}),
         readGlassGuards: () => guards.read(),
@@ -979,7 +980,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       });
       if (ctx.gameHost?.gameProjection) yield ctx.gameHost.gameProjection.registerRead({
         id: 'cyberpunk.scale-calibration.observer', title: 'Underground v3 candidate observer',
-        description: 'Default first-person WASD/Space jump; P/R reset, RMB look, Shift sprint; 1–9 original cameras; F1–F8 calibration views; F opens/closes the nearby suite or AFTERIMAGE door; G toggles free-move; H reference humans; WASD walk or third-person QE fly; L diagnostic fill. Native capsule / triangle-mesh collision, stair autostep and ground snap; click to lock mouse, Esc releases.',
+        description: 'Default first-person WASD/Space jump; P/R reset, RMB look, Shift sprint; 1–9 original cameras; F1–F8 calibration views; VIP suite doors open on approach; F operates the AFTERIMAGE entrance; G toggles free-move; H reference humans; WASD walk or third-person QE fly; L diagnostic fill. Native capsule / triangle-mesh collision, stair autostep and ground snap; click to lock mouse, Esc releases.',
         read: () => ({ selected: selected + 1, camera: cameras[selected].name, cameraCount: cameras.length, freeMove, humansVisible, units: 'metres', calibrationEyeHeightM: eyeHeight(), viewportAspect: 16 / 9,
           horizontalFovDeg: cameras[selected].horizontalFov * 180 / Math.PI, verticalFovDeg: world.get(cameras[selected].entity, Camera).unwrap().fov * 180 / Math.PI,
           cameras: cameras.map(c => ({ name: c.name, enabled: world.get(c.entity, CameraView).unwrap().enabled })),
