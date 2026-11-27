@@ -26,7 +26,19 @@ export function nativeDisplayPlugin() {
           @media (max-aspect-ratio:1/1) { #forgeax-loading-progress-content { left:12px; right:12px; width:auto } }
           @media (max-width:700px) and (min-aspect-ratio:1/1) { #forgeax-loading-detail { display:none } #forgeax-loading-summary { flex-wrap:wrap; gap:0 6px } }
         </style>`;
-        return html.replace(content, content + poster).replace('</head>', style + '</head>');
+        const playerFocus = `<script>
+          if (!new URLSearchParams(location.search).get('view')) {
+            globalThis.__forgeaxStartup?.onEntered(() => {
+              const canvas = document.querySelector('canvas#app');
+              if (canvas && document.activeElement === document.body) {
+                canvas.tabIndex = 0;
+                canvas.focus({preventScroll:true});
+              }
+            });
+          }
+        </script>`;
+        return html.replace(content, content + poster).replace('</head>', style + '</head>')
+          .replace('</body>', playerFocus + '</body>');
       },
     },
     transform(source, id) {

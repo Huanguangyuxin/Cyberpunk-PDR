@@ -18,11 +18,13 @@
 git lfs pull
 cd Engine_Workspace/afterlife-engine
 pnpm install --frozen-lockfile
-node scripts/forgeax-native.mjs project preview --dist dist --port 64859 --json
+node scripts/forgeax-native.mjs project preview --dist dist --port 64860 --json
 ```
 
-在支持 WebGPU 的桌面 Chrome 中打开[吧台正面](http://127.0.0.1:64859/?view=bar-wall-sign)、[舞台](http://127.0.0.1:64859/?view=stage)或[走廊](http://127.0.0.1:64859/?view=walk-gallery)。点击场景后按 R 回到第一人称入口，使用 WASD 行走。画质与灯光设置位于右上角。
+在支持 WebGPU 的桌面 Chrome 中打开[第一人称入口](http://127.0.0.1:64860/)。玩家出生在主厅入口，用 WASD 行走，点击画面后用鼠标环视。右上角可调整画质和灯光。
 
-[发行清单](Engine_Workspace/afterlife-engine/dist/forgeax-dist.json)包含 300 个运行文件，其中有 143 个资源束。清单 SHA-256 为 `1b14b15a9db0d54db06c71a83b2c0edbec72e298c23ebbcd2dc94b9b7d454a89`。
+需要查看固定构图时，可以单独打开[吧台正面](http://127.0.0.1:64860/?view=bar-wall-sign)或[舞台](http://127.0.0.1:64860/?view=stage)。
+
+[发行清单](Engine_Workspace/afterlife-engine/dist/forgeax-dist.json)包含 300 个运行文件，其中有 143 个资源束。清单 SHA-256 为 `24b061f668089fbd27ed4a4c215e9326ba2dcc928723c200be5e32bab26de7b6`。
 
 Deliverables 中早期的单文件 HTML 及根目录原快照清单属于历史版本。

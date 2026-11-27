@@ -933,8 +933,8 @@
     {
       "path": "index.html",
       "mediaType": "text/html",
-      "bytes": 668245,
-      "sha256": "68fe562fb8a13eff0784a0957bb0fb364eff487644d6fd45fdbdef590a9802d4"
+      "bytes": 668669,
+      "sha256": "108dd27fd99226b88e1b44ae4d7b3fe67653f9a82a60fff916fdfa34ab4c3154"
     },
     {
       "path": "pack-index.json",
