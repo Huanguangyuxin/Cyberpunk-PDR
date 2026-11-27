@@ -2,9 +2,11 @@
  * Fixed two-glass/counter setup only; no claim of general dynamic caustics. */
 import {SpotLight} from '@forgeax/engine/render';
 import {Name} from '@forgeax/engine/scene';
-import type {World} from '@forgeax/engine/ecs';
+import {defineResource, type World} from '@forgeax/engine/ecs';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import cookieBytes from './pdr-caustic-cookie-data.json';
+
+const BAR_CAUSTICS_RESOURCE = defineResource<{read:()=>unknown}>('cyberpunk.bar.caustics');
 
 export function causticTextureAsset(){
  if(cookieBytes.length!==256*256*4)throw new Error('D061 physical caustic data length');
@@ -21,6 +23,6 @@ export async function installBarCaustic(world:World,assets:AssetRegistry,guid:st
   light:light.name,textureSize:256,lightCountAdded:0,cookieGain:1.2,receiverHeightM:1.10002,
   tracedPhotons:102400,hitRays:9404,interfaceEvents:46367,peakIrradianceRatio:1.1663841358,
   limitations:['Fixed rest surface, fixed lamp/receiver','Sixteen-interface path cap;651truncated rays','Front glass still Fresnel-only; full nested camera refraction not implemented']});
- world.insertResource('cyberpunk.bar.caustics',{read});
- return {read,dispose:()=>{world.set(light.entity,SpotLight,before).unwrap();world.removeResource('cyberpunk.bar.caustics');assets.release(texture).unwrap();}};
+ world.insertResource(BAR_CAUSTICS_RESOURCE,{read});
+ return {read,dispose:()=>{world.set(light.entity,SpotLight,before).unwrap();world.removeResource(BAR_CAUSTICS_RESOURCE);assets.release(texture).unwrap();}};
 }

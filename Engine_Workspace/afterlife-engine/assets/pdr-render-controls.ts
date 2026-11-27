@@ -20,8 +20,8 @@ const zoneNumbers: [LightGroup, readonly number[]][] = [
   ['foyer', [10, 11, 12, 13, 14]],
   ['vip', [15, 28, 31, 32]],
   ['gallery', [16, 17, 18, 29, 30]],
-  ['dance', [19, 20, 21]],
-  ['stage', [22, 23, 24, 25, 26, 27]],
+  ['dance', [21]],
+  ['stage', [19, 20, 22, 23, 24, 25, 26, 27]],
 ];
 const groupByNumber = new Map(zoneNumbers.flatMap(([zone, numbers]) => numbers.map(n => [n, zone] as const)));
 const environmentNames: Record<string, string> = {
@@ -101,7 +101,12 @@ export function installRenderControls(world: World, cameras: EntityHandle[], own
       };
     }),
   );
-  for(let i=lights.length-1;i>=0;i--)if(isMergedLight(lights[i].name))lights.splice(i,1);
+  for(let i=lights.length-1;i>=0;i--){
+    const light=lights[i];
+    if(isMergedLight(light.name)||light.name.startsWith('L21_'))lights.splice(i,1);
+    else if(light.name.startsWith('L19_'))light.name='主舞台东侧蓝色洗地灯';
+    else if(light.name.startsWith('L20_'))light.name='主舞台西侧蓝色洗地灯';
+  }
   lights.push(...owners.tableLights);
   let practicalsEnabled = true;
   lights.push({

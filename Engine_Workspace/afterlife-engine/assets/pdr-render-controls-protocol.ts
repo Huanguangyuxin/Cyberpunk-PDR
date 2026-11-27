@@ -62,6 +62,7 @@ export interface LightStatus {
 export interface RenderControlStatus {
   lights: LightStatus[];
   antialias: AntialiasMode;
+  temporal?: {mode:string;valid:boolean};
   effects: Record<RenderSwitch, boolean>;
   hardwareRayQuery: boolean;
   giTestLightsOn: boolean;

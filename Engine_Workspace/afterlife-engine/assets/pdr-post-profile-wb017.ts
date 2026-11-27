@@ -70,6 +70,9 @@ export const CAMERA_BLOOM = {
  */
 export const GTAO = {
   algorithm: 1,            // AMBIENT_OCCLUSION_ALGORITHMS[1] === 'gtao'; integrator may use the existing AMBIENT_OCCLUSION_GTAO constant.
+  application: 0,          // AMBIENT_OCCLUSION_LIGHTING (0.5.1 default)
+  sceneColorStrength: 0.95, // 0.5.1 default
+  sampleCount: 0,          // 0.5.1 default (0 = derived from quality)
   quality: 1,              // 'medium' = 24 depth candidates (unchanged).
   radius: 0.3,             // unchanged: covers chair legs, stool bases, booth seats and table pedestals.
   intensity: 0.8,          // unchanged raw-visibility exponent.
@@ -103,6 +106,7 @@ export const SSR = {
    * response. Fade begins at .496 and ends at .62; rough mortar/walls remain
    * excluded. Dry appearance comes from the material/film mask, not disabling SSR. */
   maxRoughness: 0.62,
+  waterTemporal: 0,        // WaterSsrTemporalValue.auto (0.5.1 default)
 } as const satisfies ScreenSpaceReflectionData;
 
 /**

@@ -1,0 +1,311 @@
+{
+  "totalTris": 62652,
+  "objects": {
+    "SF_BRIDGE_TRUSS": {
+      "tris": 11916,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -14.015,
+          14.015
+        ],
+        "y": [
+          1.725,
+          3.575
+        ],
+        "z": [
+          -22.725,
+          -19.675
+        ]
+      }
+    },
+    "SF_BRIDGE_BALUSTRADE": {
+      "tris": 8128,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -13.98,
+          13.98
+        ],
+        "y": [
+          3.231,
+          4.8
+        ],
+        "z": [
+          -22.745,
+          -19.655
+        ]
+      }
+    },
+    "SF_CASINO_PLINTH": {
+      "tris": 596,
+      "materials": 4,
+      "engineBoundsM": {
+        "x": [
+          -13.93,
+          -6.484
+        ],
+        "y": [
+          0.0,
+          0.252
+        ],
+        "z": [
+          -12.616,
+          -0.984
+        ]
+      }
+    },
+    "SF_CASINO_BANQUETTE": {
+      "tris": 3168,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.71,
+          -12.85
+        ],
+        "y": [
+          0.24,
+          1.337
+        ],
+        "z": [
+          -11.63,
+          -1.97
+        ]
+      }
+    },
+    "SF_CASINO_TABLES": {
+      "tris": 10440,
+      "materials": 9,
+      "engineBoundsM": {
+        "x": [
+          -10.208,
+          -7.935
+        ],
+        "y": [
+          0.238,
+          2.0
+        ],
+        "z": [
+          -12.012,
+          -1.587
+        ]
+      }
+    },
+    "SF_CASINO_CHANDELIERS": {
+      "tris": 11088,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -10.567,
+          1.117
+        ],
+        "y": [
+          4.79,
+          8.25
+        ],
+        "z": [
+          -10.609,
+          -3.341
+        ]
+      }
+    },
+    "SF_ENTRANCE_PORTAL": {
+      "tris": 4386,
+      "materials": 9,
+      "engineBoundsM": {
+        "x": [
+          -3.24,
+          3.24
+        ],
+        "y": [
+          0.0,
+          4.59
+        ],
+        "z": [
+          -1.63,
+          0.03
+        ]
+      }
+    },
+    "SF_CASINO_FEATURE_WALL": {
+      "tris": 2966,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -13.948,
+          -13.6
+        ],
+        "y": [
+          0.24,
+          6.595
+        ],
+        "z": [
+          -12.63,
+          -0.97
+        ]
+      }
+    },
+    "SF_SOUTH_FOYER_WALL": {
+      "tris": 704,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.92,
+          13.92
+        ],
+        "y": [
+          0.018,
+          4.351
+        ],
+        "z": [
+          -0.164,
+          -0.028
+        ]
+      }
+    },
+    "SF_WALL_FOYER_WEST": {
+      "tris": 940,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.972,
+          -13.836
+        ],
+        "y": [
+          0.099,
+          9.191
+        ],
+        "z": [
+          -19.772,
+          -0.208
+        ]
+      }
+    },
+    "SF_WALL_HALL_WEST": {
+      "tris": 1368,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.972,
+          -13.836
+        ],
+        "y": [
+          0.099,
+          9.191
+        ],
+        "z": [
+          -43.842,
+          -19.808
+        ]
+      }
+    },
+    "SF_WALL_GALLERY_WEST": {
+      "tris": 1472,
+      "materials": 2,
+      "engineBoundsM": {
+        "x": [
+          -10.442,
+          -10.306
+        ],
+        "y": [
+          3.799,
+          6.981
+        ],
+        "z": [
+          -41.622,
+          -25.278
+        ]
+      }
+    },
+    "SF_WALL_FOYER_EAST": {
+      "tris": 832,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          13.836,
+          13.972
+        ],
+        "y": [
+          0.099,
+          9.191
+        ],
+        "z": [
+          -19.772,
+          -0.208
+        ]
+      }
+    },
+    "SF_WALL_HALL_EAST": {
+      "tris": 1368,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          13.836,
+          13.972
+        ],
+        "y": [
+          0.099,
+          9.191
+        ],
+        "z": [
+          -43.842,
+          -19.808
+        ]
+      }
+    },
+    "SF_WALL_GALLERY_EAST": {
+      "tris": 1472,
+      "materials": 2,
+      "engineBoundsM": {
+        "x": [
+          10.306,
+          10.442
+        ],
+        "y": [
+          3.799,
+          6.981
+        ],
+        "z": [
+          -41.622,
+          -25.278
+        ]
+      }
+    },
+    "SF_WALL_ENTRY_TRANSOM": {
+      "tris": 684,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.852,
+          13.852
+        ],
+        "y": [
+          4.409,
+          9.191
+        ],
+        "z": [
+          -0.164,
+          -0.028
+        ]
+      }
+    },
+    "SF_WALL_STAGE_CROWN": {
+      "tris": 1124,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -13.862,
+          13.862
+        ],
+        "y": [
+          0.129,
+          9.191
+        ],
+        "z": [
+          -43.972,
+          -43.836
+        ]
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 import type {MeshAsset} from '@forgeax/engine/types';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
-export function createBoothGrid(mesh:MeshAsset){
+import {readableMesh} from './pdr-mesh-channels';
+export function createBoothGrid(rawMesh:MeshAsset){
+ const mesh=readableMesh(rawMesh);
  if(!mesh.aabb)throw new Error('R8 screen source requires finite bounds');
  const slot=mesh.materialSlots.findIndex(m=>m.slotName==='M_PERF_STEEL');
  const section=mesh.submeshes.find(s=>s.materialSlot===slot);

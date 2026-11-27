@@ -131,6 +131,11 @@ for obj in list(core.objects) + list(decor.objects):
     obj.data.update()
 
 furniture = ingest('D189-Afterimage-Booths.glb','09 · Booth templates')
+stage_side = ingest('D189-Stage-Side-Booth.glb','16 · Stage side booth templates')
+# Donor templates sit at the old Hall donor's 3.2 m layout offset.  They are
+# mesh sources only; hide them so they cannot z-fight in the six review renders.
+for template in stage_side.objects:
+    template.hide_render = True
 fixture = ingest('PDR_Fixtures_D051.glb','10 · Fixture templates')
 mirrors = ingest('PDR-D188-Mirror-Balls.glb','11 · Mirror ball templates')
 fitted = group('12 · Installed head and mirror assemblies')
@@ -244,8 +249,26 @@ for obj in core.objects:
     if not re.fullmatch(r'BOOTH_(F[12][123]|D[WE][1-5]|U[WE][1-4])',obj.name):
         continue
     style = {'F':'Foyer','D':'Hall','U':'VIP'}[obj.name[6]]
-    obj.data=furniture.objects['Afterimage '+style+' Booth'].data
-    lamp_x=1.53+(foyer_plan['tableShift'] if style=='Foyer' else 0)
+    if style in ('Foyer','Hall'):
+        # D189 stage-side refit v3: one reusable U-shaped module per ground-floor
+        # root -- the ten BOOTH_D* along the dance floor and the three BOOTH_F1*
+        # by the entrance doors.  The round table and lamp are independent
+        # objects at the identical root transform.  Only the eight gallery VIP
+        # booths keep their validated donor mesh untouched.
+        obj.data=stage_side.objects['D189 Stage Side Booth Module'].data
+        table=bpy.data.objects.new('SSB_TABLE_'+obj.name[6:],
+                                   stage_side.objects['D189 Stage Side Booth Table'].data)
+        fitted.objects.link(table)
+        # matrix_world is depsgraph-cached and still holds the pre-place_booth
+        # pose inside this loop.  Copy matrix_basis (pure loc/rot/scale) instead
+        # so the independent table lands on exactly the same root as the seat.
+        table.matrix_basis=obj.matrix_basis.copy()
+    else:
+        obj.data=furniture.objects['Afterimage '+style+' Booth'].data
+    # The refit table lamp sits at local (1.53, 1.54).  The old Foyer donor's
+    # .22 m tableShift only ever offset the baked drink roots, which we keep,
+    # so the review point light must NOT inherit it or it floats off the lens.
+    lamp_x=1.53
     p=obj.matrix_basis @ xyz((lamp_x,.910,-1.54))
     light(obj.name+' · Opal table lamp','POINT',[p.x,p.z,-p.y],(1,.58,.30),6 if style=='VIP' else 4,1.45)
     booths.append(obj.name)

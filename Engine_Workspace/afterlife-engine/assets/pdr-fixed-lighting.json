@@ -6,6 +6,7 @@
     {"owner":4,"members":["Niche cross wash 1","Niche cross wash 2"],"intensity":215,"range":2.25},
     {"owner":5,"members":["Niche cross wash 3","Niche cross wash 4"],"intensity":225,"range":2.25},
     {"owner":8,"members":[9],"position":[-8,9.205,-10.5],"intensity":425,"height":17.5},
-    {"owner":13,"members":[10,12,14],"intensity":345,"range":23}
+    {"owner":11,"members":[10],"position":[13.777,7.419,-9.75],"height":19.04,"intensity":483,"range":20},
+    {"owner":13,"members":[12,14],"intensity":345,"range":23}
   ]
 }

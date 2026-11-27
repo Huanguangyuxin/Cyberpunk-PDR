@@ -1,7 +1,21 @@
 import {describe, expect, it} from 'vitest';
-import {allowsNativeSsr,boundedDisplayPixels,nativeViewport} from '../pdr-native-resolution';
+import {allowsNativeSsr,boundedDisplayPixels,nativeViewport,scenePixelRatio} from '../pdr-native-resolution';
 
 describe('native display resolution',()=>{
+  it('adds bounded samples on small displays and preserves native high-DPI and SSR budgets',()=>{
+    expect(scenePixelRatio(1280,720,1,'high')).toBe(1.5);
+    expect(scenePixelRatio(1600,900,1,'high')).toBeCloseTo(1.291);
+    expect(allowsNativeSsr(boundedDisplayPixels({width:1600,height:900},scenePixelRatio(1600,900,1,'high'),8192))).toBe(true);
+    expect(scenePixelRatio(1920,1080,2,'high')).toBe(2);
+    expect(scenePixelRatio(3840,2160,1,'high')).toBe(1);
+  });
+  it('bounds balanced attachments on standard and Retina displays without changing aspect',()=>{
+    for (const [width,height,dpr] of [[1280,720,1],[1600,900,1],[1920,1080,2],[3840,2160,1]]) {
+      const ratio=scenePixelRatio(width,height,dpr,'balanced');
+      expect(boundedDisplayPixels({width,height},ratio,8192)).toEqual({width:1280,height:720});
+    }
+    expect(scenePixelRatio(640,360,1,'balanced')).toBe(1);
+  });
   it('renders a 4K aperture at one scene pixel per physical pixel',()=>{
     const buffer=boundedDisplayPixels({width:1920,height:1080},2,8192);
     expect(buffer).toEqual({width:3840,height:2160});

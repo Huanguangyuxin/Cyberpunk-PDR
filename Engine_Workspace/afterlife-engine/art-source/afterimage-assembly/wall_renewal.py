@@ -4,7 +4,7 @@ import struct
 
 def apply_wall_renewal(bpy, assets, ingest, drop):
     spec=json.loads((assets/'pdr-wall-specification.json').read_text())
-    donor=ingest('D189-Wall-Cassettes.glb','M14 material donor')
+    donor=ingest('PDR-Step2-Sapphire-Foyer.glb','Sapphire architectural material donor')
     for o in list(donor.objects):
         drop(o)
     bpy.data.collections.remove(donor)

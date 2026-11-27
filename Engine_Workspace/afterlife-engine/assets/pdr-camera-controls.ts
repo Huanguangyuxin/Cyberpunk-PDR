@@ -83,7 +83,7 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     }
     if(!caps?.rgba16floatRenderable)disabled.lensFlare='需要浮点 HDR 渲染目标';
     if(!(caps?.compute&&caps.storageTexture) && (device?.limits?.maxColorAttachments??0)<3)disabled.tsr='当前后端缺少 TSR 所需的渲染能力';
-    disabled.dynamicResolution='项目锁定显示像素，动态缩放已停用';
+    if(aa!=='taa'&&aa!=='tsr')disabled.dynamicResolution='动态分辨率需要开启 TAA 或 TSR';
     if(!caps||!['webgpu','wgpu-native'].includes(caps.backendKind))disabled.msaa='此预览的后端无法启用该 MSAA 配置';
     if(volumeFogEnabled())disabled.msaa='请先关闭体积雾';
     if(Array.from(world.query({read:[Fog]}).unwrap()).length||Array.from(world.query({read:[Atmosphere]}).unwrap()).length){
@@ -135,7 +135,7 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
       case 'barrelDistortion': companion(BarrelDistortion,{strength:.075},on);break;
       case 'autoExposure': for(const {entity,camera} of originals)world.set(entity,Camera,{exposureMode:on?CAMERA_EXPOSURE_MODE_AUTO:camera.exposureMode}).unwrap();break;
       case 'weightedTransparency': for(const {entity,camera} of originals)world.set(entity,Camera,{transparency:on?TRANSPARENCY_WEIGHTED_BLENDED:camera.transparency}).unwrap();break;
-      case 'dynamicResolution': companion(DynamicResolution,{minScale:1,maxScale:1,targetGpuMs:16.67},false);patchCamera({},true);break;
+      case 'dynamicResolution': companion(DynamicResolution,{minScale:0.72,maxScale:1.0,targetGpuMs:22},on);patchCamera({},true);break;
       case 'stereo': companion(StereoCamera,{eyeSeparation:.064,convergence:4,layout:StereoLayoutValue['side-by-side']},on);break;
       case 'planar':
         companion(PlanarReflection,{normal:[0,1,0],distance:.30,clipBias:.002,distortion:.15,resolutionScale:.35,updateIntervalFrames:2,generateMipmaps:true},on);
@@ -194,11 +194,12 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     const giState=enabled.diffuseGi
       ? gi?.state==='ready'?'实时 GI 已就绪':'实时 GI 正在准备'
       : giFailure;
-    const snapshot=renderer?.inspect({fields:['views','limits','temporalTarget']});
+    const snapshot=renderer?.inspect({fields:['views','limits','temporalTarget','temporal']});
     const view=snapshot?.views?.find(v=>v.output==='screen' && v.renderedFrames>0 && v.width>0 && v.height>0);
     const extent=view?.dynamicResolution?.extent;
     // A single display camera can use the primary recorder; it need not appear in views[].
     const target=snapshot?.temporalTarget?.descriptor;
+    const history=view?.temporal??snapshot?.temporal;
     const buffer=drawingBuffer();
     const width=buffer?Math.min(buffer.width,Math.round(buffer.height*16/9)):0;
     const height=buffer?Math.min(buffer.height,Math.round(buffer.width*9/16)):0;
@@ -207,7 +208,9 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
       internalHeight:extent?.internalHeight??target?.height??view?.height??height,
       source:extent||target?'attachment' as const:view?'view' as const:'camera' as const,
       maxDimension:snapshot?.limits?.maxTextureDimension2D??0,separateEyes:view?.eye!==undefined};
-    return {effects:{...enabled},antialias:aa,tonemap:tone,fogQuality,renderScale:1,pixels,
+    const temporal=history && (history.mode==='taa' || history.mode==='tsr')
+      ? {mode:history.mode.toUpperCase(),valid:history.historyValid} : undefined;
+    return {effects:{...enabled},antialias:aa,tonemap:tone,fogQuality,renderScale:1,pixels,temporal,
       camera:{exposure,temperature,tint,bloomIntensity},unavailable:s.disabled,hardwareRayQuery:s.hardwareRayQuery,giState};
   };
   return {

@@ -9,7 +9,9 @@
         "Afterimage VIP Booth"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

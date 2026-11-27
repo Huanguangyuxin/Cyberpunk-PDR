@@ -1,0 +1,181 @@
+{
+  "file": "D189-Inner-Door.glb",
+  "bytes": 19692356,
+  "sha256": "674ede434753d64bf37f1b360620d6dbb5ec3e35ebdfcb5097881d0da3d45727",
+  "matrix": "two hinged meshes in pivot-local coordinates; frame in world",
+  "nodes": {
+    "INNER_DOOR_E": {
+      "pivot": [
+        1.031999945640564,
+        0,
+        0.15000000596046448
+      ],
+      "materials": [
+        "Inner | Anodised graphite",
+        "Inner | Champagne bronze",
+        "Inner | Glazing gasket",
+        "Inner | Polished bevel",
+        "Inner | Smoke laminate",
+        "Inner | Shoe plate"
+      ],
+      "triangles": 17628
+    },
+    "INNER_DOOR_FRAME": {
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "Inner | Anodised graphite",
+        "Inner | Polished bevel",
+        "Inner | Champagne bronze",
+        "Inner | Glazing gasket",
+        "Inner | Polished ebony",
+        "Inner | Amber silk",
+        "Inner | Oxide lacquer",
+        "Inner | Engraved pale alloy"
+      ],
+      "triangles": 71414
+    },
+    "INNER_DOOR_W": {
+      "pivot": [
+        -1.031999945640564,
+        0,
+        0.15000000596046448
+      ],
+      "materials": [
+        "Inner | Anodised graphite",
+        "Inner | Champagne bronze",
+        "Inner | Glazing gasket",
+        "Inner | Polished bevel",
+        "Inner | Smoke laminate",
+        "Inner | Shoe plate"
+      ],
+      "triangles": 17630
+    }
+  },
+  "totals": {
+    "triangles": 106672,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0
+  },
+  "window": {
+    "leafWidthM": 1.061,
+    "glazingWidthM": 0.835,
+    "glazingFraction": 0.7869934024505184,
+    "leafHeightM": 2.604,
+    "kickHeightM": 0.442,
+    "kickRatio": 0.16973886328725038
+  },
+  "geometryMeters": {
+    "INNER_DOOR_E": {
+      "localMin": [
+        -1.025999903678894,
+        0.023000000044703484,
+        -0.0966000109910965
+      ],
+      "localMax": [
+        0.03500008583068848,
+        2.671999931335449,
+        0.0965999960899353
+      ]
+    },
+    "INNER_DOOR_FRAME": {
+      "localMin": [
+        -2.6700000762939453,
+        0.008999999612569809,
+        -0.15199999511241913
+      ],
+      "localMax": [
+        2.6700000762939453,
+        3.796999931335449,
+        0.3479999899864197
+      ]
+    },
+    "INNER_DOOR_W": {
+      "localMin": [
+        -0.03500008583068848,
+        0.023000000044703484,
+        -0.0966000109910965
+      ],
+      "localMax": [
+        1.025999903678894,
+        2.671999931335449,
+        0.0965999960899353
+      ]
+    }
+  },
+  "clearSpaceBetweenLeaves": {
+    "0": 0.012000192642211971,
+    "42.5": 0.4788628518907521,
+    "85": 1.7000756803351371
+  },
+  "engravedWordmarkY": [
+    2.788128137588501,
+    2.8808481693267822
+  ],
+  "surfaceTextures": {
+    "Inner | Anodised graphite": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Champagne bronze": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Glazing gasket": {
+      "albedo": false,
+      "roughMetal": false,
+      "normal": false,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Polished bevel": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Smoke laminate": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "BLEND"
+    },
+    "Inner | Shoe plate": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Polished ebony": {
+      "albedo": true,
+      "roughMetal": true,
+      "normal": true,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Amber silk": {
+      "albedo": false,
+      "roughMetal": false,
+      "normal": false,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Oxide lacquer": {
+      "albedo": false,
+      "roughMetal": false,
+      "normal": false,
+      "alphaMode": "OPAQUE"
+    },
+    "Inner | Engraved pale alloy": {
+      "albedo": false,
+      "roughMetal": false,
+      "normal": false,
+      "alphaMode": "OPAQUE"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 import { definePack, definePackageId } from '@forgeax/engine/pack/source';
 import { ok } from '@forgeax/engine/types';
 import type { Plugin } from '@forgeax/engine/plugin';
-import { Time, Update } from '@forgeax/engine/ecs';
+import { defineSystem, Time, Update } from '@forgeax/engine/ecs';
 import { INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot } from '@forgeax/engine/input';
 import { euler, quat } from '@forgeax/engine/math';
 import { getActiveCamera, setActiveCamera, Camera, CameraView, Skylight, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
@@ -67,7 +67,6 @@ export const scene: Plugin.Object<{ readonly scene: string }> = {
       const previousActiveCamera = getActiveCamera(world);
       yield () => {
         if (previousActiveCamera) setActiveCamera(world, previousActiveCamera.entity);
-        else world.removeResource('ActiveCamera');
       };
       let selected = 0;
       let yaw = 0, pitch = 0, roll = 0;
@@ -89,7 +88,7 @@ export const scene: Plugin.Object<{ readonly scene: string }> = {
         yaw = rotation.y; pitch = rotation.x; roll = rotation.z;
       };
       select(0);
-      world.addSystem(Update, {
+      const observerSystem = defineSystem({
         name: 'cyberpunk-pdr-v2-observer', queries: [],
         fn: () => {
           if (!world.hasResource(INPUT_SNAPSHOT_RESOURCE_KEY)) return;
@@ -144,8 +143,9 @@ export const scene: Plugin.Object<{ readonly scene: string }> = {
             ] }).unwrap();
           }
         },
-      }).unwrap();
-      yield () => world.removeSystem(Update, 'cyberpunk-pdr-v2-observer').unwrap();
+      });
+      world.addSystem(Update, observerSystem).unwrap();
+      yield () => world.removeSystem(Update, observerSystem).unwrap();
       if (ctx.gameHost?.gameProjection) yield ctx.gameHost.gameProjection.registerRead({
         id: 'cyberpunk.pdr-v2.observer', title: 'PDR v2 design observer',
         description: 'Digit1–9 restore authored viewpoints; WASD/QE fly; arrows/right mouse look; Shift faster; L toggles diagnostic diffuse fill. No collision/gameplay.',

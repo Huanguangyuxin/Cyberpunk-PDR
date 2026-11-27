@@ -4,11 +4,13 @@ import { ok } from '@forgeax/engine/types';
 import type { Plugin } from '@forgeax/engine/plugin';
 import type { EntityHandle } from '@forgeax/engine/ecs';
 import type { MeshAsset } from '@forgeax/engine/types';
-import { Time, Update } from '@forgeax/engine/ecs';
+import { defineResource, defineSystem, Time, Update } from '@forgeax/engine/ecs';
 import { INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot } from '@forgeax/engine/input';
 import { euler, quat } from '@forgeax/engine/math';
 import { getActiveCamera, setActiveCamera, Camera, CameraView, Skylight, MeshFilter, Visibility, VisibilityStateValue } from '@forgeax/engine/render';
 import { Name, Transform, GlobalTransform, Children, ChildOf, worldDespawnScene } from '@forgeax/engine/scene';
+import { meshPositions } from './pdr-mesh-channels';
+const SCALE_CALIBRATION_RESOURCE = defineResource<Record<string, unknown>>('cyberpunk.scale.calibration');
 
 const CAMERA_NAMES = [
   'CAM_01_ENTRANCE_HERO', 'CAM_02_STAGE_REVERSE', 'CAM_03_MAIN_BAR_WORKZONE',
@@ -53,10 +55,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       if (!transform.ok || !content.ok) { errors.push({ entity, error: !transform.ok ? transform.error.code : !content.ok ? content.error.code : 'unknown' }); continue; }
       const mesh = content.value as MeshAsset;
       const m = transform.value.world; // column-major, parent-inclusive; DO NOT multiply parent again.
-      let positions: Float32Array | undefined;
-      const source = mesh.attributes.position;
-      if (source instanceof Float32Array) positions = source;
-      else if (source instanceof ArrayBuffer) positions = new Float32Array(source);
+      let positions: Float32Array | undefined = meshPositions(mesh);
       if (!positions && mesh.aabb?.length === 6) {
         // Packed meshes may omit CPU positions. This is conservative, not exact shape bounds.
         const b = mesh.aabb, corners: number[] = [];
@@ -137,7 +136,6 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       const previousActiveCamera = getActiveCamera(world);
       yield () => {
         if (previousActiveCamera) setActiveCamera(world, previousActiveCamera.entity);
-        else world.removeResource('ActiveCamera');
       };
       const calibrationMeshes = Array.from(world.query({ read: [Name] }).unwrap(), row => row.entity)
         .filter(e => world.get(e, Name).unwrap().value.startsWith('CALIB/'));
@@ -181,7 +179,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         yaw = rotation.y; pitch = rotation.x; roll = rotation.z;
       };
       select(11);
-      world.addSystem(Update, {
+      const observerSystem = defineSystem({
         name: 'cyberpunk-pdr-v2-observer', queries: [],
         fn: () => {
           if (!world.hasResource(INPUT_SNAPSHOT_RESOURCE_KEY)) return;
@@ -252,10 +250,11 @@ const readScaleBounds = (rootNames: readonly string[]) => {
             world.set(camera.entity, Transform, { pos: next }).unwrap();
           }
         },
-      }).unwrap();
-      yield () => world.removeSystem(Update, 'cyberpunk-pdr-v2-observer').unwrap();
+      });
+      world.addSystem(Update, observerSystem).unwrap();
+      yield () => world.removeSystem(Update, observerSystem).unwrap();
       const measurementNames = ["SOC-T01", "SOC-C01-1", "SOC-C01-2", "SOC-C01-3", "SOC-T02", "SOC-C02-1", "SOC-C02-2", "SOC-C02-3", "SOC-T03", "SOC-C03-1", "SOC-C03-2", "SOC-C03-3", "SOC-T04", "SOC-C04-1", "SOC-C04-2", "SOC-C04-3", "SOC-T05", "SOC-C05-1", "SOC-C05-2", "SOC-C05-3", "SOC-T06", "SOC-C06-1", "SOC-C06-2", "SOC-C06-3", "SOC-T07", "SOC-C07-1", "SOC-C07-2", "SOC-C07-3", "SOC-T08", "SOC-C08-1", "SOC-C08-2", "SOC-C08-3", "SOC-T09", "SOC-C09-1", "SOC-C09-2", "SOC-C09-3", "SOC-H01", "SOC-H02", "SOC-H03", "SOC-H04", "BAR-S01", "BAR-S02", "BAR-S03", "BAR-S04", "BAR-S05", "BAR-S06", "BAR-S07", "BAR-S08", "BAR-S09", "BAR-S10", "BAR-S11", "BAR-S12", "BOOTH-1", "BOOTH-T1", "BOOTH-2", "BOOTH-T2", "BOOTH-3", "BOOTH-T3", "VIP-S1", "VIP-T1", "VIP-S2", "VIP-T2", "VIP-S3", "VIP-T3", "VIP-S4", "VIP-T4", "SRV-R1", "SRV-R2", "SRV-R3", "SRV-P1", "SRV-P2"].concat(Array.from(world.query({read: [Name]}).unwrap(), row => world.get(row.entity, Name).unwrap().value).filter(name => name.startsWith('CALIB/')));
-      world.insertResource('cyberpunk.scale.calibration', {
+      world.insertResource(SCALE_CALIBRATION_RESOURCE, {
         setHumans: (visible: boolean) => {
           humansVisible = visible;
           for (const e of calibrationMeshes) world.set(e, Visibility, {state: visible ? VisibilityStateValue.inherited : VisibilityStateValue.hidden}).unwrap();
@@ -266,8 +265,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const name = row.get(Name).value;
           if (!name.startsWith('CALIB/')) return null;
           const mesh = assets.read(row.get(MeshFilter).assetHandle).unwrap() as MeshAsset;
-          const p = mesh.attributes.position;
-          const positions = p instanceof Float32Array ? Array.from(p) : p instanceof ArrayBuffer ? Array.from(new Float32Array(p)) : null;
+          const p = meshPositions(mesh);
+          const positions = p ? Array.from(p) : null;
           return { name, positions, indices: mesh.indices ? Array.from(mesh.indices) : null,
             worldMatrix: Array.from(row.get(GlobalTransform).world) };
         }).filter(row => row !== null),
@@ -277,7 +276,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           lens: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, Camera).unwrap())),
           view: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, CameraView).unwrap()))}),
       });
-      yield () => world.removeResource('cyberpunk.scale.calibration');
+      yield () => world.removeResource(SCALE_CALIBRATION_RESOURCE);
       if (ctx.gameHost?.gameProjection) yield ctx.gameHost.gameProjection.registerRead({
         id: 'cyberpunk.scale-calibration.bounds', title: 'Actual imported mesh world dimensions',
         description: 'Read actual CPU positions through Engine GlobalTransform. Y-up metres.',

@@ -1,0 +1,222 @@
+[
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Anodised graphite",
+    "triangles": 3616,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 109,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.0002942261049343753,
+    "maxLengthError": 7.385015487670898e-05
+  },
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Champagne bronze",
+    "triangles": 5460,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 2,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.0001247944415061486,
+    "maxLengthError": 7.396936416625977e-05
+  },
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Glazing gasket",
+    "triangles": 1780,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 10,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00012744971781247783,
+    "maxLengthError": 7.68899917602539e-05
+  },
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Polished bevel",
+    "triangles": 4040,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 154,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00012391090778091085,
+    "maxLengthError": 7.331371307373047e-05
+  },
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Smoke laminate",
+    "triangles": 2132,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 6.592195345156426e-09,
+    "maxLengthError": 4.7206878662109375e-05
+  },
+  {
+    "node": "INNER_DOOR_E",
+    "material": "Inner | Shoe plate",
+    "triangles": 600,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011311110171091654,
+    "maxLengthError": 7.265806198120117e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Anodised graphite",
+    "triangles": 13260,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 391,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00013089119630599333,
+    "maxLengthError": 7.653236389160156e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Polished bevel",
+    "triangles": 4400,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 102,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00013574922561118696,
+    "maxLengthError": 7.325410842895508e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Champagne bronze",
+    "triangles": 18922,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 1456,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00014207988570874575,
+    "maxLengthError": 7.975101470947266e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Glazing gasket",
+    "triangles": 1200,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 126,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011676840196789273,
+    "maxLengthError": 7.480382919311523e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Polished ebony",
+    "triangles": 12000,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00013159020734598847,
+    "maxLengthError": 7.814168930053711e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Amber silk",
+    "triangles": 1800,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 184,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011432870291555597,
+    "maxLengthError": 6.812810897827148e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Oxide lacquer",
+    "triangles": 1208,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 16,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011746467084478018,
+    "maxLengthError": 6.830692291259766e-05
+  },
+  {
+    "node": "INNER_DOOR_FRAME",
+    "material": "Inner | Engraved pale alloy",
+    "triangles": 18624,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 7,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00013408128060766675,
+    "maxLengthError": 8.034706115722656e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Anodised graphite",
+    "triangles": 3616,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 107,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011741576947768562,
+    "maxLengthError": 7.545948028564453e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Champagne bronze",
+    "triangles": 5462,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 3,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.0001247730577484396,
+    "maxLengthError": 7.43865966796875e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Glazing gasket",
+    "triangles": 1780,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 10,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00012744971781247783,
+    "maxLengthError": 7.408857345581055e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Polished bevel",
+    "triangles": 4040,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 164,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00012391090778091085,
+    "maxLengthError": 7.522106170654297e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Smoke laminate",
+    "triangles": 2132,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 6.592195345156426e-09,
+    "maxLengthError": 4.7206878662109375e-05
+  },
+  {
+    "node": "INNER_DOOR_W",
+    "material": "Inner | Shoe plate",
+    "triangles": 600,
+    "uvCollapsedRealTriangles": 0,
+    "zeroAreaTriangles": 0,
+    "badIndexedCornersBefore": 0,
+    "badBasisVerticesAfter": 0,
+    "maxOrthoError": 0.00011010273590428277,
+    "maxLengthError": 7.265806198120117e-05
+  }
+]

@@ -1,0 +1,1623 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "SF_BRIDGE_BALUSTRADE",
+        "SF_BRIDGE_TRUSS",
+        "SF_CASINO_BANQUETTE",
+        "SF_CASINO_CHANDELIERS",
+        "SF_CASINO_FEATURE_WALL",
+        "SF_CASINO_PLINTH",
+        "SF_CASINO_TABLES",
+        "SF_ENTRANCE_PORTAL",
+        "SF_SOUTH_FOYER_WALL",
+        "SF_WALL_ENTRY_TRANSOM",
+        "SF_WALL_FOYER_EAST",
+        "SF_WALL_FOYER_WEST",
+        "SF_WALL_GALLERY_EAST",
+        "SF_WALL_GALLERY_WEST",
+        "SF_WALL_HALL_EAST",
+        "SF_WALL_HALL_WEST",
+        "SF_WALL_STAGE_CROWN"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step2-Sapphire-Foyer.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_BRIDGE_BALUSTRADE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_BRIDGE_TRUSS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_CASINO_BANQUETTE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_CASINO_CHANDELIERS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_CASINO_FEATURE_WALL_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_CASINO_PLINTH_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_CASINO_TABLES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_ENTRANCE_PORTAL_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_SOUTH_FOYER_WALL_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_ENTRY_TRANSOM_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_FOYER_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_FOYER_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_GALLERY_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_GALLERY_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_HALL_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_HALL_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SF_WALL_STAGE_CROWN_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:SF_BRIDGE_BALUSTRADE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
+          "slotName": "SF_Dark_Gunmetal",
+          "sourceKey": "material:SF_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21d31-1848-791f-a865-f34992888740",
+          "slotName": "SF_Bridge_Satin_Diffuser",
+          "sourceKey": "material:SF_Bridge_Satin_Diffuser"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+          "slotName": "SF_Crystal_Chandelier_Rod",
+          "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
+          "slotName": "SF_Mesh_Glass",
+          "sourceKey": "material:SF_Mesh_Glass"
+        }
+      ]
+    },
+    "mesh:SF_BRIDGE_TRUSS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
+          "slotName": "SF_Dark_Gunmetal",
+          "sourceKey": "material:SF_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff3b707031f",
+          "slotName": "SF_Forged_Steel",
+          "sourceKey": "material:SF_Forged_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff491464fa4",
+          "slotName": "SF_Structural_Rebar",
+          "sourceKey": "material:SF_Structural_Rebar"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
+          "slotName": "SF_Obsidian_Marble",
+          "sourceKey": "material:SF_Obsidian_Marble"
+        },
+        {
+          "defaultMaterialGuid": "01a21d31-1848-791f-a865-f34992888740",
+          "slotName": "SF_Bridge_Satin_Diffuser",
+          "sourceKey": "material:SF_Bridge_Satin_Diffuser"
+        }
+      ]
+    },
+    "mesh:SF_CASINO_BANQUETTE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
+          "slotName": "SF_Obsidian_Marble",
+          "sourceKey": "material:SF_Obsidian_Marble"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff693fdaf6f",
+          "slotName": "SF_Oxblood_Leather",
+          "sourceKey": "material:SF_Oxblood_Leather"
+        }
+      ]
+    },
+    "mesh:SF_CASINO_CHANDELIERS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+          "slotName": "SF_Crystal_Chandelier_Rod",
+          "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+        }
+      ]
+    },
+    "mesh:SF_CASINO_FEATURE_WALL_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c9b-f99a-7777-9bfb-e22a720abbb8",
+          "slotName": "SF_Patinated_Bronze_Plate",
+          "sourceKey": "material:SF_Patinated_Bronze_Plate"
+        },
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+          "slotName": "SF_Crystal_Chandelier_Rod",
+          "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
+          "slotName": "SF_Warm_Gold_LED",
+          "sourceKey": "material:SF_Warm_Gold_LED"
+        }
+      ]
+    },
+    "mesh:SF_CASINO_PLINTH_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
+          "slotName": "SF_Obsidian_Marble",
+          "sourceKey": "material:SF_Obsidian_Marble"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
+          "slotName": "SF_Warm_Gold_LED",
+          "sourceKey": "material:SF_Warm_Gold_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff97440cb8e",
+          "slotName": "SF_Deco_Carpet",
+          "sourceKey": "material:SF_Deco_Carpet"
+        }
+      ]
+    },
+    "mesh:SF_CASINO_TABLES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
+          "slotName": "SF_Obsidian_Marble",
+          "sourceKey": "material:SF_Obsidian_Marble"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
+          "slotName": "SF_Warm_Gold_LED",
+          "sourceKey": "material:SF_Warm_Gold_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ffa94695fde",
+          "slotName": "SF_Emerald_Felt",
+          "sourceKey": "material:SF_Emerald_Felt"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff693fdaf6f",
+          "slotName": "SF_Oxblood_Leather",
+          "sourceKey": "material:SF_Oxblood_Leather"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ffb8db8c642",
+          "slotName": "SF_Holo_Cyan_Pillar",
+          "sourceKey": "material:SF_Holo_Cyan_Pillar"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ffcf5a8ecb4",
+          "slotName": "SF_Holo_Gold_Chips",
+          "sourceKey": "material:SF_Holo_Gold_Chips"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
+          "slotName": "SF_Dark_Gunmetal",
+          "sourceKey": "material:SF_Dark_Gunmetal"
+        }
+      ]
+    },
+    "mesh:SF_ENTRANCE_PORTAL_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21ca0-2b2c-7d73-a81b-fc060214b6fd",
+          "slotName": "SF_Brushed_Graphite_Jamb",
+          "sourceKey": "material:SF_Brushed_Graphite_Jamb"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5feed700887b",
+          "slotName": "SF_Champagne_Bronze",
+          "sourceKey": "material:SF_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
+          "slotName": "SF_Warm_Gold_LED",
+          "sourceKey": "material:SF_Warm_Gold_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
+          "slotName": "SF_Dark_Gunmetal",
+          "sourceKey": "material:SF_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+          "slotName": "SF_Crystal_Chandelier_Rod",
+          "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ffd31e97ace",
+          "slotName": "SF_Afterimage_Sign",
+          "sourceKey": "material:SF_Afterimage_Sign"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ffef3c5ff29",
+          "slotName": "SF_Vent_Cavity",
+          "sourceKey": "material:SF_Vent_Cavity"
+        }
+      ]
+    },
+    "mesh:SF_SOUTH_FOYER_WALL_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_ENTRY_TRANSOM_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_FOYER_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_FOYER_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_GALLERY_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        }
+      ]
+    },
+    "mesh:SF_WALL_GALLERY_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        }
+      ]
+    },
+    "mesh:SF_WALL_HALL_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_HALL_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    },
+    "mesh:SF_WALL_STAGE_CROWN_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+          "slotName": "SF_Smoked_Folded_Metal",
+          "sourceKey": "material:SF_Smoked_Folded_Metal"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+          "slotName": "SF_Honed_Warm_Mineral",
+          "sourceKey": "material:SF_Honed_Warm_Mineral"
+        },
+        {
+          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+          "slotName": "SF_Antique_Bronze",
+          "sourceKey": "material:SF_Antique_Bronze"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe4584cf840",
+      "kind": "mesh",
+      "name": "SF_BRIDGE_BALUSTRADE_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:SF_BRIDGE_BALUSTRADE_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe587e5d2d4",
+      "kind": "mesh",
+      "name": "SF_BRIDGE_TRUSS_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:SF_BRIDGE_TRUSS_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe64319c1a5",
+      "kind": "mesh",
+      "name": "SF_CASINO_BANQUETTE_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:SF_CASINO_BANQUETTE_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe7bd34ce67",
+      "kind": "mesh",
+      "name": "SF_CASINO_CHANDELIERS_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:SF_CASINO_CHANDELIERS_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe8d253580a",
+      "kind": "mesh",
+      "name": "SF_CASINO_FEATURE_WALL_mesh",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:SF_CASINO_FEATURE_WALL_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fe956f16988",
+      "kind": "mesh",
+      "name": "SF_CASINO_PLINTH_mesh",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:SF_CASINO_PLINTH_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5feae7bada14",
+      "kind": "mesh",
+      "name": "SF_CASINO_TABLES_mesh",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:SF_CASINO_TABLES_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5feb59d6c571",
+      "kind": "mesh",
+      "name": "SF_ENTRANCE_PORTAL_mesh",
+      "sourceIndex": 7,
+      "sourceKey": "mesh:SF_ENTRANCE_PORTAL_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fecf8458add",
+      "kind": "mesh",
+      "name": "SF_SOUTH_FOYER_WALL_mesh",
+      "sourceIndex": 8,
+      "sourceKey": "mesh:SF_SOUTH_FOYER_WALL_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-1414027986a6",
+      "kind": "mesh",
+      "name": "SF_WALL_ENTRY_TRANSOM_mesh",
+      "sourceIndex": 9,
+      "sourceKey": "mesh:SF_WALL_ENTRY_TRANSOM_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-1415f15923ef",
+      "kind": "mesh",
+      "name": "SF_WALL_FOYER_EAST_mesh",
+      "sourceIndex": 10,
+      "sourceKey": "mesh:SF_WALL_FOYER_EAST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-14169e55a28e",
+      "kind": "mesh",
+      "name": "SF_WALL_FOYER_WEST_mesh",
+      "sourceIndex": 11,
+      "sourceKey": "mesh:SF_WALL_FOYER_WEST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-141721a0724b",
+      "kind": "mesh",
+      "name": "SF_WALL_GALLERY_EAST_mesh",
+      "sourceIndex": 12,
+      "sourceKey": "mesh:SF_WALL_GALLERY_EAST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-14182877fe75",
+      "kind": "mesh",
+      "name": "SF_WALL_GALLERY_WEST_mesh",
+      "sourceIndex": 13,
+      "sourceKey": "mesh:SF_WALL_GALLERY_WEST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-141993a941d4",
+      "kind": "mesh",
+      "name": "SF_WALL_HALL_EAST_mesh",
+      "sourceIndex": 14,
+      "sourceKey": "mesh:SF_WALL_HALL_EAST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-141aa6ab6dc4",
+      "kind": "mesh",
+      "name": "SF_WALL_HALL_WEST_mesh",
+      "sourceIndex": 15,
+      "sourceKey": "mesh:SF_WALL_HALL_WEST_mesh"
+    },
+    {
+      "guid": "01a21c57-589b-7f45-ab25-141bb3db5d64",
+      "kind": "mesh",
+      "name": "SF_WALL_STAGE_CROWN_mesh",
+      "sourceIndex": 16,
+      "sourceKey": "mesh:SF_WALL_STAGE_CROWN_mesh"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
+      "kind": "material",
+      "name": "SF_Dark_Gunmetal",
+      "sourceIndex": 0,
+      "sourceKey": "material:SF_Dark_Gunmetal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5feed700887b",
+      "kind": "material",
+      "name": "SF_Champagne_Bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:SF_Champagne_Bronze"
+    },
+    {
+      "guid": "01a21d31-1848-791f-a865-f34992888740",
+      "kind": "material",
+      "name": "SF_Bridge_Satin_Diffuser",
+      "sourceIndex": 2,
+      "sourceKey": "material:SF_Bridge_Satin_Diffuser"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff0098d3a78",
+      "kind": "material",
+      "name": "SF_Antique_Bronze",
+      "sourceIndex": 3,
+      "sourceKey": "material:SF_Antique_Bronze"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+      "kind": "material",
+      "name": "SF_Crystal_Chandelier_Rod",
+      "sourceIndex": 4,
+      "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
+      "kind": "material",
+      "name": "SF_Mesh_Glass",
+      "sourceIndex": 5,
+      "sourceKey": "material:SF_Mesh_Glass"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff3b707031f",
+      "kind": "material",
+      "name": "SF_Forged_Steel",
+      "sourceIndex": 6,
+      "sourceKey": "material:SF_Forged_Steel"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff491464fa4",
+      "kind": "material",
+      "name": "SF_Structural_Rebar",
+      "sourceIndex": 7,
+      "sourceKey": "material:SF_Structural_Rebar"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
+      "kind": "material",
+      "name": "SF_Obsidian_Marble",
+      "sourceIndex": 8,
+      "sourceKey": "material:SF_Obsidian_Marble"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff693fdaf6f",
+      "kind": "material",
+      "name": "SF_Oxblood_Leather",
+      "sourceIndex": 9,
+      "sourceKey": "material:SF_Oxblood_Leather"
+    },
+    {
+      "guid": "01a21c9b-f99a-7777-9bfb-e22a720abbb8",
+      "kind": "material",
+      "name": "SF_Patinated_Bronze_Plate",
+      "sourceIndex": 10,
+      "sourceKey": "material:SF_Patinated_Bronze_Plate"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
+      "kind": "material",
+      "name": "SF_Smoked_Folded_Metal",
+      "sourceIndex": 11,
+      "sourceKey": "material:SF_Smoked_Folded_Metal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
+      "kind": "material",
+      "name": "SF_Warm_Gold_LED",
+      "sourceIndex": 12,
+      "sourceKey": "material:SF_Warm_Gold_LED"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff97440cb8e",
+      "kind": "material",
+      "name": "SF_Deco_Carpet",
+      "sourceIndex": 13,
+      "sourceKey": "material:SF_Deco_Carpet"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffa94695fde",
+      "kind": "material",
+      "name": "SF_Emerald_Felt",
+      "sourceIndex": 14,
+      "sourceKey": "material:SF_Emerald_Felt"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffb8db8c642",
+      "kind": "material",
+      "name": "SF_Holo_Cyan_Pillar",
+      "sourceIndex": 15,
+      "sourceKey": "material:SF_Holo_Cyan_Pillar"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffcf5a8ecb4",
+      "kind": "material",
+      "name": "SF_Holo_Gold_Chips",
+      "sourceIndex": 16,
+      "sourceKey": "material:SF_Holo_Gold_Chips"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc060214b6fd",
+      "kind": "material",
+      "name": "SF_Brushed_Graphite_Jamb",
+      "sourceIndex": 17,
+      "sourceKey": "material:SF_Brushed_Graphite_Jamb"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+      "kind": "material",
+      "name": "SF_Honed_Warm_Mineral",
+      "sourceIndex": 18,
+      "sourceKey": "material:SF_Honed_Warm_Mineral"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffd31e97ace",
+      "kind": "material",
+      "name": "SF_Afterimage_Sign",
+      "sourceIndex": 19,
+      "sourceKey": "material:SF_Afterimage_Sign"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffef3c5ff29",
+      "kind": "material",
+      "name": "SF_Vent_Cavity",
+      "sourceIndex": 20,
+      "sourceKey": "material:SF_Vent_Cavity"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5fff1de5bf08",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-6000f04fcf71",
+      "kind": "texture",
+      "name": "SF_MeshGlass_Emissive",
+      "sourceIndex": 0,
+      "sourceKey": "texture:SF_MeshGlass_Emissive"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-600164869f41",
+      "kind": "texture",
+      "name": "SF_MeshGlass_Base",
+      "sourceIndex": 1,
+      "sourceKey": "texture:SF_MeshGlass_Base"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-600216e53ccd",
+      "kind": "texture",
+      "name": "SF_ForgedSteel_Normal",
+      "sourceIndex": 2,
+      "sourceKey": "texture:SF_ForgedSteel_Normal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-60034d0f7f76",
+      "kind": "texture",
+      "name": "SF_ForgedSteel_Base",
+      "sourceIndex": 3,
+      "sourceKey": "texture:SF_ForgedSteel_Base"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-60040f30a524",
+      "kind": "texture",
+      "name": "SF_ForgedSteel_ORM",
+      "sourceIndex": 4,
+      "sourceKey": "texture:SF_ForgedSteel_ORM"
+    },
+    {
+      "guid": "01a21d31-1849-7d6c-9457-eed9ab269df8",
+      "kind": "texture",
+      "name": "SF_SatinBrace_ORM",
+      "sourceIndex": 5,
+      "sourceKey": "texture:SF_SatinBrace_ORM"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-6005804e3926",
+      "kind": "texture",
+      "name": "SF_ObsidianMarble_Normal",
+      "sourceIndex": 6,
+      "sourceKey": "texture:SF_ObsidianMarble_Normal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-60062afb098f",
+      "kind": "texture",
+      "name": "SF_ObsidianMarble_Base",
+      "sourceIndex": 7,
+      "sourceKey": "texture:SF_ObsidianMarble_Base"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-600714f0a5eb",
+      "kind": "texture",
+      "name": "SF_ObsidianMarble_ORM",
+      "sourceIndex": 8,
+      "sourceKey": "texture:SF_ObsidianMarble_ORM"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-60086cae0faf",
+      "kind": "texture",
+      "name": "SF_QuiltedLeather_Normal",
+      "sourceIndex": 9,
+      "sourceKey": "texture:SF_QuiltedLeather_Normal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-6009ab6c1f26",
+      "kind": "texture",
+      "name": "SF_QuiltedLeather_Base",
+      "sourceIndex": 10,
+      "sourceKey": "texture:SF_QuiltedLeather_Base"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-600ac0d5d5a7",
+      "kind": "texture",
+      "name": "SF_QuiltedLeather_ORM",
+      "sourceIndex": 11,
+      "sourceKey": "texture:SF_QuiltedLeather_ORM"
+    },
+    {
+      "guid": "01a21c9b-f99b-7742-b0d9-29092babfc52",
+      "kind": "texture",
+      "name": "SF_PatinatedBronze_Normal",
+      "sourceIndex": 12,
+      "sourceKey": "texture:SF_PatinatedBronze_Normal"
+    },
+    {
+      "guid": "01a21c9b-f99b-7742-b0d9-290af396c6c5",
+      "kind": "texture",
+      "name": "SF_PatinatedBronze_Base",
+      "sourceIndex": 13,
+      "sourceKey": "texture:SF_PatinatedBronze_Base"
+    },
+    {
+      "guid": "01a21c9b-f99b-7742-b0d9-290be9fef13f",
+      "kind": "texture",
+      "name": "SF_PatinatedBronze_ORM",
+      "sourceIndex": 14,
+      "sourceKey": "texture:SF_PatinatedBronze_ORM"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-601131749036",
+      "kind": "texture",
+      "name": "SF_DecoCarpet_Normal",
+      "sourceIndex": 15,
+      "sourceKey": "texture:SF_DecoCarpet_Normal"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-6012e1ee6466",
+      "kind": "texture",
+      "name": "SF_DecoCarpet_Base",
+      "sourceIndex": 16,
+      "sourceKey": "texture:SF_DecoCarpet_Base"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-fa9deac85d20",
+      "kind": "texture",
+      "name": "SF_DecoCarpet_ORM",
+      "sourceIndex": 17,
+      "sourceKey": "texture:SF_DecoCarpet_ORM"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-fa9e1c94493d",
+      "kind": "texture",
+      "name": "SF_GamingFelt_Normal",
+      "sourceIndex": 18,
+      "sourceKey": "texture:SF_GamingFelt_Normal"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-fa9fbae6d22f",
+      "kind": "texture",
+      "name": "SF_GamingFelt_Base",
+      "sourceIndex": 19,
+      "sourceKey": "texture:SF_GamingFelt_Base"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-faa0fc9f192c",
+      "kind": "texture",
+      "name": "SF_GamingFelt_ORM",
+      "sourceIndex": 20,
+      "sourceKey": "texture:SF_GamingFelt_ORM"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-faa1efe707bc",
+      "kind": "texture",
+      "name": "SF_HoloCyan_Matrix",
+      "sourceIndex": 21,
+      "sourceKey": "texture:SF_HoloCyan_Matrix"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc075e220da4",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_Normal",
+      "sourceIndex": 22,
+      "sourceKey": "texture:SF_BrushedGunmetal_Normal"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc087b9a20b2",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_Base",
+      "sourceIndex": 23,
+      "sourceKey": "texture:SF_BrushedGunmetal_Base"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc091c24ed35",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_ORM",
+      "sourceIndex": 24,
+      "sourceKey": "texture:SF_BrushedGunmetal_ORM"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2afeb48fd8cf",
+      "kind": "texture",
+      "name": "SF_HonedMineral_Normal",
+      "sourceIndex": 25,
+      "sourceKey": "texture:SF_HonedMineral_Normal"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2aff7c6d47a6",
+      "kind": "texture",
+      "name": "SF_HonedMineral_Base",
+      "sourceIndex": 26,
+      "sourceKey": "texture:SF_HonedMineral_Base"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2b00a0a4beb7",
+      "kind": "texture",
+      "name": "SF_HonedMineral_ORM",
+      "sourceIndex": 27,
+      "sourceKey": "texture:SF_HonedMineral_ORM"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-faa250e50d3b",
+      "kind": "texture",
+      "name": "SF_Afterimage_Header",
+      "sourceIndex": 28,
+      "sourceKey": "texture:SF_Afterimage_Header"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-faa3eec4fe03",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

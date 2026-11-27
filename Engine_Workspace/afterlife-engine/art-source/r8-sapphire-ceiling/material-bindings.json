@@ -1,0 +1,78 @@
+{
+  "ARCH_ROOF_SLAB": {
+    "glbPrimitiveMaterialOrder": [
+      "Sapphire charcoal satin",
+      "Sapphire opal amber",
+      "Sapphire smoke titanium panels",
+      "Sapphire bronze shadow",
+      "Sapphire panel shadow",
+      "Stage brushed umber bronze",
+      "Stage machined copper edge",
+      "Stage graphite light trap",
+      "Sapphire stage amber silk opal",
+      "Stage honey prismatic glass"
+    ],
+    "stableAuthorSlotIndices": [
+      1,
+      4,
+      6,
+      2,
+      7,
+      9,
+      10,
+      11,
+      8,
+      12
+    ]
+  },
+  "ARCH_ROOF_BEAMS": {
+    "glbPrimitiveMaterialOrder": [
+      "Sapphire bronze shadow",
+      "Sapphire champagne arris"
+    ],
+    "stableAuthorSlotIndices": [
+      3,
+      2
+    ]
+  },
+  "CEIL_L_01": {
+    "glbPrimitiveMaterialOrder": [
+      "Sapphire bronze shadow",
+      "Sapphire champagne arris",
+      "WB015_M_OPAL_WHITE"
+    ],
+    "stableAuthorSlotIndices": [
+      5,
+      6,
+      2
+    ]
+  },
+  "ARCH_WALLS_WEN": {
+    "glbPrimitiveMaterialOrder": [
+      "WB015_M_WALL_NAVY"
+    ],
+    "stableAuthorSlotIndices": [
+      0
+    ]
+  },
+  "WB018_CEIL_BAND_FRONT": {
+    "glbPrimitiveMaterialOrder": [
+      "M18_BAND_COOL"
+    ],
+    "stableAuthorSlotIndices": [
+      1
+    ]
+  },
+  "WB018_ROOF_LIGHT_BANDS_COOL": {
+    "glbPrimitiveMaterialOrder": [
+      "Sapphire bronze shadow",
+      "Sapphire charcoal satin",
+      "M18_BAND_COOL_DIM"
+    ],
+    "stableAuthorSlotIndices": [
+      4,
+      6,
+      9
+    ]
+  }
+}

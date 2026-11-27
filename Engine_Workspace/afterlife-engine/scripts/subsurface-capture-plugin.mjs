@@ -27,8 +27,12 @@ export function subsurfaceCapturePlugin() {
       const marker = 'var SubsurfaceSelection = class {';
       if (!path.endsWith(chunk) && !source.includes(marker)) return null;
       const start = source.indexOf(marker);
-      const end = source.indexOf('  addMember(resource, materials) {', start);
+      const end = source.indexOf('  addMember(resource, materials', start);
       const body = source.slice(start, end);
+      // ForgeaX 0.5.1 natively tracks hidden unprepared rows via `unadmitted` and `admitted2`.
+      if (start >= 0 && end > start && body.includes('unadmitted =') && body.includes('row.authorVisible !== false')) {
+        return null;
+      }
       if (!path.endsWith(chunk) || start < 0 || end < start || !body.includes(original)) {
         this.error('ForgeAX SubsurfaceSelection changed. Review the project hidden-slot capture adapter.');
       }

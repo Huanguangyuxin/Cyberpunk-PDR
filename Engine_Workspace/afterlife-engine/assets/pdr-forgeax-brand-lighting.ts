@@ -5,6 +5,8 @@ import {MeshFilter, MeshRenderer, PointLight, RectAreaLight, SpotLight} from '@f
 import {Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle} from '@forgeax/engine/types';
 
+import {stageWingWash,wingWashColor,wingWashCone} from './pdr-stage-wing-wash';
+
 type RGB = readonly [number, number, number];
 
 export const brandAmbient = {
@@ -29,29 +31,28 @@ const plaqueEmission: RGB = [1, .073, .018];
 // D112 candidate: front-strip radiance 825 (was1500) retains wall diffuse gradients.
 // Source dimensions/colors/positions, other24 lights, exposure/Bloom/ambient unchanged.
 // D108: Reuse existing light slots as finite, downward-facing luminous strips.
-// Dimensions/positions match the flush emitters built by elevationAndSoffit:
-// A3 roof strips y=9.243; B2 gallery strips y=3.344. The 6mm offset
-// places the emitting plane just below the diffuser, not in a solid beam.
+// R8 coordinates follow the installed bronze optic profiles. The lighting plane
+// sits below the physical diffuser, so the new lining does not mask its own light.
 // Rect intensity is source radiance scale, NOT the candela used by Point/Spot.
 const stripSources = new Map<number, {pos:RGB; width:number; height:number; intensity:number; range:number; mount:string; color?:RGB; rotation?:readonly [number,number,number,number]}>([
   [2,{pos:[12.196407,3.069895,-6.718037],width:4.5509,height:.034,intensity:385,range:5.6,color:[1,.64,.36],rotation:[.489329,-.468608,.529535,.510448],mount:'Amber opal on upper canopy folded lip'}],
   [3,{pos:[12.091407,2.714585,-11.688037],width:4.5325,height:.034,intensity:310,range:5,color:[1,.64,.36],rotation:[.489309,-.468587,.529553,.510467],mount:'Amber opal on lower canopy folded lip'}],
-  [13,{pos:[0,8.555,-8.25],width:26.8,height:.12,intensity:345,range:23,color:[1,.76,.55],mount:'Front transverse beam centre diffuser'}],
+  [13,{pos:[0,7.411,-.2305],width:16,height:.029,intensity:345,range:23,color:[1,.76,.55],mount:'Arrival ceiling concealed amber return'}],
   [18,{pos:[0,3.305,-20.65],width:16,height:.14,intensity:240,range:13,color:[1,.74,.50],mount:'Bridge south soffit bay opal'}],
   [4, {pos:[13.711,2.405,-8.35],width:.046,height:1.84,intensity:215,range:2.25,color:[1,.56,.28],mount:'Bottle shelf upper opal channel'}],
   [5, {pos:[13.711,2.405,-12.55],width:.046,height:1.84,intensity:225,range:2.25,color:[1,.56,.28],mount:'Bottle shelf upper opal channel'}],
   [6,{pos:[-13.44,6.480,-7.375],width:13.5,height:.095,intensity:440,range:7.4,color:[1,.77,.57],rotation:[0.424264,-0.565685,0.424264,0.565685],mount:'West portrait overhead shielded wall washer'}],
-  [7,{pos:[-11.2,9.205,-14.9],width:8.8,height:.15,intensity:655,range:11,color:[1,.83,.68],rotation:[0.403138,-0.580930,0.403138,0.580930],mount:'A3 west stair and side seating wash'}],
-  [8, {pos:[-8,9.205,-6.1],width:.15,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'A3 roof -8 south'}],
-  [9, {pos:[-8,9.205,-14.9],width:.15,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'A3 roof -8 north'}],
-  [10,{pos:[11.2,9.205,-6.1],width:.15,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'A3 roof +11.2 south'}],
-  [11,{pos:[11.2,9.205,-14.9],width:8.8,height:.15,intensity:615,range:11,color:[1,.83,.68],rotation:[0.580930,-0.403138,0.580930,0.403138],mount:'A3 east stair landing wash'}],
+  [7,{pos:[-8.15,7.419,-19.277],width:10.1,height:.046,intensity:655,range:11,color:[1,.83,.68],mount:'Arrival ceiling north return west segment'}],
+  [8, {pos:[-13.777,7.419,-5.10],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling west cove south segment'}],
+  [9, {pos:[-13.777,7.419,-14.41],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling west cove north segment'}],
+  [10,{pos:[13.777,7.419,-5.10],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling east cove south segment'}],
+  [11,{pos:[13.777,7.419,-14.41],width:.046,height:8.8,intensity:615,range:11,color:[1,.83,.68],mount:'Arrival ceiling east cove north segment'}],
   [15,{pos:[-10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W2_SHELL gallery valance grazer'}],
-  [16,{pos:[-9.475,3.305,-35.3],width:5.1,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
-  [17,{pos:[9.475,3.305,-35.3],width:5.1,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
+  [16,{pos:[-8.642,3.255,-35.3],width:4.18,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
+  [17,{pos:[8.642,3.255,-35.3],width:4.18,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
   [28,{pos:[10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E2_SHELL gallery valance grazer'}],
-  [29,{pos:[-9.475,3.305,-24.7],width:3.9,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
-  [30,{pos:[9.475,3.305,-24.7],width:3.9,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
+  [29,{pos:[-8.642,3.255,-24.7],width:2.98,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
+  [30,{pos:[8.642,3.255,-24.7],width:2.98,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
   // D113: retire the two8cd plaque bounce slots; match real missing VIP1 emitters.
   [31,{pos:[-10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W1_SHELL gallery valance grazer; reused source31'}],
   [32,{pos:[10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E1_SHELL gallery valance grazer; reused source32'}],
@@ -65,7 +66,7 @@ function fixtureColor(number: number): RGB {
   if (number <= 3) return [1, .79, .53]; // Bar counter and glassware.
   if (number <= 14) return number === 13 ? [1,.73,.55] : [.61,.82,.88]; // Foyer ceiling wash.
   if (number === 18) return [.53, .77, .84]; // Bridge threshold.
-  if (number === 19 || number === 20) return [.045, .25, 1];
+  if (number === 19 || number === 20) return wingWashColor;
   if (number === 21) return [.12, .35, 1]; // Local rose accent at the dance floor.
   return [.80, .89, 1];
 }
@@ -97,9 +98,9 @@ const fixtureAdjustments = new Map<number, FixtureAdjustment>([
   [10, {pos:[-8.2,8.45,-9.5], intensity:1080, range:24.0}],
   [11, {pos:[-8.2,8.45,-15.5], intensity:1150, range:24.0}],
   // D095: Place L12..L14 at y = 8.45m (just below the flush ceiling light bands at y = 8.58m) with wide 54..82 deg wash cones
-  [12, {pos:[-4.5,8.588,-2.75], direction:[.10,-.96,-.26], intensity:660, range:22, cone:[50,78]}],
-  [13, {pos:[4.5,8.588,-8.25], direction:[-.14,-.98,-.10], intensity:720, range:22, cone:[50,78]}],
-  [14, {pos:[-4.5,8.588,-13.75], direction:[.10,-.96,-.24], intensity:660, range:22, cone:[50,78]}],
+  [12, {pos:[-6.5,7.502,-3.5], direction:[.10,-.96,-.26], intensity:660, range:22, cone:[50,78]}],
+  [13, {pos:[0,7.411,-.2305], direction:[-.14,-.98,-.10], intensity:720, range:22, cone:[50,78]}],
+  [14, {pos:[-5,7.502,-14.8], direction:[.10,-.96,-.24], intensity:660, range:22, cone:[50,78]}],
   [15, {pos:[-12.305,6.562,-38.3], intensity:85, range:9.0, cone:[40,68]}],
   // D095: L16 & L17 sit under the raised West & East 2nd-floor soffits (y = 2.86m, z = -37.2m)
   // with wide 62..88 deg downward/inward cones to wash the northern ground-floor booths & round tables.
@@ -108,9 +109,9 @@ const fixtureAdjustments = new Map<number, FixtureAdjustment>([
   // D095: L18_PORTAL sits directly under the raised 2nd-floor bridge soffit (y = 2.94m, z = -21.20m)
   // to illuminate the ground-floor bridge underpass and central transition zone without shadow cast blockage.
   [18, {pos:[0,2.94,-21.20], direction:[0,-.985,-.17], intensity:680, range:20, cone:[58,84]}],
-  [19, {pos:[5,8.548,-26.5], direction:[0,-1,0], intensity:1780, range:19, cone:[16,32]}],
-  [20, {pos:[-6,8.548,-31.5], direction:[0,-1,0], intensity:1700, range:19, cone:[17,34]}],
-  [21, {pos:[3.5,8.548,-35], direction:[0,-1,0], intensity:1500, range:17, cone:[15,30]}],
+  ...stageWingWash.map(wash => [wash.slot, {pos:wash.position,direction:wash.direction,
+    intensity:1150,range:7.4,cone:wingWashCone}] as const),
+  [21, {intensity:0}], // The centre dance floor has no third blue luminaire.
   [22, {intensity:1650, range:19, cone:[20,36]}],
   [23, {pos:[-4.8,6.68,-40.45], direction:[0.12,-.80,-.58], intensity:330, range:23, cone:[44,72]}],
   [24, {intensity:3600, range:24, cone:[6.5,13.5]}],
@@ -295,7 +296,7 @@ export async function installForgeAxBrandLighting(world: World, assets: AssetReg
     if(count!==8)throw new Error('D112 expected8 front ceiling strips');
   };
   const created = new Map<string, AssetHandle<'material'>>();
-  const saved: {entity: EntityHandle; materials: number[]}[] = [];
+  const saved: {entity: EntityHandle; materials: AssetHandle<'material'>[]}[] = [];
   const rows = Array.from(world.query({read: [Name, MeshFilter, MeshRenderer]}).unwrap(), row => ({
     entity: row.entity, name: row.get(Name).value, mesh: row.get(MeshFilter).assetHandle,
     materials: Array.from(row.get(MeshRenderer).materials),
@@ -309,14 +310,14 @@ export async function installForgeAxBrandLighting(world: World, assets: AssetReg
 
   const vipEmitterNames:string[]=[];
   let vipStripMaterial:AssetHandle<'material'>|undefined;
-  let plaqueFace: {entity: EntityHandle; materials: number[]} | undefined;
+  let plaqueFace: {entity: EntityHandle; materials: AssetHandle<'material'>[]} | undefined;
   try {
     let stageGraphicUpdated = false;
     for (const row of rows) {
       const source = assets.read(row.mesh);
       if (!source.ok || source.value.kind !== 'mesh') continue;
       const slots = source.value.materialSlots;
-      const materials = slots.map((_, index) => Number(row.materials[index] ?? 0));
+      const materials = slots.map((_, index) => (row.materials[index] ?? 0) as AssetHandle<'material'>);
       let changed = false;
       for (const [index, slot] of slots.entries()) {
         // D107: never overwrite ARCH_FLOOR_SLAB / ARCH_DANCE_FLOOR / ARCH_FLOOR_PATCHES wet materials
@@ -379,7 +380,8 @@ export async function installForgeAxBrandLighting(world: World, assets: AssetReg
             } else if (darkLift) {
               values.baseColor = [...darkLift];
             }
-            replacement = assets.create({...material, values}).unwrap();
+            replacement = assets.copy(original).unwrap();
+            assets.update(replacement, {values}).unwrap();
             created.set(key, replacement);
           } finally {
             if (isGuid) assets.release(original).unwrap();
@@ -427,7 +429,7 @@ export async function installForgeAxBrandLighting(world: World, assets: AssetReg
       const source = assets.read(row.mesh);
       if (!source.ok || source.value.kind !== 'mesh') continue;
       const original = Array.from(world.get(row.entity, MeshRenderer).unwrap().materials);
-      const materials = source.value.materialSlots.map((_, index) => Number(original[index] ?? 0));
+      const materials = source.value.materialSlots.map((_, index) => (original[index] ?? 0) as AssetHandle<'material'>);
       let changed = false;
       // D095: also brighten under-soffit pendant bulbs (`FIX_SOFFIT_PENDANTS`) so the 16 soffit club lamps glow visibly
       for (const [index, slot] of source.value.materialSlots.entries()) {

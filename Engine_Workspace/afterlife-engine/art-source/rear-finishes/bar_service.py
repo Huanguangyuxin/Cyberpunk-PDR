@@ -22,6 +22,30 @@ def surface(name, rgb, roughness, metal=0, alpha=1, glow=0):
     return mat
 
 
+def backbar_light_frame():
+    """Continuous rounded diffuser on the guest-facing plane of the four-bay wall cabinet."""
+    left, right, bottom, top = 5.199, 13.601, .952, 2.435
+    radius = .060
+    path = []
+    for u,v,start in ((right-radius,bottom+radius,-90), (right-radius,top-radius,0),
+                      (left+radius,top-radius,90), (left+radius,bottom+radius,180)):
+        for step in range(9):
+            angle=math.radians(start+90*step/8)
+            ny,nz=math.cos(angle),math.sin(angle)
+            path.append((u+radius*ny,v+radius*nz,ny,nz))
+    # 26 mm satin lens, 2 mm chamfers and a recessed return into the old bronze frame.
+    section = [(13.353,-.013),(13.332,-.013),(13.329,-.010),
+               (13.329,.010),(13.332,.013),(13.353,.013)]
+    vertices=[(x,u+offset*ny,v+offset*nz) for u,v,ny,nz in path for x,offset in section]
+    faces=[]
+    for i in range(len(path)):
+        for j in range(len(section)):
+            nxt=(i+1)%len(path); k=(j+1)%len(section)
+            # The front face normal points towards the public aisle (decreasing X).
+            faces.append((i*6+j,nxt*6+j,nxt*6+k,i*6+k))
+    return vertices,faces
+
+
 def install(box, groups):
     chrome = surface('Service polished steel', (.60, .64, .69), .19, .91)
     copper = surface('Service burnished bronze', (.47, .26, .105), .30, .78)
@@ -29,6 +53,7 @@ def install(box, groups):
     glass = surface('Service pressed crystal', (.75, .87, .88), .13, .08, .40)
     lip = surface('Service crystal rolled lip', (.71, .80, .81), .16, .10, .69)
     diffuser = surface('Shelf honey opal diffuser', (1.00, .54, .235), .38, .02, glow=1.55)
+    groups['Backbar perimeter opal',diffuser,0] = backbar_light_frame()
     lining = surface('Shelf oiled bronze reveal', (.082, .059, .038), .44, .68)
     back = surface('Shelf amber brushed reflector', (.074, .048, .030), .53, .42)
     # A local irradiance map on the rear reflector gives each shelf a soft

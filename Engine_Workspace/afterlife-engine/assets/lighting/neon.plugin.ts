@@ -1,5 +1,5 @@
 import type { GameHost } from '@forgeax/engine/app';
-import { Time, Update } from '@forgeax/engine/ecs';
+import { defineSystem, Time, Update } from '@forgeax/engine/ecs';
 import type { Plugin } from '@forgeax/engine/plugin';
 import { Name } from '@forgeax/engine/scene';
 import { Materials, MeshRenderer, PointLight, SpotLight } from '@forgeax/engine/render';
@@ -43,7 +43,7 @@ const neon: Plugin = {
           for (const handle of circuit.handles) ctx.assets!.release(handle).unwrap();
         }
       };
-      world.addSystem(Update, { name: 'afterlife-neon-flicker', queries: [], fn: () => {
+      const flickerSystem = defineSystem({ name: 'afterlife-neon-flicker', queries: [], fn: () => {
         const t = world.getResource(Time).elapsed;
         for (const circuit of bound) {
           circuit.factor = neonFactor(t, circuit.period, circuit.phase, circuit.index);
@@ -54,8 +54,9 @@ const neon: Plugin = {
           }
           for (const row of circuit.sources) setIntensity(row, row.intensity * circuit.factor);
         }
-      } }).unwrap();
-      yield () => world.removeSystem(Update, 'afterlife-neon-flicker').unwrap();
+      } });
+      world.addSystem(Update, flickerSystem).unwrap();
+      yield () => world.removeSystem(Update, flickerSystem).unwrap();
       if (host.gameProjection) yield host.gameProjection.registerRead({ id: 'afterlife.neon', title: 'Live neon circuits', description: 'Actual emissive material levels and local-light intensity changes in the Play world.', read: () => ({
         time: world.getResource(Time).elapsed,
         circuits: bound.map(c => ({ zone: c.zone, factor: c.factor, level: c.lastLevel, meshes: c.surfaces.length, lights: c.sources.length,

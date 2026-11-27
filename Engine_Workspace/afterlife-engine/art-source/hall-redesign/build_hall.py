@@ -362,6 +362,7 @@ for (group,mat,radius),(vertices,polys) in groups.items():
                 uv.data[idx].uv=(point[u]*uv_scale,point[v]*uv_scale)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.file.pack_all()
+runpy.run_path(str(Path(__file__).resolve().parents[1] / "pdr-step2-sapphire-foyer/cleanup_wall_source.py"))["cleanup"]("D189-Hall-Fittings")
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(__file__).with_name('D189-hall-fittings.blend')))
 bpy.ops.export_scene.gltf(filepath=str(root/'assets/D189-Hall-Fittings.glb'),export_apply=True,export_yup=True,export_tangents=True)
 

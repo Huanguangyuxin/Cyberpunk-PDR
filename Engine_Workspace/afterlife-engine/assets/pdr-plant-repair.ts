@@ -4,11 +4,13 @@
  * upward-normal (+N) sheet renders both sides without self-Z-fighting.
  */
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
-import type {EntityHandle, World} from '@forgeax/engine/ecs';
+import {defineResource, type EntityHandle, type World} from '@forgeax/engine/ecs';
+const PLANTS_RESOURCE = defineResource<unknown>('cyberpunk.plants');
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {MeshFilter} from '@forgeax/engine/render';
 import {Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
+import {readableMesh} from './pdr-mesh-channels';
 
 const POT_VERTS = 260;
 const SOIL_VERTS = 100;
@@ -40,7 +42,8 @@ function orthogonalTangent(nx: number, ny: number, nz: number, tx: number, ty: n
   return [ox, oy, oz, 1];
 }
 
-export function buildRepairedPlantMesh(source: MeshAsset, isScreen: boolean): {mesh: MeshAsset; maxLeafRadiusLocal: number; localMin: [number, number, number]; localMax: [number, number, number]} {
+export function buildRepairedPlantMesh(rawSource: MeshAsset, isScreen: boolean): {mesh: MeshAsset; maxLeafRadiusLocal: number; localMin: [number, number, number]; localMax: [number, number, number]} {
+  const source = readableMesh(rawSource);
   const p0 = source.attributes.position;
   const n0 = source.attributes.normal;
   const u0 = source.attributes.uv;
@@ -343,13 +346,13 @@ export function installPlantRepair(world: World, assets: AssetRegistry) {
     records,
   });
 
-  world.insertResource('cyberpunk.plants', {read});
+  world.insertResource(PLANTS_RESOURCE, {read});
 
   return {
     read,
     removedNames,
     dispose: () => {
-      world.removeResource('cyberpunk.plants');
+      world.removeResource(PLANTS_RESOURCE);
       for (const item of saved) {
         if (world.hasComponent(item.entity, MeshFilter)) {
           world.set(item.entity, MeshFilter, {assetHandle: item.mesh}).unwrap();

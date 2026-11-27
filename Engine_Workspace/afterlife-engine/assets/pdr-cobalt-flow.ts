@@ -1,9 +1,9 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
-import {Time,type World} from '@forgeax/engine/ecs';
+import {Time,type World,type EntityHandle} from '@forgeax/engine/ecs';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {createStreamGeometry} from './pdr-cobalt-stream-geometry';
-import {Materials,MeshFilter,MeshRenderer,Visibility,VisibilityStateValue} from '@forgeax/engine/render';
-import {Name} from '@forgeax/engine/scene';
+import {Materials,MeshFilter,MeshRenderer,Visibility,VisibilityStateValue,getActiveCamera} from '@forgeax/engine/render';
+import {GlobalTransform,Name} from '@forgeax/engine/scene';
 
 const layers = {
   backing: ['Cobalt kiln cast modules', 'Rear cobalt'],
@@ -59,9 +59,22 @@ export async function installCobaltFlow(world:World,assets:AssetRegistry,guid:st
           submeshes:[{indexOffset:0,indexCount:streams.indices.length,vertexCount,topology:'triangle-list',materialSlot:0}],
           materialSlots:[{slotName:water.slotName,defaultMaterial:sheet}]}).unwrap();
         let last=-1,updates=0,phase=-1;
+        let allocationPaused=false;
         const refresh=(time:number)=>{
+          if(allocationPaused)return;
           streams.update(time);
-          assets.writeRange(mesh,[{attribute:'position',first:0,values:streams.position}]).unwrap();
+          const result=assets.writeRange(mesh,[{attribute:'position',first:0,values:streams.position}]);
+          if(!result.ok){
+            const error=result.error;
+            if(error.code==='asset-budget-exceeded' ||
+              (error.code==='asset-invalid-value' && error.expected==='Array buffer allocation failed')){
+              // The registry has not committed this range. Keep its last good
+              // mesh rather than failing the whole ECS update for decoration.
+              allocationPaused=true;
+              return;
+            }
+            throw error;
+          }
           updates++;
         };
         const install=(layer:typeof water,material:typeof sheet)=>{
@@ -79,11 +92,22 @@ export async function installCobaltFlow(world:World,assets:AssetRegistry,guid:st
           collector:streams.collector,
           tick:()=>{
             const clock=world.getResource(Time),now=clock.elapsed;
-            if(phase>=0||now-last<1/30 && now>=last)return;
+            if(phase>=0||allocationPaused||now-last<1/20 && now>=last)return;
+            const camera=getActiveCamera(world);
+            if(!camera)return;
+            const pose=world.get(camera.entity as EntityHandle,GlobalTransform);
+            if(!pose.ok)return;
+            const matrix=pose.value.world, bounds=streams.aabb;
+            const dx=Math.max(bounds[0]-matrix[12],0,matrix[12]-bounds[3]);
+            const dy=Math.max(bounds[1]-matrix[13],0,matrix[13]-bounds[4]);
+            const dz=Math.max(bounds[2]-matrix[14],0,matrix[14]-bounds[5]);
+            // Individual millimetre bubbles are subpixel beyond 6 m (<0.45 px);
+            // skipping distant vertex uploads eliminates off-heap GC churn outside the bar zone.
+            if(dx*dx+dy*dy+dz*dz>6*6)return;
             last=now;refresh(now);
           },
           read:(seconds:number)=>({
-            transport:streams.inspect(),
+            transport:streams.inspect(),allocationPaused,
             
             node:water.name,chambers:streams.chambers,nozzles:streams.nozzles,vertices:vertexCount,updates,mesh,material:sheet,active:world.get(water.entity,MeshRenderer).unwrap().materials[0]===sheet&&current(cover)===glass&&current(backing)===backing.imported,
             layers:[{node:backing.name,slot:backing.slotName,material:current(backing),optics:'static cobalt backing'},

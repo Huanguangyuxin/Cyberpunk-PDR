@@ -2,7 +2,7 @@ import {OBSERVATION_BOOKMARKS} from './pdr-observation-bookmarks';
 import {bindRenderControls} from './pdr-render-controls-ui';
 import type {Plugin} from '@forgeax/engine/plugin';
 import {mountUi,uiAssetContribution} from '@forgeax/engine/ui';
-import {NAV_CHANNEL,keyboardStatus,type NavigationStatus} from './pdr-navigation-status';
+import {NAV_CHANNEL,type NavigationStatus} from './pdr-navigation-status';
 import type {} from '@forgeax/engine/app';
 
 const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['assets','gameHost'],
@@ -39,16 +39,11 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
       const startWithOcclusion=query.get('ao')!=='off' && renderDebug!=='gtao-off';
       let occlusionSent=false;
       let bookmarkSent=false,renderDiagnosticSent=false;
-      const part=(name:string)=>ui.host.shadowRoot!.querySelector<HTMLElement>(`[data-ui-part="${name}"]`)!;
-      const keyboard=part('keyboard'),look=part('look'),collision=part('collision');
       const focused=()=>document.hasFocus()&&document.visibilityState==='visible'&&document.activeElement===canvas;
       const render=()=>{
         if(renderReadout)renderReadout.textContent='Render: '+JSON.stringify(status?.renderDiagnostics??null);
-        const active=focused(),fresh=Date.now()-lastSeen<1500;
+        const active=focused();
         if(liquidReadout)liquidReadout.textContent='Liquid runtime: '+JSON.stringify(status?.liquidDiagnostics??null);
-        keyboard.textContent=keyboardStatus(active,status,fresh);
-        look.textContent=status?.mouseLocked?'环视：鼠标已锁定':status?.mouseLook?'环视：已开启 · Esc 退出':'环视：未开启 · 点击画面';
-        collision.textContent=status?`碰撞：${status.admitted}/${status.total} ${status.collisionReady?'已就绪':'加载中'}`:'碰撞：等待场景';
         if(lastFocus!==active){lastFocus=active;port.postMessage({channel:NAV_CHANNEL,kind:'focus',focused:active});}
       };
       const receive=(event:MessageEvent)=>{if(event.data?.channel!==NAV_CHANNEL||event.data.kind!=='status')return;
@@ -64,9 +59,9 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
       const focusChange=()=>render();
       for(const event of ['focus','blur']){window.addEventListener(event,focusChange);yield ()=>window.removeEventListener(event,focusChange);}
       for(const event of ['focusin','focusout','visibilitychange']){document.addEventListener(event,focusChange);yield ()=>document.removeEventListener(event,focusChange);}
-      const timer=window.setInterval(()=>{render();port.postMessage({channel:NAV_CHANNEL,kind:'inspect',liquidDiagnostics:liquidDebug});},200);
+      const timer=window.setInterval(()=>{render();if(Date.now()-lastSeen>900)port.postMessage({channel:NAV_CHANNEL,kind:'inspect',liquidDiagnostics:liquidDebug,renderDiagnostics:!!renderDebug});},200);
       yield ()=>window.clearInterval(timer);
-      render();port.postMessage({channel:NAV_CHANNEL,kind:'inspect',liquidDiagnostics:liquidDebug});
+      render();port.postMessage({channel:NAV_CHANNEL,kind:'inspect',liquidDiagnostics:liquidDebug,renderDiagnostics:!!renderDebug});
     });
   }};
 export default hud;

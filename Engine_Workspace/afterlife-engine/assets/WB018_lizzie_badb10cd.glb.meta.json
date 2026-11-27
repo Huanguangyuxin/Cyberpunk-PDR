@@ -201,9 +201,9 @@
     "mesh:ME_WB018_CEIL_BAND_FRONT": {
       "materialSlots": [
         {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2c4c600576",
           "slotName": "M18_BULKHEAD_DARK",
-          "sourceKey": "material:M18_BULKHEAD_DARK"
+          "sourceKey": "material:M18_BULKHEAD_DARK",
+          "tombstone": true
         },
         {
           "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2dc0430845",
@@ -211,9 +211,83 @@
           "sourceKey": "material:M18_BAND_COOL"
         },
         {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2b1acc2a5a",
           "slotName": "M_STEEL_BLACK",
-          "sourceKey": "material:M_STEEL_BLACK"
+          "sourceKey": "material:M_STEEL_BLACK",
+          "tombstone": true
+        },
+        {
+          "slotName": "M18_BAND_COOL_DIM",
+          "sourceKey": "material:M18_BAND_COOL_DIM",
+          "tombstone": true
+        },
+        {
+          "slotName": "M_CHROME",
+          "sourceKey": "material:M_CHROME",
+          "tombstone": true
+        },
+        {
+          "slotName": "M_JBOX",
+          "sourceKey": "material:M_JBOX",
+          "tombstone": true
+        },
+        {
+          "slotName": "M_RUBBER",
+          "sourceKey": "material:M_RUBBER",
+          "tombstone": true
+        },
+        {
+          "slotName": "Sapphire bronze shadow",
+          "sourceKey": "material:Sapphire bronze shadow",
+          "tombstone": true
+        }
+      ]
+    },
+    "mesh:ME_WB018_ROOF_LIGHT_BANDS_COOL": {
+      "materialSlots": [
+        {
+          "slotName": "M_STEEL_EDGE",
+          "sourceKey": "material:M_STEEL_EDGE",
+          "tombstone": true
+        },
+        {
+          "slotName": "M_STEEL_BLACK",
+          "sourceKey": "material:M_STEEL_BLACK",
+          "tombstone": true
+        },
+        {
+          "slotName": "M18_BAND_COOL",
+          "sourceKey": "material:M18_BAND_COOL",
+          "tombstone": true
+        },
+        {
+          "slotName": "M_CHROME",
+          "sourceKey": "material:M_CHROME",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a21c59-da7f-791e-964f-b0ae2edff8c6",
+          "slotName": "Sapphire bronze shadow",
+          "sourceKey": "material:Sapphire bronze shadow"
+        },
+        {
+          "slotName": "Sapphire champagne arris",
+          "sourceKey": "material:Sapphire champagne arris",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a21c59-da7f-791e-964f-b0b0ada502ee",
+          "slotName": "Sapphire charcoal satin",
+          "sourceKey": "material:Sapphire charcoal satin"
+        },
+        {
+          "slotName": "Sapphire opal amber",
+          "sourceKey": "material:Sapphire opal amber",
+          "tombstone": true
+        },
+        {
+          "slotName": "Sapphire blackened teal",
+          "sourceKey": "material:Sapphire blackened teal",
+          "tombstone": true
         },
         {
           "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2ec1edaad6",
@@ -221,43 +295,9 @@
           "sourceKey": "material:M18_BAND_COOL_DIM"
         },
         {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2f6532bf2e",
-          "slotName": "M_CHROME",
-          "sourceKey": "material:M_CHROME"
-        },
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f30b01be464",
-          "slotName": "M_JBOX",
-          "sourceKey": "material:M_JBOX"
-        },
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f317f1340aa",
-          "slotName": "M_RUBBER",
-          "sourceKey": "material:M_RUBBER"
-        }
-      ]
-    },
-    "mesh:ME_WB018_ROOF_LIGHT_BANDS_COOL": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2a6e7fce47",
-          "slotName": "M_STEEL_EDGE",
-          "sourceKey": "material:M_STEEL_EDGE"
-        },
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2b1acc2a5a",
-          "slotName": "M_STEEL_BLACK",
-          "sourceKey": "material:M_STEEL_BLACK"
-        },
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2dc0430845",
-          "slotName": "M18_BAND_COOL",
-          "sourceKey": "material:M18_BAND_COOL"
-        },
-        {
-          "defaultMaterialGuid": "01a19ac5-5ad3-745b-a280-3f2f6532bf2e",
-          "slotName": "M_CHROME",
-          "sourceKey": "material:M_CHROME"
+          "slotName": "Sapphire panel shadow",
+          "sourceKey": "material:Sapphire panel shadow",
+          "tombstone": true
         }
       ]
     },
@@ -389,6 +429,20 @@
       "name": "M18_ACOUSTIC_WEAVE",
       "sourceIndex": 9,
       "sourceKey": "material:M18_ACOUSTIC_WEAVE"
+    },
+    {
+      "guid": "01a21c59-da7f-791e-964f-b0ae2edff8c6",
+      "kind": "material",
+      "name": "Sapphire bronze shadow",
+      "sourceIndex": 10,
+      "sourceKey": "material:Sapphire bronze shadow"
+    },
+    {
+      "guid": "01a21c59-da7f-791e-964f-b0b0ada502ee",
+      "kind": "material",
+      "name": "Sapphire charcoal satin",
+      "sourceIndex": 11,
+      "sourceKey": "material:Sapphire charcoal satin"
     },
     {
       "guid": "01a19ac5-5ad3-745b-a280-3f341ab888de",
@@ -529,6 +583,20 @@
       "name": "D109_M_STEEL_EDGE_basecolor",
       "sourceIndex": 18,
       "sourceKey": "texture:D109_M_STEEL_EDGE_basecolor"
+    },
+    {
+      "guid": "01a21c59-da7f-791e-964f-b0b39355cc3d",
+      "kind": "texture",
+      "name": "R8 satin hairline normal",
+      "sourceIndex": 19,
+      "sourceKey": "texture:R8 satin hairline normal"
+    },
+    {
+      "guid": "01a21c59-da7f-791e-964f-b0b4d6f0f72e",
+      "kind": "texture",
+      "name": "R8 satin crossgrain ORM",
+      "sourceIndex": 20,
+      "sourceKey": "texture:R8 satin crossgrain ORM"
     },
     {
       "guid": "01a19ac5-5ad3-745b-a280-3f3fd8fa7d72",

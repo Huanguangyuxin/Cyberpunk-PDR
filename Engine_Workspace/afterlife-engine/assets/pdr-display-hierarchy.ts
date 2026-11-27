@@ -3,11 +3,13 @@
  * and deterministic micro-layering. Preserves all furniture outer bounds and collision roster.
  */
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
-import type {EntityHandle, World} from '@forgeax/engine/ecs';
+import {defineResource, type EntityHandle, type World} from '@forgeax/engine/ecs';
+const DISPLAY_HIERARCHY_RESOURCE = defineResource<unknown>('cyberpunk.displayHierarchy');
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {Layer, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
-import {Name} from '@forgeax/engine/scene';
+import {ChildOf, Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle, MaterialAsset, MeshAsset} from '@forgeax/engine/types';
+import {readableMesh} from './pdr-mesh-channels';
 
 const TIER_4_SLOTS = new Set([
   'M_OPAL_PINK', 'WB015_M_OPAL_PINK', 'M_OPAL_PINK_DIM', 'WB015_M_OPAL_PINK_DIM',
@@ -234,8 +236,19 @@ function triangleCovers(outer: TriRecord, inner: TriRecord, p: Float32Array): bo
   return true;
 }
 
+// Cyclic permutations represent the same oriented triangle. Reversing its
+// winding represents a different face. Compare the original float values.
+function orientedTriangle(positions: Float32Array, indices: Uint16Array | Uint32Array, offset: number): string {
+  const keys = [0, 1, 2].map(corner => {
+    const v = 3 * indices[offset + corner];
+    return positions[v] + ',' + positions[v + 1] + ',' + positions[v + 2];
+  });
+  const first = keys.indexOf(keys.slice().sort()[0]);
+  return [keys[first], keys[(first + 1) % 3], keys[(first + 2) % 3]].join('|');
+}
+
 export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
-  const saved: {entity: EntityHandle; layer?: number; mesh: AssetHandle<'mesh'>; materials: number[]}[] = [];
+  const saved: {entity: EntityHandle; layer?: number; mesh: AssetHandle<'mesh'>; materials: AssetHandle<'material'>[]}[] = [];
   const created: AssetHandle<'mesh' | 'material'>[] = [];
   const dedup = new Map<string, AssetHandle<'mesh'>>();
   const details: unknown[] = [];
@@ -278,20 +291,30 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
       isDecalObject ||
       (WALL_MOUNTED_DECOR_OBJECTS.has(name) && !name.startsWith('FIX_UPLIGHT_')) ||
       name === 'ARCH_FLOOR_INLAY';
-    // Keep wall posters and wall decorations on Layer 0 so they render in the main GBuffer pass
-    // (participating in GTAO, SSR, and deferred lighting) rather than Layer 5 overlay pass.
-    const layer = liquid ? 10 : glass ? 20 : 0;
-
+    // Preserve an authored layer on scene fixtures. Only the drink and bar-glazing
+    // transport groups have an explicit override in this installer.
+    const layer = liquid || name === 'Y-layer flowing water' ? 10
+      : glass || name === 'Y-layer clear glazing' ? 20
+      : prior.ok ? prior.value.value : 0;
     saved.push({entity, layer: prior.ok ? prior.value.value : undefined, mesh: handle, materials});
-    if (prior.ok) world.set(entity, Layer, {value: layer}).unwrap();
-    else world.addComponent(entity, {component: Layer, data: {value: layer}}).unwrap();
+    if (!prior.ok) world.addComponent(entity, {component: Layer, data: {value: layer}}).unwrap();
+    else if (prior.value.value !== layer) world.set(entity, Layer, {value: layer}).unwrap();
 
     const read = assets.read(handle);
     if (!read.ok || read.value.kind !== 'mesh') continue;
     const mesh = read.value as MeshAsset;
     // These imported, watertight seats are the production mesh and collider.
     // The historical R8 triangle removal below only describes the earlier meshes.
-    if (mesh.materialSlots.some(slot => slot.slotName === 'M01 Merlot channel leather')) continue;
+    // D189 stage-side refit: the reusable U-booth and its independent table/lamp
+    // are authored production meshes too.  Their thin smoked-glass screen, 6 mm
+    // toe-light diffuser, fine bronze reeds and alpha floor spill must not be
+    // fed through the legacy overlap cleanup, which targets old architecture.
+    const isStageSideRefitMesh =
+      mesh.materialSlots.some(slot => slot.slotName === 'SSB Merlot channel leather') ||
+      (name.startsWith('SSB_TABLE_') &&
+        mesh.materialSlots.some(slot => slot.slotName === 'SSB Warm lamp lens'));
+    if (isStageSideRefitMesh ||
+      mesh.materialSlots.some(slot => slot.slotName === 'M01 Merlot channel leather')) continue;
     // Neighbouring facets on bottle labels and closures can be less than 2 mm apart.
     // The architectural overlap tolerance would discard intentional segments of these curves.
     if (name.startsWith('DRINK_') && /_(LABEL|CAP|CORK)$/.test(name)) continue;
@@ -321,10 +344,11 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
       const cacheKey = needsPerEntityClean ? `${handle}:${name}` : `${handle}`;
 
       if (!dedup.has(cacheKey)) {
-        const p0 = mesh.attributes.position;
-        const n0 = mesh.attributes.normal;
-        const uv0 = mesh.attributes.uv;
-        const old = mesh.indices;
+        const readable = readableMesh(mesh);
+        const p0 = readable.attributes.position;
+        const n0 = readable.attributes.normal;
+        const uv0 = readable.attributes.uv;
+        const old = readable.indices;
         if (
           p0 instanceof Float32Array &&
           n0 instanceof Float32Array &&
@@ -408,11 +432,13 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
             };
             const inlayVerts = packInterleavedVertexAttributes(inlayAttrs, posList.length / 3).unwrap().vertices;
             const inlayHandle = assets.create({
-              ...mesh,
+              ...readable,
               attributes: inlayAttrs,
               vertices: inlayVerts,
               indices: new Uint32Array(idxList),
-              submeshes: [{...mesh.submeshes[0], indexOffset: 0, indexCount: idxList.length, vertexCount: posList.length / 3}],
+              submeshes: [{...readable.submeshes[0], indexOffset: 0, indexCount: idxList.length, vertexCount: posList.length / 3}],
+              cardLayout: undefined,
+              distanceField: undefined,
             }).unwrap();
             created.push(inlayHandle);
             dedup.set(cacheKey, inlayHandle);
@@ -1127,12 +1153,6 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
                 for (const v of [i0, i1, i2]) markOffset(v, 0, -0.0035, 0);
               }
 
-              // For VIP_W2_SHELL and VIP_E2_SHELL, remove duplicate partition wall at z in [-33.47, -33.33]
-              if ((name === 'VIP_W2_SHELL' || name === 'VIP_E2_SHELL') && Math.abs(vnz) > 0.9 && cz > -33.47 && cz < -33.33) {
-                removedCount++;
-                continue;
-              }
-
               // For ceiling light band diffusers, remove upward top faces inside the dark steel housing
               if (EMISSIVE_STRIP_OBJECTS.has(name) && CEILING_DIFFUSER_SLOTS.has(slotName) && vny > 0.45) {
                 removedCount++;
@@ -1293,7 +1313,7 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
               }
             }
             const attributes = {
-              ...mesh.attributes,
+              ...readable.attributes,
               ...(positionsModified ? {position: p} : {}),
               ...(normalsModified ? {normal: n} : {}),
               ...(uvsModified && uv ? {uv} : {}),
@@ -1301,9 +1321,9 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
             const vertices =
               positionsModified || normalsModified || uvsModified
                 ? packInterleavedVertexAttributes(attributes, p.length / 3).unwrap().vertices
-                : mesh.vertices;
+                : readable.vertices;
             const createdMesh = assets.create({
-              ...mesh,
+              ...readable,
               attributes,
               vertices,
               indices: new Uint32Array(indices),
@@ -1323,7 +1343,7 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
               // If prepareRuntimeAsset rejects the new mesh (e.g. non-contiguous submesh vertexCount),
               // patch the existing runtime mesh attributes in place so position/normal/uv offsets always take effect.
               if (positionsModified || normalsModified || uvsModified) {
-                assets.update(handle, {attributes, vertices}).unwrap();
+                assets.update(handle, {attributes, vertices, attributeStorage: undefined}).unwrap();
               }
               dedup.set(cacheKey, handle);
               details.push({
@@ -1375,7 +1395,54 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
           biasCache.set(h, biased);
           return biased;
         });
-      world.set(entity, MeshRenderer, {materials: bound}).unwrap();
+      world.set(entity, MeshRenderer, {materials: bound as AssetHandle<'material'>[]}).unwrap();
+    }
+  }
+
+  // Both upper suites export the same partition box. Compare the final
+  // submitted geometry, after edits, to keep one owner for all six faces.
+  const sharedPartitionTrianglesRemoved: Record<string, number> = {};
+  const frame = (entity: EntityHandle) => {
+    const transform = world.get(entity, Transform);
+    const relation = world.get(entity, ChildOf);
+    if (!transform.ok) return undefined;
+    const {pos, quat, scale} = transform.value;
+    return [relation.ok ? relation.value.parent : null, ...pos, ...quat, ...scale].join('/');
+  };
+  for (const side of ['E', 'W']) {
+    const first = rows.find(row => row.name === 'VIP_' + side + '1_SHELL');
+    const second = rows.find(row => row.name === 'VIP_' + side + '2_SHELL');
+    if (!first || !second) continue;
+    const sharedFrame = frame(first.entity);
+    if (sharedFrame === undefined || sharedFrame !== frame(second.entity)) continue;
+    const firstFaces = new Set<string>();
+    for (const row of [first, second]) {
+      const source = readableMesh(assets.read(world.get(row.entity, MeshFilter).unwrap().assetHandle).unwrap());
+      const position = source.attributes.position, indices = source.indices;
+      if (!(position instanceof Float32Array) || !(indices instanceof Uint16Array || indices instanceof Uint32Array)) continue;
+      const kept: number[] = [];
+      let removed = 0;
+      const submeshes = source.submeshes.flatMap(part => {
+        const slot = source.materialSlots[part.materialSlot];
+        const material = row.materials[part.materialSlot] || slot.defaultMaterial;
+        const offset = kept.length;
+        for (let i = part.indexOffset; i < part.indexOffset + part.indexCount; i += 3) {
+          if (slot.slotName === 'WB015_M_WALL_NAVY') {
+            const key = material + ':' + orientedTriangle(position, indices, i);
+            if (row === first) firstFaces.add(key);
+            else if (firstFaces.has(key)) { removed++; continue; }
+          }
+          if (row === second) kept.push(indices[i], indices[i + 1], indices[i + 2]);
+        }
+        const count = kept.length - offset;
+        return count ? [{...part, indexOffset: offset, indexCount: count}] : [];
+      });
+      if (!removed) continue;
+      const replacement = assets.create({...source, indices: Uint32Array.from(kept), submeshes,
+        cardLayout: undefined, distanceField: undefined}).unwrap();
+      created.push(replacement);
+      world.set(row.entity, MeshFilter, {assetHandle: replacement}).unwrap();
+      sharedPartitionTrianglesRemoved[row.name] = removed;
     }
   }
 
@@ -1394,16 +1461,17 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
       boothsWithPrintedDetails,
       hiddenStickerBoxes:hiddenStickerGroups.reduce((count,group)=>count+group.boxes,0),
     },
-    transparentLayers: {liquids: 10, drinkGlass: 20, overlays: 5, otherPhysical: 0},
+    sharedPartitionTrianglesRemoved,
+    transparentLayers: {liquids: 10, drinkGlass: 20, barWater: 10, barGlass: 20, overlays: 0, otherPhysical: 0},
     overlayRasterBias: {constant: -2, slope: -0.25, clamp: -0.00002},
     deduplicated: details,
     unresolved: 'Intersecting different transparent surfaces still use finite authored transport groups; not arbitrary per-pixel depth peeling.',
   });
-  world.insertResource('cyberpunk.displayHierarchy', {read});
+  world.insertResource(DISPLAY_HIERARCHY_RESOURCE, {read});
   return {
     read,
     dispose: () => {
-      world.removeResource('cyberpunk.displayHierarchy');
+      world.removeResource(DISPLAY_HIERARCHY_RESOURCE);
       for(const {entity,previous} of hiddenStickerGroups){
         if(previous===undefined)world.removeComponent(entity,Visibility).unwrap();
         else world.set(entity,Visibility,{state:previous}).unwrap();

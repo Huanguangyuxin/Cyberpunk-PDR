@@ -2,15 +2,17 @@
  * The native mesh/normal/tangent changes, not a scrolling reflection or fluid-CFD claim.
  */
 import {liquidDepthProfiles} from './pdr-liquid-depth-data';
-import {Time,type World,type EntityHandle} from '@forgeax/engine/ecs';
+import {defineResource,Time,type World,type EntityHandle} from '@forgeax/engine/ecs';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {AssetHandle,MeshAsset,MaterialAsset} from '@forgeax/engine/types';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {Name,GlobalTransform} from '@forgeax/engine/scene';
 import {MeshFilter,MeshRenderer,Materials,getActiveCamera} from '@forgeax/engine/render';
+import {readableMesh} from './pdr-mesh-channels';
 
+export const LIQUIDS_RESOURCE = defineResource<{read:()=>unknown;setAnimate:(v:boolean)=>void;disturb:(strength?:number)=>unknown}>('cyberpunk.liquids');
 type VolumeModes={a:number;b:number;c:number;d:number;e:number;f:number;g:number;h:number;i:number;j:number;den:number};
-type LiquidRow={entity:EntityHandle;name:string;original:AssetHandle<'mesh'>;originalMaterials:number[];staticMesh:AssetHandle<'mesh'>;source:MeshAsset;radius:number;top:number;phase:number;isOpen:boolean;volume:VolumeModes;material:AssetHandle<'material'>;mesh?:AssetHandle<'mesh'>;pos?:Float32Array;normal?:Float32Array;tangent?:Float32Array;uv1?:Float32Array;template:boolean};
+type LiquidRow={entity:EntityHandle;name:string;original:AssetHandle<'mesh'>;originalMaterials:AssetHandle<'material'>[];staticMesh:AssetHandle<'mesh'>;source:MeshAsset;radius:number;top:number;phase:number;isOpen:boolean;volume:VolumeModes;material:AssetHandle<'material'>;mesh?:AssetHandle<'mesh'>;pos?:Float32Array;normal?:Float32Array;tangent?:Float32Array;uv1?:Float32Array;template:boolean};
 function extent(m:MeshAsset){const p=m.attributes.position as Float32Array;let radius=0,lo=Infinity,hi=-Infinity;for(let i=0;i<p.length;i+=3){radius=Math.max(radius,Math.hypot(p[i],p[i+2]));lo=Math.min(lo,p[i+1]);hi=Math.max(hi,p[i+1]);}return {radius,lo,hi};}
 function volumeModes(mesh:MeshAsset,r:number,top:number):VolumeModes{
  const p=mesh.attributes.position as Float32Array,indices=mesh.indices!,g=new Float64Array(p.length/3),o={a:0,b:0,c:0,d:0,e:0,f:0,g:0,h:0,i:0,j:0,den:0};
@@ -20,16 +22,16 @@ function volumeModes(mesh:MeshAsset,r:number,top:number):VolumeModes{
 }
 
 export async function installLiquidMotion(world:World,assets:AssetRegistry,templateGuids:readonly string[],glassMaterialGuid:string,heroGlassGuids:readonly string[],liquidMaterialGuids:readonly string[],heroRefractiveMaterialGuid:string){
- const retained:AssetHandle<'mesh'|'material'>[]=[],materials:AssetHandle<'material'>[]=[],rows:LiquidRow[]=[],glassSaved:{entity:EntityHandle;materials:number[];mesh:AssetHandle<'mesh'>}[]=[];
+ const retained:AssetHandle<'mesh'|'material'>[]=[],materials:AssetHandle<'material'>[]=[],rows:LiquidRow[]=[],glassSaved:{entity:EntityHandle;materials:AssetHandle<'material'>[];mesh:AssetHandle<'mesh'>}[]=[];
  const templates:MeshAsset[]=[];
- for(const guid of templateGuids){const h=(await assets.load(assets.parseGuid(guid),'mesh')).unwrap();retained.push(h);templates.push(assets.read(h).unwrap());}
+ for(const guid of templateGuids){const h=(await assets.load(assets.parseGuid(guid),'mesh')).unwrap();retained.push(h);templates.push(readableMesh(assets.read(h).unwrap()));}
  const descriptors=templates.map(mesh=>({mesh,...extent(mesh)}));
  const opticalBases:AssetHandle<'material'>[]=[];for(const guid of liquidMaterialGuids){const h=(await assets.load(assets.parseGuid(guid),'material')).unwrap();retained.push(h);opticalBases.push(h);}if(opticalBases.length!==5)throw new Error('D053 requires five cooked liquid optical materials');
  const staticMeshes:AssetHandle<'mesh'>[]=[],refinedSources=new Map<string,{source:MeshAsset;handle:AssetHandle<'mesh'>}>();
  const sourceCache=new Map<number,MeshAsset>(),matCache=new Map<string,AssetHandle<'material'>>();
  const existing=Array.from(world.query({read:[Name,MeshFilter,MeshRenderer,GlobalTransform]}).unwrap(),r=>({entity:r.entity,name:r.get(Name).value,handle:r.get(MeshFilter).assetHandle,materials:Array.from(r.get(MeshRenderer).materials)})).filter(r=>r.name.startsWith('DRINK_')&&r.name.endsWith('_LIQUID'));
  for(const item of existing){
-  let original=sourceCache.get(item.handle);if(!original){original=assets.read(item.handle).unwrap() as MeshAsset;sourceCache.set(item.handle,original);}
+  let original=sourceCache.get(item.handle);if(!original){original=readableMesh(assets.read(item.handle).unwrap() as MeshAsset);sourceCache.set(item.handle,original);}
   const dims=extent(original),match=descriptors.find(t=>Math.abs(t.radius-dims.radius)<.00002&&Math.abs(t.hi-dims.hi)<.00002&&Math.abs(t.lo-dims.lo)<.00002);
   const baseSource=match?.mesh??original;
   const ref=item.materials[0]||original.materialSlots[0].defaultMaterial;const key=String(ref)+':'+Math.round(dims.radius*10000)+':'+Math.round((dims.hi-dims.lo)*10000);
@@ -80,10 +82,10 @@ export async function installLiquidMotion(world:World,assets:AssetRegistry,templ
   world.set(row.entity,MeshFilter,{assetHandle:row.mesh}).unwrap();world.set(row.entity,MeshRenderer,{materials:row.source.materialSlots.map(()=>row.material)}).unwrap();active.add(row);
  };
  const tick=()=>{
-  if(!enabled||!animate||lastError)return;const t=world.getResource(Time).elapsed;if(t-last<1/24)return;last=t;
+  if(!enabled||!animate||lastError)return;const t=world.getResource(Time).elapsed;if(t-last<1/20)return;last=t;
   if(t-lastSelection>.35){
    lastSelection=t;const cam=getActiveCamera(world),gt=cam?world.get(cam.entity as EntityHandle,GlobalTransform):undefined;
-   if(gt?.ok){const m=gt.value.world,near=rows.map(row=>{const g=world.get(row.entity,GlobalTransform).unwrap().world;return {row,d:Math.hypot(g[12]-m[12],g[13]-m[13],g[14]-m[14])};}).filter(x=>x.d<(active.has(x.row)?4:3.3)).sort((a,b)=>(a.d-(a.row.name.includes('HERO')?.7:0))-(b.d-(b.row.name.includes('HERO')?.7:0))).slice(0,18);const desired=new Set(near.map(x=>x.row));for(const row of [...active])if(!desired.has(row))release(row);for(const row of desired)if(!row.mesh)activate(row);}
+   if(gt?.ok){const m=gt.value.world,near=rows.map(row=>{const g=world.get(row.entity,GlobalTransform).unwrap().world;return {row,d:Math.hypot(g[12]-m[12],g[13]-m[13],g[14]-m[14])};}).filter(x=>x.d<(active.has(x.row)?3.4:2.8)).sort((a,b)=>(a.d-(a.row.name.includes('HERO')?.7:0))-(b.d-(b.row.name.includes('HERO')?.7:0))).slice(0,12);const desired=new Set(near.map(x=>x.row));for(const row of [...active])if(!desired.has(row))release(row);for(const row of desired)if(!row.mesh)activate(row);}
   }
   const camera=getActiveCamera(world),cg=camera?world.get(camera.entity as EntityHandle,GlobalTransform):undefined;const cameraWorld=cg?.ok?cg.value.world:undefined;
   maxDisplacement=0;
@@ -108,10 +110,11 @@ export async function installLiquidMotion(world:World,assets:AssetRegistry,templ
     row.uv1![i/3*2]=topFace?.55+.4*Math.min(1,Math.hypot(x,z)/r):.05+.4*noV;row.uv1![i/3*2+1]=topFace?noV:(row.source.attributes.uv1 as Float32Array)[i/3*2+1];
     if(row.tangent&&sourceT){const j=i/3*4,tx0=sourceT[j],ty0=sourceT[j+1]*jac+sourceT[j]*dx+sourceT[j+2]*dz,tz0=sourceT[j+2],dot=tx0*nx+ty0*ny+tz0*nz;let tx=tx0-dot*nx,ty=ty0-dot*ny,tz=tz0-dot*nz;length=Math.hypot(tx,ty,tz);row.tangent[j]=tx/length;row.tangent[j+1]=ty/length;row.tangent[j+2]=tz/length;row.tangent[j+3]=sourceT[j+3];}
    }
-   for(const [attribute,values]of [['position',p],['normal',n],['uv1',row.uv1!],...(row.tangent?[['tangent',row.tangent]]:[])] as [ 'position'|'normal'|'tangent'|'uv1',Float32Array][]){const result=assets.writeRange(row.mesh!,{attribute,first:0,values});if(!result.ok){lastError={name:row.name,code:result.error.code,message:result.error.message};return;}}
+   const writes:[{attribute:'position'|'normal'|'tangent'|'uv1';first:number;values:Float32Array},...{attribute:'position'|'normal'|'tangent'|'uv1';first:number;values:Float32Array}[]]=[{attribute:'position',first:0,values:p},{attribute:'normal',first:0,values:n},{attribute:'uv1',first:0,values:row.uv1!},...(row.tangent?[{attribute:'tangent' as const,first:0,values:row.tangent}]:[])];
+   const result=assets.writeRange(row.mesh!,writes);if(!result.ok){lastError={name:row.name,code:result.error.code,message:result.error.message};return;}
   }updates++;
  };
  const read=()=>({enabled,animate,objects:rows.length,refinedTemplateMatches:rows.filter(r=>r.template).length,active:active.size,updates,last,maxDisplacementM:maxDisplacement,lastError,activeNames:[...active].map(r=>r.name),model:'Closed native mesh; pinned gravity slosh plus slowly advected submillimetre surface crests, signed-volume correction including ice cutouts; X/Z fixed and volume linear in Y; authored flow approximation, not Navier-Stokes/pouring CFD',optics:'D053 native depth-textured liquid (measured column / finite chord approximation), color by Beer absorption;  officially cooked Standard PBR reflection-only Fresnel shell, no diffuse whitening; no exterior refraction/caustic claim',thinShellContainers:glassSaved.length,refinedHeroGlassMeshes:heroMeshes.size,lod:'At most18 nearby liquids; activate3.3m/release4m; distant bottles remain still'});
- world.insertResource('cyberpunk.liquids',{read,setAnimate:(v:boolean)=>{animate=v;},disturb:(strength=1)=>{if(!Number.isFinite(strength)||strength<0||strength>3)throw new Error('Liquid disturbance0..3');drive=strength;disturbanceTime=world.getResource(Time).elapsed;return read();}});
- return {tick,read,dispose:()=>{enabled=false;for(const row of [...active])release(row);for(const row of glassSaved){world.set(row.entity,MeshRenderer,{materials:row.materials}).unwrap();world.set(row.entity,MeshFilter,{assetHandle:row.mesh}).unwrap();}world.removeResource('cyberpunk.liquids');for(const row of rows){world.set(row.entity,MeshFilter,{assetHandle:row.original}).unwrap();world.set(row.entity,MeshRenderer,{materials:row.originalMaterials}).unwrap();}for(const h of staticMeshes)assets.release(h).unwrap();for(const h of materials)assets.release(h).unwrap();for(const h of retained)assets.release(h).unwrap();}};
+ world.insertResource(LIQUIDS_RESOURCE,{read,setAnimate:(v:boolean)=>{animate=v;},disturb:(strength=1)=>{if(!Number.isFinite(strength)||strength<0||strength>3)throw new Error('Liquid disturbance0..3');drive=strength;disturbanceTime=world.getResource(Time).elapsed;return read();}});
+ return {tick,read,dispose:()=>{enabled=false;for(const row of [...active])release(row);for(const row of glassSaved){world.set(row.entity,MeshRenderer,{materials:row.materials}).unwrap();world.set(row.entity,MeshFilter,{assetHandle:row.mesh}).unwrap();}world.removeResource(LIQUIDS_RESOURCE);for(const row of rows){world.set(row.entity,MeshFilter,{assetHandle:row.original}).unwrap();world.set(row.entity,MeshRenderer,{materials:row.originalMaterials}).unwrap();}for(const h of staticMeshes)assets.release(h).unwrap();for(const h of materials)assets.release(h).unwrap();for(const h of retained)assets.release(h).unwrap();}};
 }

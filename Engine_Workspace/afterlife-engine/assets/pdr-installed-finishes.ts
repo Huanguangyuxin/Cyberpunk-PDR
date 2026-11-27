@@ -9,12 +9,13 @@ import {installFloorAccents} from './pdr-floor-accents';
 
 import barMetal from './pdr-bar-metal.json';
 import {installBarMetalStrips,openBarCanopy} from './pdr-bar-metal';
+import {readableMesh} from './pdr-mesh-channels';
 
 type FinishBinding = readonly [finish:ArchitecturalFinish, uvScale:number];
 type FinishSlots = Readonly<Record<string, FinishBinding>>;
 const dryTile = ['dryTile',2] as const;
 const brushed = ['brushed',1/.3] as const;
-const brushedWall = ['brushed',2/.3] as const;
+const brushedWall = ['brushed',1/.3] as const;
 const tread = ['tread',1/.24] as const;
 const satinTile = ['satinTile',2/1.2] as const;
 const stairs = {
@@ -74,6 +75,7 @@ export async function installFinishes(
   assets: AssetRegistry,
   sceneGuid: string,
   materialGuids: Readonly<Record<ArchitecturalFinish,string>>,
+  pavingGuids: Readonly<Record<string,string>>,
 ) {
   const rows = Array.from(world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap(), row=>({
     entity:row.entity,
@@ -87,7 +89,7 @@ export async function installFinishes(
   const filteredMeshes = Object.entries(removedSections).map(([name,slot])=>{
     const row = rows.find(candidate=>candidate.name===name);
     if(!row)throw new Error('Missing finish mesh '+name);
-    const source = assets.read(row.mesh).unwrap();
+    const source = readableMesh(assets.read(row.mesh).unwrap());
     const indices = source.indices;
     if(!indices)throw new Error(name+' requires indexed geometry');
     const kept = source.submeshes.filter(part=>source.materialSlots[part.materialSlot].slotName!==slot);
@@ -156,7 +158,7 @@ export async function installFinishes(
     }
   };
 
-  const rebound: {entity:EntityHandle;original:number[];installed:number[]}[] = [];
+  const rebound: {entity:EntityHandle;original:AssetHandle<'material'>[];installed:AssetHandle<'material'>[]}[] = [];
   const visualMeshes: {entity:EntityHandle;original:AssetHandle<'mesh'>;installed:AssetHandle<'mesh'>}[] = [];
   let scene:AssetHandle<'scene'>|undefined;
   let root:ReturnType<typeof assets.instantiate>|undefined;
@@ -185,26 +187,38 @@ export async function installFinishes(
     // The foyer receives the D189 veneer at +2.9 mm, above ARCH_FLOOR_SLAB.
     // Tune the visible textured materials themselves; the opaque bed shows only through joints.
     const foyerSurface: Readonly<Record<string, MaterialRootAsset['values']>> = {
-      'Rear terrazzo': {baseColor:[.32,.30,.31,1], roughness:.84, normalScale:[.46,.46],specular:.48},
-      'Rear basalt': {baseColor:[.48,.44,.42,1],roughness:.87,normalScale:[1.12,1.12],specular:.46},
+      'Rear trim': {baseColor:[.59,.37,.18,1],roughness:1.0,metallic:.89,normalScale:[.26,.26]},
       'Neutral shelf lens': {baseColor:[.72,.43,.20,1],emissive:[1,.48,.19],emissiveIntensity:.32},
       'M_STEP_LED': {baseColor:[.70,.43,.21,1],emissive:[1,.52,.24],emissiveIntensity:.68},
       'M_OPAL_PINK_DIM': {baseColor:[.40,.23,.13,1],emissive:[1,.48,.21],emissiveIntensity:.21},
     };
     barStrips=installBarMetalStrips(world);
-    const barFinishes:Record<string,{slot:string} & NonNullable<MaterialRootAsset['values']>>=barMetal.finishes;
+    const barFinishes:Record<string,{slot:string} & NonNullable<MaterialRootAsset['values']>>= {
+      ...barMetal.finishes,
+      'Bar apron glazed inserts': {slot:'Rear garnet',baseColor:[.42,.63,.50,1],roughness:1,specular:.34},
+    };
     for(const row of rows){
       if(barMetal.canopyParts.includes(row.name)){
         visualMeshes.push({entity:row.entity,original:row.mesh,installed:assets.create(openBarCanopy(assets.read(row.mesh).unwrap())).unwrap()});
       }
       const barFinish=barFinishes[row.name];
-      if(!barFinish&&!/^(?:Honed aggregate flags(?:\.001)?|Split basalt bar and booth apron|Shelf working light|BAR_BACK_BAR)$/.test(row.name))continue;
+      if(!barFinish&&!/^(?:Honed aggregate flags(?:\.001)?|Split basalt bar and booth apron|Steel inlay|Threshold band|Shelf working light|BAR_BACK_BAR)$/.test(row.name))continue;
       const slots=assets.read(row.mesh).unwrap().materialSlots;
       const original=slots.map((_,i)=>row.materials[i]??0);
       const installed=original.slice();
       for(const [i,slot] of slots.entries()){
         const {slot:finishSlot,...barValues}=barFinish??{};
         const tweak=finishSlot===slot.slotName?barValues:foyerSurface[slot.slotName];
+        const paving=pavingGuids[slot.slotName];
+        if(!barFinish&&paving){
+          let surface=materials.get(paving);
+          if(surface===undefined){
+            surface=(await assets.load(assets.parseGuid(paving),'material')).unwrap();
+            materials.set(paving,surface);
+          }
+          installed[i]=surface;
+          continue;
+        }
         if(!tweak)continue;
         const ref=original[i]||slot.defaultMaterial;
         if(!ref)throw new Error('Missing visible finish '+row.name+'/'+slot.slotName);
@@ -225,43 +239,6 @@ export async function installFinishes(
       }
       rebound.push({entity:row.entity,original,installed});
     }
-    // Walls, entrance bricks and the bar apron share one source glaze. Split
-    // only the east apron indices into their own runtime material slot.
-    const garnet = rows.find(row=>row.name==='Garnet glazed running bond');
-    if(garnet){
-      const source = assets.read(garnet.mesh).unwrap();
-      const position = source.attributes.position;
-      const indices = source.indices;
-      if(!(position instanceof Float32Array)||!indices||source.submeshes.length!==1)throw new Error('Expected one indexed garnet tile section');
-      const section = source.submeshes[0];
-      const wallsAndEntry:number[] = [];
-      const barApron:number[] = [];
-      for(let i=section.indexOffset;i<section.indexOffset+section.indexCount;i+=3){
-        const vertex = indices[i]*3;
-        const target = position[vertex]>7 && position[vertex+1]<.02 ? barApron : wallsAndEntry;
-        target.push(indices[i],indices[i+1],indices[i+2]);
-      }
-      if(!barApron.length||!wallsAndEntry.length)throw new Error('Missing bar apron or wall tile geometry');
-      const slot = source.materialSlots[section.materialSlot];
-      const ref = garnet.materials[section.materialSlot]||slot.defaultMaterial;
-      if(!ref)throw new Error('Missing bar apron glaze');
-      const donor = typeof ref==='string'?(await assets.load(assets.parseGuid(ref),'material')).unwrap():ref as AssetHandle<'material'>;
-      try{
-        const glaze = assets.copy(donor).unwrap();
-        materials.set('foyer/bar-apron',glaze);
-        assets.update(glaze,{values:{...assets.read(glaze).unwrap().values,
-          baseColor:[.42,.63,.50,1],roughness:1,specular:.34}}).unwrap();
-        const installed=assets.create({...source,
-          indices:Uint32Array.from([...wallsAndEntry,...barApron]),
-          submeshes:[{...section,indexOffset:0,indexCount:wallsAndEntry.length},
-            {...section,indexOffset:wallsAndEntry.length,indexCount:barApron.length,materialSlot:source.materialSlots.length}],
-          materialSlots:[...source.materialSlots,{slotName:'Iron-red bar apron',defaultMaterial:glaze}],
-        }).unwrap();
-        visualMeshes.push({entity:garnet.entity,original:garnet.mesh,installed});
-        const original=source.materialSlots.map((_,i)=>garnet.materials[i]??0);
-        rebound.push({entity:garnet.entity,original,installed:[...original,glaze]});
-      }finally{if(typeof ref==='string')assets.release(donor).unwrap();}
-    }
     floorAccents = installFloorAccents(world,assets,{tread:await material(['tread',1])});
     scene = (await assets.load(assets.parseGuid(sceneGuid),'scene')).unwrap();
     root = assets.instantiate(scene,world);
@@ -271,7 +248,10 @@ export async function installFinishes(
     })).filter(row=>row.name.startsWith('D180_'));
     const library = finishes.find(row=>row.name==='D180_Material_Library');
     const panels = finishes.filter(row=>row!==library);
-    if(!library||panels.length!==9)throw new Error('Expected nine finish panels and one material library');
+    const expectedPanels = ['E1','E2','W1','W2'].map(id=>'D180_Ornament_VIP_'+id);
+    if(!library || panels.length!==expectedPanels.length || !expectedPanels.every(name=>panels.some(p=>p.name===name))){
+      throw new Error('Expected four VIP ornament panels and their material library');
+    }
     for(const {entity,original,content} of filteredMeshes){
       visualMeshes.push({entity,original,installed:assets.create(content).unwrap()});
     }
@@ -290,7 +270,7 @@ export async function installFinishes(
       for(const {entity} of panels)visible(entity,value);
       floorAccents?.setEnabled(value);
       for(const {entity,installed,original} of rebound){
-        world.set(entity,MeshRenderer,{materials:value?installed:original}).unwrap();
+        if(world.hasComponent(entity,MeshRenderer))world.set(entity,MeshRenderer,{materials:value?installed:original}).unwrap();
       }
       for(const {entity,previous} of [...publicRugs,...inlay]){
         if(value)visible(entity,false);
@@ -319,7 +299,7 @@ export async function installFinishes(
       vipRugScale:enabled ? .48 : 1,floorAccents:floorAccents?.read()??[]});
     const readBarSurfaces=()=>rows.flatMap(row=>{
       const authored=barFinishes[row.name];
-      if(!authored)return [];
+      if(!authored || !world.hasComponent(row.entity,MeshRenderer))return [];
       const mesh=assets.read(world.get(row.entity,MeshFilter).unwrap().assetHandle).unwrap();
       const index=mesh.materialSlots.findIndex(slot=>slot.slotName===authored.slot);
       if(index<0)return [];

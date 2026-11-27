@@ -1,8 +1,8 @@
-import {FixedTime, FixedUpdate, type World, type EntityHandle} from '@forgeax/engine/ecs';
+import {defineSystem, FixedTime, FixedUpdate, type World, type EntityHandle} from '@forgeax/engine/ecs';
 import {INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot} from '@forgeax/engine/input';
 import {vec3} from '@forgeax/engine/math';
 import {Name, Transform} from '@forgeax/engine/scene';
-import {CharacterController, Collider, ColliderShapeValue, RigidBody, RigidBodyTypeValue, type PhysicsWorld} from '@forgeax/engine/physics';
+import {CharacterController, Collider, ColliderShapeValue, PhysicsSimulation, PhysicsSync, PhysicsWorldResource, RigidBody, RigidBodyTypeValue} from '@forgeax/engine/physics';
 
 export const BODY = Object.freeze({height:1.75, radius:.28, halfHeight:.595, skin:.015,
   eyeHeight:1.64, step:.20, snap:.25, speed:1.4, runSpeed:2.8, jumpSpeed:4.2, gravity:9.81});
@@ -32,8 +32,16 @@ export function shouldMouseLook(input: Pick<InputSnapshot['mouse'],'pointerLocke
 }
 
 /** Native Rapier is the only displacement/collision authority. Camera follows the capsule. */
+/** Closed-door kinematic barrier for the D189 phase-2 AFTERIMAGE inner door.
+ *  The leaves are deliberately not trimesh colliders (the swing would have to
+ *  rebuild a body every frame), so the controller clamps its own horizontal
+ *  intent instead. `halfWidth` confines the barrier to the real wall opening;
+ *  `clearance` is the capsule radius plus a little skin. Pass null when the
+ *  door is open so the hall -> ring passage stays completely walkable. */
+export interface DoorBarrier {z:number;halfWidth:number;clearance:number}
+
 export function installPhysicalNavigation(world:World, initialEye:readonly number[],
-  view:()=>{active:boolean;yaw:number;eyeHeight:number;camera:EntityHandle}) {
+  view:()=>{active:boolean;yaw:number;eyeHeight:number;camera:EntityHandle;suiteConstraint?:(position:ArrayLike<number>, delta:[number,number,number])=>void;doorBarrier?:DoorBarrier|null}) {
   const entity=world.spawn(
     {component:Name,data:{value:'PDR/first-person-capsule-1.75m'}},
     {component:Transform,data:{pos:[initialEye[0],initialEye[1]-BODY.eyeHeight+centerAboveFeet,initialEye[2]]}},
@@ -60,19 +68,20 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
     if(lastInput.jump&&!jumpHeld) {jumpPending=true;lastSource='keyboard-Space';}
     jumpHeld=lastInput.jump;
   };
+  const position=()=>world.get(entity,Transform).unwrap().pos;
   const read=()=>{
-    const p=Array.from(world.get(entity,Transform).unwrap().pos);
+    const p=Array.from(position());
     const grounded=world.get(entity,CharacterController).unwrap().grounded;
-    const physics=world.hasResource('PhysicsWorld')?world.getResource<PhysicsWorld>('PhysicsWorld'):null;
+    const physics=world.hasResource(PhysicsWorldResource)?world.getResource(PhysicsWorldResource):null;
     return {backend:'ForgeaX native Rapier3D',ready:physics?.hasBody(entity)??false,entity,
       body:BODY,position:p,feetY:p[1]-centerAboveFeet,grounded,velocityY,jumps,landings,ticks,
       blockedTicks,lastInput:{...lastInput},lastDelta:[...lastDelta],lastSource,
       surface:'native triangle-mesh collision; no floor sampler',trace:trace.slice()};
   };
-  world.addSystem(FixedUpdate,{name:'cyberpunk-physical-first-person',queries:[],
-    after:['physicsSyncBackend'],before:['physicsStepSimulation'],fn:()=>{
-      const v=view();if(!v.active||!world.hasResource('PhysicsWorld'))return;
-      const pw=world.getResource<PhysicsWorld>('PhysicsWorld');if(!pw.hasBody(entity))return;
+  const walkSystem=defineSystem({name:'cyberpunk-physical-first-person',queries:[],
+    after:[PhysicsSync],before:[PhysicsSimulation],fn:()=>{
+      const v=view();if(!v.active||!world.hasResource(PhysicsWorldResource))return;
+      const pw=world.getResource(PhysicsWorldResource);if(!pw.hasBody(entity))return;
       const dt=world.getResource(FixedTime).delta;
       if(pendingReset){pw.teleport(entity,vec3.create(pendingReset[0],pendingReset[1],pendingReset[2]));pendingReset=null;}
       let controls=lastInput;
@@ -88,6 +97,23 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       const motion=horizontalIntent(controls.right,controls.forward,v.yaw);
       const speed=controls.sprint?BODY.runSpeed:BODY.speed;
       const desired:[number,number,number]=[motion.x*speed*dt,verticalDelta,motion.z*speed*dt];
+      // D189 phase 2: while the inner door is shut, do not let the capsule
+      // cross its plane from either side. Clamp the INTENT rather than the
+      // result, so the native Rapier3D solver still owns the final motion and
+      // gravity / ground snap / autostep behave exactly as before.
+      v.suiteConstraint?.(world.get(entity,Transform).unwrap().pos,desired);
+      const barrier=v.doorBarrier;
+      if(barrier){
+        const from=world.get(entity,Transform).unwrap().pos;
+        if(Math.abs(from[0])<barrier.halfWidth){
+          const side=from[2]<barrier.z?-1:1;
+          const limit=barrier.z+side*barrier.clearance;
+          if(side<0&&desired[2]>0&&from[2]+desired[2]>limit)
+            desired[2]=Math.max(0,limit-from[2]);
+          else if(side>0&&desired[2]<0&&from[2]+desired[2]<limit)
+            desired[2]=Math.min(0,limit-from[2]);
+        }
+      }
       const actual=pw.moveAndSlide(entity,vec3.create(...desired));lastDelta=Array.from(actual);
       const grounded=world.get(entity,CharacterController).unwrap().grounded;
       if(grounded&&velocityY<0){velocityY=0;if(!wasGrounded)landings++;}
@@ -99,8 +125,9 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       ticks++;
       if(ticks%3===0){trace.push({tick:ticks,p:Array.from(p),feetY:p[1]-centerAboveFeet,grounded,
         vy:velocityY,desired,actual:Array.from(actual),source:lastSource});if(trace.length>1200)trace.shift();}
-    }}).unwrap();
-  return {entity,sample,reset,read,
+    }});
+  world.addSystem(FixedUpdate,walkSystem).unwrap();
+  return {entity,sample,reset,read,position,
     clearInput:()=>{lastInput={right:0,forward:0,sprint:false,jump:false};jumpPending=false;jumpHeld=false;},
     requestJump:()=>{jumpPending=true;lastSource='engine-diagnostic';},
     // Explicit diagnostic intent uses this SAME fixed system and native solver, never teleports per step.
@@ -108,6 +135,6 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       diagnostic={right,forward,remaining:Math.min(1800,Math.max(1,Math.floor(ticks))),jump,sprint};
     },
     clearTrace:()=>{trace.length=0;blockedTicks=0;jumps=0;landings=0;},
-    dispose:()=>{world.removeSystem(FixedUpdate,'cyberpunk-physical-first-person').unwrap();world.despawn(entity).unwrap();},
+    dispose:()=>{world.removeSystem(FixedUpdate,walkSystem).unwrap();world.despawn(entity).unwrap();},
   };
 }

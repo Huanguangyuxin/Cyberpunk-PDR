@@ -1,8 +1,8 @@
 import type { GameHost } from '@forgeax/engine/app';
-import { FixedTime, FixedUpdate, Update, type EntityHandle } from '@forgeax/engine/ecs';
+import { defineResource, defineSystem, FixedTime, FixedUpdate, Update, type EntityHandle } from '@forgeax/engine/ecs';
 import { INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot } from '@forgeax/engine/input';
 import { quat, vec3 } from '@forgeax/engine/math';
-import { CharacterController, Collider, ColliderShapeValue, RigidBody, RigidBodyTypeValue, type PhysicsWorld } from '@forgeax/engine/physics';
+import { CharacterController, Collider, ColliderShapeValue, PhysicsWorldResource, RigidBody, RigidBodyTypeValue } from '@forgeax/engine/physics';
 import type { Plugin } from '@forgeax/engine/plugin';
 import { createBoxGeometry } from '@forgeax/engine/geometry';
 import { Camera, Materials, MeshFilter, MeshRenderer } from '@forgeax/engine/render';
@@ -13,8 +13,8 @@ import { PLAYER_SPAWN, PLAYER_YAW, areaAt } from './room-layout';
 import { EYE_OFFSET, HORIZONTAL_FOV_DEG, verticalFovForHorizontal } from './lens';
 import { adultBoxes, CALIBRATION_TABLE, GROUND_TOP, horizontalFovDeg, matrixScale, rulerBoxes, viewpoint } from './calibration';
 
-const STATE = 'afterlife.first-person';
 interface PlayerState { yaw: number; pitch: number; verticalVelocity: number; jumpHeld: boolean; jumps: number; distance: number; }
+const STATE = defineResource<PlayerState>('afterlife.first-person');
 interface CalibrationState { on: boolean; keys: Record<string, boolean>; teleport: number; entities: EntityHandle[]; }
 
 const firstPerson: Plugin = {
@@ -85,19 +85,19 @@ const firstPerson: Plugin = {
       const size = host.drawingBufferSize?.();
       const startAspect = size && size.width > 0 && size.height > 0 ? size.width / size.height : c.aspect;
       world.set(camera, Camera, { autoAspect: true, aspect: startAspect, fov: verticalFovForHorizontal(HORIZONTAL_FOV_DEG, startAspect), near: .06, far: 120, tonemap: 1, bloom: 1 }).unwrap(); // exposure and Bloom levels are owned by atmosphere/grade.ts
-      world.addSystem(FixedUpdate, {
+      const walkSystem = defineSystem({
         name: 'afterlife-walk', queries: [],
         fn: () => {
-          if (!world.hasResource('PhysicsWorld')) return;
-          const physics = world.getResource<PhysicsWorld>('PhysicsWorld');
+          if (!world.hasResource(PhysicsWorldResource)) return;
+          const physics = world.getResource(PhysicsWorldResource);
           if (!physics.hasBody(player)) return;
           if (cal.teleport) {
             const view = viewpoint(cal.teleport); cal.teleport = 0;
             physics.teleport(player, vec3.create(...view.position));
-            const s = world.getResource<PlayerState>(STATE); s.yaw = view.yaw; s.pitch = view.pitch; s.verticalVelocity = 0;
+            const s = world.getResource(STATE); s.yaw = view.yaw; s.pitch = view.pitch; s.verticalVelocity = 0;
           }
-          const input = world.getResource<InputSnapshot>(INPUT_SNAPSHOT_RESOURCE_KEY);
-          const state = world.getResource<PlayerState>(STATE);
+          const input = world.getResource(INPUT_SNAPSHOT_RESOURCE_KEY);
+          const state = world.getResource(STATE);
           const dt = world.getResource(FixedTime).delta;
           // Keyboard turning remains available when the browser releases pointer lock.
           state.yaw += (Number(input.keyboard.downCode('ArrowLeft')) - Number(input.keyboard.downCode('ArrowRight'))) * 2.4 * dt;
@@ -115,13 +115,14 @@ const firstPerson: Plugin = {
           state.verticalVelocity = afterVerticalMove(vertical.velocity, requestedDy, delta[1]);
           state.distance += Math.hypot(delta[0], delta[2]);
         },
-      }).unwrap();
-      yield () => world.removeSystem(FixedUpdate, 'afterlife-walk').unwrap();
-      world.addSystem(Update, {
+      });
+      world.addSystem(FixedUpdate, walkSystem).unwrap();
+      yield () => world.removeSystem(FixedUpdate, walkSystem).unwrap();
+      const cameraSystem = defineSystem({
         name: 'afterlife-first-person-camera', queries: [],
         fn: () => {
-          const state = world.getResource<PlayerState>(STATE);
-          const input = world.getResource<InputSnapshot>(INPUT_SNAPSHOT_RESOURCE_KEY);
+          const state = world.getResource(STATE);
+          const input = world.getResource(INPUT_SNAPSHOT_RESOURCE_KEY);
           if (edge(input, 'KeyC')) { cal.on = !cal.on; if (cal.on) spawnCalibration(); else despawnCalibration(); }
           if (edge(input, 'Digit1') && cal.on) cal.teleport = 1;
           if (edge(input, 'Digit2') && cal.on) cal.teleport = 2;
@@ -134,16 +135,17 @@ const firstPerson: Plugin = {
           const fov = verticalFovForHorizontal(HORIZONTAL_FOV_DEG, lens.aspect);
           if (Math.abs(lens.fov - fov) > 1e-4) world.set(camera, Camera, { fov }).unwrap();
         },
-      }).unwrap();
-      yield () => world.removeSystem(Update, 'afterlife-first-person-camera').unwrap();
+      });
+      world.addSystem(Update, cameraSystem).unwrap();
+      yield () => world.removeSystem(Update, cameraSystem).unwrap();
       if (host.gameProjection) yield host.gameProjection.registerRead({
         id: 'afterlife.player', title: 'First person player',
         description: 'Collision-resolved player position, mouse look, jump state, and travelled distance.',
         read: () => {
-          const state = world.getResource<PlayerState>(STATE);
+          const state = world.getResource(STATE);
           const position = Array.from(world.get(player, Transform).unwrap().pos);
           const area = areaAt(position);
-          return { position, area, yaw: state.yaw, pitch: state.pitch, travelled: state.distance, verticalVelocity: state.verticalVelocity, jumps: state.jumps, jumpHeld: state.jumpHeld, grounded: world.get(player, CharacterController).unwrap().grounded, physicsReady: world.hasResource('PhysicsWorld'), pointerLocked: world.getResource<InputSnapshot>(INPUT_SNAPSHOT_RESOURCE_KEY).mouse.pointerLocked, fixedTick: world.getResource(FixedTime).tick };
+          return { position, area, yaw: state.yaw, pitch: state.pitch, travelled: state.distance, verticalVelocity: state.verticalVelocity, jumps: state.jumps, jumpHeld: state.jumpHeld, grounded: world.get(player, CharacterController).unwrap().grounded, physicsReady: world.hasResource(PhysicsWorldResource), pointerLocked: world.getResource(INPUT_SNAPSHOT_RESOURCE_KEY).mouse.pointerLocked, fixedTick: world.getResource(FixedTime).tick };
         },
       });
       if (host.gameProjection) yield host.gameProjection.registerRead({

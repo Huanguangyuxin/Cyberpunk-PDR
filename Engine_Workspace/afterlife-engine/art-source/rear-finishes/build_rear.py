@@ -64,27 +64,31 @@ def box(group, mat, pos, size, bevel=.006, axis=(0,0,1), angle=0):
         vertices.append((x+v.x,-z+v.y,h+v.z))
     polys.extend(tuple(base+i for i in face) for face in faces)
 
-box('Mortar bed',joint,(0,.001,-9.9),(27.98,.012,19.79),.001)
-def paving(lo,hi,pitch,rows,mat,name,accent_rows=True):
+# Continuous row tops share their boundaries exactly. The projected 6 mm joint
+# coverage is evaluated in the installed stone finish using the authored layout.
+def paving(lo,hi,rows,mat,name,accent_rows=True):
     depth=19.8/rows
     for j in range(rows):
-        cuts=[lo]
-        x=lo+(pitch/2 if j%2 else pitch)
-        while x<hi-.05:
-            cuts.append(x)
-            x+=pitch
-        cuts.append(hi)
-        for a,b in zip(cuts,cuts[1:]):
-            surface=brick if accent_rows and mat==stone and j in (4,11) else mat
-            box(name,surface,((a+b)/2,.010,-(j+.5)*depth),(b-a-.006,.009,depth-.006),.0018)
-paving(-7,7,1.0,20,stone,'Honed aggregate flags')
-paving(-14,-7,.50,60,brick,'Split basalt bar and booth apron')
-paving(7,14,1.05,21,stone,'Honed aggregate flags',accent_rows=False)
+        surface=brick if accent_rows and mat==stone and j in (4,11) else mat
+        # Reuse the group key used by adjacent bar-apron detail.
+        vertices,polys=groups.setdefault((name,surface,.0018),([],[]))
+        base=len(vertices)
+        vertices.extend([(lo,j*depth,.0145),(hi,j*depth,.0145),
+                         (hi,(j+1)*depth,.0145),(lo,(j+1)*depth,.0145)])
+        polys.append(tuple(base+i for i in range(4)))
+paving(-7,7,20,stone,'Honed aggregate flags')
+paving(-14,-7,60,brick,'Split basalt bar and booth apron')
+paving(7,14,21,stone,'Honed aggregate flags',accent_rows=False)
 for x in [-7,7,-1.75,1.75]:
     for dx in [-.032,.032]:
-        box('Steel inlay',trim,(x+dx,.015,-9.9),(.019,.003,19.79),.0006)
+        # Terminate strips inside the thresholds. Inner pairs start beyond the
+        # framed entrance landing, avoiding overlays at its transverse ribbon.
+        front=-2.31 if abs(x)<2 else -.112
+        back=-19.708
+        box('Steel inlay',trim,(x+dx,.0235,(front+back)/2),
+            (.019,.02,front-back),.0006)
 for z in [-.09,-19.73]:
-    box('Threshold band',trim,(0,.015,z),(27.95,.003,.035),.0006)
+    box('Threshold band',trim,(0,.0235,z),(27.95,.02,.035),.0006)
 
 # Structural finishes fitted around the D189 countertop, original worktop and
 # server opening. X and Z are the x/z coordinates of the reviewed engine.
@@ -214,11 +218,12 @@ def inlaid_ribbon(path, ordering_zone=False):
                           .0265,.009,.014,.0006)
 
 # Door-side landing with black stone laid at right angles to the public hall.
-for row in range(7):
-    z=-.23-row*.265
-    for col in range(6):
-        box('Split basalt bar and booth apron',brick,((col-2.5)*.58,.022,z),
-            (.573,.004,.258),.0018)
+# Seven courses of six basalt tiles; retain the original outside edges and finish level.
+landing_vertices,landing_faces=groups.setdefault(('Split basalt bar and booth apron',brick,.0018),([],[]))
+start=len(landing_vertices)
+landing_vertices.extend([(-1.7365,.101,.024),(1.7365,.101,.024),
+                         (1.7365,1.949,.024),(-1.7365,1.949,.024)])
+landing_faces.append(tuple(start+i for i in range(4)))
 inlaid_ribbon([(-1.89,-.08),(-1.89,-2.13),(1.89,-2.13),(1.89,-.08)])
 # The bartender's side stays clear. The public apron wraps outside the stools,
 # with diagonal returns that follow the folded counter rather than the room grid.
@@ -630,50 +635,6 @@ for i in range(6):
 # the stair reaches the gallery. Its room-facing edge is flush with the sheet.
 box('Tile head trim',pewter,(13.9475,4.61,wall_start-.010),(.105,9.18,.020),.003)
 
-# Follow the four measured rings of the original stair grip, including the
-# engine's 450 mm rise at the gallery landing. The dedicated old chrome slot
-# is retired by pdr-foyer-refit.json in both the engine and the DCC assembly.
-rail_groups=('West stair wall handrail','Wrought east stair handrail')
-stations=[(14.38,.9),(14.68,1.09425),(19.60,3.90575),(20.,3.94)]
-stations=[(u,h+.45*max(0,min(1,(u-14.46)/5.34))) for u,h in stations]
-
-def stair_tube(rail_group,points,radius):
-    # Parallel transport with a fixed guide gives continuous rings through
-    # each change of pitch; the rail axis lies in one plane for every sweep.
-    points=[Vector(p) for p in points]
-    guide=Vector((1,0,0)) if abs((points[-1]-points[0]).normalized().x)<.7 else Vector((0,1,0))
-    ring=20
-    verts,polys=groups.setdefault((rail_group,pewter,0),([],[]))
-    base=len(verts)
-    for k,p in enumerate(points):
-        tangent=(points[min(k+1,len(points)-1)]-points[max(0,k-1)]).normalized()
-        side=(guide-tangent*guide.dot(tangent)).normalized()
-        up=tangent.cross(side).normalized()
-        for j in range(ring):
-            a=2*math.pi*j/ring
-            verts.append(tuple(p+radius*(side*math.cos(a)+up*math.sin(a))))
-        if k:
-            previous=base+(k-1)*ring
-            for j in range(ring):
-                a=previous+j
-                b=previous+(j+1)%ring
-                polys.append((a,b,b+ring,a+ring))
-    polys.append(tuple(base+j for j in reversed(range(ring))))
-    end=base+(len(points)-1)*ring
-    polys.append(tuple(end+j for j in range(ring)))
-
-for side,rail_group in zip((-1,1),rail_groups):
-    rail_x=side*13.752
-    stair_tube(rail_group,[(rail_x,u,h) for u,h in stations],.021)
-    for u in (14.55,15.68,16.96,18.24,19.55):
-        a,b=next((a,b) for a,b in zip(stations,stations[1:]) if a[0]<=u<=b[0])
-        height=a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0])
-        socket=height-.105
-        face=side*(13.932 if socket<dado_height else 13.895)
-        stair_tube(rail_group,[(face+side*.003,u,socket),(face-side*.010,u,socket)],.039)
-        stair_tube(rail_group,[(face-side*.009,u,socket),(rail_x+side*.022,u,socket),
-                    (rail_x,u,socket+.020),(rail_x,u,height-.017)],.010)
-
 # The print is stood forward of the new metal face on a concealed back-tray.
 front=-13.930
 
@@ -785,7 +746,8 @@ def venue_sign(x,y,z,scale,east):
     obj.location=coord(.48,.12,.024)
     obj.rotation_euler=(math.pi/2,0,-math.pi/2 if east else math.pi)
     font.materials.append(pearl)
-venue_sign(13.70,6.47,-11.65,1.33,True)
+# Keep the upper outline below the east ceiling cove and the lower tip above the copper canopy.
+venue_sign(13.70,5.51,-11.65,1.33,True)
 venue_sign(1.023,3.220,-.422,.738,False)
 
 # Continuous solid plinth below the three portrait-wall booths.
@@ -811,9 +773,6 @@ for (group,mat,radius),(vertices,polys) in groups.items():
     obj=bpy.data.objects.new(group,mesh)
     scene.collection.objects.link(obj)
     mesh.materials.append(mat)
-    if group in rail_groups:
-        for poly in mesh.polygons:
-            poly.use_smooth=len(poly.vertices)==4
     formed_end=group in {'Wrapped pewter counter ends','Bar copper plinth','Folded pewter guest counter'}
     def bend_parameters(point):
         dx=bend_centre.x-point.x
@@ -874,10 +833,11 @@ for (group,mat,radius),(vertices,polys) in groups.items():
     bevel.affect='EDGES'
     obj.modifiers.new('Weighted face normals','WEIGHTED_NORMAL')
 # Resolve non-convex top slab contours and cylindrical cap n-gons before glTF tangent evaluation.
-for name in ('Folded pewter guest counter','Wrapped pewter counter ends','Opal pendant envelopes','Bar copper plinth',*rail_groups):
+for name in ('Folded pewter guest counter','Wrapped pewter counter ends','Opal pendant envelopes','Bar copper plinth'):
     obj=bpy.data.objects[name]
     obj.modifiers.new('Triangulate manufacturing caps','TRIANGULATE')
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.file.pack_all()
+runpy.run_path(str(Path(__file__).resolve().parents[1] / "pdr-step2-sapphire-foyer/cleanup_wall_source.py"))["cleanup"]("D189-Rear-Finishes")
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(__file__).with_name('D189-rear-finishes.blend')))
 bpy.ops.export_scene.gltf(filepath=str(root/'assets/D189-Rear-Finishes.glb'),export_apply=True,export_yup=True,export_tangents=True)

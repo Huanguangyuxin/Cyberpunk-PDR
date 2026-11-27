@@ -1,0 +1,65 @@
+{
+  "module": {
+    "object": "D189 Stage Side Booth Module",
+    "vertices": 83857,
+    "triangles": 96219
+  },
+  "table": {
+    "object": "D189 Stage Side Booth Table",
+    "vertices": 656,
+    "triangles": 1236,
+    "tableTopM": 0.69
+  },
+  "screen": {
+    "stations": 1606,
+    "pathLengthM": 6.4179,
+    "glassLow": 1.076,
+    "glassHigh": 1.178,
+    "ribPitch": 0.024
+  },
+  "outerRibs": {
+    "reeds": 230
+  },
+  "floorSpill": {
+    "stations": 305,
+    "innerM": -0.075,
+    "widthM": 0.205
+  },
+  "heightsM": {
+    "seat": 0.504,
+    "back": 1.063,
+    "glassTop": 1.178,
+    "postTop": 1.192
+  },
+  "materials": [
+    "SSB Merlot channel leather",
+    "SSB Merlot piping",
+    "SSB Graphite plinth",
+    "SSB Dark bronze",
+    "SSB Smoked amber fluted glass",
+    "SSB Warm plinth light",
+    "SSB Plinth reflector",
+    "SSB Floor warm spill",
+    "M07 Satin aggregate table",
+    "SSB Champagne table metal",
+    "SSB Warm lamp lens"
+  ],
+  "footprint": {
+    "xM": [
+      0,
+      2.556
+    ],
+    "yM": [
+      0,
+      2.754
+    ],
+    "planScale": {
+      "x": 1.2,
+      "y": 1.08
+    },
+    "symmetricArms": true,
+    "screenPathReportedBeforePlanScale": true,
+    "tablePlanScaled": false,
+    "glasswareAnchorsPreserved": true
+  }
+}

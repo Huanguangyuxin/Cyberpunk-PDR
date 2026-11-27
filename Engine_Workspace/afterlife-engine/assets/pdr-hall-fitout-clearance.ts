@@ -6,6 +6,7 @@ import {MeshFilter,MeshRenderer,Visibility,VisibilityStateValue} from '@forgeax/
 import {Name,Transform} from '@forgeax/engine/scene';
 import spec from './pdr-hall-fitout-spec.json';
 import {installLegacyFixtureFit} from './pdr-legacy-fixture-fit';
+import {readableMesh} from './pdr-mesh-channels';
 
 const removal:Record<string,string[]>=spec.remove;
 const fits:Record<string,(typeof spec.fits)[keyof typeof spec.fits]>=spec.fits;
@@ -49,7 +50,7 @@ export function installHallFitoutClearance(world:World,assets:AssetRegistry,coll
       }
       const drop=removal[r.name],fit=fits[r.name];
       if(!drop&&!fit)continue;
-      const mesh=assets.read(r.handle).unwrap(), p=mesh.attributes.position;
+      const mesh=readableMesh(assets.read(r.handle).unwrap()), p=mesh.attributes.position;
       if(!(p instanceof Float32Array)||!mesh.indices)throw new Error('Invalid fitout geometry '+r.name);
       let result:MeshAsset=mesh;
       let removed=0,adjusted=0;

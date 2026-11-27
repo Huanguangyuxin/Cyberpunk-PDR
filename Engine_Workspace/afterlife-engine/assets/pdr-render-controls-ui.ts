@@ -1,4 +1,4 @@
-import {boundedDisplayPixels} from './pdr-native-resolution';
+import {boundedDisplayPixels,scenePixelRatio} from './pdr-native-resolution';
 import {
   ANTIALIAS_MODES, CAMERA_CONTROLS, LIGHT_GROUPS, RENDER_CONTROL_CHANNEL, RENDER_SWITCHES, TONEMAPS,
   type AntialiasMode, type CameraControl, type RenderCommand, type RenderControlStatus, type RenderSwitch, type Tonemap,
@@ -56,6 +56,11 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
       select.append(option);
     }
   };
+  // The worker owns the active camera. Avoid briefly showing the first option
+  // (AA off) before its first reply, especially on a slow scene.
+  antialias.add(new Option('正在读取相机…', '', true, true));
+  antialias.options[0].disabled = true;
+  antialias.disabled = true;
   fillSelect(antialias,ANTIALIAS_MODES);fillSelect(tonemap,TONEMAPS);
   for(const [id,range] of Object.entries(CAMERA_CONTROLS) as [CameraControl,(typeof CAMERA_CONTROLS)[CameraControl]][]){
     const label=document.createElement('label'),input=document.createElement('input'),output=document.createElement('output');
@@ -117,7 +122,9 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
     }
     const text = `灯光 ${state.lights.filter(light => light.enabled).length}/${state.lights.length} 开启`;
     if (status.textContent !== text) status.textContent = text;
+    if (antialias.options[0]?.value === '') antialias.remove(0);
     antialias.value = state.antialias;
+    antialias.disabled = false;
     for(const option of antialias.options){
       const reason=state.unavailable[option.value as AntialiasMode];
       option.disabled=Boolean(reason);option.title=reason??'';
@@ -133,15 +140,17 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
     if(canvas instanceof HTMLCanvasElement && view){
       const bounds=canvas.getBoundingClientRect(),dpr=document.defaultView?.devicePixelRatio??1;
       const css={width:canvas.clientWidth,height:canvas.clientHeight};
-      const goal=boundedDisplayPixels(css,dpr,view.maxDimension||Infinity);
+      const sampling=scenePixelRatio(css.width,css.height,dpr);
+      const goal=boundedDisplayPixels(css,sampling,view.maxDimension||Infinity);
       const width=Math.min(goal.width,Math.round(goal.height*16/9));
       const height=Math.min(goal.height,Math.round(goal.width*9/16));
-      const matches=!view.separateEyes && Math.abs(view.internalWidth-width)<=1 && Math.abs(view.internalHeight-height)<=1;
-      const reason=view.separateEyes?'双眼分屏':matches?(view.source==='camera'?'画布像素已对齐':'原生像素已对齐'):'当前像素与显示目标不一致';
+      const matches=!view.separateEyes && Math.abs(view.viewWidth-width)<=1 && Math.abs(view.viewHeight-height)<=1;
+      const reason=view.separateEyes?'双眼分屏':matches?'输出与采样目标一致':'输出尺寸与采样目标不一致';
+      const temporal=state.temporal ? ' · '+state.temporal.mode+(state.temporal.valid?' 历史帧有效':' 等待历史帧') : '';
       const label={attachment:'GPU 目标',view:'视图输出',camera:'相机请求'}[view.source];
-      const limited=view.maxDimension>0 && Math.max(css.width,css.height)*dpr>view.maxDimension;
-      pixelReadout.textContent=`显示 ${Math.round(bounds.width)}×${Math.round(bounds.height)} CSS · DPR ${dpr} · 目标 ${width}×${height} · ${label} ${view.internalWidth}×${view.internalHeight} · ${reason}${limited?'（GPU 纹理边长上限 '+view.maxDimension+'）':''}`;
-      pixelReadout.dataset.pixelReport=JSON.stringify({css,dpr,goal,actual:view,aligned:matches});
+      const limited=view.maxDimension>0 && Math.max(css.width,css.height)*sampling>view.maxDimension;
+      pixelReadout.textContent=`显示 ${Math.round(bounds.width)}×${Math.round(bounds.height)} CSS · DPR ${dpr} · 采样倍率 ${sampling.toFixed(2)} · 目标 ${width}×${height} · ${label} ${view.internalWidth}×${view.internalHeight} · 输出 ${view.viewWidth}×${view.viewHeight} · ${reason}${temporal}${limited?'（GPU 纹理边长上限 '+view.maxDimension+'）':''}`;
+      pixelReadout.dataset.pixelReport=JSON.stringify({css,dpr,sampling,goal,actual:view,aligned:matches});
     }else{pixelReadout.textContent='等待渲染尺寸';}
     tonemap.value=state.tonemap;fogQuality.value=state.fogQuality;
     for(const [id,{input,output}] of sliders){

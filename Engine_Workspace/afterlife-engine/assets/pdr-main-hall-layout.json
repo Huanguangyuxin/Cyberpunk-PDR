@@ -1,0 +1,2284 @@
+{
+  "solids": [
+    "AH/North foyer flagstone",
+    "AH/Bridge lower side -1",
+    "AH/Dance perimeter -1",
+    "AH/Bridge lower side 1",
+    "AH/Dance perimeter 1",
+    "AH/Accessible dance ramp",
+    "AH/Honed dance floor",
+    "AH/Dance front retaining face -1",
+    "AH/Stage access apron -1",
+    "AH/Dance front retaining face 1",
+    "AH/Stage access apron 1",
+    "AH/Stage forecourt rise",
+    "AH/Rear stage foundation",
+    "AH/Vestibule jamb -1",
+    "AH/Bridge portal cheek -1",
+    "AH/Foyer tall stone pilaster -1",
+    "AH/Vestibule jamb 1",
+    "AH/Bridge portal cheek 1",
+    "AH/Foyer tall stone pilaster 1",
+    "AH/Foyer upper gallery portal stone pilaster -1",
+    "AH/Foyer upper gallery portal stone pilaster 1",
+    "AH/Foyer upper gallery bronze box beam",
+    "AH/Casino raised stone",
+    "AH/Casino accessible ramp",
+    "AH/Casino ramp landing",
+    "AH/Casino lower return",
+    "AH/Casino upper return",
+    "AH/Casino split west",
+    "AH/Casino split east",
+    "AH/Casino upper wall",
+    "AH/Casino entrance wall",
+    "AH/Casino fitted ceiling",
+    "AH/West casino entrance low mitred bronze jamb",
+    "AH/West casino entrance high mitred bronze jamb",
+    "AH/Casino inner folded bronze return -10.61",
+    "AH/Casino inner folded bronze return -8.25",
+    "AH/Casino table 1 collision tabletop",
+    "AH/Casino table 1 chair 1 collision cushion",
+    "AH/Casino table 1 chair 2 collision cushion",
+    "AH/Casino table 1 chair 3 collision cushion",
+    "AH/Casino table 2 collision tabletop",
+    "AH/Casino table 2 chair 1 collision cushion",
+    "AH/Casino table 2 chair 2 collision cushion",
+    "AH/Casino table 2 chair 3 collision cushion",
+    "AH/Casino table 3 collision tabletop",
+    "AH/Casino table 3 chair 2 collision cushion",
+    "AH/Casino table 3 chair 3 collision cushion",
+    "AH/Casino wall station 1 graphite folded cabinet",
+    "AH/Casino wall station 1 seat collision cushion",
+    "AH/Casino wall station 2 graphite folded cabinet",
+    "AH/Casino wall station 2 seat collision cushion",
+    "AH/Casino wall station 3 graphite folded cabinet",
+    "AH/Casino wall station 3 seat collision cushion",
+    "AH/Casino wall station 4 graphite folded cabinet",
+    "AH/Casino wall station 4 seat collision cushion",
+    "AH/Casino wall station 5 graphite folded cabinet",
+    "AH/Casino wall station 5 seat collision cushion",
+    "AH/Casino wall station 6 graphite folded cabinet",
+    "AH/Casino wall station 6 seat collision cushion",
+    "AH/VIP entry left",
+    "AH/VIP entry right",
+    "AH/VIP privacy wing",
+    "AH/VIP side wall",
+    "AH/VIP rear wall",
+    "AH/VIP fitted ceiling",
+    "AH/East VIP entrance low mitred bronze jamb",
+    "AH/East VIP entrance high mitred bronze jamb",
+    "AH/VIP glazed botanical display clear pane 0",
+    "AH/VIP glazed botanical display clear pane 1",
+    "AH/Casino glazed botanical display clear pane 0",
+    "AH/Casino glazed botanical display clear pane 1",
+    "AH/VIP curved leather banquette base",
+    "AH/VIP coffee table collision surface",
+    "AH/VIP sculpture pedestal collider",
+    "AH/West stage lounge 1 base",
+    "AH/West alcove table 1 top",
+    "AH/West stone alcove return 1",
+    "AH/West lounge connecting soffit 1",
+    "AH/West stage lounge 2 base",
+    "AH/West alcove table 2 top",
+    "AH/West stone alcove return 2",
+    "AH/West lounge connecting soffit 2",
+    "AH/West stage lounge 3 base",
+    "AH/West alcove table 3 top",
+    "AH/West stone alcove return 3",
+    "AH/West lounge connecting soffit 3",
+    "AH/East bar front millwork",
+    "AH/East bar rear joinery",
+    "AH/Bar stool 0 leather",
+    "AH/Bar stool 1 leather",
+    "AH/Bar stool 2 leather",
+    "AH/Bar stool 3 leather",
+    "AH/Bar stool 4 leather",
+    "AH/Bar stool 5 leather",
+    "AH/Bar stool 6 leather",
+    "AH/Bar architectural end 0",
+    "AH/Bar architectural end 1",
+    "AH/East waiting bay base",
+    "AH/Balcony slab -1",
+    "AH/Smoked balcony guard -1.0",
+    "AH/Smoked balcony guard -1.1",
+    "AH/Smoked balcony guard -1.2",
+    "AH/Smoked balcony guard -1.3",
+    "AH/Smoked balcony guard -1.4",
+    "AH/Balcony end guard -1",
+    "AH/Balcony slab 1",
+    "AH/Smoked balcony guard 1.0",
+    "AH/Smoked balcony guard 1.1",
+    "AH/Smoked balcony guard 1.2",
+    "AH/Smoked balcony guard 1.3",
+    "AH/Smoked balcony guard 1.4",
+    "AH/Balcony end guard 1",
+    "AH/Cross bridge deck",
+    "AH/Bridge smoked guard 19.83",
+    "AH/Bridge smoked guard 22.57",
+    "AH/West loggia stone screen",
+    "AH/West upper settee 1 base",
+    "AH/West upper table 1 top",
+    "AH/West upper settee 2 base",
+    "AH/West upper table 2 top",
+    "AH/West forward sightline chair leather",
+    "AH/East terrace back seating base",
+    "AH/East terrace side table 1 top",
+    "AH/East terrace side table 2 top",
+    "AH/East terrace side table 3 top",
+    "AH/Stage honed platform",
+    "AH/Stage concealed east ramp",
+    "AH/Stage side landing",
+    "AH/Stage logo recessed charcoal wall",
+    "AH/Stage folded wing -1.0",
+    "AH/Stage folded wing -1.1",
+    "AH/Stage folded wing -1.2",
+    "AH/Stage folded wing 1.0",
+    "AH/Stage folded wing 1.1",
+    "AH/Stage folded wing 1.2",
+    "AH/DJ deck body"
+  ],
+  "lights": [
+    {
+      "name": "AH light/Foyer cheek wash -1.6.14",
+      "pos": [
+        -3.411,
+        5.862,
+        -6.14
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer cheek wash -1.9.11",
+      "pos": [
+        -3.411,
+        5.862,
+        -9.11
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer cheek wash -1.12.08",
+      "pos": [
+        -3.411,
+        5.862,
+        -12.08
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Vestibule strip -1",
+      "pos": [
+        -2.345,
+        3.136,
+        -2.35
+      ],
+      "width": 0.048,
+      "height": 4.3,
+      "intensity": 112,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Pilaster amber wall graze -1",
+      "pos": [
+        -3.265,
+        3.04,
+        -4.65
+      ],
+      "width": 0.045,
+      "height": 5.46,
+      "intensity": 122,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.0,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Bridge pillar graze -1",
+      "pos": [
+        -2.47,
+        1.64,
+        -18.66
+      ],
+      "width": 0.045,
+      "height": 2.8,
+      "intensity": 128,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Dance cove -1.0",
+      "pos": [
+        -7.32,
+        7.99,
+        -27.0
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance cove -1.1",
+      "pos": [
+        -7.32,
+        7.99,
+        -31.2
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance cove -1.2",
+      "pos": [
+        -7.32,
+        7.99,
+        -35.4
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer cheek wash 1.6.14",
+      "pos": [
+        3.411,
+        5.862,
+        -6.14
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer cheek wash 1.9.11",
+      "pos": [
+        3.411,
+        5.862,
+        -9.11
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer cheek wash 1.12.08",
+      "pos": [
+        3.411,
+        5.862,
+        -12.08
+      ],
+      "width": 0.055,
+      "height": 2.88,
+      "intensity": 106,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Vestibule strip 1",
+      "pos": [
+        2.345,
+        3.136,
+        -2.35
+      ],
+      "width": 0.048,
+      "height": 4.3,
+      "intensity": 112,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Pilaster amber wall graze 1",
+      "pos": [
+        3.265,
+        3.04,
+        -4.65
+      ],
+      "width": 0.045,
+      "height": 5.46,
+      "intensity": 122,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.0,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Bridge pillar graze 1",
+      "pos": [
+        2.47,
+        1.64,
+        -18.66
+      ],
+      "width": 0.045,
+      "height": 2.8,
+      "intensity": 128,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Dance cove 1.0",
+      "pos": [
+        7.32,
+        7.99,
+        -27.0
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance cove 1.1",
+      "pos": [
+        7.32,
+        7.99,
+        -31.2
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance cove 1.2",
+      "pos": [
+        7.32,
+        7.99,
+        -35.4
+      ],
+      "width": 0.044,
+      "height": 3.88,
+      "intensity": 350,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 15.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 27.07.-2.75",
+      "pos": [
+        -2.75,
+        8.05,
+        -27.316
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 27.07.2.75",
+      "pos": [
+        2.75,
+        8.05,
+        -27.316
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 32.98.-2.75",
+      "pos": [
+        -2.75,
+        8.05,
+        -33.226
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 32.98.2.75",
+      "pos": [
+        2.75,
+        8.05,
+        -33.226
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 36.92.-2.75",
+      "pos": [
+        -2.75,
+        8.05,
+        -37.166000000000004
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Dance directed pool 36.92.2.75",
+      "pos": [
+        2.75,
+        8.05,
+        -37.166000000000004
+      ],
+      "width": 1.56,
+      "height": 0.092,
+      "intensity": 425,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 16,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 0.-1.09",
+      "pos": [
+        -1.09,
+        5.992,
+        -6.2
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 0.1.09",
+      "pos": [
+        1.09,
+        5.992,
+        -6.2
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 1.-1.09",
+      "pos": [
+        -1.09,
+        5.992,
+        -9.8
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 1.1.09",
+      "pos": [
+        1.09,
+        5.992,
+        -9.8
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 2.-1.09",
+      "pos": [
+        -1.09,
+        5.992,
+        -14.1
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 2.1.09",
+      "pos": [
+        1.09,
+        5.992,
+        -14.1
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 3.-1.09",
+      "pos": [
+        -1.09,
+        5.992,
+        -17.1
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer ceiling pinspot 3.1.09",
+      "pos": [
+        1.09,
+        5.992,
+        -17.1
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 276,
+      "color": [
+        1,
+        0.72,
+        0.43
+      ],
+      "range": 9.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Foyer gallery pilaster floor bounce -1",
+      "pos": [
+        -3.0,
+        3.0,
+        -13.226
+      ],
+      "width": 0.051,
+      "height": 5.43,
+      "intensity": 95,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.75,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Foyer gallery pilaster floor bounce 1",
+      "pos": [
+        3.0,
+        3.0,
+        -13.226
+      ],
+      "width": 0.051,
+      "height": 5.43,
+      "intensity": 95,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.75,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Foyer upper gallery beam threshold light",
+      "pos": [
+        0,
+        3.35,
+        -13.417
+      ],
+      "width": 5.52,
+      "height": 0.055,
+      "intensity": 179,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 6.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West casino entrance jamb wash 0",
+      "pos": [
+        -3.854,
+        1.445,
+        -7.706
+      ],
+      "width": 0.025,
+      "height": 1.9100000000000001,
+      "intensity": 69,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.2,
+      "orientation": "east"
+    },
+    {
+      "name": "AH light/West casino entrance jamb wash 1",
+      "pos": [
+        -3.854,
+        1.445,
+        -9.674000000000001
+      ],
+      "width": 0.025,
+      "height": 1.9100000000000001,
+      "intensity": 69,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.2,
+      "orientation": "east"
+    },
+    {
+      "name": "AH light/West casino entrance head wash",
+      "pos": [
+        -4.0565,
+        2.536,
+        -8.690000000000001
+      ],
+      "width": 0.037,
+      "height": 1.2300000000000009,
+      "intensity": 182,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West casino side cove 0",
+      "pos": [
+        -13.37,
+        3.262,
+        -9.04
+      ],
+      "width": 0.068,
+      "height": 7.840000000000001,
+      "intensity": 215,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West casino side cove 1",
+      "pos": [
+        -4.31,
+        3.262,
+        -9.04
+      ],
+      "width": 0.068,
+      "height": 7.840000000000001,
+      "intensity": 215,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West casino end cove 0",
+      "pos": [
+        -8.84,
+        3.262,
+        -5.069999999999999
+      ],
+      "width": 8.799999999999999,
+      "height": 0.068,
+      "intensity": 215,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West casino end cove 1",
+      "pos": [
+        -8.84,
+        3.262,
+        -13.01
+      ],
+      "width": 8.799999999999999,
+      "height": 0.068,
+      "intensity": 215,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino tabletop light 1",
+      "pos": [
+        -9.85,
+        3.2920000000000003,
+        -7.25
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 210,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino tabletop light 2",
+      "pos": [
+        -11.42,
+        3.2920000000000003,
+        -11.66
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 210,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino tabletop light 3",
+      "pos": [
+        -7.25,
+        3.2920000000000003,
+        -11.66
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 210,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 1 fixed cyan footwell glow",
+      "pos": [
+        -12.88,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 2 fixed cyan footwell glow",
+      "pos": [
+        -11.95,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 3 fixed cyan footwell glow",
+      "pos": [
+        -11.03,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 4 fixed cyan footwell glow",
+      "pos": [
+        -7.92,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 5 fixed cyan footwell glow",
+      "pos": [
+        -6.87,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino wall station 6 fixed cyan footwell glow",
+      "pos": [
+        -5.82,
+        0.346,
+        -5.575
+      ],
+      "width": 0.545,
+      "height": 0.02,
+      "intensity": 15,
+      "color": [
+        0.15,
+        0.69,
+        0.78
+      ],
+      "range": 1.12,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino bank amber downwash -13.28",
+      "pos": [
+        -11.955,
+        2.779,
+        -5.03
+      ],
+      "width": 2.5299999999999985,
+      "height": 0.039,
+      "intensity": 55,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino bank amber downwash -8.35",
+      "pos": [
+        -6.89,
+        2.779,
+        -5.03
+      ],
+      "width": 2.8,
+      "height": 0.039,
+      "intensity": 55,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East VIP entrance jamb wash 0",
+      "pos": [
+        3.41,
+        1.35,
+        -6.736000000000001
+      ],
+      "width": 0.025,
+      "height": 2.02,
+      "intensity": 69,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.2,
+      "orientation": "west"
+    },
+    {
+      "name": "AH light/East VIP entrance jamb wash 1",
+      "pos": [
+        3.41,
+        1.35,
+        -9.324
+      ],
+      "width": 0.025,
+      "height": 2.02,
+      "intensity": 69,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.2,
+      "orientation": "west"
+    },
+    {
+      "name": "AH light/East VIP entrance head wash",
+      "pos": [
+        3.6125000000000003,
+        2.496,
+        -8.03
+      ],
+      "width": 0.037,
+      "height": 1.8499999999999992,
+      "intensity": 182,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East VIP side cove 0",
+      "pos": [
+        4.34,
+        2.9619999999999997,
+        -9.085
+      ],
+      "width": 0.068,
+      "height": 7.47,
+      "intensity": 197,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East VIP side cove 1",
+      "pos": [
+        13.11,
+        2.9619999999999997,
+        -9.085
+      ],
+      "width": 0.068,
+      "height": 7.47,
+      "intensity": 197,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East VIP end cove 0",
+      "pos": [
+        8.725,
+        2.9619999999999997,
+        -5.3
+      ],
+      "width": 8.51,
+      "height": 0.068,
+      "intensity": 197,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East VIP end cove 1",
+      "pos": [
+        8.725,
+        2.9619999999999997,
+        -12.87
+      ],
+      "width": 8.51,
+      "height": 0.068,
+      "intensity": 197,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.25,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP seating light 1",
+      "pos": [
+        6.48,
+        2.992,
+        -7.75
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 242,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP seating light 2",
+      "pos": [
+        9.41,
+        2.992,
+        -10.55
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 242,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP seating light 3",
+      "pos": [
+        11.88,
+        2.992,
+        -8.55
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 242,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP glazed botanical display warm grow strip",
+      "pos": [
+        13.370000000000001,
+        2.345,
+        -9.89
+      ],
+      "width": 0.04,
+      "height": 4.1499999999999995,
+      "intensity": 71,
+      "color": [
+        1,
+        0.84,
+        0.53
+      ],
+      "range": 1.53,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Casino glazed botanical display warm grow strip",
+      "pos": [
+        -13.360000000000001,
+        2.345,
+        -7.09
+      ],
+      "width": 0.04,
+      "height": 3.71,
+      "intensity": 71,
+      "color": [
+        1,
+        0.84,
+        0.53
+      ],
+      "range": 1.53,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP mineral artwork spotlight",
+      "pos": [
+        10.43,
+        2.992,
+        -12.63
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 115,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/VIP table lamp pool",
+      "pos": [
+        10.54,
+        0.813,
+        -10.65
+      ],
+      "width": 0.22,
+      "height": 0.22,
+      "intensity": 25,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 1.21,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West lounge 1",
+      "pos": [
+        -12.29,
+        2.94,
+        -25.08
+      ],
+      "width": 2.49,
+      "height": 0.047,
+      "intensity": 177,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West alcove table light 1",
+      "pos": [
+        -12.03,
+        3.0420000000000003,
+        -26.43
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 205,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West lounge 2",
+      "pos": [
+        -12.29,
+        2.94,
+        -29.75
+      ],
+      "width": 2.49,
+      "height": 0.047,
+      "intensity": 177,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West alcove table light 2",
+      "pos": [
+        -12.03,
+        3.0420000000000003,
+        -31.1
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 205,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West lounge 3",
+      "pos": [
+        -12.29,
+        2.94,
+        -34.43
+      ],
+      "width": 2.49,
+      "height": 0.047,
+      "intensity": 177,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.0,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West alcove table light 3",
+      "pos": [
+        -12.03,
+        3.0420000000000003,
+        -35.779999999999994
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 205,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 5.1,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bar counter task 0",
+      "pos": [
+        10.85,
+        2.896,
+        -27.24
+      ],
+      "width": 0.33,
+      "height": 2.14,
+      "intensity": 167,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.8,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bar counter task 1",
+      "pos": [
+        10.85,
+        2.896,
+        -30.11
+      ],
+      "width": 0.33,
+      "height": 2.14,
+      "intensity": 167,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.8,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bar counter task 2",
+      "pos": [
+        10.85,
+        2.896,
+        -32.99
+      ],
+      "width": 0.33,
+      "height": 2.14,
+      "intensity": 167,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.8,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge direct pool 0",
+      "pos": [
+        -5.66,
+        3.055,
+        -21.06
+      ],
+      "width": 2.22,
+      "height": 0.24,
+      "intensity": 135,
+      "color": [
+        1,
+        0.74,
+        0.43
+      ],
+      "range": 6.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge direct pool 1",
+      "pos": [
+        0,
+        3.055,
+        -21.06
+      ],
+      "width": 2.22,
+      "height": 0.24,
+      "intensity": 135,
+      "color": [
+        1,
+        0.74,
+        0.43
+      ],
+      "range": 6.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge direct pool 2",
+      "pos": [
+        5.66,
+        3.055,
+        -21.06
+      ],
+      "width": 2.22,
+      "height": 0.24,
+      "intensity": 135,
+      "color": [
+        1,
+        0.74,
+        0.43
+      ],
+      "range": 6.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West loggia seat 1",
+      "pos": [
+        -10.38,
+        6.08,
+        -28.765
+      ],
+      "width": 1.75,
+      "height": 0.09,
+      "intensity": 143,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.8,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West loggia seat 2",
+      "pos": [
+        -10.38,
+        6.08,
+        -32.315
+      ],
+      "width": 1.75,
+      "height": 0.09,
+      "intensity": 143,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.8,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East terrace 1",
+      "pos": [
+        11.72,
+        7.2,
+        -26.4
+      ],
+      "width": 2.24,
+      "height": 0.26,
+      "intensity": 205,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 6.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East terrace 2",
+      "pos": [
+        11.72,
+        7.2,
+        -28.25
+      ],
+      "width": 2.24,
+      "height": 0.26,
+      "intensity": 205,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 6.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/East terrace 3",
+      "pos": [
+        11.72,
+        7.2,
+        -30.1
+      ],
+      "width": 2.24,
+      "height": 0.26,
+      "intensity": 205,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 6.5,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool 1.0",
+      "pos": [
+        13.649,
+        22.82,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "west"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool 1.1",
+      "pos": [
+        13.649,
+        33.24,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "west"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool 1.2",
+      "pos": [
+        13.649,
+        35.16,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "west"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool -1.0",
+      "pos": [
+        -13.649,
+        26.72,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "east"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool -1.1",
+      "pos": [
+        -13.649,
+        30.14,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "east"
+    },
+    {
+      "name": "AH light/Upper wayfinding local pool -1.2",
+      "pos": [
+        -13.649,
+        33.58,
+        -5.23
+      ],
+      "width": 0.06,
+      "height": 0.85,
+      "intensity": 76,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.7,
+      "orientation": "east"
+    },
+    {
+      "name": "AH light/West bypass fitted downlight 0",
+      "pos": [
+        -12.74,
+        6.077,
+        -27.38
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 112,
+      "color": [
+        1,
+        0.72,
+        0.44
+      ],
+      "range": 4.2,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West bypass fitted downlight 1",
+      "pos": [
+        -12.74,
+        6.077,
+        -30.48
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 112,
+      "color": [
+        1,
+        0.72,
+        0.44
+      ],
+      "range": 4.2,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/West bypass fitted downlight 2",
+      "pos": [
+        -12.74,
+        6.077,
+        -33.46
+      ],
+      "width": 0.28,
+      "height": 0.28,
+      "intensity": 112,
+      "color": [
+        1,
+        0.72,
+        0.44
+      ],
+      "range": 4.2,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 0.0",
+      "pos": [
+        -5.33,
+        19.96,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 0.1",
+      "pos": [
+        0,
+        19.96,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 0.2",
+      "pos": [
+        5.33,
+        19.96,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 1.0",
+      "pos": [
+        -5.33,
+        22.42,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 1.1",
+      "pos": [
+        0,
+        22.42,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge amber slot throw 1.2",
+      "pos": [
+        5.33,
+        22.42,
+        -3.051
+      ],
+      "width": 5.15,
+      "height": 0.043,
+      "intensity": 42,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 4.35,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash 1.0",
+      "pos": [
+        -5.33,
+        19.895,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash 1.1",
+      "pos": [
+        0,
+        19.895,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash 1.2",
+      "pos": [
+        5.33,
+        19.895,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash -1.0",
+      "pos": [
+        -5.33,
+        22.506,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash -1.1",
+      "pos": [
+        0,
+        22.506,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Bridge deck rail floor wash -1.2",
+      "pos": [
+        5.33,
+        22.506,
+        -4.675
+      ],
+      "width": 5.18,
+      "height": 0.024,
+      "intensity": 34,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 3.55,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Rear hall flank reflection wash -1",
+      "pos": [
+        -8.91,
+        43.659,
+        -4.1
+      ],
+      "width": 0.062,
+      "height": 6.72,
+      "intensity": 73,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Rear hall flank reflection wash 1",
+      "pos": [
+        8.91,
+        43.659,
+        -4.1
+      ],
+      "width": 0.062,
+      "height": 6.72,
+      "intensity": 73,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 5.6,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Stage wing grazing -1.0",
+      "pos": [
+        -4.97,
+        0.665,
+        -40.038000000000004
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 93,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Stage wing grazing -1.1",
+      "pos": [
+        -4.08,
+        0.665,
+        -40.808
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 80,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Stage wing grazing -1.2",
+      "pos": [
+        -3.48,
+        0.665,
+        -41.638000000000005
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 67,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Cobalt slot -1",
+      "pos": [
+        -6.037,
+        3.18,
+        -39.945
+      ],
+      "width": 0.054,
+      "height": 4.48,
+      "intensity": 16,
+      "color": [
+        0.13,
+        0.31,
+        1
+      ],
+      "range": 3.3,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Stage wing grazing 1.0",
+      "pos": [
+        4.97,
+        0.665,
+        -40.038000000000004
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 93,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Stage wing grazing 1.1",
+      "pos": [
+        4.08,
+        0.665,
+        -40.808
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 80,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Stage wing grazing 1.2",
+      "pos": [
+        3.48,
+        0.665,
+        -41.638000000000005
+      ],
+      "width": 0.54,
+      "height": 0.088,
+      "intensity": 67,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 7.1,
+      "orientation": "up"
+    },
+    {
+      "name": "AH light/Cobalt slot 1",
+      "pos": [
+        6.037,
+        3.18,
+        -39.945
+      ],
+      "width": 0.054,
+      "height": 4.48,
+      "intensity": 16,
+      "color": [
+        0.13,
+        0.31,
+        1
+      ],
+      "range": 3.3,
+      "orientation": "front"
+    },
+    {
+      "name": "AH light/Stage bridge white 1",
+      "pos": [
+        -3.12,
+        5.66,
+        -40.493
+      ],
+      "width": 2,
+      "height": 0.069,
+      "intensity": 233,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 10.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Stage bridge white 2",
+      "pos": [
+        0,
+        5.66,
+        -40.493
+      ],
+      "width": 2,
+      "height": 0.069,
+      "intensity": 233,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 10.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/Stage bridge white 3",
+      "pos": [
+        3.12,
+        5.66,
+        -40.493
+      ],
+      "width": 2,
+      "height": 0.069,
+      "intensity": 233,
+      "color": [
+        1,
+        0.8,
+        0.58
+      ],
+      "range": 10.3,
+      "orientation": "down"
+    },
+    {
+      "name": "AH light/DJ amber stone near fill",
+      "pos": [
+        0,
+        1.14,
+        -40.715
+      ],
+      "width": 2.48,
+      "height": 0.42,
+      "intensity": 12,
+      "color": [
+        1,
+        0.67,
+        0.34
+      ],
+      "range": 2.7,
+      "orientation": "front"
+    }
+  ]
+}

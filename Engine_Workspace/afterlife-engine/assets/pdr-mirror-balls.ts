@@ -11,6 +11,32 @@ const positions = [
   {id:'W2', pos:[-12.02,6.90,-40.96]},
   {id:'stage', pos:[0,4.65,-39.45]},
 ] as const;
+
+// Upper VIP room partition wall sits at |x|=10.41 m, outer wall at |x|=14.00 m,
+// and upper deck floor at y=3.20 m (vertical drop 3.398 m from y=6.598 m).
+// Biasing the VIP sweep slightly away from the corridor glass wall and keeping
+// the outer half-cone within 22.5 deg guarantees every rotation phase lands
+// strictly inside |x| in [10.65, 13.85] m with zero bleed onto the 2F walkway.
+export const VIP_BALL_CONTAINMENT = {
+  floorY: 3.20,
+  partitionWallAbsX: 10.41,
+  outerWallAbsX: 14.00,
+  xBias: 0.055,
+  xAmp: 0.045,
+  zAmp: 0.18,
+  innerConeDeg: 16,
+  outerConeDeg: 22.5,
+  range: 4.15,
+  intensity: 620,
+} as const;
+
+export function vipProjectorDirection(side: 1 | -1, angle: number): [number, number, number] {
+  const x = side * (VIP_BALL_CONTAINMENT.xBias + VIP_BALL_CONTAINMENT.xAmp * Math.sin(angle));
+  const z = VIP_BALL_CONTAINMENT.zAmp * Math.cos(angle);
+  const length = Math.hypot(x, 1, z);
+  return [x / length, -1 / length, z / length];
+}
+
 const fixtureName = (id:string) => id==='stage' ? 'PDR/stage-mirror-ball' : `PDR/vip-ball/${id}`;
 const projectorName = (id:string) => `${fixtureName(id)}/projector`;
 
@@ -39,14 +65,14 @@ function projectionTexture() {
     data.set([value,value,value,255],(y*size+x)*4);
   }
   return {kind:'texture' as const, shape:{viewDimension:'2d' as const,extent:{width:size,height:size}},
-    data,format:'rgba8unorm' as const,colorSpace:'linear' as const,mips:{kind:'none' as const}};
+    data,format:'rgba8unorm' as const,colorSpace:'linear' as const,mips:{kind:'generate' as const}};
 }
 
 export async function installMirrorBalls(world:World, assets:AssetRegistry, guids:readonly string[]) {
   const loaded = await loadFixtureMeshes(assets,guids);
   const [ballMesh,mountMesh] = loaded.rows;
   const entities: EntityHandle[] = [];
-  const fixtures: {id:string;ball:EntityHandle;projector:EntityHandle;isStage:boolean}[] = [];
+  const fixtures: {id:string;ball:EntityHandle;projector:EntityHandle;isStage:boolean;side:1|-1}[] = [];
   const cookie = assets.create(projectionTexture()).unwrap();
   const dispose = () => {
     for (const entity of entities) world.despawn(entity).unwrap();
@@ -56,6 +82,7 @@ export async function installMirrorBalls(world:World, assets:AssetRegistry, guid
   try {
     for (const {id,pos} of positions) {
       const isStage = id==='stage';
+      const side: 1 | -1 = pos[0] >= 0 ? 1 : -1;
       const ballScale = isStage ? 1.25 : 1;
       const mountHeightScale = isStage ? .04 : 1;
       // Preserve the joint above the rotating stem while shortening the VIP mount
@@ -80,11 +107,17 @@ export async function installMirrorBalls(world:World, assets:AssetRegistry, guid
         {component:SpotLight,data:{
           ...(isStage
             ? {color:[.75,.90,1],intensity:2150,range:11,innerConeDeg:45,outerConeDeg:57}
-            : {color:[.62,.82,1],intensity:730,range:6.1,innerConeDeg:35,outerConeDeg:47}),
+            : {
+                color:[.62,.82,1],
+                intensity:VIP_BALL_CONTAINMENT.intensity,
+                range:VIP_BALL_CONTAINMENT.range,
+                innerConeDeg:VIP_BALL_CONTAINMENT.innerConeDeg,
+                outerConeDeg:VIP_BALL_CONTAINMENT.outerConeDeg,
+              }),
           direction:[0,-1,0],castShadow:false,cookie}},
       ).unwrap();
       entities.push(projector);
-      fixtures.push({id,ball,projector,isStage});
+      fixtures.push({id,ball,projector,isStage,side});
     }
   } catch(error) {
     dispose();
@@ -99,10 +132,16 @@ export async function installMirrorBalls(world:World, assets:AssetRegistry, guid
     for (const [i,fixture] of fixtures.entries()) {
       const angle = (time*(fixture.isStage ? .10 : .13)+i*.23)*2*Math.PI;
       world.set(fixture.ball,Transform,{quat:[0,Math.sin(angle*.5),0,Math.cos(angle*.5)]}).unwrap();
-      const x = (fixture.isStage ? .21 : .32)*Math.sin(angle);
-      const z = fixture.isStage ? .42+.20*Math.cos(angle) : .38*Math.cos(angle);
-      const length = Math.hypot(x,1,z);
-      world.set(fixture.projector,SpotLight,{direction:[x/length,-1/length,z/length],
+      let direction: [number, number, number];
+      if (fixture.isStage) {
+        const x = .21*Math.sin(angle);
+        const z = .42+.20*Math.cos(angle);
+        const length = Math.hypot(x,1,z);
+        direction = [x/length,-1/length,z/length];
+      } else {
+        direction = vipProjectorDirection(fixture.side, angle);
+      }
+      world.set(fixture.projector,SpotLight,{direction,
         rollDeg:(angle*180/Math.PI)%360}).unwrap();
     }
   };

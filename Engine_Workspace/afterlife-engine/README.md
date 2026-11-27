@@ -1,4 +1,7 @@
-# D060工程与HTML更新（2026-11-02）
+# AFTERIMAGE · ForgeaX 0.5.1
+
+R8 正式发行目录为 `dist/`，启动方式、吧台验收机位和海报见[项目首页](../../README.md)。以下为工程开发资料。
+
 
 当前D059作者源已正式重新package成单HTML：`../../Deliverables/Cyberpunk-PDR.html`，143631358bytes，SHA256 **0b51d84398b697f3f6163a3b31b1e6be53813a93595338b2cce58e2e7ba82a2e**；152内嵌资源，package构建manifest **db03b29dd8b5f0ac54299d35a9c4f825c5b18177678aa6064f87d73fa50101b3**。实际Chrome以同文件loopback HTTP前台点击进入后出图，HUD33FPS；直接file://未验证。旧D057与D059构建身份保历史，不冒充同一构建。下方D059“HTML未更新”是此前交付时状态；本轮用户已明确要求更新UGit。
 

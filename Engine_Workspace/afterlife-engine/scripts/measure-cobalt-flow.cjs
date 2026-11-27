@@ -8,6 +8,7 @@ const { chromium } = require(path.join(deps, pw, 'node_modules/playwright-core')
 const [port = '64725', output = '.'] = process.argv.slice(2);
 
 async function measure() {
+  const {waitForSceneCollision}=await import('./wait-scene-collision.mjs');
   const browser = await chromium.launch({channel:'chrome', headless:false, args:['--enable-unsafe-webgpu']});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:810},deviceScaleFactor:1});
@@ -32,57 +33,41 @@ async function measure() {
 
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-    await page.context().route(/program-group-.*\.js$/, async route => {
-      const response = await route.fetch();
-      const source = await response.text();
-      const exposed = source.replace(/(\.insertResource\((?:`cyberpunk\.scale\.calibration`|"cyberpunk\.scale\.calibration"),)(\{inspectAsset)/, '$1globalThis.__cobaltProbe=$2');
-      // The first cavity build exposes visibility diagnostics on GLB nodes
-      // without a pre-existing Visibility component. Equivalent to the source
-      // fix: lazily create the component solely when the test removes a layer.
-      const body = exposed.replace(
-        'e.set(r.entity,W,{state:n?G.inherited:G.hidden}).unwrap()},setPhase:',
-        'e.get(r.entity,W).ok?e.set(r.entity,W,{state:n?G.inherited:G.hidden}).unwrap():e.addComponent(r.entity,{component:W,data:{state:n?G.inherited:G.hidden}}).unwrap()},setPhase:'
-      );
-      await route.fulfill({response, body});
-    });
     await page.goto('http://localhost:'+port+'/?view=bar-folded-end',{waitUntil:'domcontentloaded'});
-    const hud = page.getByText(/碰撞：\d+\/\d+ 已就绪/).first();
-    const collision = await hud.textContent({timeout:160000});
+    const {worker:host,collision}=await waitForSceneCollision(page,160000);
     await page.locator('#forgeax-loading-title').waitFor({state:'hidden',timeout:160000});
-    await hud.evaluate(element => element.getRootNode().host.style.visibility = 'hidden');
-    let host;
-    for (const context of [page,...page.workers()]) {
-      if (await context.evaluate(() => !!globalThis.__cobaltProbe).catch(()=>false)) {host=context;break;}
-    }
-    if (!host) throw Error('Missing scene diagnostics');
     const initial = await host.evaluate(() => {
-      globalThis.__cobaltProbe.inspectAsset([8.91,.79,-8.55],[10.10,.61,-8.62]);
-      return globalThis.__cobaltProbe.readCobaltFlow();
+      globalThis.__pdrD189Calibration.inspectAsset([8.91,.79,-8.55],[10.10,.61,-8.62]);
+      return globalThis.__pdrD189Calibration.readCobaltFlow();
     });
-    if (!initial.active || initial.bays !== 12 || initial.layers?.length !== 3 || new Set(initial.layers.map(l=>l.material)).size!==3) throw Error('Eight-panel surface inactive');
+    const installedStructure=initial.chambers===undefined ? initial.bays===12 :
+      initial.chambers===1 && Number.isInteger(initial.nozzles) && initial.nozzles>0;
+    if (!initial.active || !installedStructure || initial.layers?.length!==3 ||
+        new Set(initial.layers.map(l=>l.material)).size!==3)
+      throw Error('Incomplete cobalt water installation: '+JSON.stringify(initial));
     const frames = [];
     for (const phase of [0,.08,.16,0]) {
-      await host.evaluate(time => globalThis.__cobaltProbe.setCobaltFlowPhase(time),phase);
+      await host.evaluate(time => globalThis.__pdrD189Calibration.setCobaltFlowPhase(time),phase);
       await page.waitForTimeout(1100);
       frames.push((await page.screenshot()).toString('base64'));
     }
     // Compare each optical layer against the completed case at phase zero.
     for (const which of ['cover', 'water']) {
-      await host.evaluate(which=>globalThis.__cobaltProbe.setCobaltLayerVisible(which,false),which);
+      await host.evaluate(which=>globalThis.__pdrD189Calibration.setCobaltLayerVisible(which,false),which);
       await page.waitForTimeout(1100);
       frames.push((await page.screenshot()).toString('base64'));
-      await host.evaluate(which=>globalThis.__cobaltProbe.setCobaltLayerVisible(which,true),which);
+      await host.evaluate(which=>globalThis.__pdrD189Calibration.setCobaltLayerVisible(which,true),which);
       await page.waitForTimeout(500);
     }
     await page.waitForTimeout(700);
     frames.push((await page.screenshot()).toString('base64'));
-    await host.evaluate(()=>globalThis.__cobaltProbe.inspectAsset([9.57,.84,-5.1],[9.99,.60,-7.46]));
+    await host.evaluate(()=>globalThis.__pdrD189Calibration.inspectAsset([9.57,.84,-5.1],[9.99,.60,-7.46]));
     for(const visible of [true,true,false,true]){
-      await host.evaluate(visible=>globalThis.__cobaltProbe.setCobaltLayerVisible('cover',visible),visible);
+      await host.evaluate(visible=>globalThis.__pdrD189Calibration.setCobaltLayerVisible('cover',visible),visible);
       await page.waitForTimeout(1500);
       frames.push((await page.screenshot()).toString('base64'));
     }
-    await host.evaluate(() => globalThis.__cobaltProbe.setCobaltFlowPhase(null));
+    await host.evaluate(() => globalThis.__pdrD189Calibration.setCobaltFlowPhase(null));
     const regions = await page.evaluate(async input => {
       const images = await Promise.all(input.map(async data => {
         const image = new Image();
@@ -132,19 +117,19 @@ async function measure() {
       return result;
     }, frames);
     // A frozen/running pair uses the same actual ForgeaX camera and light state.
-    await host.evaluate(()=>globalThis.__cobaltProbe.setCobaltFlowPhase(0));
+    await host.evaluate(()=>globalThis.__pdrD189Calibration.setCobaltFlowPhase(0));
     await page.waitForTimeout(250);
     const frozenStart=await frameCount(),frozenWall=Date.now();
     await page.waitForTimeout(2500);
     const frozenFps=(await frameCount()-frozenStart)*1000/(Date.now()-frozenWall);
-    await host.evaluate(()=>globalThis.__cobaltProbe.setCobaltFlowPhase(null));
+    await host.evaluate(()=>globalThis.__pdrD189Calibration.setCobaltFlowPhase(null));
     const nativeStart=await frameCount();
-    const running=await host.evaluate(()=>globalThis.__cobaltProbe.readCobaltFlow());
+    const running=await host.evaluate(()=>globalThis.__pdrD189Calibration.readCobaltFlow());
     const started=Date.now();
     await page.waitForTimeout(2200);
-    const resume = await host.evaluate(() => globalThis.__cobaltProbe.readCobaltFlow());
+    const resume = await host.evaluate(() => globalThis.__pdrD189Calibration.readCobaltFlow());
     const meshPlayback={updates:resume.updates-running.updates,wallSeconds:(Date.now()-started)/1000,
-      engineSeconds:resume.timeSeconds-running.timeSeconds,frozenPresentedFps:frozenFps,animatedPresentedFps:(await frameCount()-nativeStart)*1000/(Date.now()-started),vertices:resume.vertices,ribbons:resume.ribbons};
+      engineSeconds:resume.timeSeconds-running.timeSeconds,frozenPresentedFps:frozenFps,animatedPresentedFps:(await frameCount()-nativeStart)*1000/(Date.now()-started),vertices:resume.vertices,chambers:resume.chambers,nozzles:resume.nozzles};
 
     const report={port,collision,initial,resume,regions,meshPlayback,errors};
     fs.mkdirSync(output,{recursive:true});

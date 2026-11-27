@@ -1,0 +1,418 @@
+{
+  "asset": "D189-Phase2-Ring.glb",
+  "sha256": "78a58cbe9e7ff2fa2b9ba17ae4889ec237b1a28f2b1a8d6c89af754cbdc04425",
+  "units": "metres; along is Blender D on E/W walls, otherwise world X. Clearances projected along the wall, measured from carving face perimeter.",
+  "subAssetGuids": "retained for surviving meshes",
+  "drawableNodes": 1116,
+  "svcTrianglesInFormerFootprint": 0,
+  "reliefBays": [
+    {
+      "wall": "E",
+      "bay": 0,
+      "alongMin": -0.0208,
+      "alongMax": 2.58,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0992,
+        "nearestPlanter": 1.16,
+        "nearestDoorway": 11.22
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 1,
+      "alongMin": 4.6792,
+      "alongMax": 7.28,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0492,
+        "nearestPlanter": 0.3192,
+        "nearestDoorway": 6.52
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 2,
+      "alongMin": 9.3292,
+      "alongMax": 11.93,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0492,
+        "nearestPlanter": 4.9692,
+        "nearestDoorway": 1.87
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 3,
+      "alongMin": 17.7792,
+      "alongMax": 20.38,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 6.45,
+        "nearestDoorway": 1.1792
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 4,
+      "alongMin": 23.1792,
+      "alongMax": 25.78,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 1.05,
+        "nearestDoorway": 6.5792
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 5,
+      "alongMin": 28.5792,
+      "alongMax": 31.18,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 1.1292,
+        "nearestDoorway": 11.9792
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 6,
+      "alongMin": 33.9792,
+      "alongMax": 36.58,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 1.56,
+        "nearestDoorway": 17.3792
+      }
+    },
+    {
+      "wall": "E",
+      "bay": 7,
+      "alongMin": 39.5792,
+      "alongMax": 42.18,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.9992,
+        "nearestPlanter": 0.8192,
+        "nearestDoorway": 22.9792
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 0,
+      "alongMin": -13.5208,
+      "alongMax": -10.92,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.4492,
+        "nearestDoorway": 8.32
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 1,
+      "alongMin": -9.4708,
+      "alongMax": -6.87,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.0292,
+        "nearestDoorway": 4.27
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 2,
+      "alongMin": -5.8408,
+      "alongMax": -3.24,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.0292,
+        "nearestDoorway": 0.64
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 3,
+      "alongMin": 2.7992,
+      "alongMax": 5.4,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.6292,
+        "nearestDoorway": 0.1992
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 4,
+      "alongMin": 7.0292,
+      "alongMax": 9.63,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.1492,
+        "nearestDoorway": 4.4292
+      }
+    },
+    {
+      "wall": "F",
+      "bay": 5,
+      "alongMin": 10.7792,
+      "alongMax": 13.38,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.1492,
+        "nearestDoorway": 8.1792
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 0,
+      "alongMin": -12.23,
+      "alongMax": -9.6292,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.8492,
+        "nearestPlanter": 0.6092
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 1,
+      "alongMin": -7.78,
+      "alongMax": -5.1792,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 0.5192,
+        "nearestPlanter": 0.6
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 2,
+      "alongMin": -4.66,
+      "alongMax": -2.0592,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 0.5192,
+        "nearestPlanter": 3.72
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 3,
+      "alongMin": 2.57,
+      "alongMax": 5.1708,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.8992,
+        "nearestPlanter": 1.0092
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 4,
+      "alongMin": 7.07,
+      "alongMax": 9.6708,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.6992,
+        "nearestPlanter": 0.25
+      }
+    },
+    {
+      "wall": "R",
+      "bay": 5,
+      "alongMin": 11.37,
+      "alongMax": 13.9708,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 1.6992,
+        "nearestPlanter": 4.55
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 0,
+      "alongMin": 0.42,
+      "alongMax": 3.0208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0992,
+        "nearestPlanter": 0.7192,
+        "nearestDoorway": 10.7792
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 1,
+      "alongMin": 5.12,
+      "alongMax": 7.7208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0492,
+        "nearestPlanter": 0.76,
+        "nearestDoorway": 6.0792
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 2,
+      "alongMin": 9.77,
+      "alongMax": 12.3708,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.0492,
+        "nearestPlanter": 5.41,
+        "nearestDoorway": 1.4292
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 3,
+      "alongMin": 18.22,
+      "alongMax": 20.8208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 6.0092,
+        "nearestDoorway": 1.62
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 4,
+      "alongMin": 23.62,
+      "alongMax": 26.2208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 0.6092,
+        "nearestDoorway": 7.02
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 5,
+      "alongMin": 29.02,
+      "alongMax": 31.6208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 1.57,
+        "nearestDoorway": 12.42
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 6,
+      "alongMin": 34.42,
+      "alongMax": 37.0208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.7992,
+        "nearestPlanter": 1.1192,
+        "nearestDoorway": 17.82
+      }
+    },
+    {
+      "wall": "W",
+      "bay": 7,
+      "alongMin": 40.02,
+      "alongMax": 42.6208,
+      "bottom": 0.032,
+      "top": 2.982,
+      "width": 2.6008,
+      "clearance": {
+        "nearestPier": 0.062,
+        "nearestRelief": 2.9992,
+        "nearestPlanter": 1.26,
+        "nearestDoorway": 23.42
+      }
+    }
+  ]
+}

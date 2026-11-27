@@ -5,13 +5,15 @@ import {retilePbr} from './pdr-native-floor-material';
  * Existing color/AO/geometry survive. UV1 holds world-space wetness; UV0 keeps the original tile.
  * Standard SSR owns live reflections; the native local probe supplies off-screen fallback.
  */
-import type {World,EntityHandle} from '@forgeax/engine/ecs';
+import {defineResource,type World,type EntityHandle} from '@forgeax/engine/ecs';
+const WET_FLOOR_RESOURCE = defineResource<unknown>('cyberpunk.wetFloor');
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {AssetHandle,MeshAsset} from '@forgeax/engine/types';
 import {Name,Transform,GlobalTransform} from '@forgeax/engine/scene';
 import {MeshFilter,MeshRenderer,ScreenSpaceReflection,ReflectionProbe,REFLECTION_PROBE_UPDATE_ONCE} from '@forgeax/engine/render';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {publicAirMask,eased} from './pdr-atmosphere-domain';
+import {readableMesh} from './pdr-mesh-channels';
 
 const MAP_W=2048,MAP_H=2048;
 const X0=-14.5,X1=14.5,Z0=-44.5,Z1=.5;
@@ -39,7 +41,7 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
  if([original.standard,original.planar,installed.standard,installed.planar].some(set=>set.length!==2))throw new Error('Floor finishes require two cooked materials per render path');
  const textures:AssetHandle<'texture'>[]=[],materials:AssetHandle<'material'>[]=[],meshes:AssetHandle<'mesh'>[]=[];
  const retained:(AssetHandle<'texture'>|AssetHandle<'material'>)[]=[];
- const saved:{entity:EntityHandle;name:string;mesh:AssetHandle<'mesh'>;materials:number[];wetMesh:AssetHandle<'mesh'>;original:number[][];installed:number[][]}[]=[];
+ const saved:{entity:EntityHandle;name:string;mesh:AssetHandle<'mesh'>;materials:AssetHandle<'material'>[];wetMesh:AssetHandle<'mesh'>;original:AssetHandle<'material'>[][];installed:AssetHandle<'material'>[][]}[]=[];
  const baseSsr=cameras.map(entity=>({entity,before:world.get(entity,ScreenSpaceReflection)}));
  let wet=true,ssr=true,disposed=false,planar=false,installedEnabled=true;
  // D112: these maps contain macro wetness/film only. Original native UV0 tile (2K runtime / 4K DCC)
@@ -64,7 +66,7 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   const h=assets.create({kind:'texture',shape:{viewDimension:'2d',extent:{width:MAP_W,height:MAP_H}},format:'rgba8unorm',data,colorSpace:'linear',mips:{kind:'generate'}}).unwrap();textures.push(h);return h;
  };
  const maskTexture=makeMacro(macroPixels),filmTexture=makeMacro(filmPixels);
- const sampler=assets.create({kind:'sampler',magFilter:'linear',minFilter:'linear',mipmapFilter:'linear',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge',maxAnisotropy:4}).unwrap();
+ const sampler=assets.create({kind:'sampler',magFilter:'linear',minFilter:'linear',mipmapFilter:'linear',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge',maxAnisotropy:16}).unwrap();
  const bind=(texture:AssetHandle<'texture'>)=>({texture,sampler,coordinates:{set:1}});
  const materialCache=new Map<string,AssetHandle<'material'>>();
  const variant=async(guid:string)=>{
@@ -74,7 +76,7 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   const handle=assets.copy(cooked).unwrap(),source=assets.read(handle).unwrap();
   materials.push(handle);
   const hallPaving=guid===installed.standard[0]||guid===installed.planar[0];
-  const finish=hallPaving?{baseColor:[.38,.36,.37,1],roughness:.86,specular:.48}:undefined;
+  const finish=hallPaving?{baseColor:[.29,.275,.26,1],roughness:.59,specular:.50}:undefined;
   assets.update(handle,{values:{...source.values,...finish,wetMaskTexture:bind(maskTexture),filmNormalTexture:bind(filmTexture)}}).unwrap();
   materialCache.set(guid,handle);
   return handle;
@@ -87,7 +89,8 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
  const rows=Array.from(world.query({read:[Name,Transform,GlobalTransform,MeshFilter,MeshRenderer]}).unwrap(),r=>({entity:r.entity,name:r.get(Name).value,mesh:r.get(MeshFilter).assetHandle,materials:Array.from(r.get(MeshRenderer).materials),matrix:r.get(GlobalTransform).world})).filter(r=>['ARCH_DANCE_FLOOR','ARCH_FLOOR_SLAB','ARCH_FLOOR_PATCHES'].includes(r.name));
  if(rows.length!==3)throw new Error('D047 expected exactly three existing ground assemblies');
  for(const row of rows){
-  const source=assets.read(row.mesh).unwrap();if(source.kind!=='mesh')throw new Error('D047 ground mesh pending');
+  const rawSource=assets.read(row.mesh).unwrap();if(rawSource.kind!=='mesh')throw new Error('D047 ground mesh pending');
+  const source=readableMesh(rawSource);
   const origPositions=source.attributes.position,origNormals=source.attributes.normal,origIndices=source.indices;
   if(!(origPositions instanceof Float32Array)||!(origNormals instanceof Float32Array)||!(origIndices instanceof Uint16Array||origIndices instanceof Uint32Array))throw new Error('D047 requires actual CPU floor positions/normals/indices');
   const positions=new Float32Array(origPositions);
@@ -123,8 +126,8 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   }
   const attributes={...source.attributes,position:positions,uv1};const packed=packInterleavedVertexAttributes(attributes,positions.length/3).unwrap();
   const mesh=assets.create({...source,attributes,vertices:packed.vertices,indices,submeshes}).unwrap();meshes.push(mesh);
-  const slots=source.materialSlots.map((_,i)=>Number(row.materials[i]??0));
-  const variants=[original,installed].map(()=>[slots.slice(),slots.slice()]);
+  const slots=source.materialSlots.map((_,i)=>(row.materials[i]??0) as AssetHandle<'material'>);
+  const variants:AssetHandle<'material'>[][][]=[original,installed].map(()=>[slots.slice(),slots.slice()]);
   for(let i=0;i<source.materialSlots.length;i++){
    const slot=source.materialSlots[i];
    if(row.name==='ARCH_DANCE_FLOOR'&&slot.slotName==='M_STEEL_BLACK'){
@@ -147,7 +150,7 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   saved.push({...row,wetMesh:mesh,original:variants[0],installed:variants[1]});
   world.set(row.entity,MeshFilter,{assetHandle:mesh}).unwrap();
  }
- const probe=world.spawn({component:Name,data:{value:'PDR/wet-floor-deep-hall-reflection-fallback'}},{component:Transform,data:{pos:[0,2.5,-32]}},{component:ReflectionProbe,data:{halfExtents:[9,3.5,11],resolution:128,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.75,boxProjection:true}}).unwrap();
+ const probe=world.spawn({component:Name,data:{value:'PDR/wet-floor-deep-hall-reflection-fallback'}},{component:Transform,data:{pos:[0,2.5,-32]}},{component:ReflectionProbe,data:{halfExtents:[9,3.5,11],resolution:64,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.75,boxProjection:true}}).unwrap();
  let ssrApplied:boolean|undefined;
  const syncSSR=()=>{
   const on=ssr&&allowsNativeSsr(drawingBuffer());
@@ -181,6 +184,6 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   footprint:installedEnabled?{dampSpots,zone:'dance floor only'}:{x:[-9.5,9.5],z:[-44,-22],zone:'deep public hall'},
   maps:[MAP_W,MAP_H],deepProbe:probe,
  });
- setSSR(true);world.insertResource('cyberpunk.wetFloor',{read,setWet,setSSR});
- return {read,setWet,setSSR,syncSSR,setPlanar,setInstalled,dispose:()=>{if(disposed)return;disposed=true;setWet(false);for(const item of baseSsr){if(item.before.ok)world.set(item.entity,ScreenSpaceReflection,item.before.value).unwrap();else if(world.hasComponent(item.entity,ScreenSpaceReflection))world.removeComponent(item.entity,ScreenSpaceReflection).unwrap();}world.removeResource('cyberpunk.wetFloor');world.despawn(probe).unwrap();for(const h of meshes)assets.release(h).unwrap();for(const h of materials)assets.release(h).unwrap();for(const h of textures)assets.release(h).unwrap();assets.release(sampler).unwrap();for(const h of retained)assets.release(h).unwrap();}};
+ setSSR(true);world.insertResource(WET_FLOOR_RESOURCE,{read,setWet,setSSR});
+ return {read,setWet,setSSR,syncSSR,setPlanar,setInstalled,dispose:()=>{if(disposed)return;disposed=true;setWet(false);for(const item of baseSsr){if(item.before.ok)world.set(item.entity,ScreenSpaceReflection,item.before.value).unwrap();else if(world.hasComponent(item.entity,ScreenSpaceReflection))world.removeComponent(item.entity,ScreenSpaceReflection).unwrap();}world.removeResource(WET_FLOOR_RESOURCE);world.despawn(probe).unwrap();for(const h of meshes)assets.release(h).unwrap();for(const h of materials)assets.release(h).unwrap();for(const h of textures)assets.release(h).unwrap();assets.release(sampler).unwrap();for(const h of retained)assets.release(h).unwrap();}};
 }

@@ -8,7 +8,6 @@
         "Basin lower landing",
         "Basin middle tread",
         "Bridge portal pier",
-        "Cassette diamond welts",
         "Coping metal nosing",
         "DJ cast amber fascia",
         "DJ end trim",
@@ -20,25 +19,17 @@
         "Fan blade uplight housing",
         "Folded gallery beam jackets",
         "Gallery end mullion",
-        "Gallery fascia panel",
         "Gallery grazer diffuser",
         "Gallery grazer valance",
         "Gallery honed walkway flags",
         "Gallery inspection pulls",
-        "Gallery quilt welt",
         "Gallery rail edge spline",
         "Gallery removable rail edge panels",
         "Gallery return light",
-        "Gallery sill access panels",
-        "Gallery sill caps",
-        "Gallery sill corner studs",
-        "Gallery sill reveals",
         "Hall inset service covers",
         "Hall nickel movement joints",
-        "Hall pressed dado returns",
         "Hall recessed plate fixings",
         "Hall service cover flutes",
-        "Hall sidewall wainscot",
         "Hall staggered mineral flags",
         "Ledge cantilever bracket",
         "Low recessed step markers",
@@ -55,9 +46,6 @@
         "Sapphire lens end saddles",
         "Sapphire slit opal strip",
         "Sapphire slit recess",
-        "Sidewall acoustic cassettes",
-        "Sidewall metal reveals",
-        "Sidewall warm reveal",
         "Stage lattice",
         "Stage nickel fan blades",
         "Stage steel uprights",
@@ -235,46 +223,6 @@
       },
       "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Bridge portal pier"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Cassette diamond welts"
     },
     {
       "payloadSchema": {
@@ -754,46 +702,6 @@
         "type": "object"
       },
       "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery fascia panel"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Gallery grazer diffuser"
     },
     {
@@ -954,46 +862,6 @@
         "type": "object"
       },
       "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery quilt welt"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Gallery rail edge spline"
     },
     {
@@ -1114,166 +982,6 @@
         "type": "object"
       },
       "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery sill access panels"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery sill caps"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery sill corner studs"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Gallery sill reveals"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Hall inset service covers"
     },
     {
@@ -1354,46 +1062,6 @@
         "type": "object"
       },
       "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Hall pressed dado returns"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Hall recessed plate fixings"
     },
     {
@@ -1435,46 +1103,6 @@
       },
       "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Hall service cover flutes"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Hall sidewall wainscot"
     },
     {
       "payloadSchema": {
@@ -2115,126 +1743,6 @@
       },
       "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:Sapphire slit recess"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Sidewall acoustic cassettes"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Sidewall metal reveals"
-    },
-    {
-      "payloadSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "materialSlotDefaultOverrides": {
-            "additionalProperties": {
-              "nullable": true,
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "materialSlots": {
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "defaultMaterialGuid": {
-                  "type": "string"
-                },
-                "slotName": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "sourceKey": {
-                  "minLength": 1,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slotName"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "semantic": "mesh-material-slot-defaults",
-      "sourceKey": "mesh:Sidewall warm reveal"
     },
     {
       "payloadSchema": {
@@ -2634,15 +2142,6 @@
         }
       ]
     },
-    "mesh:Cassette diamond welts": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e53aaa9da6",
-          "slotName": "Oxblood welt",
-          "sourceKey": "material:Oxblood welt"
-        }
-      ]
-    },
     "mesh:Coping metal nosing": {
       "materialSlots": [
         {
@@ -2742,15 +2241,6 @@
         }
       ]
     },
-    "mesh:Gallery fascia panel": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94eb31bf3297",
-          "slotName": "Oxblood acoustic cassette",
-          "sourceKey": "material:Oxblood acoustic cassette"
-        }
-      ]
-    },
     "mesh:Gallery grazer diffuser": {
       "materialSlots": [
         {
@@ -2787,15 +2277,6 @@
         }
       ]
     },
-    "mesh:Gallery quilt welt": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e53aaa9da6",
-          "slotName": "Oxblood welt",
-          "sourceKey": "material:Oxblood welt"
-        }
-      ]
-    },
     "mesh:Gallery rail edge spline": {
       "materialSlots": [
         {
@@ -2823,42 +2304,6 @@
         }
       ]
     },
-    "mesh:Gallery sill access panels": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f324-57a0-7a86-935e-cb5f02e13824",
-          "slotName": "M13 brushed charcoal technical panels",
-          "sourceKey": "material:M13 brushed charcoal technical panels"
-        }
-      ]
-    },
-    "mesh:Gallery sill caps": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e880850638",
-          "slotName": "M03 satin folded nickel",
-          "sourceKey": "material:M03 satin folded nickel"
-        }
-      ]
-    },
-    "mesh:Gallery sill corner studs": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e880850638",
-          "slotName": "M03 satin folded nickel",
-          "sourceKey": "material:M03 satin folded nickel"
-        }
-      ]
-    },
-    "mesh:Gallery sill reveals": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e42c26e3ce",
-          "slotName": "Blackened structural steel",
-          "sourceKey": "material:Blackened structural steel"
-        }
-      ]
-    },
     "mesh:Hall inset service covers": {
       "materialSlots": [
         {
@@ -2869,15 +2314,6 @@
       ]
     },
     "mesh:Hall nickel movement joints": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e880850638",
-          "slotName": "M03 satin folded nickel",
-          "sourceKey": "material:M03 satin folded nickel"
-        }
-      ]
-    },
-    "mesh:Hall pressed dado returns": {
       "materialSlots": [
         {
           "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e880850638",
@@ -2901,15 +2337,6 @@
           "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e42c26e3ce",
           "slotName": "Blackened structural steel",
           "sourceKey": "material:Blackened structural steel"
-        }
-      ]
-    },
-    "mesh:Hall sidewall wainscot": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f324-57a0-7a86-935e-cb5f02e13824",
-          "slotName": "M13 brushed charcoal technical panels",
-          "sourceKey": "material:M13 brushed charcoal technical panels"
         }
       ]
     },
@@ -3057,33 +2484,6 @@
         }
       ]
     },
-    "mesh:Sidewall acoustic cassettes": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94eb31bf3297",
-          "slotName": "Oxblood acoustic cassette",
-          "sourceKey": "material:Oxblood acoustic cassette"
-        }
-      ]
-    },
-    "mesh:Sidewall metal reveals": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94e42c26e3ce",
-          "slotName": "Blackened structural steel",
-          "sourceKey": "material:Blackened structural steel"
-        }
-      ]
-    },
-    "mesh:Sidewall warm reveal": {
-      "materialSlots": [
-        {
-          "defaultMaterialGuid": "01a1f2e9-c89e-79d5-aab1-94ece4c6674b",
-          "slotName": "Amber red opal",
-          "sourceKey": "material:Amber red opal"
-        }
-      ]
-    },
     "mesh:Stage lattice": {
       "materialSlots": [
         {
@@ -3201,416 +2601,332 @@
       "sourceKey": "mesh:Bridge portal pier"
     },
     {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94b9d0867275",
-      "kind": "mesh",
-      "name": "Cassette diamond welts",
-      "sourceIndex": 4,
-      "sourceKey": "mesh:Cassette diamond welts"
-    },
-    {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ba5cef1568",
       "kind": "mesh",
       "name": "Coping metal nosing",
-      "sourceIndex": 5,
+      "sourceIndex": 4,
       "sourceKey": "mesh:Coping metal nosing"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94bb2233ba08",
       "kind": "mesh",
       "name": "DJ cast amber fascia",
-      "sourceIndex": 6,
+      "sourceIndex": 5,
       "sourceKey": "mesh:DJ cast amber fascia"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94bcda5a7953",
       "kind": "mesh",
       "name": "DJ end trim",
-      "sourceIndex": 7,
+      "sourceIndex": 6,
       "sourceKey": "mesh:DJ end trim"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94bd531fdda5",
       "kind": "mesh",
       "name": "DJ fascia reveal",
-      "sourceIndex": 8,
+      "sourceIndex": 7,
       "sourceKey": "mesh:DJ fascia reveal"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94be09bbc3ba",
       "kind": "mesh",
       "name": "End paving joint bed",
-      "sourceIndex": 9,
+      "sourceIndex": 8,
       "sourceKey": "mesh:End paving joint bed"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94bfd8bc7863",
       "kind": "mesh",
       "name": "End running bond",
-      "sourceIndex": 10,
+      "sourceIndex": 9,
       "sourceKey": "mesh:End running bond"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c009346178",
       "kind": "mesh",
       "name": "Fan blade footlight glass",
-      "sourceIndex": 11,
+      "sourceIndex": 10,
       "sourceKey": "mesh:Fan blade footlight glass"
     },
     {
       "guid": "9b8eddd4-dd45-580b-800a-c7f0ff92adff",
       "kind": "mesh",
       "name": "Fan blade plinth shoes",
-      "sourceIndex": 12,
+      "sourceIndex": 11,
       "sourceKey": "mesh:Fan blade plinth shoes"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c16a9e12ab",
       "kind": "mesh",
       "name": "Fan blade uplight housing",
-      "sourceIndex": 13,
+      "sourceIndex": 12,
       "sourceKey": "mesh:Fan blade uplight housing"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c24d566294",
       "kind": "mesh",
       "name": "Folded gallery beam jackets",
-      "sourceIndex": 14,
+      "sourceIndex": 13,
       "sourceKey": "mesh:Folded gallery beam jackets"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c332345e4b",
       "kind": "mesh",
       "name": "Gallery end mullion",
-      "sourceIndex": 15,
+      "sourceIndex": 14,
       "sourceKey": "mesh:Gallery end mullion"
-    },
-    {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94c484347409",
-      "kind": "mesh",
-      "name": "Gallery fascia panel",
-      "sourceIndex": 16,
-      "sourceKey": "mesh:Gallery fascia panel"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c571bb7822",
       "kind": "mesh",
       "name": "Gallery grazer diffuser",
-      "sourceIndex": 17,
+      "sourceIndex": 15,
       "sourceKey": "mesh:Gallery grazer diffuser"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c6d12b42c8",
       "kind": "mesh",
       "name": "Gallery grazer valance",
-      "sourceIndex": 18,
+      "sourceIndex": 16,
       "sourceKey": "mesh:Gallery grazer valance"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb2931f33e57",
       "kind": "mesh",
       "name": "Gallery honed walkway flags",
-      "sourceIndex": 19,
+      "sourceIndex": 17,
       "sourceKey": "mesh:Gallery honed walkway flags"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb2a4b35dbfd",
       "kind": "mesh",
       "name": "Gallery inspection pulls",
-      "sourceIndex": 20,
+      "sourceIndex": 18,
       "sourceKey": "mesh:Gallery inspection pulls"
-    },
-    {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94c7c1a554b1",
-      "kind": "mesh",
-      "name": "Gallery quilt welt",
-      "sourceIndex": 21,
-      "sourceKey": "mesh:Gallery quilt welt"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb2c2e98e6ea",
       "kind": "mesh",
       "name": "Gallery rail edge spline",
-      "sourceIndex": 22,
+      "sourceIndex": 19,
       "sourceKey": "mesh:Gallery rail edge spline"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb2d997c95f4",
       "kind": "mesh",
       "name": "Gallery removable rail edge panels",
-      "sourceIndex": 23,
+      "sourceIndex": 20,
       "sourceKey": "mesh:Gallery removable rail edge panels"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c875c093b2",
       "kind": "mesh",
       "name": "Gallery return light",
-      "sourceIndex": 24,
+      "sourceIndex": 21,
       "sourceKey": "mesh:Gallery return light"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb2f59be5d64",
-      "kind": "mesh",
-      "name": "Gallery sill access panels",
-      "sourceIndex": 25,
-      "sourceKey": "mesh:Gallery sill access panels"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb30cba5973b",
-      "kind": "mesh",
-      "name": "Gallery sill caps",
-      "sourceIndex": 26,
-      "sourceKey": "mesh:Gallery sill caps"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb3161fbf706",
-      "kind": "mesh",
-      "name": "Gallery sill corner studs",
-      "sourceIndex": 27,
-      "sourceKey": "mesh:Gallery sill corner studs"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb32a53dc382",
-      "kind": "mesh",
-      "name": "Gallery sill reveals",
-      "sourceIndex": 28,
-      "sourceKey": "mesh:Gallery sill reveals"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb33f75a478e",
       "kind": "mesh",
       "name": "Hall inset service covers",
-      "sourceIndex": 29,
+      "sourceIndex": 22,
       "sourceKey": "mesh:Hall inset service covers"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb34bf3809d0",
       "kind": "mesh",
       "name": "Hall nickel movement joints",
-      "sourceIndex": 30,
+      "sourceIndex": 23,
       "sourceKey": "mesh:Hall nickel movement joints"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb35878dd746",
-      "kind": "mesh",
-      "name": "Hall pressed dado returns",
-      "sourceIndex": 31,
-      "sourceKey": "mesh:Hall pressed dado returns"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb363cfa4f12",
       "kind": "mesh",
       "name": "Hall recessed plate fixings",
-      "sourceIndex": 32,
+      "sourceIndex": 24,
       "sourceKey": "mesh:Hall recessed plate fixings"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb375f2e8a15",
       "kind": "mesh",
       "name": "Hall service cover flutes",
-      "sourceIndex": 33,
+      "sourceIndex": 25,
       "sourceKey": "mesh:Hall service cover flutes"
-    },
-    {
-      "guid": "01a1f324-57a0-7a86-935e-cb385b355754",
-      "kind": "mesh",
-      "name": "Hall sidewall wainscot",
-      "sourceIndex": 34,
-      "sourceKey": "mesh:Hall sidewall wainscot"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb39ca39b5d5",
       "kind": "mesh",
       "name": "Hall staggered mineral flags",
-      "sourceIndex": 35,
+      "sourceIndex": 26,
       "sourceKey": "mesh:Hall staggered mineral flags"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94c9120984e4",
       "kind": "mesh",
       "name": "Ledge cantilever bracket",
-      "sourceIndex": 36,
+      "sourceIndex": 27,
       "sourceKey": "mesh:Ledge cantilever bracket"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ca00a29b75",
       "kind": "mesh",
       "name": "Low recessed step markers",
-      "sourceIndex": 37,
+      "sourceIndex": 28,
       "sourceKey": "mesh:Low recessed step markers"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94cb4b1f43c3",
       "kind": "mesh",
       "name": "M05 drilled garnet stair infill",
-      "sourceIndex": 38,
+      "sourceIndex": 29,
       "sourceKey": "mesh:M05 drilled garnet stair infill"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94cc0cff0395",
       "kind": "mesh",
       "name": "M10 cobalt glass contour",
-      "sourceIndex": 39,
+      "sourceIndex": 30,
       "sourceKey": "mesh:M10 cobalt glass contour"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94cd9cdfd88a",
       "kind": "mesh",
       "name": "Middle metal nosing",
-      "sourceIndex": 40,
+      "sourceIndex": 31,
       "sourceKey": "mesh:Middle metal nosing"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ce1c5ea837",
       "kind": "mesh",
       "name": "Paver joint bed",
-      "sourceIndex": 41,
+      "sourceIndex": 32,
       "sourceKey": "mesh:Paver joint bed"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94cfca36d757",
       "kind": "mesh",
       "name": "Portal illuminated reveal",
-      "sourceIndex": 42,
+      "sourceIndex": 33,
       "sourceKey": "mesh:Portal illuminated reveal"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d0576640d0",
       "kind": "mesh",
       "name": "Portal lintel",
-      "sourceIndex": 43,
+      "sourceIndex": 34,
       "sourceKey": "mesh:Portal lintel"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d1487e4481",
       "kind": "mesh",
       "name": "Portal lintel reveal",
-      "sourceIndex": 44,
+      "sourceIndex": 35,
       "sourceKey": "mesh:Portal lintel reveal"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d2b7e909ea",
       "kind": "mesh",
       "name": "Raised chequer lugs",
-      "sourceIndex": 45,
+      "sourceIndex": 36,
       "sourceKey": "mesh:Raised chequer lugs"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d3f8072c9e",
       "kind": "mesh",
       "name": "Running bond side paving",
-      "sourceIndex": 46,
+      "sourceIndex": 37,
       "sourceKey": "mesh:Running bond side paving"
     },
     {
       "guid": "7701c984-b633-5ba7-aad7-daf42098f467",
       "kind": "mesh",
       "name": "Sapphire blued recessed reflector",
-      "sourceIndex": 47,
+      "sourceIndex": 38,
       "sourceKey": "mesh:Sapphire blued recessed reflector"
     },
     {
       "guid": "9a3c6481-5ac9-5368-aaca-18221674a72c",
       "kind": "mesh",
       "name": "Sapphire lens end saddles",
-      "sourceIndex": 48,
+      "sourceIndex": 39,
       "sourceKey": "mesh:Sapphire lens end saddles"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d4b7f26d59",
       "kind": "mesh",
       "name": "Sapphire slit opal strip",
-      "sourceIndex": 49,
+      "sourceIndex": 40,
       "sourceKey": "mesh:Sapphire slit opal strip"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d56b14df77",
       "kind": "mesh",
       "name": "Sapphire slit recess",
-      "sourceIndex": 50,
+      "sourceIndex": 41,
       "sourceKey": "mesh:Sapphire slit recess"
-    },
-    {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94d6060079c2",
-      "kind": "mesh",
-      "name": "Sidewall acoustic cassettes",
-      "sourceIndex": 51,
-      "sourceKey": "mesh:Sidewall acoustic cassettes"
-    },
-    {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94d7fc0680d4",
-      "kind": "mesh",
-      "name": "Sidewall metal reveals",
-      "sourceIndex": 52,
-      "sourceKey": "mesh:Sidewall metal reveals"
-    },
-    {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94d8b287a418",
-      "kind": "mesh",
-      "name": "Sidewall warm reveal",
-      "sourceIndex": 53,
-      "sourceKey": "mesh:Sidewall warm reveal"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94d93884255c",
       "kind": "mesh",
       "name": "Stage lattice",
-      "sourceIndex": 54,
+      "sourceIndex": 42,
       "sourceKey": "mesh:Stage lattice"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94da2bb25081",
       "kind": "mesh",
       "name": "Stage nickel fan blades",
-      "sourceIndex": 55,
+      "sourceIndex": 43,
       "sourceKey": "mesh:Stage nickel fan blades"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94db0575a8cc",
       "kind": "mesh",
       "name": "Stage steel uprights",
-      "sourceIndex": 56,
+      "sourceIndex": 44,
       "sourceKey": "mesh:Stage steel uprights"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94dcc19b5a81",
       "kind": "mesh",
       "name": "Stage wing acoustic backing",
-      "sourceIndex": 57,
+      "sourceIndex": 45,
       "sourceKey": "mesh:Stage wing acoustic backing"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94dd65618723",
       "kind": "mesh",
       "name": "Stair warm nosing diffuser",
-      "sourceIndex": 58,
+      "sourceIndex": 46,
       "sourceKey": "mesh:Stair warm nosing diffuser"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94de6ae951b0",
       "kind": "mesh",
       "name": "Threshold fasteners",
-      "sourceIndex": 59,
+      "sourceIndex": 47,
       "sourceKey": "mesh:Threshold fasteners"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94df1b0546bf",
       "kind": "mesh",
       "name": "Threshold milled edge",
-      "sourceIndex": 60,
+      "sourceIndex": 48,
       "sourceKey": "mesh:Threshold milled edge"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e0067f7d52",
       "kind": "mesh",
       "name": "Threshold stainless pan",
-      "sourceIndex": 61,
+      "sourceIndex": 49,
       "sourceKey": "mesh:Threshold stainless pan"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e140886844",
       "kind": "mesh",
       "name": "Upper nickel standing ledge",
-      "sourceIndex": 62,
+      "sourceIndex": 50,
       "sourceKey": "mesh:Upper nickel standing ledge"
     },
     {
@@ -3635,136 +2951,129 @@
       "sourceKey": "material:Blackened structural steel"
     },
     {
-      "guid": "01a1f2e9-c89e-79d5-aab1-94e53aaa9da6",
-      "kind": "material",
-      "name": "Oxblood welt",
-      "sourceIndex": 3,
-      "sourceKey": "material:Oxblood welt"
-    },
-    {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e6289f4d4e",
       "kind": "material",
       "name": "Satin stainless tread",
-      "sourceIndex": 4,
+      "sourceIndex": 3,
       "sourceKey": "material:Satin stainless tread"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e7646614c2",
       "kind": "material",
       "name": "M02 veined amber resin diffuser",
-      "sourceIndex": 5,
+      "sourceIndex": 4,
       "sourceKey": "material:M02 veined amber resin diffuser"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e880850638",
       "kind": "material",
       "name": "M03 satin folded nickel",
-      "sourceIndex": 6,
+      "sourceIndex": 5,
       "sourceKey": "material:M03 satin folded nickel"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94e933f53689",
       "kind": "material",
       "name": "M08 fired iron-red clay",
-      "sourceIndex": 7,
+      "sourceIndex": 6,
       "sourceKey": "material:M08 fired iron-red clay"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ead7ecc2b4",
       "kind": "material",
       "name": "Warm recessed marker",
-      "sourceIndex": 8,
+      "sourceIndex": 7,
       "sourceKey": "material:Warm recessed marker"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94eb31bf3297",
       "kind": "material",
       "name": "Oxblood acoustic cassette",
-      "sourceIndex": 9,
+      "sourceIndex": 8,
       "sourceKey": "material:Oxblood acoustic cassette"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ece4c6674b",
       "kind": "material",
       "name": "Amber red opal",
-      "sourceIndex": 10,
+      "sourceIndex": 9,
       "sourceKey": "material:Amber red opal"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb5ea624ac79",
       "kind": "material",
       "name": "M12 honed graphite aggregate flags",
-      "sourceIndex": 11,
+      "sourceIndex": 10,
       "sourceKey": "material:M12 honed graphite aggregate flags"
     },
     {
       "guid": "01a1f324-57a0-7a86-935e-cb5f02e13824",
       "kind": "material",
       "name": "M13 brushed charcoal technical panels",
-      "sourceIndex": 12,
+      "sourceIndex": 11,
       "sourceKey": "material:M13 brushed charcoal technical panels"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94edffeb800f",
       "kind": "material",
       "name": "Low ice diffuser",
-      "sourceIndex": 13,
+      "sourceIndex": 12,
       "sourceKey": "material:Low ice diffuser"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94ee50e5edab",
       "kind": "material",
       "name": "M05 oxblood powder coat",
-      "sourceIndex": 14,
+      "sourceIndex": 13,
       "sourceKey": "material:M05 oxblood powder coat"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94efddec8de6",
       "kind": "material",
       "name": "M10 cobalt etched interlayer",
-      "sourceIndex": 15,
+      "sourceIndex": 14,
       "sourceKey": "material:M10 cobalt etched interlayer"
     },
     {
       "guid": "01a1f2e9-c89e-79d5-aab1-94f0552bcdf6",
       "kind": "material",
       "name": "Burnished steel edge",
-      "sourceIndex": 16,
+      "sourceIndex": 15,
       "sourceKey": "material:Burnished steel edge"
     },
     {
       "guid": "8174d80b-4569-5e54-9ff7-bb3397255e2e",
       "kind": "material",
       "name": "Stage blued reflector steel",
-      "sourceIndex": 17,
+      "sourceIndex": 16,
       "sourceKey": "material:Stage blued reflector steel"
     },
     {
       "guid": "8e59781a-afec-5987-94b0-b272024ed345",
       "kind": "material",
       "name": "Stage continuous cobalt opal",
-      "sourceIndex": 18,
+      "sourceIndex": 17,
       "sourceKey": "material:Stage continuous cobalt opal"
     },
     {
       "guid": "0db78aad-85b4-5f1e-ae34-bd700e96d955",
       "kind": "material",
       "name": "Stage folded champagne nickel",
-      "sourceIndex": 19,
+      "sourceIndex": 18,
       "sourceKey": "material:Stage folded champagne nickel"
     },
     {
       "guid": "1dd5be9e-4a60-58c0-817a-6a85c8096200",
       "kind": "material",
       "name": "Stage smoke titanium fold",
-      "sourceIndex": 20,
+      "sourceIndex": 19,
       "sourceKey": "material:Stage smoke titanium fold"
     },
     {
       "guid": "a7225a5f-5d56-5484-b8bd-1aef886c9f45",
       "kind": "material",
       "name": "Stage anthracite acoustic liner",
-      "sourceIndex": 21,
+      "sourceIndex": 20,
       "sourceKey": "material:Stage anthracite acoustic liner"
     },
     {

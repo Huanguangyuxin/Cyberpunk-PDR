@@ -30,6 +30,18 @@ fn pdrChannel(value: vec4<f32>, index: u32) -> f32 {
   }
 }
 
+// Interval integral of one rectangular pulse per pitch. Integrating over the
+// projected pixel retains the real seam width as the board recedes.
+fn pdrPulseIntegral(x:f32, pitch:f32, width:f32) -> f32 {
+  return floor(x/pitch)*width + min(fract(x/pitch)*pitch,width);
+}
+
+fn pdrFilteredPulse(x:f32,pitch:f32,width:f32,footprint:f32) -> f32 {
+  let span = max(footprint,0.0008);
+  return clamp((pdrPulseIntegral(x+0.5*span,pitch,width)-
+    pdrPulseIntegral(x-0.5*span,pitch,width))/span,0.0,1.0);
+}
+
 fn evaluate_surface(input: SurfaceInput) -> SurfaceData {
   // Four native UV0 samples: no CPU resampling of the 2.4m tile into world maps.
   let color = pdrSample(baseColorTexture, baseColorTexture_sampler, input,
@@ -65,7 +77,19 @@ fn evaluate_surface(input: SurfaceInput) -> SurfaceData {
   let fraction = fract(grid);
   let fromEdge = min(fraction,1.0-fraction) * vec2<f32>(0.60,0.90);
   let edge = min(fromEdge.x,fromEdge.y);
-  let joint = installed * (1.0-smoothstep(0.001,0.0028,edge));
+#ifdef RAY_SURFACE_CONTEXT
+  let pixel = max(vec2<f32>(0.0008),input.uvFootprint0.y*vec2<f32>(29.0,45.0));
+#else
+  // Differentiate continuous metres, prior to the alternating row offset.
+  let pixel = max(vec2<f32>(0.0008),fwidth(metres));
+#endif
+  let groutWidth = 0.0038;
+  let horizontal = pdrFilteredPulse(metres.y+0.5*groutWidth,0.90,groutWidth,pixel.y);
+  let evenRow = pdrFilteredPulse(metres.y,1.80,0.90,pixel.y);
+  let aligned = pdrFilteredPulse(metres.x+0.5*groutWidth,0.60,groutWidth,pixel.x);
+  let offset = pdrFilteredPulse(metres.x+0.3+0.5*groutWidth,0.60,groutWidth,pixel.x);
+  let vertical = mix(offset,aligned,evenRow);
+  let joint = installed * (horizontal+(1.0-horizontal)*vertical);
   let boardField = installed * (1.0-joint);
   let coat = boardField * (0.34 + 0.48*smoothstep(0.22,0.81,wetField.g));
   let scuff = boardField * (1.0-smoothstep(0.003,0.015,edge)) *

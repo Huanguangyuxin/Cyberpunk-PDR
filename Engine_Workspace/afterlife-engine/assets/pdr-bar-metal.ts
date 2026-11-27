@@ -4,9 +4,11 @@ import {Name,Transform} from '@forgeax/engine/scene';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import type {MeshAsset} from '@forgeax/engine/types';
 import spec from './pdr-bar-metal.json';
+import {readableMesh} from './pdr-mesh-channels';
 
 // Shear about the common lower lip so the mount still terminates on the wall.
-export function openBarCanopy(mesh:MeshAsset):MeshAsset{
+export function openBarCanopy(rawMesh:MeshAsset):MeshAsset{
+  const mesh=readableMesh(rawMesh);
   const {position,normal,tangent}=mesh.attributes;
   if(!(position instanceof Float32Array))throw new Error('Missing canopy positions');
   const p=new Float32Array(position);

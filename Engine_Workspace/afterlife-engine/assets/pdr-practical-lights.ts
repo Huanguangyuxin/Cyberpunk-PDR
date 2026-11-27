@@ -28,10 +28,13 @@ export function installPracticalLights(world:World, assets:AssetRegistry) {
   const darkVariants=new Map<AssetHandle<'material'>,AssetHandle<'material'>>();
   const controls:TableLightControl[]=[];
   const records:{fixture:string;mesh:number;slot:number;table:number;lens:number;texture:unknown}[]=[];
-  const booths=Array.from(world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap(),r=>({
+  const rows=Array.from(world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap(),r=>({
     name:r.get(Name).value,entity:r.entity,mesh:r.get(MeshFilter).assetHandle,materials:Array.from(r.get(MeshRenderer).materials),
-  })).filter(row=>boothPattern.test(row.name));
-  if(booths.length!==21)throw Error('Missing authored table receiver');
+  }));
+  const booths=rows.filter(row=>boothPattern.test(row.name));
+  const tables=new Map(rows.filter(row=>row.name.startsWith('SSB_TABLE_'))
+    .map(row=>[row.name.slice('SSB_TABLE_'.length),row] as const));
+  if(booths.length!==18)throw Error('Missing authored table receiver');
   const dark=(handle:AssetHandle<'material'>)=>{
     let copy=darkVariants.get(handle);
     if(copy!==undefined)return copy;
@@ -42,26 +45,33 @@ export function installPracticalLights(world:World, assets:AssetRegistry) {
     return copy;
   };
   for(const booth of booths){
-    const slots=assets.read(booth.mesh).unwrap().materialSlots;
-    const pair=['M07 Satin aggregate table','Warm lamp lens'].map(name=>{
-      const slot=slots.findIndex(s=>s.slotName===name);
-      if(slot<0)throw Error('Missing table light material '+name+' on '+booth.name);
-      const on=booth.materials[slot] as AssetHandle<'material'>;
+    const target=booth.name.startsWith('BOOTH_U')?booth:tables.get(booth.name.slice(6));
+    if(!target)throw Error('Missing independent refit table for '+booth.name);
+    const slots=assets.read(target.mesh).unwrap().materialSlots;
+    // The refit's lamp lens keeps its own namespace but is the same functional
+    // slot; accept either name so the untouched VIP donor still resolves.
+    const wanted=['M07 Satin aggregate table','Warm lamp lens'] as const;
+    const alternates=['M07 Satin aggregate table','SSB Warm lamp lens'] as const;
+    const pair=wanted.map((name,i)=>{
+      let slot=slots.findIndex(s=>s.slotName===name);
+      if(slot<0)slot=slots.findIndex(s=>s.slotName===alternates[i]);
+      if(slot<0)throw Error('Missing table light material '+name+' on '+target.name);
+      const on=target.materials[slot] as AssetHandle<'material'>;
       return {slot,on,off:dark(on)};
     });
     let enabled=true;
     const setEnabled=(next:boolean)=>{
       if(next===enabled)return;
-      const materials=Array.from(world.get(booth.entity,MeshRenderer).unwrap().materials);
+      const materials=Array.from(world.get(target.entity,MeshRenderer).unwrap().materials);
       for(const binding of pair)materials[binding.slot]=next?binding.on:binding.off;
-      world.set(booth.entity,MeshRenderer,{materials}).unwrap();
+      world.set(target.entity,MeshRenderer,{materials}).unwrap();
       enabled=next;
     };
     const control={...practicalLightLabel(lightPrefix+booth.name)!,id:lightPrefix+booth.name,rayTestLight:false,
       readEnabled:()=>enabled,intensity:()=>enabled?(booth.name.startsWith('BOOTH_U')?6:4):0,setEnabled};
     controls.push(control);
     const table=assets.read(pair[0].on).unwrap();
-    records.push({fixture:booth.name,mesh:booth.mesh,slot:pair[0].slot,table:pair[0].on,lens:pair[1].on,texture:table.values?.emissiveTexture});
+    records.push({fixture:booth.name,mesh:target.mesh,slot:pair[0].slot,table:pair[0].on,lens:pair[1].on,texture:table.values?.emissiveTexture});
   }
   return {controls,read:()=>records.map((row,i)=>({...row,enabled:controls[i].readEnabled()})),dispose:()=>{
     for(const control of controls)control.setEnabled(true);

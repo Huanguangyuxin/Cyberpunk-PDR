@@ -1,0 +1,436 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "HP_BAR_POS_AND_MATS",
+        "HP_LINE_ARRAY",
+        "HP_STAGE_MONITOR"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step1-HighPoly.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:HP_BAR_POS_AND_MATS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:HP_LINE_ARRAY_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:HP_STAGE_MONITOR_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:HP_BAR_POS_AND_MATS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c1b479b07b",
+          "slotName": "HP_Machined_Gunmetal",
+          "sourceKey": "material:HP_Machined_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c28b27edc8",
+          "slotName": "HP_Satin_Bronze",
+          "sourceKey": "material:HP_Satin_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c30ed4c89b",
+          "slotName": "HP_Molded_Rubber",
+          "sourceKey": "material:HP_Molded_Rubber"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c46ff319ae",
+          "slotName": "HP_Forged_Steel",
+          "sourceKey": "material:HP_Forged_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c575627f3b",
+          "slotName": "HP_Smoked_Glass",
+          "sourceKey": "material:HP_Smoked_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c66fbf53da",
+          "slotName": "HP_Bar_POS_Screen",
+          "sourceKey": "material:HP_Bar_POS_Screen"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c7eb9167da",
+          "slotName": "HP_Cyan_LED",
+          "sourceKey": "material:HP_Cyan_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c8be349cd1",
+          "slotName": "HP_Amber_LED",
+          "sourceKey": "material:HP_Amber_LED"
+        }
+      ]
+    },
+    "mesh:HP_LINE_ARRAY_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c1b479b07b",
+          "slotName": "HP_Machined_Gunmetal",
+          "sourceKey": "material:HP_Machined_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c46ff319ae",
+          "slotName": "HP_Forged_Steel",
+          "sourceKey": "material:HP_Forged_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c28b27edc8",
+          "slotName": "HP_Satin_Bronze",
+          "sourceKey": "material:HP_Satin_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c96a35968d",
+          "slotName": "HP_Touring_Cabinet",
+          "sourceKey": "material:HP_Touring_Cabinet"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70ca075ce1fc",
+          "slotName": "HP_Acoustic_Grille",
+          "sourceKey": "material:HP_Acoustic_Grille"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c7eb9167da",
+          "slotName": "HP_Cyan_LED",
+          "sourceKey": "material:HP_Cyan_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c8be349cd1",
+          "slotName": "HP_Amber_LED",
+          "sourceKey": "material:HP_Amber_LED"
+        }
+      ]
+    },
+    "mesh:HP_STAGE_MONITOR_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c96a35968d",
+          "slotName": "HP_Touring_Cabinet",
+          "sourceKey": "material:HP_Touring_Cabinet"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c30ed4c89b",
+          "slotName": "HP_Molded_Rubber",
+          "sourceKey": "material:HP_Molded_Rubber"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70ca075ce1fc",
+          "slotName": "HP_Acoustic_Grille",
+          "sourceKey": "material:HP_Acoustic_Grille"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c28b27edc8",
+          "slotName": "HP_Satin_Bronze",
+          "sourceKey": "material:HP_Satin_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70cbad6c6729",
+          "slotName": "HP_Speaker_Cone",
+          "sourceKey": "material:HP_Speaker_Cone"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c1b479b07b",
+          "slotName": "HP_Machined_Gunmetal",
+          "sourceKey": "material:HP_Machined_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c7eb9167da",
+          "slotName": "HP_Cyan_LED",
+          "sourceKey": "material:HP_Cyan_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c46ff319ae",
+          "slotName": "HP_Forged_Steel",
+          "sourceKey": "material:HP_Forged_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a218e5-b63f-7669-aea6-70c8be349cd1",
+          "slotName": "HP_Amber_LED",
+          "sourceKey": "material:HP_Amber_LED"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70be8934ea0e",
+      "kind": "mesh",
+      "name": "HP_BAR_POS_AND_MATS_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:HP_BAR_POS_AND_MATS_mesh"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70bf092b652b",
+      "kind": "mesh",
+      "name": "HP_LINE_ARRAY_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:HP_LINE_ARRAY_mesh"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c024ffbd65",
+      "kind": "mesh",
+      "name": "HP_STAGE_MONITOR_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:HP_STAGE_MONITOR_mesh"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c1b479b07b",
+      "kind": "material",
+      "name": "HP_Machined_Gunmetal",
+      "sourceIndex": 0,
+      "sourceKey": "material:HP_Machined_Gunmetal"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c28b27edc8",
+      "kind": "material",
+      "name": "HP_Satin_Bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:HP_Satin_Bronze"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c30ed4c89b",
+      "kind": "material",
+      "name": "HP_Molded_Rubber",
+      "sourceIndex": 2,
+      "sourceKey": "material:HP_Molded_Rubber"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c46ff319ae",
+      "kind": "material",
+      "name": "HP_Forged_Steel",
+      "sourceIndex": 3,
+      "sourceKey": "material:HP_Forged_Steel"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c575627f3b",
+      "kind": "material",
+      "name": "HP_Smoked_Glass",
+      "sourceIndex": 4,
+      "sourceKey": "material:HP_Smoked_Glass"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c66fbf53da",
+      "kind": "material",
+      "name": "HP_Bar_POS_Screen",
+      "sourceIndex": 5,
+      "sourceKey": "material:HP_Bar_POS_Screen"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c7eb9167da",
+      "kind": "material",
+      "name": "HP_Cyan_LED",
+      "sourceIndex": 6,
+      "sourceKey": "material:HP_Cyan_LED"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c8be349cd1",
+      "kind": "material",
+      "name": "HP_Amber_LED",
+      "sourceIndex": 7,
+      "sourceKey": "material:HP_Amber_LED"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70c96a35968d",
+      "kind": "material",
+      "name": "HP_Touring_Cabinet",
+      "sourceIndex": 8,
+      "sourceKey": "material:HP_Touring_Cabinet"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70ca075ce1fc",
+      "kind": "material",
+      "name": "HP_Acoustic_Grille",
+      "sourceIndex": 9,
+      "sourceKey": "material:HP_Acoustic_Grille"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70cbad6c6729",
+      "kind": "material",
+      "name": "HP_Speaker_Cone",
+      "sourceIndex": 10,
+      "sourceKey": "material:HP_Speaker_Cone"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70cc8642eb94",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70cdc21eadfa",
+      "kind": "texture",
+      "name": "HP_Bar_POS_UI",
+      "sourceIndex": 0,
+      "sourceKey": "texture:HP_Bar_POS_UI"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70ce122dec1c",
+      "kind": "texture",
+      "name": "HP_Polyurea_Normal",
+      "sourceIndex": 1,
+      "sourceKey": "texture:HP_Polyurea_Normal"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70cf784b98df",
+      "kind": "texture",
+      "name": "HP_Polyurea_Base",
+      "sourceIndex": 2,
+      "sourceKey": "texture:HP_Polyurea_Base"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70d0d3ef60f6",
+      "kind": "texture",
+      "name": "HP_Polyurea_ORM",
+      "sourceIndex": 3,
+      "sourceKey": "texture:HP_Polyurea_ORM"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70d1cd0a4d80",
+      "kind": "texture",
+      "name": "HP_Grille_Normal",
+      "sourceIndex": 4,
+      "sourceKey": "texture:HP_Grille_Normal"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70d2e41849a9",
+      "kind": "texture",
+      "name": "HP_Grille_Base",
+      "sourceIndex": 5,
+      "sourceKey": "texture:HP_Grille_Base"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70d3a32d1d3e",
+      "kind": "texture",
+      "name": "HP_Grille_ORM",
+      "sourceIndex": 6,
+      "sourceKey": "texture:HP_Grille_ORM"
+    },
+    {
+      "guid": "01a218e5-b63f-7669-aea6-70d4af41a52a",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

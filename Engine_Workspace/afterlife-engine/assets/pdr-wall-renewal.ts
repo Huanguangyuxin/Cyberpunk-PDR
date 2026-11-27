@@ -5,15 +5,16 @@ import {MeshFilter,MeshRenderer} from '@forgeax/engine/render';
 import {Name} from '@forgeax/engine/scene';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import specification from './pdr-wall-specification.json';
+import {readableMesh} from './pdr-mesh-channels';
 
 type Finish = keyof typeof specification.materials;
 type MeshHandle = AssetHandle<'mesh'>;
 const owners:Record<string,Partial<Record<string,Finish>>> = specification.owners as typeof owners;
 
-export async function installWallRenewal(world:World,assets:AssetRegistry,cassetteGuid:string){
+export async function installWallRenewal(world:World,assets:AssetRegistry){
   const materials=new Map<Finish,AssetHandle<'material'>>();
   const swaps:{entity:EntityHandle,before:MeshHandle,after:MeshHandle,
-    original:number[],installed:number[]}[]=[];
+    original:AssetHandle<'material'>[],installed:AssetHandle<'material'>[]}[]=[];
   const coverage:{owner:string,slot:string,material:string,triangles:number}[]=[];
   const rows=Array.from(world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap(),row=>({
     name:row.get(Name).value,entity:row.entity,mesh:row.get(MeshFilter).assetHandle,
@@ -35,18 +36,18 @@ export async function installWallRenewal(world:World,assets:AssetRegistry,casset
   }
   try{
     for(const key of Object.keys(specification.materials) as Finish[]){
-      const guid=key==='cassette'?cassetteGuid:specification.materials[key].guid;
+      const guid=specification.materials[key].guid;
       materials.set(key,(await assets.load(assets.parseGuid(guid),'material')).unwrap());
     }
     for(const row of rows){
-      const mesh=assets.read(row.mesh).unwrap();
+      const mesh=readableMesh(assets.read(row.mesh).unwrap());
       const p=mesh.attributes.position,n=mesh.attributes.normal,oldUv=mesh.attributes.uv;
       if(!(p instanceof Float32Array&&n instanceof Float32Array&&oldUv instanceof Float32Array&&mesh.indices))
         throw new Error('Missing architectural mesh coordinates on '+row.name);
       const uv=new Float32Array(oldUv);
       const sourceT=mesh.attributes.tangent;
       const tan=sourceT instanceof Float32Array?new Float32Array(sourceT):undefined;
-      const installed=mesh.materialSlots.map((_,i)=>row.original[i]??0);
+      const installed=mesh.materialSlots.map((_,i)=>(row.original[i]??0) as AssetHandle<'material'>);
       const seen=new Set<number>();
       for(const section of mesh.submeshes){
         const slot=mesh.materialSlots[section.materialSlot].slotName;

@@ -1,5 +1,19 @@
 export interface ViewSize {width:number; height:number}
 
+// The browser canvas host and the controls panel must choose the same pixel budget.
+const displayMode = typeof window !== 'undefined'
+  && new URLSearchParams(window.location.search).get('sampling') === 'high' ? 'high' : 'balanced';
+
+export function scenePixelRatio(width:number, height:number, deviceRatio:number, mode:'high'|'balanced'=displayMode):number {
+  const native = deviceRatio > 0 && Number.isFinite(deviceRatio) ? deviceRatio : 1;
+  if (!(width > 0 && height > 0 && Number.isFinite(width * height))) return native;
+  if (mode === 'high') {
+    return Math.max(native, Math.min(1.5, Math.sqrt(2_400_000 / (width * height))));
+  }
+  // Bound the actual scene attachments even on Retina displays. HTML and HUD stay at display DPI.
+  return Math.min(native, 1.25, Math.sqrt(921_600 / (width * height)));
+}
+
 export function nativeViewport(width:number,height:number){
   const aspect=width>0&&height>0?width/height:16/9;
   const fraction=Math.min(1,(16/9)/aspect);

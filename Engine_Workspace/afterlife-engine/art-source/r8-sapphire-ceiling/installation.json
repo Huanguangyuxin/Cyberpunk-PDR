@@ -1,0 +1,38 @@
+{
+  "Club_Upper_WB015_bcf6514f.glb": {
+    "ARCH_ROOF_SLAB": {
+      "mesh": "WB015_ME_ARCH_ROOF_SLAB",
+      "primitives": 10,
+      "triangles": 67640
+    },
+    "ARCH_ROOF_BEAMS": {
+      "mesh": "WB015_ME_ARCH_ROOF_BEAMS",
+      "primitives": 2,
+      "triangles": 26880
+    },
+    "CEIL_L_01": {
+      "mesh": "WB015_ME_CEILING_L",
+      "primitives": 3,
+      "triangles": 718
+    },
+    "ARCH_WALLS_WEN": {
+      "mesh": "WB015_ME_ARCH_WALLS_WEN",
+      "primitives": 1,
+      "triangles": 156
+    },
+    "sha256": "06e57cac4ad99237a5748872c177bdd2c216442b0669ecab96b6e1a5d90e8bc8"
+  },
+  "WB018_lizzie_badb10cd.glb": {
+    "WB018_CEIL_BAND_FRONT": {
+      "mesh": "ME_WB018_CEIL_BAND_FRONT",
+      "primitives": 1,
+      "triangles": 2
+    },
+    "WB018_ROOF_LIGHT_BANDS_COOL": {
+      "mesh": "ME_WB018_ROOF_LIGHT_BANDS_COOL",
+      "primitives": 3,
+      "triangles": 304
+    },
+    "sha256": "3605fae3a2491e3693f958d8ade87b699a8793313c541ec487ef804be502095b"
+  }
+}

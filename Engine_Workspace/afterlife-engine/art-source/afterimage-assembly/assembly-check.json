@@ -34,10 +34,11 @@
     "06 · Official stage plaque": 6,
     "07 · Floor textiles": 8,
     "08 · Surface treatments": 9,
-    "12 · Installed head and mirror assemblies": 26,
+    "12 · Installed head and mirror assemblies": 39,
     "13 · Engine fixtures": 62,
     "14 · Review cameras": 116,
-    "15 · Fabricated soffits and stair supports": 126
+    "15 · Fabricated soffits and stair supports": 126,
+    "16 · Stage side booth templates": 2
   },
   "externalImages": [],
   "lighting": "Static review pose. Engine candela and rectangular radiance retained on object properties. Blender watts approximate a 30 lm/W RGB source."

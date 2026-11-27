@@ -1,4 +1,5 @@
 import type {MeshAsset} from '@forgeax/engine/types';
+import {readableMesh} from './pdr-mesh-channels';
 
 export const isVipShell = (name: string) => /^VIP_[EW][12]_SHELL$/.test(name);
 
@@ -8,7 +9,8 @@ const atHeight = (y: number, height: number) => Math.abs(y - height) < .002;
 
 // The shared roof covers the whole gallery. Extend the authored partitions into
 // it and remove only the low lid and the accent strips attached to that lid.
-export function connectVipToSharedRoof(mesh: MeshAsset, positions: Float32Array, roofY: number) {
+export function connectVipToSharedRoof(rawMesh: MeshAsset, positions: Float32Array, roofY: number) {
+  const mesh = readableMesh(rawMesh);
   const {position: source, normal, uv: sourceUv} = mesh.attributes;
   const originalIndices = mesh.indices;
   if (!(source instanceof Float32Array && normal instanceof Float32Array &&

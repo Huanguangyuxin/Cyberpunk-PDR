@@ -9,7 +9,7 @@ import {Name} from '@forgeax/engine/scene';
  * It is never the delivered default, and does not swap to an unlit material.
  */
 export async function installWallResponse(world:World,assets:AssetRegistry){
-  const saved:{entity:EntityHandle;materials:number[];diffuse:number[]}[]=[],copies:AssetHandle<'material'>[]=[],retained:AssetHandle<'material'>[]=[];
+  const saved:{entity:EntityHandle;materials:AssetHandle<'material'>[];diffuse:AssetHandle<'material'>[]}[]=[],copies:AssetHandle<'material'>[]=[],retained:AssetHandle<'material'>[]=[];
   const cache=new Map<number,AssetHandle<'material'>>(),facts:Record<string,unknown>[]=[];
   for(const row of world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap()){
     const name=row.get(Name).value;if(['ARCH_FLOOR_SLAB','ARCH_DANCE_FLOOR','ARCH_FLOOR_PATCHES'].includes(name))continue;

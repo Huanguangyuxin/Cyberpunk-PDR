@@ -1,9 +1,6 @@
 :host { display: block; pointer-events: none; }
-.navigation { position: absolute; left: 12px; top: 12px; right: 12px; max-width: 430px; padding: 12px; background-color: rgba(7,12,24,0.92); color: #edf3ff; border: 1px solid #46526c; border-radius: 8px; font-family: sans-serif; font-size: 12px; line-height: 1.5; pointer-events: none; }
 strong { color: #aeeaff; font-size: 14px; }
 p { margin: 4px 0; }
-.status { color: #ffdc85; }
-small { color: #b8c4d7; font-size: 11px; }
 #pdr-render-toggle, #pdr-render-panel { position:absolute; right:12px; z-index:2; pointer-events:auto; font: 13px/1.5 sans-serif; color:#edf3ff; }
 #pdr-render-toggle { top:12px; padding:8px 12px; background:#101728; border:1px solid #46526c; border-radius:8px; cursor:pointer; }
 #pdr-render-panel { top:57px; width:min(440px,calc(100% - 24px)); max-height:calc(100vh - 75px); overflow:auto; box-sizing:border-box; background:rgba(7,12,24,.96); border:1px solid #46526c; border-radius:8px; padding:12px; }

@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {waitForSceneCollision} from './wait-scene-collision.mjs';
 const root=new URL('../node_modules/.pnpm/',import.meta.url);
 const installed=(await readdir(root)).find(n=>n.startsWith('playwright-core@'));
 const require=createRequire(import.meta.url);
@@ -38,7 +39,7 @@ try{
     });
     const page=await context.newPage();
     await page.goto(base.href,{waitUntil:'domcontentloaded'});
-    await page.getByText(/碰撞：\d+\/\d+ 已就绪/).first().waitFor({timeout:180000});
+    const {collision}=await waitForSceneCollision(page,180000);
     await page.locator('#forgeax-loading-title').waitFor({state:'hidden',timeout:180000});
     await page.locator('#pdr-render-toggle').click();
     const output=page.locator('[data-ui-part="render-pixels"]');
@@ -60,21 +61,41 @@ try{
         const dom=await page.locator('canvas#app').evaluate(el=>({css:[el.clientWidth,el.clientHeight],backing:[el.width,el.height],dpr:devicePixelRatio}));
         const aperture=[Math.min(dom.backing[0],Math.round(dom.backing[1]*16/9)),Math.min(dom.backing[1],Math.round(dom.backing[0]*9/16))];
         const panel=await output.evaluate(el=>JSON.parse(el.dataset.pixelReport??'null'));
-        const native=dom.backing[0]===width*dpr && dom.backing[1]===height*dpr;
+        // The display profile may cap Retina density or supersample a small
+        // window. Check the canvas and real WebGPU attachments against the
+        // configured sampling target while retaining a separate device-DPI check.
+        const sampling=panel?.sampling??dpr;
+        const maxDimension=panel?.actual?.maxDimension||Infinity;
+        const ratio=Math.min(sampling,maxDimension/Math.max(width,height));
+        const rounding=ratio<sampling?Math.floor:Math.round;
+        const expected=[width,height].map(px=>Math.max(1,rounding(px*ratio+1e-9)));
+        const native=dom.dpr===dpr&&dom.css[0]===width&&dom.css[1]===height&&
+          dom.backing.every((px,i)=>px===expected[i])&&
+          expected[0]===panel?.goal?.width&&expected[1]===panel?.goal?.height;
         const matchesAperture=label=>gpu[label]?.every((v,i)=>Math.abs(v-aperture[i])<=1);
         const attachment=[['hdrp-scene-color','gbuffer-normal-roughness'],['scene-color','scene-depth']]
           .some(pair=>pair.every(matchesAperture));
         aligned=native&&attachment&&panel?.aligned===true&&panel.css.width===width&&panel.css.height===height&&await aa.inputValue()===mode;
         const ssr=page.getByLabel('屏幕空间反射（SSR）',{exact:true});
-        row={mode,mobile,dom,aperture,gpu,panel,aligned,ssrActive:await ssr.isChecked(),ssrAvailable:!await ssr.isDisabled()};
+        row={mode,mobile,dom,aperture,gpu,panel,aligned,collision,ssrActive:await ssr.isChecked(),ssrAvailable:!await ssr.isDisabled()};
       }while(!aligned && Date.now()<until);
       console.error(JSON.stringify(row));
       assert.ok(aligned,'Native GPU target mismatch');
       assert.ok(row.panel?.aligned,'HUD must report the native output');
-      if(large)assert.equal(row.ssrActive,width<1280,'SSR should resume only when the native view fits its budget');
+      if(large){
+        const [w,h]=row.dom.backing;
+        const pixels=Math.min(w,Math.ceil(h*16/9))*Math.min(h,Math.ceil(w*9/16));
+        assert.equal(row.ssrActive,pixels*136+1024*1024<=320*1024*1024,
+          'SSR should resume only when the actual render view fits its 320 MiB budget');
+      }
+      if(mode!=='taa'&&mode!=='tsr')assert.equal(
+        await page.getByLabel('动态分辨率',{exact:true}).isDisabled(),true,
+        'Non-temporal AA must disable dynamic resolution');
       rows.push(row);
     }
-    assert.equal(await page.getByLabel('动态分辨率',{exact:true}).isDisabled(),true);
+    // The optional dynamic scaler starts off. TAA/TSR support enabling it;
+    // the verified attachments above must still match without dynamic scaling.
+    assert.equal(await page.getByLabel('动态分辨率',{exact:true}).isChecked(),false);
     await page.locator('#pdr-render-toggle').click();
     const canvas=page.locator('canvas#app');
     const bounds=await canvas.boundingBox();

@@ -1,0 +1,488 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "INNER_DOOR_E",
+        "INNER_DOOR_FRAME",
+        "INNER_DOOR_W"
+      ],
+      "unsupportedExtensions": []
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "D189-Inner-Door.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:INNER_DOOR_E"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:INNER_DOOR_FRAME"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:INNER_DOOR_W"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:INNER_DOOR_E": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193d918ab543",
+          "slotName": "Inner | Anodised graphite",
+          "sourceKey": "material:Inner | Anodised graphite"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193e1044c3f1",
+          "slotName": "Inner | Champagne bronze",
+          "sourceKey": "material:Inner | Champagne bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193f59959982",
+          "slotName": "Inner | Glazing gasket",
+          "sourceKey": "material:Inner | Glazing gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-194037f059a0",
+          "slotName": "Inner | Polished bevel",
+          "sourceKey": "material:Inner | Polished bevel"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-1941f68168ff",
+          "slotName": "Inner | Smoke laminate",
+          "sourceKey": "material:Inner | Smoke laminate"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-1942726df597",
+          "slotName": "Inner | Shoe plate",
+          "sourceKey": "material:Inner | Shoe plate"
+        }
+      ]
+    },
+    "mesh:INNER_DOOR_FRAME": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193d918ab543",
+          "slotName": "Inner | Anodised graphite",
+          "sourceKey": "material:Inner | Anodised graphite"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-194037f059a0",
+          "slotName": "Inner | Polished bevel",
+          "sourceKey": "material:Inner | Polished bevel"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193e1044c3f1",
+          "slotName": "Inner | Champagne bronze",
+          "sourceKey": "material:Inner | Champagne bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193f59959982",
+          "slotName": "Inner | Glazing gasket",
+          "sourceKey": "material:Inner | Glazing gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa95-7b0b-97eb-9f0351a9d57a",
+          "slotName": "Inner | Polished ebony",
+          "sourceKey": "material:Inner | Polished ebony"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa95-7b0b-97eb-9f045d7a549a",
+          "slotName": "Inner | Amber silk",
+          "sourceKey": "material:Inner | Amber silk"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa95-7b0b-97eb-9f05c2c75289",
+          "slotName": "Inner | Oxide lacquer",
+          "sourceKey": "material:Inner | Oxide lacquer"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa95-7b0b-97eb-9f066d49000d",
+          "slotName": "Inner | Engraved pale alloy",
+          "sourceKey": "material:Inner | Engraved pale alloy"
+        }
+      ]
+    },
+    "mesh:INNER_DOOR_W": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193d918ab543",
+          "slotName": "Inner | Anodised graphite",
+          "sourceKey": "material:Inner | Anodised graphite"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193e1044c3f1",
+          "slotName": "Inner | Champagne bronze",
+          "sourceKey": "material:Inner | Champagne bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-193f59959982",
+          "slotName": "Inner | Glazing gasket",
+          "sourceKey": "material:Inner | Glazing gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-194037f059a0",
+          "slotName": "Inner | Polished bevel",
+          "sourceKey": "material:Inner | Polished bevel"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-1941f68168ff",
+          "slotName": "Inner | Smoke laminate",
+          "sourceKey": "material:Inner | Smoke laminate"
+        },
+        {
+          "defaultMaterialGuid": "01a21108-aa94-7bf3-a02b-1942726df597",
+          "slotName": "Inner | Shoe plate",
+          "sourceKey": "material:Inner | Shoe plate"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193ab9aa2834",
+      "kind": "mesh",
+      "name": "INNER_DOOR_E",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:INNER_DOOR_E"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193bf06c6b21",
+      "kind": "mesh",
+      "name": "INNER_DOOR_FRAME",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:INNER_DOOR_FRAME"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193c0db16100",
+      "kind": "mesh",
+      "name": "INNER_DOOR_W",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:INNER_DOOR_W"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193d918ab543",
+      "kind": "material",
+      "name": "Inner | Anodised graphite",
+      "sourceIndex": 0,
+      "sourceKey": "material:Inner | Anodised graphite"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193e1044c3f1",
+      "kind": "material",
+      "name": "Inner | Champagne bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:Inner | Champagne bronze"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-193f59959982",
+      "kind": "material",
+      "name": "Inner | Glazing gasket",
+      "sourceIndex": 2,
+      "sourceKey": "material:Inner | Glazing gasket"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-194037f059a0",
+      "kind": "material",
+      "name": "Inner | Polished bevel",
+      "sourceIndex": 3,
+      "sourceKey": "material:Inner | Polished bevel"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-1941f68168ff",
+      "kind": "material",
+      "name": "Inner | Smoke laminate",
+      "sourceIndex": 4,
+      "sourceKey": "material:Inner | Smoke laminate"
+    },
+    {
+      "guid": "01a21108-aa94-7bf3-a02b-1942726df597",
+      "kind": "material",
+      "name": "Inner | Shoe plate",
+      "sourceIndex": 5,
+      "sourceKey": "material:Inner | Shoe plate"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0351a9d57a",
+      "kind": "material",
+      "name": "Inner | Polished ebony",
+      "sourceIndex": 6,
+      "sourceKey": "material:Inner | Polished ebony"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f045d7a549a",
+      "kind": "material",
+      "name": "Inner | Amber silk",
+      "sourceIndex": 7,
+      "sourceKey": "material:Inner | Amber silk"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f05c2c75289",
+      "kind": "material",
+      "name": "Inner | Oxide lacquer",
+      "sourceIndex": 8,
+      "sourceKey": "material:Inner | Oxide lacquer"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f066d49000d",
+      "kind": "material",
+      "name": "Inner | Engraved pale alloy",
+      "sourceIndex": 9,
+      "sourceKey": "material:Inner | Engraved pale alloy"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0704013056",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0874d6d02f",
+      "kind": "texture",
+      "name": "anodised-normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:anodised-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f098750ac36",
+      "kind": "texture",
+      "name": "anodised-color",
+      "sourceIndex": 1,
+      "sourceKey": "texture:anodised-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0a175893bf",
+      "kind": "texture",
+      "name": "anodised-mr",
+      "sourceIndex": 2,
+      "sourceKey": "texture:anodised-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0b0fed69a5",
+      "kind": "texture",
+      "name": "champagne-normal",
+      "sourceIndex": 3,
+      "sourceKey": "texture:champagne-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0c4b123a96",
+      "kind": "texture",
+      "name": "champagne-color",
+      "sourceIndex": 4,
+      "sourceKey": "texture:champagne-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0d26e69411",
+      "kind": "texture",
+      "name": "champagne-mr",
+      "sourceIndex": 5,
+      "sourceKey": "texture:champagne-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0e75abc718",
+      "kind": "texture",
+      "name": "bright-cut-normal",
+      "sourceIndex": 6,
+      "sourceKey": "texture:bright-cut-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f0fe7b4c7d1",
+      "kind": "texture",
+      "name": "bright-cut-color",
+      "sourceIndex": 7,
+      "sourceKey": "texture:bright-cut-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f10801c45bb",
+      "kind": "texture",
+      "name": "bright-cut-mr",
+      "sourceIndex": 8,
+      "sourceKey": "texture:bright-cut-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f11176744df",
+      "kind": "texture",
+      "name": "laminate-normal",
+      "sourceIndex": 9,
+      "sourceKey": "texture:laminate-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f129fef6a69",
+      "kind": "texture",
+      "name": "laminate-color",
+      "sourceIndex": 10,
+      "sourceKey": "texture:laminate-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f13d5db352b",
+      "kind": "texture",
+      "name": "laminate-mr",
+      "sourceIndex": 11,
+      "sourceKey": "texture:laminate-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f14ca62d9bf",
+      "kind": "texture",
+      "name": "kick-normal",
+      "sourceIndex": 12,
+      "sourceKey": "texture:kick-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f1585809cf8",
+      "kind": "texture",
+      "name": "kick-color",
+      "sourceIndex": 13,
+      "sourceKey": "texture:kick-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f16d4cb775b",
+      "kind": "texture",
+      "name": "kick-mr",
+      "sourceIndex": 14,
+      "sourceKey": "texture:kick-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f17762a9f98",
+      "kind": "texture",
+      "name": "ebony-normal",
+      "sourceIndex": 15,
+      "sourceKey": "texture:ebony-normal"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f18006063bc",
+      "kind": "texture",
+      "name": "ebony-color",
+      "sourceIndex": 16,
+      "sourceKey": "texture:ebony-color"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f19c3e1e838",
+      "kind": "texture",
+      "name": "ebony-mr",
+      "sourceIndex": 17,
+      "sourceKey": "texture:ebony-mr"
+    },
+    {
+      "guid": "01a21108-aa95-7b0b-97eb-9f1af162d7de",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

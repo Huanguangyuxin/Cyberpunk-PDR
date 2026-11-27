@@ -1,0 +1,126 @@
+{
+  "ARCH_ROOF_SLAB": [
+    {
+      "material": "Sapphire charcoal satin",
+      "vertices": 1188,
+      "downwardNormals": 74,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire opal amber",
+      "vertices": 36,
+      "downwardNormals": 36,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire smoke titanium panels",
+      "vertices": 137,
+      "downwardNormals": 101,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire bronze shadow",
+      "vertices": 112,
+      "downwardNormals": 112,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire panel shadow",
+      "vertices": 166,
+      "downwardNormals": 30,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Stage brushed umber bronze",
+      "vertices": 15162,
+      "downwardNormals": 2706,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Stage machined copper edge",
+      "vertices": 51015,
+      "downwardNormals": 6310,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Stage graphite light trap",
+      "vertices": 96075,
+      "downwardNormals": 20645,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire stage amber silk opal",
+      "vertices": 15558,
+      "downwardNormals": 14518,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Stage honey prismatic glass",
+      "vertices": 4592,
+      "downwardNormals": 4592,
+      "normalTangentUV0UV1": true
+    }
+  ],
+  "ARCH_ROOF_BEAMS": [
+    {
+      "material": "Sapphire bronze shadow",
+      "vertices": 5246,
+      "downwardNormals": 0,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire champagne arris",
+      "vertices": 68720,
+      "downwardNormals": 34937,
+      "normalTangentUV0UV1": true
+    }
+  ],
+  "CEIL_L_01": [
+    {
+      "material": "Sapphire bronze shadow",
+      "vertices": 800,
+      "downwardNormals": 320,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire champagne arris",
+      "vertices": 724,
+      "downwardNormals": 228,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "WB015_M_OPAL_WHITE",
+      "vertices": 60,
+      "downwardNormals": 60,
+      "normalTangentUV0UV1": true
+    }
+  ],
+  "WB018_CEIL_BAND_FRONT": [
+    {
+      "material": "M18_BAND_COOL",
+      "vertices": 4,
+      "downwardNormals": 4,
+      "normalTangentUV0UV1": true
+    }
+  ],
+  "WB018_ROOF_LIGHT_BANDS_COOL": [
+    {
+      "material": "Sapphire bronze shadow",
+      "vertices": 256,
+      "downwardNormals": 256,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "Sapphire charcoal satin",
+      "vertices": 362,
+      "downwardNormals": 362,
+      "normalTangentUV0UV1": true
+    },
+    {
+      "material": "M18_BAND_COOL_DIM",
+      "vertices": 32,
+      "downwardNormals": 32,
+      "normalTangentUV0UV1": true
+    }
+  ]
+}
