@@ -346,9 +346,15 @@ def make_mesh_glass_textures():
         dist=np.abs((coord+.5*pitch) % pitch-.5*pitch)
         t=np.clip((width+.8-dist)/1.6,0,1)
         return t*t*(3-2*t)
-    gx=wire(xx,16.,2.15)
-    gy=wire(yy,16.,1.7)
-    mesh_w=.17+.66*(1-(1-gx)*(1-gy))
+    # Each 0.93 m-high panel retains a fine laminated etch at arm's length.
+    # The horizontal spacing is 77.5 mm; the other dimension varies with bay width.
+    pitch_x, pitch_y = n / 24, n / 12
+    gx = wire(xx, pitch_x, 2.15 * pitch_x / 16)
+    gy = wire(yy, pitch_y, 1.7 * pitch_y / 16)
+    strands = 1 - (1 - gx) * (1 - gy)
+    # The glass carries a diffuse bronze veil between the strands. Trade peak
+    # contrast for this veil without changing mean wire coverage or base tint.
+    mesh_w = .17 + .66 * (.70 * strands + .30 * strands.mean())
     v_norm = yy / float(n)
     edge_glow = np.exp(-v_norm * 5.0) * 1.15 + np.exp(-(1.0 - v_norm) * 6.5) * 0.85 + 0.22
     lit = np.clip(mesh_w * edge_glow + edge_glow * 0.28, 0.0, 1.0)
@@ -845,12 +851,10 @@ def build_bridge_truss():
             # Twin bottom forged steel chord tubes (rebar tension chords!)
             for dz in (-0.055, 0.055):
                 b.add_strut_e((x0, y0, zs + dz), (x1, y1, zs + dz), 0.032, segs=6, mat='rebar', collars=False)
-            # Diagonal V-web structural rebar rods
-            b.add_strut_e((x0, y_top_chord, zs), (xm, ym, zs), 0.025, segs=6, mat='rebar', collars=False)
-            b.add_strut_e((xm, ym, zs), (x1, y_top_chord, zs), 0.025, segs=6, mat='rebar', collars=False)
-            # Secondary crossed diagonal tension rebar rod for dense steel lattice aesthetic
-            b.add_strut_e((x0, y0, zs), (x1, y_top_chord, zs), 0.026, segs=12, mat='rebar', collars=False)
-            b.add_strut_e((x0, y_top_chord, zs), (x1, y1, zs), 0.026, segs=12, mat='rebar', collars=False)
+            # The near and far spans each have a continuous Warren load path.
+            # Gusset-to-gusset V members avoid crossing four rods in one plane.
+            b.add_strut_e((x0, y_top_chord, zs), (xm, ym, zs), 0.036, segs=12, mat='rebar', collars=False)
+            b.add_strut_e((xm, ym, zs), (x1, y_top_chord, zs), 0.036, segs=12, mat='rebar', collars=False)
             # Vertical stiffener strut + forged steel gusset plates at every panel node
             b.add_strut_e((x0, y0, zs), (x0, y_top_chord, zs), 0.020, segs=6, mat='dark_steel', collars=False)
             # Gusset plate & hex bolt cluster at lower chord node
@@ -873,9 +877,11 @@ def build_bridge_truss():
         if i < n_bays:
             xn = xs[i + 1]
             ybn = arch_y(xn)
-            # Underside horizontal X-bracing rebar cross-ties
-            b.add_strut_e((x, yb + 0.03, z_south), (xn, ybn + 0.03, z_north), 0.024, segs=12, mat='rebar', collars=False)
-            b.add_strut_e((x, yb + 0.03, z_north), (xn, ybn + 0.03, z_south), 0.024, segs=12, mat='rebar', collars=False)
+            # Stagger the underside diaphragm ties. Every deck bay is still
+            # triangulated while the central sightline reads through the truss.
+            z_start, z_end = (z_south, z_north) if i % 2 == 0 else (z_north, z_south)
+            b.add_strut_e((x, yb + 0.03, z_start), (xn, ybn + 0.03, z_end),
+                          0.032, segs=12, mat='rebar', collars=False)
 
     # Heavy Wall-Anchored Haunched Cantilever Corbel Brackets at West (x = -13.96) & East (x = +13.96) walls
     # Clearly showing structural load transfer into the perimeter walls without any floor pillars!

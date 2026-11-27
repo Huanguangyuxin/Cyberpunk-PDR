@@ -37,7 +37,8 @@ export function nativeDisplayPlugin() {
             });
           }
         </script>`;
-        return html.replace(content, content + poster).replace('</head>', style + '</head>')
+        return html.replace('<html lang="en">', '<html lang="zh-CN">')
+          .replace(content, content + poster).replace('</head>', style + '</head>')
           .replace('</body>', playerFocus + '</body>');
       },
     },

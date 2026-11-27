@@ -14,6 +14,7 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
   const status = part('render-status');
   const antialias = part<HTMLSelectElement>('antialias');
   const pixelReadout=part<HTMLOutputElement>('render-pixels');
+  pixelReadout.translate = false;
   const tonemap = part<HTMLSelectElement>('tonemap');
   const fogQuality = part<HTMLSelectElement>('fog-quality');
   const rayStatus = part('ray-status');
@@ -58,6 +59,8 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
   };
   // The worker owns the active camera. Avoid briefly showing the first option
   // (AA off) before its first reply, especially on a slow scene.
+  antialias.translate = false;
+  antialias.classList.add('notranslate');
   antialias.add(new Option('正在读取相机…', '', true, true));
   antialias.options[0].disabled = true;
   antialias.disabled = true;
@@ -146,7 +149,7 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
       const height=Math.min(goal.height,Math.round(goal.width*9/16));
       const matches=!view.separateEyes && Math.abs(view.viewWidth-width)<=1 && Math.abs(view.viewHeight-height)<=1;
       const reason=view.separateEyes?'双眼分屏':matches?'输出与采样目标一致':'输出尺寸与采样目标不一致';
-      const temporal=state.temporal ? ' · '+state.temporal.mode+(state.temporal.valid?' 历史帧有效':' 等待历史帧') : '';
+      const temporal=state.temporal ? ' · '+state.temporal.mode.toUpperCase()+(state.temporal.valid?' 历史帧有效':' 等待历史帧') : '';
       const label={attachment:'GPU 目标',view:'视图输出',camera:'相机请求'}[view.source];
       const limited=view.maxDimension>0 && Math.max(css.width,css.height)*sampling>view.maxDimension;
       pixelReadout.textContent=`显示 ${Math.round(bounds.width)}×${Math.round(bounds.height)} CSS · DPR ${dpr} · 采样倍率 ${sampling.toFixed(2)} · 目标 ${width}×${height} · ${label} ${view.internalWidth}×${view.internalHeight} · 输出 ${view.viewWidth}×${view.viewHeight} · ${reason}${temporal}${limited?'（GPU 纹理边长上限 '+view.maxDimension+'）':''}`;

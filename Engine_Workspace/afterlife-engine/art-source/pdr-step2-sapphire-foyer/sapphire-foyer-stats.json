@@ -1,8 +1,8 @@
 {
-  "totalTris": 62652,
+  "totalTris": 60668,
   "objects": {
     "SF_BRIDGE_TRUSS": {
-      "tris": 11916,
+      "tris": 9932,
       "materials": 6,
       "engineBoundsM": {
         "x": [

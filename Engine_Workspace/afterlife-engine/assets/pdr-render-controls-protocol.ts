@@ -14,7 +14,10 @@ export const LIGHT_GROUPS = {
 };
 
 export type LightGroup = keyof typeof LIGHT_GROUPS;
-export const ANTIALIAS_MODES = { none: '关闭', fxaa: 'FXAA', smaa: 'SMAA', taa: 'TAA', tsr: 'TSR', msaa: 'MSAA 4×' };
+export const ANTIALIAS_MODES = {
+  none: '关闭', fxaa: '快速近似抗锯齿（FXAA）', smaa: '亚像素形态抗锯齿（SMAA）',
+  taa: '时间抗锯齿（TAA）', tsr: '时间超分辨率（TSR）', msaa: '多重采样抗锯齿（MSAA 4×）',
+};
 export type AntialiasMode = keyof typeof ANTIALIAS_MODES;
 export const CAMERA_CONTROLS = {
   exposure: {label:'曝光', min:.1, max:2, step:.01},
