@@ -1,5 +1,5 @@
 {
-  "totalTris": 60668,
+  "totalTris": 78648,
   "objects": {
     "SF_BRIDGE_TRUSS": {
       "tris": 9932,
@@ -74,8 +74,8 @@
       }
     },
     "SF_CASINO_TABLES": {
-      "tris": 10440,
-      "materials": 9,
+      "tris": 28420,
+      "materials": 13,
       "engineBoundsM": {
         "x": [
           -10.208,

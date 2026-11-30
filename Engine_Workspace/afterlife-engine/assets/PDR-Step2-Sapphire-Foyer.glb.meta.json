@@ -922,6 +922,26 @@
           "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5fedaf8b4413",
           "slotName": "SF_Dark_Gunmetal",
           "sourceKey": "material:SF_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb7-2386-7e17-bf4d-609ee58e35ed",
+          "slotName": "SF_Roulette_Antiglare_Print",
+          "sourceKey": "material:SF_Roulette_Antiglare_Print"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb7-2386-7e17-bf4d-609f4e4b1350",
+          "slotName": "SF_Roulette_Enamel_Numbers",
+          "sourceKey": "material:SF_Roulette_Enamel_Numbers"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb7-2386-7e17-bf4d-60a0b63be8ce",
+          "slotName": "SF_Roulette_Rotor_Black_Ceramic",
+          "sourceKey": "material:SF_Roulette_Rotor_Black_Ceramic"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb7-2386-7e17-bf4d-60a1bd1bc0c0",
+          "slotName": "SF_Roulette_Porcelain_Ball",
+          "sourceKey": "material:SF_Roulette_Porcelain_Ball"
         }
       ]
     },
@@ -1404,6 +1424,34 @@
       "sourceKey": "material:SF_Vent_Cavity"
     },
     {
+      "guid": "01a21eb7-2386-7e17-bf4d-609ee58e35ed",
+      "kind": "material",
+      "name": "SF_Roulette_Antiglare_Print",
+      "sourceIndex": 21,
+      "sourceKey": "material:SF_Roulette_Antiglare_Print"
+    },
+    {
+      "guid": "01a21eb7-2386-7e17-bf4d-609f4e4b1350",
+      "kind": "material",
+      "name": "SF_Roulette_Enamel_Numbers",
+      "sourceIndex": 22,
+      "sourceKey": "material:SF_Roulette_Enamel_Numbers"
+    },
+    {
+      "guid": "01a21eb7-2386-7e17-bf4d-60a0b63be8ce",
+      "kind": "material",
+      "name": "SF_Roulette_Rotor_Black_Ceramic",
+      "sourceIndex": 23,
+      "sourceKey": "material:SF_Roulette_Rotor_Black_Ceramic"
+    },
+    {
+      "guid": "01a21eb7-2386-7e17-bf4d-60a1bd1bc0c0",
+      "kind": "material",
+      "name": "SF_Roulette_Porcelain_Ball",
+      "sourceIndex": 24,
+      "sourceKey": "material:SF_Roulette_Porcelain_Ball"
+    },
+    {
       "guid": "01a21b34-64fc-778c-a42d-5fff1de5bf08",
       "kind": "scene",
       "name": "Scene",
@@ -1612,6 +1660,20 @@
       "name": "SF_Afterimage_Header",
       "sourceIndex": 28,
       "sourceKey": "texture:SF_Afterimage_Header"
+    },
+    {
+      "guid": "01a21eb7-2386-7e17-bf4d-60a210f927e8",
+      "kind": "texture",
+      "name": "SF_Roulette_Table_Print",
+      "sourceIndex": 29,
+      "sourceKey": "texture:SF_Roulette_Table_Print"
+    },
+    {
+      "guid": "01a21eb7-2386-7e17-bf4d-60a3af376cb0",
+      "kind": "texture",
+      "name": "SF_Roulette_Wheel_Print",
+      "sourceIndex": 30,
+      "sourceKey": "texture:SF_Roulette_Wheel_Print"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-faa3eec4fe03",

@@ -60,7 +60,7 @@ DRO = 47.6         # rear lane outer face
 DRW = 47.85        # rear outer wall outer face
 FLOOR_BOT, FLOOR_TOP = -0.012, 0.012
 CEIL_BOT, CEIL_TOP = 3.00, 3.20
-DECK_BOT, DECK = 3.35, 3.65
+DECK_BOT, DECK = 3.75, 4.05
 POCKET_TOP = 6.40
 HALL_TOP = 9.25
 
@@ -70,7 +70,7 @@ FOOT_D = (10.0, 12.4)          # stair foot door, offset toward the front door
 ENTRANCE_X = (-1.6, 1.6)       # separate street entrance
 DOOR_H = 2.80
 UPPER_H = (DECK_BOT, POCKET_TOP)
-N_STEPS = 22
+N_STEPS = 24
 RISER = DECK / N_STEPS
 TREAD = 0.29
 STEP_D0 = FOOT_D[1] + 0.42
@@ -451,7 +451,7 @@ for side, tag in ((-1, 'W'), (1, 'E')):
         ((sx0, LANDING_TOP_D, DECK_BOT), (sx1, POCKET_D[1], DECK)),
     ], M['floor'], solid=True)
 
-    # Short level connector at +3.65 m across the ground ring into the gallery.
+    # Short level connector at +4.05 m across the ground ring into the gallery.
     merged(f'P2R_CONNECTOR_{tag}_FLOOR', [
         ((cx0, UPPER_D[0], DECK_BOT), (cx1, UPPER_D[1], DECK)),
     ], M['floor'], solid=True)

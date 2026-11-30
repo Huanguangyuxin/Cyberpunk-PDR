@@ -696,27 +696,6 @@ box('Portrait lower gasket',joint,(front+.096,2.317,-4.775),(.10,.012,9.28),.002
 for z in (-.06,-9.48):
     box('Portrait edge fastener',champagne,(front+.156,4.27,z),(.018,.044,.044),.004)
 
-def capsule(x,z,y):
-    box('Pendant cable',steel,(x,(9.20+y+.31)/2,z),(.014,9.2-y-.31,.014),0)
-    box('Pendant ferrule',trim,(x,y+.29,z),(.12,.12,.12),.024)
-    # Revolved profile gives the milky shade an uninterrupted round silhouette.
-    verts,polys=groups.setdefault(('Opal pendant envelopes',opal,0),([],[]))
-    rings=[(-.278,.035),(-.265,.076),(-.230,.105),(-.18,.119),(.17,.119),(.220,.11),(.263,.078),(.278,.035)]
-    count=24; start=len(verts)
-    for dy,radius in rings:
-        for i in range(count):
-            a=2*math.pi*i/count
-            verts.append((x+radius*math.cos(a),-z+radius*math.sin(a),y+dy))
-    for j in range(len(rings)-1):
-        for i in range(count):
-            q=start+j*count
-            polys.append((q+i,q+(i+1)%count,q+count+(i+1)%count,q+count+i))
-    polys.append(tuple(start+i for i in reversed(range(count))))
-    polys.append(tuple(start+count*(len(rings)-1)+i for i in range(count)))
-for x in [-11.70,9.68]:
-    for j in range(6):
-        capsule(x+(.24 if j%2 else 0),-3.4-2.28*j,2.94+.37*(j%3))
-
 # The bar sign and entry sign use the same fabricated double-profile artwork.
 def venue_sign(x,y,z,scale,east):
     def coord(u,v,d=0):
@@ -832,8 +811,9 @@ for (group,mat,radius),(vertices,polys) in groups.items():
     bevel.segments=2
     bevel.affect='EDGES'
     obj.modifiers.new('Weighted face normals','WEIGHTED_NORMAL')
+runpy.run_path(str(Path(__file__).with_name('opal_pendants.py')))['install'](opal, trim, steel)
 # Resolve non-convex top slab contours and cylindrical cap n-gons before glTF tangent evaluation.
-for name in ('Folded pewter guest counter','Wrapped pewter counter ends','Opal pendant envelopes','Bar copper plinth'):
+for name in ('Folded pewter guest counter','Wrapped pewter counter ends','Bar copper plinth'):
     obj=bpy.data.objects[name]
     obj.modifiers.new('Triangulate manufacturing caps','TRIANGULATE')
 bpy.context.preferences.filepaths.save_version=0

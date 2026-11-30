@@ -1,3 +1,4 @@
+import {UPPER_DECK_RISE} from './pdr-upper-level';
 /** D189 phase-2 perimeter ring -- source-owned runtime integration.
  *
  * Editable Blender source: art-source/d189-phase2-ring/D189-Phase2-Ring.blend
@@ -92,7 +93,7 @@ const PORTAL_REVEAL_THICK = 0.03;
 // Connector clear span matches the enclosed Blender corridor.
 const UPPER_Z: readonly [number, number] = [-22.4, -20.0];
 const UPPER_HEAD = 6.40;
-const UPPER_SILL = 3.35;
+const UPPER_SILL = 3.35 + UPPER_DECK_RISE;
 
 /** Separate street entrance: the outer front wall (z 3.60..3.85) has a real
  *  3.2 m opening at x∈[-1.6,1.6], but nothing beyond it. Looking straight out

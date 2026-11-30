@@ -44,6 +44,15 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
   bindPlanarFloor: (enabled:boolean)=>void, volumeFogEnabled:()=>boolean, drawingBuffer:()=>{width:number;height:number}|undefined) {
   const originals = cameras.map(entity=>({entity,camera:{...world.get(entity,Camera).unwrap()}}));
   const baseline = originals[0].camera;
+  // A bookmark may change while the user has turned DoF off in the panel.
+  const focusDistances = new Map<EntityHandle, number>();
+  const setFocusDistance = (entity:EntityHandle, metres:number) => {
+    if (!Number.isFinite(metres) || metres <= 0) return;
+    focusDistances.set(entity, metres);
+    if (world.hasComponent(entity, DepthOfField)) {
+      world.set(entity, DepthOfField, {focusDistance:metres}).unwrap();
+    }
+  };
   const originalProfile = renderer?.inspect({fields:['profile']}).profile;
   const defaultAA = (Object.keys(aaModes) as AntialiasMode[]).find(mode=>aaModes[mode]===baseline.antialias) ?? 'smaa';
   const defaultTone = (Object.keys(toneModes) as Tonemap[]).find(mode=>toneModes[mode]===baseline.tonemap) ?? 'aces';
@@ -140,7 +149,11 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     if(id==='diffuseGi'||id==='tracedReflections'||id==='contactShadows')changeProfile(aa,next,fogQuality);
     if((id==='diffuseGi'||id==='tracedReflections')&&on)giFailure='';
     switch(id){
-      case 'depthOfField': companion(DepthOfField,{focusDistance:7,fStop:5.6,maxRadiusPixels:2.5,quality:DepthOfFieldQualityValue.high},on);break;
+      case 'depthOfField':
+        // Keep a deep field for architectural sightlines; close views focus on their authored subject.
+        companion(DepthOfField,{focusDistance:7,fStop:8,maxRadiusPixels:2.5,quality:DepthOfFieldQualityValue.high},on);
+        if(on)for(const [entity, metres] of focusDistances)world.set(entity, DepthOfField, {focusDistance:metres}).unwrap();
+        break;
       case 'motionBlur': companion(MotionBlur,{shutterAngle:50,maxRadiusPixels:3,sampleCount:8},on);break;
       case 'lensFlare': companion(LensFlare,{intensity:.12,threshold:3.5,bokehSize:3},on);break;
       case 'barrelDistortion': companion(BarrelDistortion,{strength:.012},on);break;
@@ -240,7 +253,7 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
       camera:{exposure,temperature,tint,bloomIntensity},unavailable:s.disabled,hardwareRayQuery:s.hardwareRayQuery,giState};
   };
   return {
-    read,inspectGi,setEffect,setAA,setTone,setFogQuality,setCamera,setExposure,reset,dispose,ownsEffect:(id:string):id is Effect=>Object.hasOwn(enabled,id),
+    read,inspectGi,setEffect,setAA,setTone,setFogQuality,setCamera,setExposure,setFocusDistance,reset,dispose,ownsEffect:(id:string):id is Effect=>Object.hasOwn(enabled,id),
     setSceneLightsOn:(on:boolean)=>{
       if(on===sceneLightsOn)return;
       sceneLightsOn=on;

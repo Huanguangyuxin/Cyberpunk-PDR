@@ -319,7 +319,7 @@ export async function installStep2SapphireFoyer(
     // Warm architectural wash across the Black Sapphire casino hammered bronze sunburst feature wall (width spans Z = 8.8 m)
     mountLight('PDR_SF_CASINO_WALL_GRAZE', [-11.8, 3.65, -6.80], 8.8, 1.8, 12.5, [1.0, 0.76, 0.48], 7.0, westQuat);
     // Center foyer chandelier warm downlight
-    mountLight('PDR_SF_FOYER_CHANDELIER', [0.0, 4.95, -9.50], 1.8, 1.8, 16.0, [1.0, 0.74, 0.44], 9.5, downQuat);
+    mountLight('PDR_SF_FOYER_CHANDELIER', [0.0, 4.95, -9.50], 1.8, 1.8, 42, [1.0, 0.74, 0.44], 9.5, downQuat);
     // South entrance AFTERIMAGE portal warm wash (aimed +Z onto z = 0 portal & honed mineral wall)
     mountLight('PDR_SF_PORTAL_WASH', [0.0, 3.15, -2.35], 5.2, 1.6, 11.0, [1.0, 0.75, 0.46], 6.5, southQuat);
   };

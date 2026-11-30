@@ -2,6 +2,7 @@ import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {MeshFilter, MeshRenderer, SpotLight} from '@forgeax/engine/render';
 import {Name, Transform} from '@forgeax/engine/scene';
+import {UPPER_DECK_RISE} from './pdr-upper-level';
 import {loadFixtureMeshes} from './pdr-fixtures-d051';
 
 const positions = [
@@ -13,12 +14,12 @@ const positions = [
 ] as const;
 
 // Upper VIP room partition wall sits at |x|=10.41 m, outer wall at |x|=14.00 m,
-// and upper deck floor at y=3.20 m (vertical drop 3.398 m from y=6.598 m).
+// and the projectors hang from the fixed ceiling, above the raised deck.
 // Biasing the VIP sweep slightly away from the corridor glass wall and keeping
 // the outer half-cone within 22.5 deg guarantees every rotation phase lands
 // strictly inside |x| in [10.65, 13.85] m with zero bleed onto the 2F walkway.
 export const VIP_BALL_CONTAINMENT = {
-  floorY: 3.20,
+  floorY: 3.65 + UPPER_DECK_RISE,
   partitionWallAbsX: 10.41,
   outerWallAbsX: 14.00,
   xBias: 0.055,

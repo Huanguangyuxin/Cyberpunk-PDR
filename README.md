@@ -2,7 +2,15 @@
 
 ![AFTERIMAGE 宣传封面](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png)
 
-这是 2026 年 11 月 27 日验收的 R8 浏览器版，使用 ForgeaX 0.5.1。吧台后墙的暖色洗墙灯贯穿整段墙面，酒柜四边连成一圈。AFTERIMAGE 字牌与双轮廓整体下移 96 厘米。启动时显示上方海报，进场后可直接浏览场景。
+## 2026-11-30 当前发行版
+
+[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
+
+使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 打开。文件为 805,258,122 字节，本机断网冷启动约两分钟。离线版沿用原贴图和转码格式，在渲染线程中完成纹理转码。主厅默认曝光为 0.84，舞台运动模糊对静止背景的取样已修正。
+
+[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 303 项运行文件，清单 SHA-256 为 `4ff13ad7e8f8c83d702dfdfff822d515b968348ee0cd6f9c78429663eefcee05`。[验收记录](Deliverables/R8-AFTERIMAGE/2026-11-30/verify.json)
+
+项目使用 ForgeaX 0.5.1。吧台后墙的暖色洗墙灯贯穿整段墙面，酒柜四边连成一圈。AFTERIMAGE 字牌与双轮廓整体下移 96 厘米。启动时显示上方海报，进场后可直接浏览场景。
 
 [宣传图原图](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png) · [吧台正面验收实拍](Deliverables/R8-AFTERIMAGE/bar-accepted.png) · [可运行发行包](Engine_Workspace/afterlife-engine/dist) · [可编辑场景资产](Engine_Workspace/afterlife-engine/assets) · [Blender 制作源](Engine_Workspace/afterlife-engine/art-source)
 
@@ -24,7 +32,3 @@ node scripts/forgeax-native.mjs project preview --dist dist --port 64862 --json
 在支持 WebGPU 的桌面 Chrome 中打开[第一人称入口](http://127.0.0.1:64862/)。玩家出生在主厅入口，用 WASD 行走，点击画面后用鼠标环视。右上角可调整画质和灯光。
 
 需要查看固定构图时，可以单独打开[吧台正面](http://127.0.0.1:64862/?view=bar-wall-sign)或[舞台](http://127.0.0.1:64862/?view=stage)。
-
-[发行清单](Engine_Workspace/afterlife-engine/dist/forgeax-dist.json)包含 300 个运行文件，其中有 143 个资源束。清单 SHA-256 为 `c519f96c3673531e6d349cd29f19b7d37393a8eb88c1b70f4c42de0df21b6c15`。
-
-Deliverables 中早期的单文件 HTML 及根目录原快照清单属于历史版本。

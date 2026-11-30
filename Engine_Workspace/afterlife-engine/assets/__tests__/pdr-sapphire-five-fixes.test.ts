@@ -268,7 +268,12 @@ describe('Sapphire 11:18 five-item targeted fixes', () => {
     }
 
     // Both cheeks of each flight remain clear at the former projecting grip ends.
-    const {stepZ0, riserHeight} = STAIR_CONTRACT;
+    const {stepZ0, riserHeight, nSteps, treadDepth, deckY, pocketCeilingY} = STAIR_CONTRACT;
+    expect(nSteps).toBe(24);
+    expect(nSteps * riserHeight).toBeCloseTo(4.05);
+    expect(stepZ0 - nSteps * treadDepth).toBeCloseTo(-19.78);
+    expect(pocketCeilingY - .085 - deckY).toBeCloseTo(2.265);
+    expect(Object.keys(geo)).toHaveLength(4);
     for (const finish of [geo.brushedBronze, geo.blackenedSteel]) {
       for (let i = 0; i < finish.position.length; i += 3) {
         const [, y, z] = finish.position.slice(i, i + 3);

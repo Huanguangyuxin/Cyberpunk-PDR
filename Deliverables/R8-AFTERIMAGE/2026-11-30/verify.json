@@ -1,0 +1,11 @@
+{
+  "htmlSha256": "a6cfbd94627bab82ec9f25634531a556e61ffde498d0d3f0d95cc095328b53ca",
+  "htmlBytes": 805258122,
+  "sourcePreviewPort": 64881,
+  "sourceArtifactsVerified": 303,
+  "sourceDistManifestSha256": "4ff13ad7e8f8c83d702dfdfff822d515b968348ee0cd6f9c78429663eefcee05",
+  "test": "Chrome / file:// / offline",
+  "actualResult": "loading screen cleared\nvisiting stage\nvisiting table\nscene { collision: true, exposure: 0.8399999737739563, lights: 8 }\noffline {\n  ready: true,\n  resourceHits: 1664,\n  resourceMisses: [],\n  externalRequests: []\n} external [] errors []",
+  "packagingNote": "单文件内嵌经核对的预览资源，按字节范围读取资源束，沿用原始模块依赖图。离线纹理转码采用引擎内置 inline 执行器，在渲染线程中使用相同解码器、原始贴图及设备目标格式。",
+  "htmlPath": "Deliverables/Cyberpunk-PDR.html"
+}

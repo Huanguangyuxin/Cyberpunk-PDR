@@ -1,3 +1,4 @@
+import {UPPER_DECK_RISE} from './pdr-upper-level';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
@@ -25,7 +26,7 @@ import type {AssetHandle} from '@forgeax/engine/types';
 
 type Vec2 = [number, number];
 type Vec3 = [number, number, number];
-type Finish = 'blackenedSteel' | 'brushedBronze' | 'warmWallGlow' | 'nosingAmber' | 'baffleOpal';
+type Finish = 'blackenedSteel' | 'brushedBronze' | 'warmWallGlow' | 'baffleOpal';
 
 interface Batch {
   position: number[];
@@ -35,14 +36,17 @@ interface Batch {
   indices: number[];
 }
 
+const deckHeight = 3.65 + UPPER_DECK_RISE;
+const stepCount = 24;
+
 export const STAIR_CONTRACT = {
   innerWallAbsX: 17.85,
   outerWallAbsX: 20.95,
   pocketCeilingY: 6.40,
-  deckY: 3.65,
-  nSteps: 22,
+  deckY: deckHeight,
+  nSteps: stepCount,
   treadDepth: 0.29,
-  riserHeight: 3.65 / 22,
+  riserHeight: deckHeight / stepCount,
   stepZ0: -12.82,
   landingBottomZMax: -9.50,
   landingTopZMin: -22.40,
@@ -52,7 +56,6 @@ const FINISHES: readonly Finish[] = [
   'blackenedSteel',
   'brushedBronze',
   'warmWallGlow',
-  'nosingAmber',
   'baffleOpal',
 ];
 
@@ -223,7 +226,6 @@ export function buildStairwellGeometry(): Record<Finish, Batch> {
     blackenedSteel: emptyBatch(),
     brushedBronze: emptyBatch(),
     warmWallGlow: emptyBatch(),
-    nosingAmber: emptyBatch(),
     baffleOpal: emptyBatch(),
   };
 
@@ -234,38 +236,12 @@ export function buildStairwellGeometry(): Record<Finish, Batch> {
     deckY,
     nSteps,
     treadDepth,
-    riserHeight,
     stepZ0,
   } = STAIR_CONTRACT;
-  const stepZEnd = stepZ0 - nSteps * treadDepth; // -19.20
+  const stepZEnd = stepZ0 - nSteps * treadDepth;
 
   for (const side of [-1, 1] as const) {
-    // 1. Readable brushed-bronze step nosing trim + crisp warm under-lip step beads on all 22 treads
-    for (let k = 0; k < nSteps; k++) {
-      const zFront = stepZ0 - k * treadDepth;
-      const yTop = (k + 1) * riserHeight;
-      // Brushed bronze anti-slip top edge nosing cap (+1.5 mm above tread, clear of collider)
-      addBox(
-        b.brushedBronze,
-        side * (innerWallAbsX + 0.02),
-        side * (outerWallAbsX - 0.02),
-        yTop - 0.010,
-        yTop + 0.004,
-        zFront - 0.036,
-        zFront + 0.006,
-      );
-      // Warm amber step-lip diffuser recessed cleanly beneath nosing overhang
-      addBox(
-        b.nosingAmber,
-        side * (innerWallAbsX + 0.09),
-        side * (outerWallAbsX - 0.09),
-        yTop - 0.022,
-        yTop - 0.011,
-        zFront + 0.002,
-        zFront + 0.009,
-      );
-    }
-
+    // The two flights already contain fitted bronze noses and integral amber lenses.
     // The recessed outer-wall cove follows the pitch of the treads.
     addSlopedBar(
       b.blackenedSteel,
@@ -366,7 +342,7 @@ export function buildStairwellGeometry(): Record<Finish, Batch> {
     for (const [sz, syBot, syTop] of [
       [-11.35, 1.35, 2.35],
       [-16.25, 2.65, 3.65],
-      [-20.85, 4.55, 5.55],
+      [-20.85, deckY + 0.90, deckY + 1.90],
     ] as const) {
       // Twin blackened-steel side louvers framing the vertical warm slot
       addBox(b.blackenedSteel, side * (outerWallAbsX - 0.052), side * outerWallAbsX, syBot, syTop, sz - 0.064, sz - 0.026);
@@ -515,13 +491,6 @@ export function installStairwellFinish(world: World, assets: AssetRegistry) {
         roughness: 0.46,
         emissive: [1.0, 0.65, 0.30],
         emissiveIntensity: 1.25,
-      },
-      nosingAmber: {
-        baseColor: [0.44, 0.26, 0.11, 1],
-        metallic: 0.0,
-        roughness: 0.44,
-        emissive: [1.0, 0.68, 0.34],
-        emissiveIntensity: 1.35,
       },
       baffleOpal: {
         baseColor: [0.38, 0.25, 0.14, 1],

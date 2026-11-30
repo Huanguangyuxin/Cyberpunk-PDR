@@ -14,8 +14,8 @@ Assets authored in this file (matching Black Sapphire visual boards 02 & 05):
   4. SF_CASINO_FEATURE_WALL: Patinated bronze slab field, deep rolled-metal sides and a single radial bronze fan.
   5. SF_CASINO_BANQUETTE   : Continuous curved deep-oxblood diamond-quilted leather lounge banquette.
   6. SF_CASINO_TABLES      : 3 high-poly luxury Black Sapphire gaming tables (2 Cyber-Roulette with 3D
-                             wheels + 1 High-Roller Baccarat/Poker) + 12 tufted lounge chairs + 3D
-                             translucent sapphire-cyan holographic data pillars & chip stacks.
+                             wheels + 1 High-Roller Baccarat/Poker) + lounge chairs. Original pillars
+                             and gold stacks remain only on the central baccarat table.
   7. SF_CASINO_CHANDELIERS : 2 multi-tiered brushed-bronze & fluted crystal-rod luxury chandeliers.
   8. SF_ENTRANCE_PORTAL    : Monumental Black Sapphire obsidian-marble & brushed-bronze Art-Deco portal
                              framing the retained openable AFTERIMAGE glass doors + flush steel dust-grille.
@@ -1134,17 +1134,7 @@ def build_casino_tables():
             b.add_cyl_e(0.042, 0.042, 0.016, (tx + dx_c, y0 + 0.818, tz + dz_c), axis='Y', segs=8, mat='bronze')
 
         # 5. Authentic 3D Table Centerpiece Props (Spun-Bronze Roulette Wheel OR Baccarat Chip Bank)
-        if kind == 'roulette':
-            wz = tz - 0.56 if t_idx == 0 else tz + 0.56
-            # Outer mahogany-obsidian wheel bowl + spun-bronze ball track + inner cone & turret finial
-            b.add_cyl_e(0.34, 0.36, 0.085, (tx, y0 + 0.80, wz), axis='Y', segs=18, mat='obsidian_marble')
-            b.add_cyl_e(0.31, 0.29, 0.055, (tx, y0 + 0.83, wz), axis='Y', segs=18, mat='bronze')
-            b.add_cyl_e(0.22, 0.05, 0.080, (tx, y0 + 0.855, wz), axis='Y', segs=14, mat='antique_bronze')
-            b.add_cyl_e(0.032, 0.022, 0.14, (tx, y0 + 0.90, wz), axis='Y', segs=8, mat='bronze')
-            # 4 cross turret arms
-            b.add_cyl_e(0.010, 0.010, 0.24, (tx, y0 + 0.94, wz), axis='X', segs=6, mat='bronze')
-            b.add_cyl_e(0.010, 0.010, 0.24, (tx, y0 + 0.94, wz), axis='Z', segs=6, mat='bronze')
-        else:
+        if kind == 'baccarat':
             # High-roller Baccarat / Cyber-Poker brushed-bronze dealer chip rack & card shoe
             b.add_box_e((0.28, 0.045, 0.52), (tx - 0.24, y0 + 0.785, tz), mat='bronze', bevel=0.008, segments=1)
             for k in range(6):
@@ -1154,21 +1144,20 @@ def build_casino_tables():
             b.add_box_e((0.12, 0.095, 0.24), (tx - 0.16, y0 + 0.81, tz - 0.52), rot_e=(0, 0.35, 0),
                         mat='dark_steel', bevel=0.008, segments=1)
 
-        # 6. Translucent Sapphire-Cyan Holographic Data Pillars & Luminous Chip Stacks (Board 05 signature!)
-        pillar_specs = [
-            (tx + 0.06, tz + 0.28, 0.135, 0.92),
-            (tx - 0.08, tz - 0.18, 0.105, 0.68),
-        ]
-        for (hx, hz, hr, hh) in pillar_specs:
-            # Machined bronze optical projector lens ring embedded in table surface
-            b.add_cyl_e(hr + 0.025, hr + 0.025, 0.022, (hx, y0 + 0.775, hz), axis='Y', segs=24, mat='bronze')
-            b.add_cyl_e(hr - 0.01, hr - 0.01, 0.014, (hx, y0 + 0.785, hz), axis='Y', segs=24, mat='holo_cyan')
-            # Outer & inner translucent glowing holographic data cylinders
-            b.add_open_cyl_e(hr, hh, (hx, y0 + 0.84 + hh * 0.5, hz), segs=24, mat='holo_cyan')
-            b.add_open_cyl_e(hr * 0.55, hh * 0.72, (hx, y0 + 0.84 + hh * 0.42, hz), segs=18, mat='holo_cyan')
-        # Stacked luminous gold holographic cred-chips beside pillar
-        for (cx_s, cz_s, ch) in ((tx + 0.26, tz - 0.08, 0.22), (tx + 0.24, tz + 0.04, 0.14), (tx - 0.22, tz + 0.42, 0.18)):
-            b.add_cyl_e(0.032, 0.032, ch, (cx_s, y0 + 0.77 + ch * 0.5, cz_s), axis='Y', segs=14, mat='holo_gold')
+        # Roulette settling hardware has its own feed and receiver. Retain the original baccarat installation.
+        if kind == 'baccarat':
+            pillar_specs = [
+                (tx + 0.06, tz + 0.28, 0.135, 0.92),
+                (tx - 0.08, tz - 0.18, 0.105, 0.68),
+            ]
+            for (hx, hz, hr, hh) in pillar_specs:
+                # Machined bronze optical projector lens ring embedded in table surface
+                b.add_cyl_e(hr + 0.025, hr + 0.025, 0.022, (hx, y0 + 0.775, hz), axis='Y', segs=24, mat='bronze')
+                b.add_cyl_e(hr - 0.01, hr - 0.01, 0.014, (hx, y0 + 0.785, hz), axis='Y', segs=24, mat='holo_cyan')
+                b.add_open_cyl_e(hr, hh, (hx, y0 + 0.84 + hh * 0.5, hz), segs=24, mat='holo_cyan')
+                b.add_open_cyl_e(hr * 0.55, hh * 0.72, (hx, y0 + 0.84 + hh * 0.42, hz), segs=18, mat='holo_cyan')
+            for (cx_s, cz_s, ch) in ((tx + 0.26, tz - 0.08, 0.22), (tx + 0.24, tz + 0.04, 0.14), (tx - 0.22, tz + 0.42, 0.18)):
+                b.add_cyl_e(0.032, 0.032, ch, (cx_s, y0 + 0.77 + ch * 0.5, cz_s), axis='Y', segs=14, mat='holo_gold')
 
         # 7. Four Curved Quilted Leather Casino Lounge Chairs around the open East/South/North sides of each table
         chair_spots = [
@@ -1182,7 +1171,9 @@ def build_casino_tables():
             if -11.75 <= ch_z <= -1.85 and -12.1 <= ch_x <= -7.45:
                 add_tufted_casino_chair(b, ch_x, ch_z, y0, ch_yaw)
 
-    return b.build(uv_scale=1.2, felt_uv_boxes=felt_uv_boxes)
+    import runpy
+    return runpy.run_path(str(ROOT / 'roulette_hardware.py'))['refit'](
+        b.build(uv_scale=1.2, felt_uv_boxes=felt_uv_boxes))
 
 
 # ===========================================================================

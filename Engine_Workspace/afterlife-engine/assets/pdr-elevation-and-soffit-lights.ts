@@ -1,8 +1,3 @@
-/** D095: Elevate the 2nd-floor balcony/mezzanine (+0.45m -> 3.00m beam soffit, 3.35m slab soffit, 3.65m floor)
- * and roof/ceiling (+0.65m -> 8.60m roof beam soffit, 9.25m roof slab) so the ground floor and upper
- * gallery feel spacious, and mount flush LED light strips directly onto the ceiling surfaces
- * (zero hanging/suspended fixtures).
- */
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {createBoxGeometry, packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
@@ -12,7 +7,12 @@ import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {connectVipToSharedRoof, isVipShell} from './pdr-vip-roof';
 import {readableMesh} from './pdr-mesh-channels';
 
-export const DECK_LIFT = 0.45;
+import {UPPER_DECK_RISE} from './pdr-upper-level';
+
+// WB015 was authored at 3.20 m. The roof and its suspended equipment keep the
+// accepted R8 suspension heights as the gallery and its column heads rise.
+const acceptedDeckLift = 0.45;
+export const DECK_LIFT = acceptedDeckLift + UPPER_DECK_RISE;
 export const ROOF_LIFT = 0.65;
 const sharedRoofUnderside = 8.60 + ROOF_LIFT;
 
@@ -53,12 +53,15 @@ const CEILING_ORIGIN_MESH_NODES = new Set([
 ]);
 
 function vertexLiftForMesh(name: string, _x: number, y: number, z: number): number | null {
+  // One batch contains both the ground-floor paving and four upper VIP brick dados.
+  if (name === 'Running bond side paving') return y > 3 ? UPPER_DECK_RISE : 0;
   if (UPPER_ORIGIN_MESH_NODES.has(name)) return DECK_LIFT;
   if (CEILING_ORIGIN_MESH_NODES.has(name)) return ROOF_LIFT;
   // Sapphire roof slab and six mounted optics keep their original scene transforms.
   // Integrated WEN already includes the final deck, roof and four portal heights.
   if (name === 'ARCH_WALL_SOUTH') {
-    return y > 5.0 ? ROOF_LIFT : y > 2.5 ? DECK_LIFT : 0;
+    // Independent arrival facade; its entrance and transom do not sit on the bridge.
+    return y > 5.0 ? ROOF_LIFT : y > 2.5 ? acceptedDeckLift : 0;
   }
   if (name === 'ARCH_COLUMNS' || name === 'ARCH_COLUMNS_WB015' || name === 'ARCH_PYLONS') {
     return y > 2.0 ? DECK_LIFT : 0;
@@ -67,7 +70,7 @@ function vertexLiftForMesh(name: string, _x: number, y: number, z: number): numb
     return y > 7.5 ? ROOF_LIFT : DECK_LIFT;
   }
   if (name === 'LA_E' || name === 'LA_W') {
-    return y > 2.0 ? ROOF_LIFT - DECK_LIFT : 0;
+    return y > 2.0 ? ROOF_LIFT - acceptedDeckLift : 0;
   }
   if (name === 'MEP_PIPES') {
     return y >= 6.0 ? ROOF_LIFT : y >= 2.2 ? DECK_LIFT : 0;
@@ -116,11 +119,11 @@ export function installElevationAndSoffitLights(
     let dy = 0;
     if (
       UPPER_TRANSFORM_NODES.has(name) ||
-      name === 'LA_E' ||
-      name === 'LA_W' ||
       /^DRINK_BOOTH_U[EW]\d+_(?:COUPE|TUMBLER)$/.test(name)
     ) {
       dy = DECK_LIFT;
+    } else if (name === 'LA_E' || name === 'LA_W') {
+      dy = acceptedDeckLift; // Stage line arrays hang from the fixed roof.
     } else if (name === 'FP_STAIR_MID') {
       dy = DECK_LIFT * 0.5;
     } else if (CEILING_TRANSFORM_NODES.has(name)) {

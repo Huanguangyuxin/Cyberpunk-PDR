@@ -8,6 +8,7 @@
  * and pdr-foyer-refit), hides the legacy low-poly meshes while preserving their Rapier
  * colliders, and restores everything cleanly on dispose().
  */
+import type {AssetHandle} from '@forgeax/engine/types';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
@@ -124,4 +125,45 @@ export function detachRetiredHallRenderers(world: World, retiredNames: ReadonlyS
     }),
     dispose,
   };
+}
+
+// The authored pedestal is one shared render mesh. Keep the six original stool
+// entities (including the installed offsets) and feed their old mesh to physics.
+export async function fitBarStools(
+  world: World, assets: AssetRegistry, guid: string,
+  collisionSources: Map<number, AssetHandle<'mesh'>>,
+) {
+  const seats = Array.from(world.query({read: [Name, MeshFilter, MeshRenderer]}).unwrap(), row => ({
+    name: row.get(Name).value, entity: row.entity, original: row.get(MeshFilter).assetHandle,
+  })).filter(seat => /^BAR_STOOL_0[1-6]$/.test(seat.name));
+  if (new Set(seats.map(seat => seat.name)).size !== 6 || seats.length !== 6 ||
+      new Set(seats.map(seat => seat.original)).size !== 1) {
+    throw new Error('Expected six east bar stools using the shared hall mesh');
+  }
+  const handle = (await assets.load(assets.parseGuid(guid), 'mesh')).unwrap();
+  const undo: Array<() => void> = [() => assets.release(handle).unwrap()];
+  const dispose = () => { while (undo.length) undo.pop()!(); };
+  try {
+    const oldSlots = assets.read(seats[0].original).unwrap().materialSlots;
+    const newSlots = assets.read(handle).unwrap().materialSlots;
+    if (oldSlots.length !== newSlots.length || oldSlots.some((s, i) => s.slotName !== newSlots[i].slotName)) {
+      throw new Error('Bar stool steel, chrome and leather slots no longer match the installed hall');
+    }
+    // Mesh material defaults are used when the scene instance has no explicit
+    // renderer overrides. Reuse the loaded hall PBR maps in both cases.
+    assets.update(handle, {materialSlots: oldSlots}).unwrap();
+    undo.push(() => assets.update(handle, {materialSlots: newSlots}).unwrap());
+    for (const seat of seats) {
+      if (!collisionSources.has(seat.entity)) {
+        collisionSources.set(seat.entity, seat.original);
+        undo.push(() => { collisionSources.delete(seat.entity); });
+      }
+      world.set(seat.entity, MeshFilter, {assetHandle: handle}).unwrap();
+      undo.push(() => world.set(seat.entity, MeshFilter, {assetHandle: seat.original}).unwrap());
+    }
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  return dispose;
 }

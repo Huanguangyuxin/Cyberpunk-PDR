@@ -1,0 +1,116 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "R8_Tailored_Swivel_Stool"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-R8-Bar-Stool.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:R8_Tailored_Swivel_Stool"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:R8_Tailored_Swivel_Stool": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21ddf-afab-7c88-8884-0e748992f64a",
+          "slotName": "M_STEEL_BLACK",
+          "sourceKey": "material:M_STEEL_BLACK"
+        },
+        {
+          "defaultMaterialGuid": "01a21ddf-afab-7c88-8884-0e75496dc0b6",
+          "slotName": "M_CHROME",
+          "sourceKey": "material:M_CHROME"
+        },
+        {
+          "defaultMaterialGuid": "01a21ddf-afab-7c88-8884-0e76feced3ff",
+          "slotName": "M_LEATHER_WINE",
+          "sourceKey": "material:M_LEATHER_WINE"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a21ddf-afab-7c88-8884-0e73696a28ea",
+      "kind": "mesh",
+      "name": "R8_Tailored_Swivel_Stool",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:R8_Tailored_Swivel_Stool"
+    },
+    {
+      "guid": "01a21ddf-afab-7c88-8884-0e748992f64a",
+      "kind": "material",
+      "name": "M_STEEL_BLACK",
+      "sourceIndex": 0,
+      "sourceKey": "material:M_STEEL_BLACK"
+    },
+    {
+      "guid": "01a21ddf-afab-7c88-8884-0e75496dc0b6",
+      "kind": "material",
+      "name": "M_CHROME",
+      "sourceIndex": 1,
+      "sourceKey": "material:M_CHROME"
+    },
+    {
+      "guid": "01a21ddf-afab-7c88-8884-0e76feced3ff",
+      "kind": "material",
+      "name": "M_LEATHER_WINE",
+      "sourceIndex": 2,
+      "sourceKey": "material:M_LEATHER_WINE"
+    },
+    {
+      "guid": "01a21ddf-afab-7c88-8884-0e77edc6dbd2",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    }
+  ]
+}

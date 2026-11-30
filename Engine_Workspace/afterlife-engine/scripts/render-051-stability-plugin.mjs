@@ -1,3 +1,4 @@
+import {patchFramePreparation, patchMainPhaseKeys, patchAdmissionKeys, patchBatchIndex, patchCompileDiagnostics, patchDispatchMembership, patchEmptySensorQueries} from './quality-perf-051.mjs';
 // Source guards for ForgeAX Engine Render 0.5.1:
 //
 // 1) chunk-LTDAUZDQ.mjs (`makeShaderDeviceAdapter`):
@@ -272,10 +273,32 @@ export function render051StabilityPlugin() {
       const isEngineRender = path.includes('/@forgeax/engine-render/dist/');
       const isEngineApp = path.includes('/@forgeax/engine-app/dist/');
       const isAssetsRuntime = path.includes('/@forgeax/engine-assets-runtime/dist/');
+      if (path.endsWith('/@forgeax/engine-physics-rapier3d/dist/index.mjs') && source.includes('function runPublishSensorOverlaps(') && !source.includes('var emptySensorEntries =')) {
+        return {code: patchEmptySensorQueries(source), map: null};
+      }
       if (!isEngineRender && !isEngineApp && !isAssetsRuntime) return null;
 
       let code = source;
       let changed = false;
+      if (isEngineRender && code.includes('fn integrateLongColor(')) {
+        // A moving object activates neighbouring 16-pixel tiles. A stationary pixel
+        // still owns its background colour for every tap that misses the object.
+        for (const receiver of ['background', 'uncoveredColor']) {
+          const original = `let ${receiver} = select(vec3<f32>(0.0), movingFallback, centerMoving);`;
+          const corrected = `let ${receiver} = select(centerColor.rgb, movingFallback, centerMoving);`;
+          if (code.includes(corrected)) continue;
+          const patched = replaceOnce(code, original, corrected, 'motion blur background');
+          if (patched === null) this.error('Review the ForgeaX motion blur coverage integrator.');
+          code = patched;
+          changed = true;
+        }
+      }
+
+      if (isEngineRender && code.includes('function buildMatchedMaterialHandlesByRenderable(') && !code.includes('var nativeMemberships =')) {
+        code = patchFramePreparation(code);
+        code = patchMainPhaseKeys(patchAdmissionKeys(patchCompileDiagnostics(patchBatchIndex(patchDispatchMembership(code)))));
+        changed = true;
+      }
 
       if (isEngineRender && code.includes('function sharedMaterialBindingDeclarations(')
           && !code.includes('var bindingUnionsByFamily = new WeakMap();')) {

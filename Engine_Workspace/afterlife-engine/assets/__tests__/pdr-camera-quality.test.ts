@@ -26,11 +26,17 @@ it('enables compatible high effects and restores them on every camera with the a
   controls.setAA('taa');
   controls.setEffect('dynamicResolution',true);
   controls.setEffect('contactShadows',false);
+  controls.setFocusDistance(cameras[0],1.25);
+  expect(world.get(cameras[0],DepthOfField).unwrap().focusDistance).toBe(1.25);
   controls.setEffect('depthOfField',false);
+  controls.setFocusDistance(cameras[0],.75);
+  expect(world.hasComponent(cameras[0],DepthOfField)).toBe(false);
   controls.setCamera('exposure',1.2);
   for(const camera of cameras)expect(Array.from(world.get(camera,Camera).unwrap().rangeEv)).toEqual(Array.from(gradedAutoExposure(1.2).rangeEv));
   controls.reset();
   expect(controls.read().effects).toEqual(high.effects);
+  expect(world.get(cameras[0],DepthOfField).unwrap()).toMatchObject({focusDistance:.75,fStop:8});
+  expect(world.get(cameras[1],DepthOfField).unwrap().focusDistance).toBe(7);
   expect(Array.from(world.query({read:[DirectionalLight]}).unwrap())).toHaveLength(1);
   for(const camera of cameras) {
     const lens=world.get(camera,Camera).unwrap();

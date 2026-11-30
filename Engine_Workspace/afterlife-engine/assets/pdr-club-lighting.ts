@@ -41,8 +41,8 @@ export function installClubLighting(world: World) {
   mount('PDR_STREET_GLASS', [0, 2.437, 6.973], 2.94, .59, 4, [1, .75, .44], 4.2, 2.67);
   // Two Black Sapphire casino chandeliers centered over the redesigned West gaming tables.
   const casinoWarm: Vec3 = [1, .72, .42];
-  mount('PDR_CASINO_FIRST', [-9.35, 4.72, -4.45], 1.45, 1.45, 22.0, casinoWarm, 8.5);
-  mount('PDR_CASINO_SECOND', [-9.35, 4.72, -9.15], 1.45, 1.45, 22.0, casinoWarm, 8.5);
+  mount('PDR_CASINO_FIRST', [-9.45, 4.72, -4.45], 1.45, 1.45, 52, casinoWarm, 8.5);
+  mount('PDR_CASINO_SECOND', [-9.45, 4.72, -9.15], 1.45, 1.45, 52, casinoWarm, 8.5);
 
   for (const [side, lo, hi, far, code, salon] of VIP_SUITES) {
     const centre = (lo + hi) / 2;

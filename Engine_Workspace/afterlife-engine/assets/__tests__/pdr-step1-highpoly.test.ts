@@ -37,7 +37,7 @@ it('replaces the 5 low-poly P0 stage/bar nodes at their exact live transforms an
   const adapter = {
     parseGuid: (g: string) => g,
     load: async (g: string) => ok(byGuid.get(g)!),
-    read: () => ok({materialSlots: [{defaultMaterial: matHandle}]}),
+    read: (handle: (typeof meshHandles)[number]) => ok({...registry.read(handle).unwrap(), materialSlots: [{defaultMaterial: matHandle}]}),
     release: (h: unknown) => { released.push(h); return ok(undefined); },
   } as unknown as Parameters<typeof installStep1HighPoly>[1];
 

@@ -1,3 +1,4 @@
+import {UPPER_DECK_RISE} from './pdr-upper-level';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
@@ -110,7 +111,7 @@ export const PORTAL_SPECS: readonly PortalSpec[] = [
   // 1F Main hall <-> Ring corridor portals (clear opening >= 2.74 m x 2.75 m)
   {zMin: -16.60, zMax: -13.80, yFloor: 0.012, yHead: 2.80, wallInAbsX: 13.78, wallOutAbsX: 14.38, upperFasciaTop: 3.16},
   // 2F Upper connector <-> Gallery portals (clear opening >= 2.34 m x 2.70 m)
-  {zMin: -22.40, zMax: -20.00, yFloor: 3.65, yHead: 6.40, wallInAbsX: 13.78, wallOutAbsX: 14.38, upperFasciaTop: 6.62},
+  {zMin: -22.40, zMax: -20.00, yFloor: 3.65 + UPPER_DECK_RISE, yHead: 6.40, wallInAbsX: 13.78, wallOutAbsX: 14.38, upperFasciaTop: 6.62},
 ];
 
 export function buildPortalFrameGeometry(): Record<Finish, Batch> {

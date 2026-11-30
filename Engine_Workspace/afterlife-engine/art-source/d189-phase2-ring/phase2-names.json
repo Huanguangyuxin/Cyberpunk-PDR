@@ -13,7 +13,7 @@
       ],
       "height": 9.25
     },
-    "upperDeck": 3.65,
+    "upperDeck": 4.05,
     "crossBridgeZ": [
       -22.6,
       -19.8
@@ -108,12 +108,12 @@
       ]
     },
     "stair": {
-      "steps": 22,
-      "riser": 0.16591,
+      "steps": 24,
+      "riser": 0.16875,
       "tread": 0.29,
       "startD": 12.82,
-      "topLandingD": 19.2,
-      "rise": 3.65,
+      "topLandingD": 19.78,
+      "rise": 4.05,
       "clearWidth": 3.1
     }
   },

@@ -1,5 +1,6 @@
+import {installRouletteSettlement} from './pdr-roulette-settlement';
 import {installSapphireFiveFixes} from './pdr-sapphire-five-fixes';
-import {detachRetiredHallRenderers, installStep1HighPoly} from './pdr-step1-highpoly';
+import {detachRetiredHallRenderers, fitBarStools, installStep1HighPoly} from './pdr-step1-highpoly';
 import {installStep2SapphireFoyer, SAPPHIRE_FOYER_SAMPLER_GUID, SAPPHIRE_FOYER_SCENE_GUID} from './pdr-step2-sapphire-foyer';
 import {installHallGrade} from './pdr-sapphire-hall-grade';
 import {innerFinishAssets,innerFinishRefs} from './pdr-inner-door-finishes';
@@ -8,6 +9,7 @@ import {mountArrivalTrim} from './pdr-arrival-trim';
 import {mountClubProjection} from './pdr-club-projection';
 import {catOpticalMaterial, installCatOptics} from './pdr-cat-optics';
 import {installGalleryLight} from './pdr-gallery-light';
+import {installHallCeilingLighting} from './pdr-hall-ceiling-lighting';
 import {installClubLighting} from './pdr-club-lighting';
 import {installSuiteHqLights} from './pdr-suite-corridor-hq-lights';
 import {installHallOcclusion} from './pdr-hall-occlusion';
@@ -61,6 +63,7 @@ const floorRefs=(installed:boolean,planar:boolean)=>['M_FLOOR_TILE','M_DANCE_TIL
   $asset:nativeFloorGuid(nativeFloorMaterialKey(slot,installed)+(planar?'/planar':'')),
 }));
 import {OBSERVATION_BOOKMARKS as BOOKMARKS} from './pdr-observation-bookmarks';
+import {installUpperGalleryFitout} from './pdr-upper-gallery-fitout';
 import {collisionSourceNames} from './pdr-newlayout-collision-names';
 import {BODY, installPhysicalNavigation, isSolidMesh, shouldMouseLook} from './pdr-physical-navigation';
 import rapier3d from '@forgeax/engine/physics-rapier3d';
@@ -90,6 +93,8 @@ export const scene: Plugin.Object<{ readonly scene: string; readonly carpetScene
   readonly installedFloor:{readonly standard:readonly string[];readonly planar:readonly string[]};
   readonly wb018Decor: string; readonly stageSign: string; readonly liquidTemplates: readonly string[];
   readonly headMeshes: readonly string[];
+  readonly barStoolMesh: string;
+  readonly rouletteSettlementMeshes:readonly string[];
   readonly step1HighPolyMeshes: readonly string[];
   readonly step2SapphireFoyerScene: string;
   readonly stageShaftMaterial:string;
@@ -289,8 +294,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         if (!world.get(entity, CameraView).ok) {
           world.addComponent(entity, { component: CameraView, data: { enabled: false } }).unwrap();
         } else world.set(entity, CameraView, { enabled: false }).unwrap();
-        // Existing grade is a preview initial value; D095 sets exposure to 0.56 (slightly toned down from 0.60).
-        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_SMAA, exposureMode: 0, exposure: 0.56,
+        // The player and authored cameras share the same hall grade, including the reset baseline.
+        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_SMAA, exposureMode: 0, exposure: 0.84,
           whitePoint: 4, ...CAMERA_BLOOM }).unwrap();
         if(world.hasComponent(entity,AmbientOcclusion))world.set(entity,AmbientOcclusion,GTAO).unwrap();
         else world.addComponent(entity,{component:AmbientOcclusion,data:GTAO}).unwrap();
@@ -329,7 +334,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       let mouseLookCaptured=false;
       let lastPointerLocked=false;
       const keys = new Map<string, boolean>();
-      const select = (index: number) => {
+      const select = (index: number, subjectDistance?:number) => {
         selected = index;
         mouseLookCaptured=false;
         freeMove = cameras[index].name.startsWith('FP_');
@@ -339,6 +344,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           world.set(cameras[i].entity, CameraView, { enabled: i === index }).unwrap();
         }
         const camera = cameras[index];
+        // A standing visitor looks between nearby furniture and the room; a composed shot has a known subject.
+        quality.setFocusDistance(camera.entity, subjectDistance ?? (freeMove ? 3 : 7));
         // Native observation/editor selection must match the enabled render view.
         setActiveCamera(world, camera.entity);
         for (const item of cutaway) world.set(item.entity, Visibility, {
@@ -413,7 +420,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         const {eye, target} = BOOKMARKS[view];
         const dx = target[0] - eye[0], dy = target[1] - eye[1], dz = target[2] - eye[2];
         const walking = view.startsWith('walk-');
-        select(walking ? 13 : 0);
+        select(walking ? 13 : 0, walking ? undefined : Math.hypot(dx, dy, dz));
         yaw = Math.atan2(-dx, -dz);
         pitch = Math.atan2(dy, Math.hypot(dx, dz));
         roll = 0;
@@ -567,13 +574,12 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           collisionExpected++;
         }
       }
-      fitoutReady=true;
+      yield await fitBarStools(world, assets, config.barStoolMesh, hallCollisionSources);
 
       const carpetNames=Array.from(world.query({read:[Name,MeshFilter]}).unwrap(),r=>r.get(Name).value).filter(n=>n.startsWith('D113_CARPET_')||n.startsWith('D115_CARPET_'));
       const carpetRugs=new Set(carpetNames.map(n=>n.split('/')[0]));
       if(carpetNames.length!==12||carpetRugs.size!==6)throw new Error('D115 expected2 continuous ground wings plus4 VIP carpet body/edge pairs');
       const carpetSummary={meshNodes:carpetNames.length,rugs:carpetRugs.size,dryTextile:true,wetFloorMaterialBound:false,nativeFloorCollisionOwnerUnchanged:true,source:'D115 continuous ground wings including bar interior /669.014sqm /4 unchanged VIP rugs / native Standard sheen nonmetal textile'};
-      for(const c of cameras)c.saved.pos=Array.from(world.get(c.entity,Transform).unwrap().pos);
       let viewportKey="";
       const readLightRefinement=lighting.read;
       const readBarLighting=()=>({
@@ -613,6 +619,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       const sapphireFixes = await installSapphireFiveFixes(world, assets);
       yield sapphireFixes.dispose;
       sapphireFoyer.mountLights();
+      const hallCeilingLighting = await installHallCeilingLighting(world,assets);
+      yield hallCeilingLighting.dispose;
+      const rouletteSettlement = await installRouletteSettlement(world,assets,config.rouletteSettlementMeshes);
+      yield rouletteSettlement.dispose;
       const step1HighPoly = await installStep1HighPoly(world, assets, config.step1HighPolyMeshes);
       yield step1HighPoly.dispose;
       const quality=installCameraControls(world,cameraEntities,renderer,wetFloor.setPlanar,()=>stageMist.read().enabled,()=>ctx.gameHost?.drawingBufferSize?.());
@@ -637,7 +647,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         },
         setSSR:wetFloor.setSSR,setFog:stageMist.setEnabled,fogEnabled:()=>stageMist.read().enabled,
         setFogMotion:stageMist.setAnimate,fogMotion:()=>stageMist.read().animate,
-        setPracticalEmission:brandLighting.setPracticalEmission,tableLights:practicalLights.controls,
+        setPracticalEmission:(on)=>{brandLighting.setPracticalEmission(on);hallCeilingLighting.setEmission(on);},
+        tableLights:practicalLights.controls,
       },quality);
       const catOptics=await installCatOptics(world,assets,config.catBodyMaterial,config.catEyeMaterial,config.catSkinMaterial);
       yield catOptics.dispose;
@@ -649,6 +660,12 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield retiredHall.dispose;
       const guards=await installGlassGuards(world,assets,config.glassMaterial);
       yield ()=>guards.dispose();
+      const upperGallery = installUpperGalleryFitout(world, assets);
+      yield upperGallery.dispose;
+      // Register native collision after the final bridge, gallery and stair geometry is in place.
+      // Camera resets also need the final landing positions.
+      for (const camera of cameras) camera.saved.pos = Array.from(world.get(camera.entity, Transform).unwrap().pos);
+      fitoutReady = true;
       const hallOcclusion=installHallOcclusion(world,assets);
       yield hallOcclusion.dispose;
       const dynamicLod=installDynamicLod(world,assets);
@@ -664,6 +681,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const eye=world.get(cameras[selected].entity,Transform).unwrap().pos;
           hallOcclusion.update(eye,selected===7);
           projection.update(dt,eye);
+          rouletteSettlement.tick();
           phase2.suites.advance(world.getResource(Time).delta,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
           phase2.tickEntranceDoor(dt, collisionReady && doorFirstPerson ? physical!.position() : undefined);
           wetFloor.syncSSR();
@@ -721,7 +739,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           for (const code of ['KeyH', 'KeyG']) {
             const down = hotKey(code);
             if (down && !keys.get(code)) {
-              if (code === 'KeyG') freeMove = !freeMove;
+              if (code === 'KeyG') {
+                freeMove = !freeMove;
+                if (freeMove) quality.setFocusDistance(cameras[selected].entity,3);
+              }
               else { humansVisible = !humansVisible;
                 for (const e of calibrationMeshes) world.set(e, Visibility, { state: humansVisible ? VisibilityStateValue.inherited : VisibilityStateValue.hidden }).unwrap();
               }
@@ -846,12 +867,14 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           if(eye.length!==3||target.length!==3||![...eye,...target].every(Number.isFinite))throw new Error('Finite inspection pose required');
           const dx=target[0]-eye[0],dy=target[1]-eye[1],dz=target[2]-eye[2];
           if(Math.hypot(dx,dy,dz)<.01)throw new Error('Inspection eye and target must differ');
-          select(0);yaw=Math.atan2(-dx,-dz);pitch=Math.atan2(dy,Math.hypot(dx,dz));roll=0;
+          select(0,Math.hypot(dx,dy,dz));yaw=Math.atan2(-dx,-dz);pitch=Math.atan2(dy,Math.hypot(dx,dz));roll=0;
           world.set(cameras[0].entity,Transform,{pos:Array.from(eye),quat:Array.from(quat.fromEuler(quat.create(),pitch,yaw,0,'YXZ'))}).unwrap();
           return {method:'Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged',eye:Array.from(eye),target:Array.from(target),camera:cameras[0].name};
         },
         enterFirstPerson: () => {enterEntrance();return cameras[selected].name;},
         requestJump: () => {if (!freeMove || !cameras[selected].name.startsWith('FP_')) return false;queuedJump = true;return true;},
+        readRouletteSettlement: rouletteSettlement.read,
+        readUpperGallery: upperGallery.read,
         readNavigation: () => ({mode:cameras[selected].name.startsWith('FP_') ? 'first-person' : 'showcase',
           freeMove, camera:cameras[selected].name, eyeHeightM:eyeHeight(), spawn:[...ENTRY.eye], keyboardAllowed, mouseLookCaptured,mouseLocked:lastPointerLocked,yaw,pitch, 
           gravity:BODY.gravity,jumpSpeed:BODY.jumpSpeed,physical:physical!.read()}),
@@ -871,6 +894,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         readAllBounds: () => JSON.parse(JSON.stringify(readScaleBounds(Array.from(world.query({read: [Name]}).unwrap(), row => world.get(row.entity, Name).unwrap().value)))),
         setBarLightScale: (scale: number) => setBarLightScale(scale),
         readBarLighting: () => readBarLighting(),
+        readHallCeiling: () => {
+          const {exposure,exposureMode,rangeEv,tonemap,bloomIntensity,bloomThreshold} = world.get(cameras[selected].entity,Camera).unwrap();
+          return {...hallCeilingLighting.read(),camera:{exposure,exposureMode,rangeEv:Array.from(rangeEv),tonemap,bloomIntensity,bloomThreshold}};
+        },
         readCobaltFlow: () => ({...cobaltFlow.read(world.getResource(Time).elapsed),collector:collector.read()}),
         setCobaltLayerVisible: (which:'cover'|'water',visible:boolean) => cobaltFlow.setLayerVisible(which,visible),
         setCobaltFlowPhase: (seconds:number|null) => cobaltFlow.setPhase(seconds),
@@ -932,6 +959,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         },
         readHallGrade: () => ({...hallGrade.read(),output:renderer?.inspect({fields:['output']}).output?.standardLut}),
         readCamera: () => ({name: cameras[selected].name, freeMove, humansVisible,
+          depthOfField:renderer?.inspect({fields:['depthOfField']}).depthOfField,
           position: Array.from(world.get(cameras[selected].entity, Transform).unwrap().pos),
           lens: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, Camera).unwrap())),
           view: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, CameraView).unwrap()))}),
@@ -1034,6 +1062,8 @@ export default definePack({
           {$asset:'01a218e5-b63f-7669-aea6-70d4af41a52a'}, // PDR-Step1-HighPoly
           {$asset:SAPPHIRE_FOYER_SAMPLER_GUID}, // PDR-Step2-Sapphire-Foyer
         ],
+        rouletteSettlementMeshes: [{$asset:'01a21e55-f2c5-7622-8f77-190458e4e1e6'}, {$asset:'01a21e55-f2c5-7622-8f77-19054ebd35e1'}, {$asset:'01a21e55-f2c5-7622-8f77-1906023ebf7a'}, {$asset:'01a21eb4-5a10-71e5-a065-54e7f39c7f67'}],
+        barStoolMesh: {$asset:'01a21ddf-afab-7c88-8884-0e73696a28ea'},
         rearFinishesScene: {$asset:'01a1f1e6-7408-7160-9905-6beed420cf57'},
         vipPortals: {$asset:'01a1f2e6-b2e8-7deb-909c-34bae56cb4dd'},
         // D189 stage-side refit v3: one reusable U-shaped module covers all

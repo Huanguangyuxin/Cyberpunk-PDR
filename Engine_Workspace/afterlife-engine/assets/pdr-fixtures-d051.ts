@@ -17,12 +17,37 @@ const cueSeconds = 5.4;
 export async function loadFixtureMeshes(assets:AssetRegistry,guids:readonly string[]){
  const held:AssetHandle<'mesh'|'material'>[]=[],cache=new Map<string,AssetHandle<'material'>>();
  const rows=[];
- for(const guid of guids){
-  const handle=(await assets.load(assets.parseGuid(guid),'mesh')).unwrap();held.push(handle);const mesh=assets.read(handle).unwrap() as MeshAsset,materials:AssetHandle<'material'>[]=[];
-  for(const slot of mesh.materialSlots){const ref=slot.defaultMaterial;if(typeof ref==='number'){materials.push(ref as AssetHandle<'material'>);continue;}if(typeof ref!=='string')throw new Error('D051 fixture material missing');let material=cache.get(ref);if(!material){material=(await assets.load(assets.parseGuid(ref),'material')).unwrap();held.push(material);cache.set(ref,material);}materials.push(material);}
-  rows.push({handle,mesh,materials});
- }
- return {rows,dispose:()=>{for(const h of held)assets.release(h).unwrap();}};
+ const dispose=()=>{for(const h of held)assets.release(h).unwrap();};
+ try {
+  for(const guid of guids) {
+   const handle=(await assets.load(assets.parseGuid(guid),'mesh')).unwrap();
+   held.push(handle);
+   const mesh=assets.read(handle).unwrap() as MeshAsset;
+   const used=new Set(mesh.submeshes.map(part=>part.materialSlot));
+   const slots:(AssetHandle<'material'>|undefined)[]=[];
+   for(const [index,slot] of mesh.materialSlots.entries()) {
+    const ref=slot.defaultMaterial;
+    if(typeof ref==='number') { slots.push(ref as AssetHandle<'material'>); continue; }
+    if(typeof ref!=='string') {
+     if(used.has(index))throw new Error(`Fixture ${guid} uses empty material slot ${index} (${slot.slotName})`);
+     slots.push(undefined);
+     continue;
+    }
+    let material=cache.get(ref);
+    if(material===undefined) {
+     material=(await assets.load(assets.parseGuid(ref),'material')).unwrap();
+     held.push(material);
+     cache.set(ref,material);
+    }
+    slots.push(material);
+   }
+   const live=slots.find(material=>material!==undefined);
+   if(live===undefined)throw new Error(`Fixture ${guid} has no render material`);
+   // Reimport keeps retired slots to preserve live submesh indices. No face uses these entries.
+   rows.push({handle,mesh,materials:slots.map(material=>material??live)});
+  }
+  return {rows,dispose};
+ } catch(error) { dispose(); throw error; }
 }
 export async function installMovingHeads(world:World,assets:AssetRegistry,guids:readonly string[],
  onAim:(lane:number,origin:number[],direction:number[],rotation:number[],lit:boolean)=>void){

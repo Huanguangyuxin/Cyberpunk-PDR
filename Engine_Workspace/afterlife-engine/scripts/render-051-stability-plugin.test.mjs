@@ -143,3 +143,15 @@ test('shared bindings preserve the native union and invalidate on either publica
   family={variants:[{}]};
   assert.equal(read(registry,'test'),undefined);
 });
+
+
+test('uncovered stationary pixels retain their colour in both WebGPU motion blur gather paths', async () => {
+  const source = await readFile(shaderChunk, 'utf8');
+  const result = render051StabilityPlugin().transform.call(
+    { error(message) { throw new Error(message); } }, source, shaderChunk.pathname,
+  );
+  for (const receiver of ['background', 'uncoveredColor']) {
+    assert.ok(result.code.includes(`let ${receiver} = select(centerColor.rgb, movingFallback, centerMoving);`));
+    assert.ok(!result.code.includes(`let ${receiver} = select(vec3<f32>(0.0), movingFallback, centerMoving);`));
+  }
+});

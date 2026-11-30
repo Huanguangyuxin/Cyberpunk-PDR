@@ -1,0 +1,425 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "SETTLE_CREDIT_CHIP",
+        "SETTLE_OPTICAL_DOCK",
+        "SETTLE_PROJECTOR_FAN",
+        "SETTLE_RAIL_DISPLAY"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Roulette-Settlement.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SETTLE_CREDIT_CHIP"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SETTLE_OPTICAL_DOCK"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SETTLE_PROJECTOR_FAN"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:SETTLE_RAIL_DISPLAY"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:SETTLE_CREDIT_CHIP": {
+      "materialSlots": [
+        {
+          "slotName": "RS_Pressed_oxblood_and_inlaid_seal",
+          "sourceKey": "material:RS_Pressed_oxblood_and_inlaid_seal",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19075a72b7b6",
+          "slotName": "RS_Ice_White_Luminous_Silhouette",
+          "sourceKey": "material:RS_Ice_White_Luminous_Silhouette"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb4-5a10-71e5-a065-54e8b9139b9e",
+          "slotName": "RS_Blue_Spectral_Echo",
+          "sourceKey": "material:RS_Blue_Spectral_Echo"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb4-5a10-71e5-a065-54e9a4c943ed",
+          "slotName": "RS_Azure_Transmitted_Scan_Field",
+          "sourceKey": "material:RS_Azure_Transmitted_Scan_Field"
+        }
+      ]
+    },
+    "mesh:SETTLE_OPTICAL_DOCK": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19088d04df99",
+          "slotName": "RS_Charcoal_aperture_gasket",
+          "sourceKey": "material:RS_Charcoal_aperture_gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19090a4a39bb",
+          "slotName": "RS_Satin_champagne_edge",
+          "sourceKey": "material:RS_Satin_champagne_edge"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-190afc090c56",
+          "slotName": "RS_Black_anodised_shell",
+          "sourceKey": "material:RS_Black_anodised_shell"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-190bd9a22a5c",
+          "slotName": "RS_Smoked_optical_glass",
+          "sourceKey": "material:RS_Smoked_optical_glass"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-190cf10db794",
+          "slotName": "RS_Aqua_optical_seam",
+          "sourceKey": "material:RS_Aqua_optical_seam"
+        },
+        {
+          "defaultMaterialGuid": "01a21e6b-a566-7755-9aa9-2c4b652d01f3",
+          "slotName": "RS_Receiver_Cyan_Arc",
+          "sourceKey": "material:RS_Receiver_Cyan_Arc"
+        }
+      ]
+    },
+    "mesh:SETTLE_PROJECTOR_FAN": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21eb4-5a10-71e5-a065-54ea3469b4e2",
+          "slotName": "RS_Rose_Amber_Projector_Curtain",
+          "sourceKey": "material:RS_Rose_Amber_Projector_Curtain"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19075a72b7b6",
+          "slotName": "RS_Ice_White_Luminous_Silhouette",
+          "sourceKey": "material:RS_Ice_White_Luminous_Silhouette"
+        },
+        {
+          "defaultMaterialGuid": "01a21eb4-5a10-71e5-a065-54e8b9139b9e",
+          "slotName": "RS_Blue_Spectral_Echo",
+          "sourceKey": "material:RS_Blue_Spectral_Echo"
+        }
+      ]
+    },
+    "mesh:SETTLE_RAIL_DISPLAY": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-190afc090c56",
+          "slotName": "RS_Black_anodised_shell",
+          "sourceKey": "material:RS_Black_anodised_shell"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19090a4a39bb",
+          "slotName": "RS_Satin_champagne_edge",
+          "sourceKey": "material:RS_Satin_champagne_edge"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-19088d04df99",
+          "slotName": "RS_Charcoal_aperture_gasket",
+          "sourceKey": "material:RS_Charcoal_aperture_gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a21e55-f2c5-7622-8f77-190d3d5e7606",
+          "slotName": "RS_Dark_analyser_window",
+          "sourceKey": "material:RS_Dark_analyser_window"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190458e4e1e6",
+      "kind": "mesh",
+      "name": "SETTLE_CREDIT_CHIP",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:SETTLE_CREDIT_CHIP"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-19054ebd35e1",
+      "kind": "mesh",
+      "name": "SETTLE_OPTICAL_DOCK",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:SETTLE_OPTICAL_DOCK"
+    },
+    {
+      "guid": "01a21eb4-5a10-71e5-a065-54e7f39c7f67",
+      "kind": "mesh",
+      "name": "SETTLE_PROJECTOR_FAN",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:SETTLE_PROJECTOR_FAN"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-1906023ebf7a",
+      "kind": "mesh",
+      "name": "SETTLE_RAIL_DISPLAY",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:SETTLE_RAIL_DISPLAY"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-19075a72b7b6",
+      "kind": "material",
+      "name": "RS_Ice_White_Luminous_Silhouette",
+      "sourceIndex": 0,
+      "sourceKey": "material:RS_Ice_White_Luminous_Silhouette"
+    },
+    {
+      "guid": "01a21eb4-5a10-71e5-a065-54e8b9139b9e",
+      "kind": "material",
+      "name": "RS_Blue_Spectral_Echo",
+      "sourceIndex": 1,
+      "sourceKey": "material:RS_Blue_Spectral_Echo"
+    },
+    {
+      "guid": "01a21eb4-5a10-71e5-a065-54e9a4c943ed",
+      "kind": "material",
+      "name": "RS_Azure_Transmitted_Scan_Field",
+      "sourceIndex": 2,
+      "sourceKey": "material:RS_Azure_Transmitted_Scan_Field"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-19088d04df99",
+      "kind": "material",
+      "name": "RS_Charcoal_aperture_gasket",
+      "sourceIndex": 3,
+      "sourceKey": "material:RS_Charcoal_aperture_gasket"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-19090a4a39bb",
+      "kind": "material",
+      "name": "RS_Satin_champagne_edge",
+      "sourceIndex": 4,
+      "sourceKey": "material:RS_Satin_champagne_edge"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190afc090c56",
+      "kind": "material",
+      "name": "RS_Black_anodised_shell",
+      "sourceIndex": 5,
+      "sourceKey": "material:RS_Black_anodised_shell"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190bd9a22a5c",
+      "kind": "material",
+      "name": "RS_Smoked_optical_glass",
+      "sourceIndex": 6,
+      "sourceKey": "material:RS_Smoked_optical_glass"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190cf10db794",
+      "kind": "material",
+      "name": "RS_Aqua_optical_seam",
+      "sourceIndex": 7,
+      "sourceKey": "material:RS_Aqua_optical_seam"
+    },
+    {
+      "guid": "01a21e6b-a566-7755-9aa9-2c4b652d01f3",
+      "kind": "material",
+      "name": "RS_Receiver_Cyan_Arc",
+      "sourceIndex": 8,
+      "sourceKey": "material:RS_Receiver_Cyan_Arc"
+    },
+    {
+      "guid": "01a21eb4-5a10-71e5-a065-54ea3469b4e2",
+      "kind": "material",
+      "name": "RS_Rose_Amber_Projector_Curtain",
+      "sourceIndex": 9,
+      "sourceKey": "material:RS_Rose_Amber_Projector_Curtain"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190d3d5e7606",
+      "kind": "material",
+      "name": "RS_Dark_analyser_window",
+      "sourceIndex": 10,
+      "sourceKey": "material:RS_Dark_analyser_window"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-190ea1a38922",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a21e56-c6df-7bb5-907f-8d7283c55b29",
+      "kind": "texture",
+      "name": "chip-scan-field",
+      "sourceIndex": 0,
+      "sourceKey": "texture:chip-scan-field"
+    },
+    {
+      "guid": "01a21e79-c82f-7ce0-85d9-85d188f091de",
+      "kind": "texture",
+      "name": "receiver-contact",
+      "sourceIndex": 1,
+      "sourceKey": "texture:receiver-contact"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-1910f44b4194",
+      "kind": "texture",
+      "name": "projector-curtain",
+      "sourceIndex": 2,
+      "sourceKey": "texture:projector-curtain"
+    },
+    {
+      "guid": "01a21e55-f2c5-7622-8f77-1911351f4332",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}
