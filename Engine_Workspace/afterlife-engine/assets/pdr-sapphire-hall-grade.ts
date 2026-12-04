@@ -14,11 +14,14 @@ export function hallGradeVolume(position: ArrayLike<number>) {
   return Math.min(1, Math.max(0, inside / 1.3));
 }
 
-// Native LUTs are indexed in display sRGB. Apply the documented gain in linear light.
+// Native LUTs are indexed in display sRGB. Keep neutral display black (0 -> 0)
+// and full-scale RGB gains while deepening lower-midtone shadows for Cyberpunk contrast.
 export function makeHallGrade() {
   const ramps = gain.map(channel => Array.from({length:size}, (_,i) => {
     const v = i / (size - 1);
-    const linear = (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * channel;
+    const baseLinear = v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+    const contrasted = baseLinear < .22 ? Math.pow(baseLinear / .22, 1.07) * .22 : baseLinear;
+    const linear = contrasted * channel;
     const encoded = linear <= .0031308 ? 12.92 * linear : 1.055 * linear ** (1/2.4) - .055;
     return halfFloat.f32ToF16(Math.min(1, encoded));
   }));

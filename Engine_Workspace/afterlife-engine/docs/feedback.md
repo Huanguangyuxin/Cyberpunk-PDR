@@ -1,3 +1,53 @@
+## R8 · 后轮盘的 SMAA、阴影与水面逐帧分配（2026-11-30）
+
+在同机位约 12.6 秒的独立内存采样中，以正式 JS 文件摘要和堆栈位置核对了三个函数。图重建重复解码 SMAA 固定表，阴影绘制逐次计算相同的变体，水面泡沫流程对没有水面接收者的视图也展开绘制清单。项目适配器复用私有解码数据，按实际有效裁切掩码及变体区分阴影结果，将标准绘制清单的复制推迟到确有水面行需要匹配时。按三处路径合计的估计分配速率由 12.76 降至 1.41 MB/s。检查具体引擎路径和 GPU 结果后再上游合并，验证自定义迭代器、水面即时出现、设备重建时的纹理上传和动态裁切。[原始分配及正式包对照](../../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-30-R8逐帧分配修复/实机验收.md)
+
+## R8 · ForgeaX 0.5.1 的重复渲染准备（2026-11-30）
+
+在 Apple Metal 3 上运行 PDR 默认版，主厅和后轮盘两个采样窗分别呈现 75 和 60 帧，两处每帧都重建渲染图。平面反射捕获槽和探针工作项确实变化，图中的物理资源绑定需要跟随变化。另有相同的场景资格标识两次进入结构签名，约 1858 行的清单在两处展开使整键超过 440 万字符。项目测试保留原资格记录，用有界的全串相等映射生成内部编号。开发者查看重建原因时，编号指向资格变化，原始资格仍可从场景资格对象读取。[实机定位](../../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-28-R8等画质性能/当前版本瓶颈实测.md)
+
+新建渲染图也为同一主视图绘制阶段创建新的请求对象。项目第二个实验按全部八个原生字段和同图出现次序识别标准请求，从每视图已有的绘制阶段缓存读取对应项。每帧继续执行原生队列更新和提交。摄像机回调、自定义选择器、捕获及未识别字段走原路径。原始请求、图内查找、附着纹理及 GPU 资源生命周期均由原生实现管理。[对照条件与测量记录](../../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-30-R8十帧复验/)
+
+## D115 最终有限结果（2026-11-09）
+
+最终07a7导出沿原scene身份，19keys/15shared GUID稳定，source空间及8张新Engine图有限通过；HTML85e161ff/playerae7ba90c/raw041b97ce，实际HTTP启动/输入/reload成功。13项既有场景/灯光/湿/控制不变。早期7–8与旧预览关闭后延长10/12保留，未证全性能或根因；用户自然视口12–24。低斜pose今在毯内只签纤维，桥图前景遮挡，不借参数签完整鼻边/全馆光学。RHI无新tape，下面导出/operation history/retired overrides过程保留；没有SDK新修改。
+
+## D115 连续一楼地毯接入中（2026-11-09）
+
+Blender源79810818/最终GLB07a7fab4产生左右2连续翼，原13块ground rugs已退役，4VIP/8节点保留。作者场景仍沿用PDR_Carpets_D113与Scene GUID。D114已发现的重导入retired sourceOverrides缺口仍在：本轮正式import后检查新subAssets，保存侧文件，只删26条与冻结基线逐值一致、仅materialSlots且已退役的地面网格声明，再正式reimport；保15共同source-key/GUID（上层8+公共7）。这是已知生产者问题的项目数据修正，不是新package失败、SDK全局修复或换工程。首import因忘指定可写operation history目录返回operation-history-write-failed；按明确hint设当前工程operations后同一命令成功，失败JSON保留。首导出d625的2个上层TANGENT scalar数值差已按冻结4223原值仅回填5bytes，首导出/诊断/可重复脚本保留；source与新地面其余字节未变，首候选package主动取消exit130不当运行失败。独立核实BAR_COUNTER_L三角808–811为12mm金属框脚，在固定柜脚局部压毯0.000297㎡，非通路/墙柱侵占，不声称绝对零交。最终运行/图审状态见D115-receipt与项目PROGRESS。
+
+## D114 最终有限验证范围（2026-11-09）
+
+柔边R2真实源573d3251/GLB4223cc08已正式import（41keys/GUID稳定），package6b0ded08/playera6aa50e8/raw e1f074e3。6张原生图无console/page错误，独立确认覆盖/花纹/密实短绒/圆角渐薄边及灯带OFF受光响应；不是逐毛发/全光学/全动态回归。实际最终HTML在HTTP IAB首启/W900/兼容环视/reload再进入/W650/再环视观察成功，193/193；直接fileD114未观测，未绕过先前URL策略。没有新增SDK改动。原三GLB/32灯/控制/干湿域/后处理保持。下面保留首包unknown-source-key失败及元数据修正，不能称SDK全局缺陷已修。
+
+## D114 实际glTF重导入残留失效网格引用（2026-11-09）
+
+新地毯保Scene/材质/图像GUID，但旧18模板网格变为34个有独立绒面网格；正式asset import保留已删除source-key的旧sourceOverrides，后project package报pack-malformed-meta/unknown-source-key。安装engine-gltf/src/parse-gltf.ts在toAssetPack直接spread旧overrides后生成新网格，未剔除已退役键。未改SDK。保存失败meta/包日志；只移除与D113基线逐值一致、仅含materialSlots且已无subAsset的18条失效声明，保所有现存GUID/新声明/用户自定义值，再正式import得到34条有效声明。记录D114-stale-overrides-repair。不是改构建输出或换引擎逃避；生产者缺口保留，当前项目作者数据修正后继续构建。
+
+## D113 最终有限交付与UI边界（2026-11-09）
+
+正式package af425c06/raw d8a44534/player1b672502，四房/吧台/桌椅+2OFF实图共8，独立有限通过顶灯/照射与干燥地毯分区。细纤维和遮挡VIP毯面不算通过。原三GLB/湿地/后处理/人体控制不变。实际file首启/W/兼容环视成功；Escape+CmdR后AX30s超时、一次重新绑定仍30s；库存恢复后页面连接器file协议被策略拒绝，停止该观察、不绕过，重载待验（D113-html-ui.json）。不是Engine已崩溃的证据，也不是重载通过。RHI仍无tape。当前8张正常图与failed书签/assetRoot/启动证据分开；不把textWitness500字截断JSON当引擎错误。第一次地毯bar采集受本机listen EPERM阻止，改为获批准的本机浏览器进程后成功；原工具输出在对话，bar运行日志随后由成功运行替换。
+
+D113 actual first vip-w1 capture showed entrance. Inspection found HUD closed bookmark allowlist omitted new views though Engine registry/capture helper admitted them. Retained wrong-view image/HTML and interrupted next capture; no intended-room acceptance. Replaced duplicate HUD list with pure source registry shared by Engine/HUD, retained original saved9 cameras and bounded helper list. Diagnostics now expose applied observation bookmark. This is author routing, not evidence that fixed lights were rendered.
+
+D113 formal package first failed pack-output-reference-missing for the actual carpetScene GUID. The project has an explicit forge.json.assetRoots allowlist; the new external .meta was missing there. Added only assets/PDR_Carpets_D113.glb.meta.json, preserved all existing roots/identity/GUIDs; retained failed build evidence. This was an author inventory omission, not invalid geometry or an Engine defect.
+
+## D113 current investigation and repair
+
+Actual before frame D113-before-upper-vip reproduced dark interior (old bookmark partly seat-occluded; new inspection poses based on actual CAM_VIP_*_IN translations). Source audit: four ceiling strips are shell slot13 WB015_M_OPAL_PINK_DIM, globally remapped to nontextured M_OPAL_PINK_DIM rose*.22, not an opaque/black emissive image. Only W2/E2 have native roomRects; W1/E1 missing. Match actual emitterbottom6.590m with source6.584m; no phantom height correction. Scoped repair uses four ceiling emitters only and reuses two old8cd plaque-bounce slots for missing roomRects; total32. No global exposure/ambient/Bloom change, no SDK edits.
+
+RHI capture live-unreachable (old refused endpoint61598), officialstop cleared staleowner; one clean recorder start timedout, status starting->reloading with bridgefalse and changingrevision despite all16 frozen gameinputs exact. Officialstop completed, no tape/GPU-binding proof. Failed requests/status/hashproof retained in evidence/D113-rhi-*. No repeat recovery loop. Continue source-owner/material and actual native-frame comparisons.
+
+Independent carpet spatial audit found4 table-rug/column intersections, retained firstsource, R2 notches requested; eastVIP6mm underlay requires explicit+6mm rug level adjustment, not wall intersection or architecture change. Asset not yet accepted. Prior notes below historical.
+
+## D112 current closure - runnable iteration, style still partial
+
+Six same-source native Engine captures passed with no fatal/console/page errors (raw2afe4bf4). New public Standard Surface runs; fine nativeUV0 tile data no longer baked into coarse world maps. R2 dark coated panels preserve geometry/identity. Actual wall light OFF and prior specular OFF support diffuse/light-band response; SSR OFF reduces identifiable floor reflections. Source4K/runtime2K profile fixed the reproduced1GiB content-budget failure without changing SDK/budget. Desktop singleHTML SHA4a5d2886 opened via file://, W movement and unlocked fallback mouse turn observed, then same-file reload/inputs repeated. Locked raw relative mouse motion not separately proved. This is not full industrial style acceptance: broad continuous mirror/purple wash and region variety remain; carpet researched but not produced. RHI recorder did not bridge/capture a tape, blocker retained. Prior candidate/pending notes below are historical, not current closure.
+
+## D112 actual runtime budget failure and scoped repair
+
+Native capture D112-tile-detail failed before any scene frame: AssetError asset-budget-exceeded. Formal cook had succeeded; that alone was not startup proof. Read-only cooked scene closure found 1046.184MiB texture body in main root, over default1GiB before meshes. Preserve 4K DCC source/library; runtime profile only downsamples four tiles base/normal to2K (renormalized normals), retainsORM2K and exactnames/materialparameters; saves384MiB decodedtexturebytes. Reimport/repackage/recheck pending. No SDK/budget changes. See artwork/D112-tile-repaint/runtime-profile.json and failed run.json.
+
 # Game feedback
 
 ## 2026-10-27 — SDK launcher and pnpm 12
@@ -279,3 +329,204 @@ Local019 StandardPost now resolves surface TAA first, then composites the existi
 - 2026-11-03 D076 舞台灯牌构建。游戏目录的 ForgeaX 启动器解析到原 SDK 的 DevKit，产物 TAA entry 变为 9b219403，已拒绝切换并保存于 `../history/D076-before-poster-led/rejected-old-shader-dist/`。使用已有 019 本地绑定的 DevKit 重构后，着色器 SHA 632f519b 与上一活动版相同，成功启动并拍到新字牌。CLI 首次导入需要可写的 `FORGEAX_HISTORY_DIR`，切到项目 operations 后成功。project check 使用既有 Node 22.22.3 和 pnpm 12.10.1 工具链通过。实际回执见 `../evidence/D076-*`。
 
 - 2026-11-03 D078 实体灯槽和旧灯罩复用。即时生成新 PBR 材质导致 `material-specialization-not-cooked`，第二个在 Pack 中单独发布同类材质的候选出现 `material-artifact-conflict`。复用现有灯带材质，并将新增灯罩类型绑定到已能运行的暖黄材质后，86f60d13 正常渲染三机位。失败回执见 `../evidence/D078-gold-entrance/run.json`、`D078-final-entrance/run.json`、`D078-rejected-practical-variants/run.json`。未改 SDK。
+
+## 2026-11-03 — D081 单 HTML 首次启动握手超时
+
+- 复现：桌面 Chrome 通过本机 HTTP 打开 SHA-256 为 `66a6656d23a93163b6272cfda7f5a47d25fd60f1b9012d2f5baf2b024f133f29` 的单文件，选择舞台并点击进入。
+- 实测：首次返回 `plugin-startup-failed`，底层为 `app-execution-deadline-exceeded`，握手时限 30000 ms。同一文件刷新后正常渲染；再刷新也成功。舞台光晕、鼠标锁定及 193/193 碰撞就绪均已观察。
+- 证据：`../evidence/D081-package-browser.json`（相对于游戏根目录）。首次超时根因未确认。
+
+
+## D108 — 悬空点状主光与实际浏览器启动等待（2026-11-09）
+
+- 基线 D107。实际入口左右及二楼对墙有强白圆斑，关雾仍存在；游戏作者源把原桌面 Point 移到顶棚但未匹配有限灯带形状，深厅宽角 Spot 还向二楼墙近水平照射。游戏侧改为 14 个公开原生 RectAreaLight，收束深厅辅光，保 16 Spot + 2 弱 Point = 32；没有修改 SDK 核心。D108-final-entrance/gallery 及独立 D108-review.md 有限确认圆斑消失，灯带有真实照射。静态 host 没有 recorder，RHI capture capability unavailable 已保在 D108-preview.log；不冒称有 GPU tape。
+- HTML 首包和一次同条件重载实际失败：plugin-startup-failed -> app-execution-deadline-exceeded，phase=handshake，timeoutMs=30000。失败 HTML/回执在 ../history/D108-30s-startup-failure/。查公开 DevKit/App 契约后仅设置 package.json#forgeax.startupTimeoutMs=120000；逐帧时限保持。原生 Chrome 窗口检查发现目标标签处于后台，切至前台后最终包成功出图；同文件重载/再次进入成功，W 真实位移、鼠标锁定及 193/193 碰撞 HUD 已观察。两个条件同时改变，未作单变量根因归因；不以延长期限冒称所有启动风险消除。
+- 最终 HTML SHA087fcee9…，player manifest 2c721c91…；原生视觉图审基于相同灯光源、旧启动预算的 dist manifest6d38afa4…，新配置 dist 为a89b21ba…。官方 preparePlayerDist 重组 pack/bundles，不能等同这些文件指纹。本机 HTTP 验证，file://、跨机及整体美术/光学未在本轮验收。
+
+
+## D109 material-source and import contract (2026-11-09, in progress)
+
+Actual ORM was flattened to [255,38,10] for walls, coated steel and bare metal; tile grout G>.62 disappeared. Actual Blender5.2.3 rebuilt39 material families and1K maps. First candidate built but Engine startup failed: D051 table missing RTABLE_E1. Evidence: ../evidence/D109-after-chairs/run.json and warmup-0.png. Old .meta subAssets/sourceOverrides pin mesh identity and slot defaults; GLB-only same-name clones are insufficient.13 shared meshes have conflict-free target mappings. Repairing original mesh material refs, official asset import registration, and stale author slot overrides; no SDK change, no suppressed check. First failure retained. Final runtime status belongs to project PROGRESS D109.
+
+
+D109 material integration resolution (2026-11-09): same-name mesh cloning was removed. Original node/mesh identity and material-lane partitions are preserved. New DCC image names are unique in the integrated GLB. R5 uncovered a formal reimport sourceIndex fallback collision: new CUSTOMER material/images reused old STAIR/STEEL GUIDs. All existing sourceKey GUIDs were restored from the R4 author baseline; only four new identities received fresh UUIDs, selected mesh materialSlots were regenerated through formal asset import, and global GUID uniqueness plus every old key/GUID were checked. No SDK source changes. Final runtime/HTML evidence is D109-receipt.json; preserve failed artifacts and do not infer rendering success solely from package success.
+
+D109 final surface diagnosis: pure diffuse-only and normal dielectric polished counter were compared under fixed lighting/exposure. Roughness .6 spread the broad bright reflection; final DCC ORM ~.18 preserves localized physical reflection over dark solid base. OFF is diagnostic only. Diagnostic helper is archived, removed from production. An ECS query-row snapshot error and an unpublished static material clone error were retained; use row value snapshots and assets.copy/update of a cooked material for this diagnostic. Final four-view/HTML scope and remaining backbar overexposure/low-poly/full nested optics limitations are recorded in D109-receipt.json.
+
+D110 (2026-11-09): user reports lost material/light interaction after D109. Source audit confirms tile roughness .37/.386 to .505/.494, weakened micro-normals, plus retained legacy front dry>=.58 clamp vs SSR .52 cutoff. Correcting author materials and runtime dry/SSR policy together. Preserve true rough grout, local wet-film footprint, dark bar, original lights/exposure/layout. No SDK changes; actual GPU angular/SSR evidence pending.
+
+D110 actual closure: formal DCC export validated 17 scoped changes/23 unchanged with source keys preserved; runtime dry glazed roughness and SSR cutoff aligned. Eight same-build native hardware compositor captures passed startup/console/page checks; view-angle and main-band-OFF evidence supports restored tile/table response. Independent limited review passed. Final packaged HTML startup/walk/look/reload observed separately. No SDK changes. Do not claim all metal/temporal SSR/nested optics complete; preserve backbar overexposure/stage white beams/low-poly limitations.
+
+D111 2026-11-09: user requested more realistic tile textures and less plain wall material. D110 glaze/light response is frozen. Scope only 4 tile +2 wall PBR texture sets; no SDK/light/geometry/control changes. Initial project-check attempt could not write default operations history (EPERM); retained evidence/D111-project-check-history-permission.json and retried with project-owned FORGEAX_HISTORY_DIR. A helper first used workspace-relative paths while its working directory was 019; FileNotFoundError occurred before mutation, corrected relative paths. Texture previews are author images, not engine proof.
+
+D111 R1 actual Engine review: tile refinement and glaze/grout retained, but W01 wall surface remained plain in dark room views and read as regular rectangular repaint blocks in bright sidewall. Retained all six R1 images/raw manifest6a19eaf22f6f008390d58d71af988d0023db48dfa15fa39c0109d8f99459d1ac and source/HTML. R2 changes wall material only, 4m texture period via KHR_texture_transform(.5), approximately7% exposed cement, no lighting/emission changes; 38 non-wall materials exact. Actual R2 Engine/HTML still pending; channel preview not acceptance.
+
+D111 R2 W01 remained open: isolated pale spots at uniform density read as decorative wallpaper/leopard pattern. R2 actual five-view evidence/report retained. R3 now uses official Poly Haven blue_plaster_weathered PBR, original files/MD5/SHA verified in artwork/D111-tile-wall/references/polyhaven, CC0/Amal Kumar per official page. Only whole-image linear dark-blue calibration; matching source ARM/GL normal, no procedural spots; original physical2m and identityUV. Non-wall38 exact. Actual Engine/HTML visual still pending.
+
+D111 R3 closure: formal material import/GUID and original geometry preservation confirmed. Four same-build actual native hardware views and independent finite review completed; packaged HTML startup/walk/look/reload observed separately. No SDK/light/scene geometry changes. Retain R1/R2 W01 evidence; do not claim all optics/photoreal acceptance.
+
+D112 2026-11-09: recorder-enabled live start (hardware/headless) returned live-start-timeout; actual status/observe repeatedly changed starting/reloading revision with bridgeConnected=false/backend unknown and no App logs. Protected author assets/hashes remained exact to D111; no game source edits occurred during start. Preserved D112-rhi-*.json and stopped this own diagnostic owner. No tape or GPU-binding proof obtained; do not claim RHI inspection passed. Continue supported static native differential/author contract investigation; not an SDK fix. Read API/WGSL also corrected stale wet-floor comment: independent roughnessTexture overrides packed ORM rather than multiplying; normalTexture prevents stock bump path.
+
+D112 implementation candidate: fine tile texture maps preserved in nativeUV0 by producer-authored base-only Standard Surface (Forward/Deferred/ShadowCaster), macroUV1 only contains original spatial wetness and film gradients. Runtime copies cooked source handles and updates declared macro data; no shader artifacts fabricated, no SDK changes. Wall source KHR specularFactor .35, original photo maps exact; front 8 true ceiling Rect radiance candidate1500→825 with unchanged mounting/color and other24 lights/exposure. Independent-roughness maps do not multiply packed ORM; old comment was incorrect. TSX CLI smoke hit IPC listen EPERM; successful node --import tsx smoke retained6 producer definitions/3 standard passes. Actual GPU/cook/runtime still pending.
+
+D112 formal package first failed with game-build-failed: AssetGuid.derive rejected uppercase sourceKey material/native-floor-d112/M_FLOOR_TILE. Corrected only new author keys to lowercase hyphen slugs, both producer records and plugin config share the same key function. Preserved D112-package-source-key-failure.*; no original asset GUIDs changed.
+
+D112 formal shader cooker then rejected WGSL local name macro (reserved keyword). Renamed only author identifier to wetField; preserved D112-package-wgsl-reserved-failure.*. This is an author-source correction, not an SDK/cooker workaround.
+
+
+## D121 scoped advertising-material integration (2026-11-10)
+
+Actual first runtime failed with asset-budget-exceeded after adding60MiB decoded paper normal/ORM data. Kept author maps; derived six512-square data maps (renormalized normals), reducing added decoded RGBA bytes to6MiB, while keeping2K artwork color textures. Formal import/check/build succeeded; no SDK or budget change. Evidence: ../artwork/D121-raster-materials/inputs/engine-budget-error.txt and history/r3-budget-failure.
+
+After dist rebuild, running preview returned an obsolete16MiB texture body for the same GUID while disk held1MiB, causing asset-dependency-failed. Confirmed actual HTTP/disk length+SHA mismatch, retained live-asset-byte-check.json, stopped only confirmed preview process and restarted official project preview on the same64096 port. Same live resource now matches disk exactly (live-asset-byte-check-fixed.json); actual four Engine views and193/193 ready observed. Static host has no rhi.capture; no tape claimed. Browser pointer-lock request generated app-pointer-lock-failed warnings; keyboard movement/turning observed, locked relative mouse input not newly verified. Same-page reload subsequently restored actual rendering and193/193 readiness; R/WASD/arrow turning were observed again (D121-Engine-reload-input.png and final-near.png). This does not prove locked mouse input or full collision regression. Independent image review confirms the new modern ads are visible; subtle wear and some pale rectangles remain unverified, including some pale blocks already visible in D115 baseline images.
+
+
+## D122 actual carpet authoring and runtime repairs (2026-11-10)
+
+Blender source retained old packed images after filepath/reload, so first DCC/export still showed old double-outline art. Corrected the author script to explicitly load the3 new image datablocks, assign stable names and pack. GLB embedded image RGB pixels now match author PNGs exactly (image-payload-check.json). New ribbon UV projected into XY became degenerate on one cross plane; switched to physical width/arc-length UV, verified referenced normals/tangents finite, unit and orthogonal. Failed candidates retained.
+
+R4 real browser startup failed asset-budget-exceeded despite successful import/build and unchanged36MiB texture budget: the197144 added fibre triangles consumed additional runtime mesh capture bytes. Independent DCC review also found sparse dark whiskers. R5 removes that addition, retains original finite fibres/soft hems and subtle upper nap relief plus new cloth maps. Referenced mesh attribute bytes are exactly original18335730 and triangles421284. R5 subsequently started successfully,193/193 ready; actual detail/bar/soft-boundary/source1.64m images were viewed and independently reviewed. Reload and keyboard walking/turning were observed again. Dense short-pile appearance improved; very close curled fibre texture remains coarse/flat (C122-05/P2). Static preview provides no new dev verify or RHI tape, so this is limited visual/interaction evidence.
+
+Rebuilding dist while an old preview was running again produced dependency failure. Actual live carpet mesh body1075607bytes did not match new1562951bytes, SHA mismatch. Restarted confirmed old preview on the same64096 port after build; current body exact. Early page load before preview ready returned a browser data-URL connection-error page, whose controls were blocked by URL policy; no security protection changed or bypassed. New normal localhost tab opened after actual HTTP ready. That R4 page then exposed the budget error above; it is not a D122 pass.
+
+### 2026-11-16 · ForgeAX 0.5.0 浏览器帧截止时间
+
+UGit D122 的场景升级到 0.5.0 后，本机 Chrome 的首次预览在后续帧出现 `app-system-update-failed`，底层报告 `phase: frame`、`timeoutMs: 2000`，自动缓存重试同样失败。复现使用 D176 第一次正式构建，浏览器记录见项目本地 `.local-workdata/d176-native-components/browser-receipt.json`。项目通过公开的 `package.json#forgeax.frameTimeoutMs` 将预算设为 20000 毫秒。这个设置用于容纳原生管线准备时间。
+
+D176 交互复测中，SSR 关掉以后，MSAA 与体积雾同时启用会触发 `resource-resolution-failed`，错误指向单采样场景深度要求。项目在面板里为这组互斥条件提供提示，并阻止提交冲突配置。浏览器记录见 `browser-retry-receipt.json`。
+
+ForgeAX 0.5.0 的实时辐照场在本场景的 16 路矩形面光源存在时返回 `ray-reference-invalid: analytic area lights are not admitted`。面板提供批量关闭面光源的测试操作。恢复任一面光源时先退出实时 GI 和光追反射。异步准备失败时自动恢复常规渲染路径。
+
+关闭矩形面光源后，辐照场实际返回 `retained mesh has no admitted distance field; rebuild its producer`。另用原生精确查询路径测试，降低内部像素至 230400 后仍返回 `ray-reference-limit: instance limit exceeded`。两条路径都提交了零个 GI 帧。浏览器回执见项目本地 `.local-workdata/d176-native-components/native-gi-areas-off.json` 与 `native-gi-exact-lane-720p.json`。
+
+2026-11-23 · D189 封闭梯间候选。产物构建首次因 ForgeaX 默认操作历史路径不可写而失败，按 CLI 提示将 FORGEAX_HISTORY_DIR 指向本工程的 .forgeax/local-operations 后重试成功。直接执行无路径限定的 Vitest 会纳入 art-source 内的历史归档测试副本。工程资产套件通过 assets 路径执行，共 20 个文件、71 项测试。
+封闭模型新增命名节点后，构建成功仍可能加载旧模型目录。首个浏览器候选在启动时失败。正式重导入暴露两个目录一致性问题：8 个已退役网格仍留有材质槽覆盖，9 个新网格继承了旧的同索引 GUID，导致重复。移除这 8 条已失效覆盖，给全部 10 个新网格以原场景 GUID 和源键生成独立且可重复的 UUID，原有源键和对应 GUID 均核对保留。ForgeaX asset verify 通过。封闭模型证据在项目 evidence/D189-phase2-ring/enclosed-stairs。
+首次新版整包已生成，但预览在文件写完前启动，导致着色器读取长度不匹配。等待 CLI 完整成功回执后重测，确认实际的下一处阻断来自旧的 58 节点断言。根据导出清单修正为 60，加入离线一致性检查，区分构建中的读取故障与场景节点断言。
+
+## 2026-11-24 四包厢街口预览启动故障
+
+用户从聊天里的 club-arrival 进入时，ForgeaX 0.5.0 在第 9 帧报告底色纹理 1435 缺少 GPU 视图。自动恢复后，吧台气泡写入顶点区间时发生 Array buffer allocation failed，Update 系统终止。原预览使用 Python SimpleHTTP，字节范围请求会取得整个资源包。同一台 Mac 冷启动成功的一次加载过程也曾显示累计 4599 MB；故障在所有标签页都能重现的说法没有得到验证。
+
+改用 ForgeaX project preview 服务，保留跨源隔离并启用分段响应。同一份旧发行包在普通桌面 Chrome 冷启动时观测到 1520 个 HTTP 206，资源包响应合计 727485579 字节。游戏侧远离吧台时停止写气泡网格；若近处写入因内存分配失败，保留注册表最后成功提交的网格，并只暂停这一处装饰。三个针对性测试覆盖分配失败、预算不足以及其它网格错误的正常上报。该处曾出现的 GPU 纹理错误记录为首次故障现场；仅凭句柄无法独立确定首次失败的全部原因。
+
+已在原地址用普通桌面 Chrome 实测启动、移动、远近切换与刷新重进，207/207 碰撞就绪，远处气泡更新数稳定，近处恢复增长，全程无浏览器异常。两次加载的范围请求全部获得 206。77 个美术资源包的哈希与上个版本一致。
+
+2026-11-24 · ForgeaX 0.5.0 的 glTF 导入器在一个文件包含多个已命名 skin 时会报告 `ambiguous-source-key: skeleton`。本次四个 Blender skin 的名称各不相同，包索引生成器对 skeleton 和 skin 条目均仅传入 sourceIndex。项目在导出时将独立关节合并为一个 glTF 关节表，分别重映射四张表皮的索引和逆绑定矩阵，四个可编辑的 Blender 骨架各自保留。原生导入成功并保留了已有的 676 个子资源标识。
+
+
+## D189 四段环廊的原生导入和发布复验
+
+Blender 新版导出 498 个网格。首个测试包仍按旧值 494 校验环廊，引擎在插件启动时中断。当前工程由同一导出流程写出预期数量，场景继续逐项检查原生资源，正式包在聊天预览和独立 Chrome 均进入后廊。重导入包含新增纹理的 GLB 时，项目对照 source key 处理了由位置对应引起的重复身份，旧有 670 个 GUID 验证稳定，新增 12 个有独立标识。该操作处理本项目的导入数据。
+
+另有一次从已经加载全馆的标签页跳到展柜机位超时，独立窗口一次报告 `asset-dependency-failed`。0.5.0 的 `asset-graph` 在包装子依赖失败时只保留父子 GUID，页面诊断未包含底层失败的原因。运行报告和发行校验位于项目证据目录 `D189-phase2-ring/暖光环廊`。
+
+## D189 · 2026-11-25 · 预览资源的 HTTP 分段读取
+
+ForgeaX 0.5.0 的 `readStoredArtifact` 曾仅按响应体长度区分单项与整包。真实失败请求的范围为 `bytes=191552325-191630485`。响应头声明 78,161 字节，Chromium 读到 0 字节。旧版拿空数组计算整包 SHA-256，最终只向界面暴露 `plugin-startup-failed` 和两级依赖 GUID。另实测预览中的 Vite 静态文件处理会把 `bytes=0-0` 解释为全文件、把 `bytes=-16` 解释为前 17 字节。
+
+本工程的构建适配器在 SDK 资源读取边界核对实际长度和 Content-Range。单项响应无效时发起无 Range、跳过 HTTP 缓存的整包请求，沿用 SDK 的完整性校验和原生提取逻辑。本机预览将普通范围请求交给 SDK 已校验的内存资源服务。升级 SDK 时构建钩子会检查原函数形状，回归入口如下。
+
+```sh
+node --test scripts/bundle-window.test.mjs scripts/subsurface-capture-plugin.test.mjs
+node scripts/verify-bundle-startup.mjs http://127.0.0.1:64811
+node scripts/verify-bundle-startup.mjs http://127.0.0.1:64811 --empty-range
+```
+
+实机复验要求同一文档出现游戏帧、加载层关闭、碰撞体 219/219 就绪。故障注入还要求针对同一资源观察到后续整包请求，场景自行进入。现场及发布证据存于项目证据目录 `D189-phase2-ring/启动分段读取修复`。
+
+## 环廊换灯具后的启动材质引用（2026-11-25）
+
+重新导入环廊时已移除旧顶灯的内凹琥珀透镜；原生启动代码仍尝试加载其 GUID。资源编译和发行文件完整性校验均能通过，但实际 Chrome 冷启动时出现 asset-not-found，场景插件无法激活。新的玻璃肩部、扩散面及透镜光心在模型内自带各自的 HDR 发光强度。现仅对继续使用的两种旧灯材做现场亮度标定。
+
+重新导入后运行 `node --test scripts/phase2-ring-materials.test.mjs`，能在启动 Chrome 前发现运行时显式引用了已退役材质。浏览器冷启动仍须独立检查碰撞就绪和实际出帧。
+
+### D189 环廊整体资源与正式入口
+
+完整精度的开发版在默认 4 GiB 内容池上触发过 asset-budget-exceeded。后续在保存 Blender 高模后对 34 套相同的灯盘复用 14 个部件网格，对植物的发行几何作边界约束简化。源文件、叶片轮廓和墙身 2K 颜色、法线及粗糙度通道均保留。桌面项目使用 ForgeaX 官方 DevKit 构建根配置 6 GiB 资源上限。该值是按需载入的预算，和实际常驻占用含义不同。基础加载器仍对异常空响应重试。在正门入口运行本工程的 scripts/verify-bundle-startup.mjs，通过 URL 的 view 参数可单独校验玩家使用的实际入口。发行记录见项目证据中的《制作与验证》。
+
+## 2026-11-25 · ForgeaX 0.5.1 升级与首帧 `spot-shadow-0` 残余 ShadowCaster 管线缺失
+
+将工程从 `@forgeax/engine@0.5.0` 升级至 `0.5.1` 后，记录到四项引擎行为变化与问题：
+1. **首帧 `spot-shadow-0` 崩溃（引擎渲染器缺陷）**：插件启动链、资源载入与 256 盏集群灯光均无报错通过，但进入首帧 `renderer.draw()` 时 `spot-shadow-0` 抛出 `RhiError rhi-not-available: expected: CPU ShadowCaster pipeline forgeax::default-shadow-caster`。核查 `@forgeax/engine-render/dist/chunk-LTDAUZDQ.mjs` 可见：`authoredShadowRequiresPreparation`（第 91839 行）显式对 `forgeax::default-shadow-caster` 跳过可见网格预热，而绘制期 `resolveShadowMaterialPipeline`（第 91586 行）却仍对 `SHADOW_CASTER_SHADER_ID` 传入 `"validated"`（仅查缓存、拒绝按需创建），导致任何回落到 CPU 阴影路径的标准 PBR 子网格必返 `null`。工程经用户确认后新增最小 fail-closed 构建适配器 `scripts/shadow-caster-051-plugin.mjs`（附 `scripts/shadow-caster-051-plugin.test.mjs`），将第 91586 行改为 `preparation ? "validated" : "immediate"`（复用已验证模块优先，仅缓存未命中时即时编译），等待引擎后续版本修复。
+2. **封包网格默认交错存储**：`0.5.1` 解码封包网格默认带 `attributeStorage: 'interleaved'`，此时 `mesh.attributes.*` 为零长度布局占位，且 `AssetRegistry.create` 严格校验 `attributeStorage` 与 `attributes` 互斥。工程通过 `assets/pdr-mesh-channels.ts`（封装 `copyMeshAttribute` / `meshAttributeChannels`）统一按需解包并在展开网格时剥离 `attributeStorage`。
+3. **运行期未烘焙特化拦截**：`0.5.1` 的 `prepareMaterialProgramProjection` 对带非空 `staticSwitches` 或自定义 `surfaceModule` 的未发布材质直接抛出 `material-specialization-not-cooked`。工程已将 `pdr-glass-guards.ts` 改为 `assets.load` 读取 pack 预烘焙材质，将 `pdr-forgeax-brand-lighting.ts` 改为 `assets.copy` + `assets.update`。
+4. **冷构建与 `dev start`**：`0.5.1` 对本工程 430 MB 高精环廊封包执行 `dev start` 时在 `assets/pdr-newlayout.pack.ts` 阶段报 `produce-failed: Invalid string length`；同时 `engine-import` 中 `productBufferLayout()` 局部 `WeakSet` 导致大包构建阶段单次封包耗时约 21–35 分钟。
+
+## 2026-11-26 · ForgeaX 0.5.1 首帧 90% GC 活锁与 `taa-resolve` 模板跳过预热
+
+升级 `@forgeax/engine@0.5.1` 后，高精完整发行包 `dist-sapphire-hq-v1`（288 产物 / 592 MiB）虽构建成功且 1320/1320 资产无报错加载，但在真实 Chrome WebGPU 下卡死在 `90% · Waiting for the first frame`。运行期探针定位出两处串联的 `0.5.1` 引擎渲染器缺陷：
+1. **`makeShaderDeviceAdapter` 弱引用导致 V8 新生代 GC 无限重编译活锁**：`@forgeax/engine-render/src/assembly/material-shader-policy.ts:155–171, 255–264`（`dist/chunk-LTDAUZDQ.mjs`）的 `moduleCache` 仅以 `WeakRef<ShaderModule>` 存储异步编译完成的着色器模块，无任何强引用。首帧 `executeCaptureFrame`（8 个 `ReflectionProbe` 共 48 个采集面）以 `validated` 异步模式请求 25 个着色器模块（其中 24 个为 `module-sha256:...#CLIPPING_PLANES=false+LOD_DITHER=false`）；微任务解析返回后尚未被下一帧取出绑定到 `RenderPipeline`，即在大场景内存压力下被 V8 新生代 GC 回收。实测运行探针观察到 `uniq=25 / fail=0 / epoch=0`，但 `starts` 飙升至 `313`、`hits` 死锁于 `441`、`derefDead=2756`、`FinalizationRegistry` 回调计数 `fin` 精准按 24 的整数倍增长（`48 → 72 → 120 → 168 → 192 → 240 → 264`）。
+2. **`forgeax.taa-resolve` 模板行跳过启动预热导致 `ANTIALIAS_TAA` 首帧崩掉**：`@forgeax/engine-render/src/assembly/webgpu-ready.ts:765–772`（`dist/construct-renderer.mjs`）以 `!isShaderTemplateManifestRow(entries.taaResolve)` 跳过预热；但 `0.5.1` 的 `shaders/manifest.json` 已将 `forgeax_view::taa_resolve` 改为 shader-template 行（含延迟 `get wgsl()`，`program-template-manifest.ts:103`）。解开问题 1 后，首帧第 79 秒在 `taa-secondary-reactivity-rows`（`typed-render-graph-primitives.ts:1379–1391`）中 `getPostProcessPipeline('forgeax.taa-resolve', ...)` 返回 `null`，直接抛出 `RhiError: TAA reactivity rows pipeline is ready before frame encoding` 终止应用并触发 `?forgeax-startup-retry=1` 循环。
+
+经用户授权，工程新增最小 fail-closed 构建期适配器 `scripts/render-051-stability-plugin.mjs`（附 `scripts/render-051-stability-plugin.test.mjs`），在 `makeShaderDeviceAdapter` 内维护随适配器同生命周期（源码变更 / `invalidateModule` / `dispose` 同步释放）的强引用 `strongCache`，并移除 `prewarmTemporal(entries.taaResolve, ...)` 上的模板行误判以保留完整 `ANTIALIAS_TAA`，等待上游引擎修复后移除。同时记录资产侧优化待办：`D189-Phase2-Ring.glb`（430 MB，175 张未压缩 PNG 占 262.7 MB、25 处冗余 `KHR_materials_clearcoat`、109 个不透明双面材质）与 8 个首帧 `ReflectionProbe` 将在后续轮次单独立项减重。
+
+## 2026-11-26 · ForgeaX 0.5.1 运行期帧率跌至 1.0 FPS 根因（`RenderReadLease` 每帧泄漏与 `copyRangeBytes` 逐顶点 GC 风暴）
+
+在真实 Chrome 158 WebGPU（`1600×900`，`?view=walk-inner-door`）下对 `0.5.0`（`dist-sapphire-amber-media`，`14.26 FPS`）与 `0.5.1`（`dist-sapphire-hq-v2`，`0.5–1.0 FPS`）执行 CDP Worker CPU/堆剖析，定位出两处串联的 `0.5.1` 运行期性能缺陷：
+1. **`engine-worker-runtime.ts:1368` 直接绘制路径每帧新建并泄漏 `RenderReadLease`**：当 `FORGEAX_EXECUTION_WORKERS = { render: false }` 运行时，`drawFrame()` 每帧都调用 `activeRenderer.attach(activeRealm.world)` 且从未释放旧租约。这不仅导致 `attachedLeases` 持续泄漏，还导致 `scene-composition.ts:304`（`sameCompositionInputs` 检查 `entry.readLease === lease`）每帧恒为 `false`，进而每帧触发 `reconcileComposition() -> invalidate()`：清零 `materialSnapshotCaches`、重绑全部 2,055 个可渲染项、失效全部 1,204 个网格，并对全部 345 个材质每帧重复执行 `captureMaterialSnapshot()`（`structuredClone` + 递归 `Object.freeze`），单帧耗时飙至 `954–2,418 ms`。
+2. **`engine-assets-runtime/src/internal/asset-records.ts:320`（`copyRangeBytes`）在交错顶点范围写入内循环中逐顶点分配 `subarray()`**：写入交错属性范围（如吧台气泡网格 142,608 顶点的 `position`）时，每顶点调用 `write.bytes.subarray(source, source + rowBytes)`，单次 `writeRange` 分配 142,608 个临时 `Uint8Array` 包装对象并伴随外存 `ArrayBuffer` 抖动，导致 V8 在稳态渲染（`graphGeneration` 稳定后）仍把 `62.4%`（`5,286.8 ms / 8.47 s`）帧时间消耗在 Full Mark-Sweep GC（每次暂停 ~258 ms）。
+
+工程经用户批准在 `scripts/render-051-stability-plugin.mjs`（附 `scripts/render-051-stability-plugin.test.mjs` 18/18 单测）中追加两项 fail-closed 修复：按 `(activeRenderer, activeRealm.world)` 复用单个 `RenderReadLease` 并在目标切换或 `disposeRealm` 时显式释放；将 `copyRangeBytes` 替换为零分配的 `Uint32Array`/字节跨步复制。同时在场景侧完成体积雾 3D 网格减载（`32×22×48 -> 20×14×28` 交替单区更新）、环廊/湿地面探针分辨率调至 `64`、吧台气泡近距激活收紧至 `6 m`、鸡尾酒液面 4 属性合并单次 `writeRange`，并接入动态平衡系统（原生 `DynamicResolution + TAA`、室内分区灯光调度、原生 GPU-Driven `MeshAsset.lods` 多级 LOD）。
+
+## 2026-11-26 · V8 `8.59 GB` 外部内存悬崖（未压缩贴图默认 `'none'`）与 `DynamicResolution` 图重建定位及 `v5` 验证
+
+在 `dist-sapphire-hq-v3`（`5.86 FPS`，`p50 = 160.5 ms`）与 `dist-sapphire-hq-v4`（`3.1–4.0 FPS`）上进一步执行 Chrome `--js-flags=--trace-gc-nvp` 与 WebGPU 资源计数，定位出两项决定性瓶颈：
+1. **未压缩 RGBA8 贴图触碰 V8 `8.59 GB` 硬上限引发永久全量 GC 抖动**：`@forgeax/engine-image/src/image-importer.ts:602` 当前将未声明 `compressionMode` 的 `.glb.meta.json` 默认回退为 `'none'`。本工程 11 个核心 GLB（共 488 张贴图，含 235 张 `2048×2048`）均未声明该字段，导致运行时同时常驻约 `6.3 GB` CPU 未压缩像素与 `4.77 GB` WebGPU `rgba8unorm` 纹理显存，使 V8 `global_consumed_size` 升至 **`12.934 GB`**（甚至 `0.5.0` 基线也高达 `11.37 GB`），远超 V8 `8.5899 GB (8 GiB)` 硬上限，触发持续 `external memory pressure / external finalize`（5 秒内执行 55–59 次 58 ms 级 Full Mark-Compact GC，占稳态帧耗时 70.6%）。
+2. **`DynamicResolution` 在 `0.5.1` 下每步进一次触发 Render Graph 重建**：`v4` 默认开启 `dynamicResolution: true` 后，切换镜头时因分辨率缩放步进每帧引发 `graphGeneration + 1`，导致帧率反降。
+
+工程已为上述 11 个 `.glb.meta.json`（全部保持原 GUID，无 `content:` 身份变更）显式启用引擎原生 `"compressionMode": "uastc", "mipmap": true`（离线烘焙全级 mip，桌面 WebGPU 硬解为 `bc7-rgba-unorm / bc7-rgba-unorm-srgb`），同时将 `dynamicResolution` 默认改回关闭（仍保留面板手动开关）并在 `pdr-dynamic-lod.ts` 排除吧台酒杯/英雄近景网格。使用 `NODE_OPTIONS="--max-old-space-size=16384"` 构建的发行包 **`dist-sapphire-hq-v5`**（240 产物 / 646 MiB）已上线 `http://localhost:64815/`，在真实有头 Chrome 158 WebGPU（`1600×900`）下实测：
+- 冷启动首帧时间由 `89.1 s`（`v2`）/ `79.55 s`（`v3`）降至 **`36.37 s`**（提速 `2.45×`）；探针预热由 `~75 s` 降至 **`21 s`**；
+- GPU 纹理常驻显存由 **`4,766.7 MB`** 降至 **`1,658.1 MB`**（`-65.2%`，实测均为 `bc7-rgba-unorm`）；
+- V8 `global_consumed_size` 峰值由 **`12.934 GB`** 降至 **`7.356 GB`**（低于 `8.59 GB` 悬崖），稳态 15 秒内全量 GC 由 `~170 次` 降至 **`2 次`**（零 `external memory pressure`）；
+- 稳态实机帧率：`walk-inner-door` **`14.57 FPS`**（`p50 = 68.3 ms`，`p95 = 70.5 ms`，超越 `0.5.0` 基线 `14.26 FPS`，较 `v2` 提升 `15×–29×`）；`cam-1` 主厅 **`14.41 FPS`**；`cam-4` 赌场舞台 **`14.90 FPS`**；`cam-9` 吧台近景 **`11.93 FPS`**；全程浏览器错误 **`0`**。
+
+
+### D189 主厅重建 · 资源打包内存与导入重命名
+
+2026-11-26，本地 ForgeaX 0.5.1 在主厅候选 UASTC 烘焙后，使用默认约 4 GiB V8 堆构建时触发 heap out of memory。复验使用更大的构建进程堆额度，运行时设置维持项目原值。重复的灯架格栅与吧台瓶具保留在 Blender 源，导出时按安装区及材质合批。项目使用可写的构建历史目录。
+
+Blender glTF 导出两个未命名的采样器时，正式导入报告 ambiguous-source-key。按现有工程本地导出方法为触控台的 CLAMP 采样器赋唯一名称。重新导入改名网格后，移除 sidecar 中已无源对象的 material-slot override，并保留已经分配的场景与采样器 GUID。最后恢复 UASTC 与全级 mip 策略。
+
+精简主厅在完成 UASTC 烘焙后，CPU 剖析显示耗时集中于 `engine-shader-compiler` 的 `createMaterialPackVariantCompiler.reuse`。该阶段反序列化并通过 `freezeSnapshot` 递归复制已缓存材质变体，过程中没有逐项日志。构建只改项目素材与场景组装，保留原生编译。
+
+## 2026-11-26 · 原主厅局部调色与二楼窗外漏光
+
+ForgeaX 0.5.1 在本工程的 WebGPU 路径上要求相机三维调色纹理使用 `rgba16float`。采用 8 位纹理的发行包虽然构建成功，实机首帧仍失败。改为 32³、每通道半精度浮点数据后，舞台与赌场两个机位均可读取已驻留的纹理和已提交的相机状态。以后验证区域调色时应检查首帧和跨区混合。
+
+原场景二楼外廊地面的四枚白斑随包厢镜球投射灯旋转。固定相机分别关闭包厢和舞台的投射灯，可定位至包厢灯组。保留包厢内光效时，锥束在落地处的边缘必须留在隔墙内。可用一整组不同相位的外廊画面检查边界。
+
+### R8 替换同 GUID 的模型后，发行打包提示旧 sourceKey 无效
+
+0.5.1 的资源导入成功后，四份 GLB 元文件仍带有 34 条已删除源部件的 sourceOverrides。正式构建在校验清单时报告 pack-malformed-meta / unknown-source-key。逐一对照重新导入的 subAssets，只移除已不存在的键，保留仍有效的材质与几何覆盖。建议导入器在替换模型并移除部件时提示或清理这些孤立覆盖。
+
+## R8 主厅在静止相机下反复分配材质绑定声明（2026-11-27）
+
+ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固定机位上，独立引擎 Worker 的 12.74 秒分配采样显示，准备提交时重复合并已发布的材质绑定声明。只替换这个函数的本地 A/B 中，复用同一 shader family 和 primary publication 的合并结果后，该函数的临时分配从 24.36 降至 0.04 MiB/s。HUD 中位 3→4 FPS，Worker 整体垃圾回收占比仍约 75%。项目构建适配保留新发布对象触发重算的逻辑，包含重新发布和缺失声明的回归用例。上游可用同一机位核对批次索引的临时 Set/Map 分配，长期内存归属还需独立测量。[实测对照与采样条件](../../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-27-R8稳定性与帧率/基线实测与内存归因.md)
+
+
+## 2026-12-01 · R8 移动锯齿复现、0.5.1/0.6.0 升级与帧率瓶颈实测
+
+- **升级至 `@forgeax/engine@0.6.0` 实测核验**：
+  - 0.6.0 已原生修复 0.5.1 的 `drawFrame` 租约泄漏（`activeRealm.sourceLease`）、`copyRangeBytes` 逐顶点分配（`copyAssetRows`）、`taa-resolve` 模板预热、`ReflectionProbe` 票据逐行刷新、`runPublishSensorOverlaps` 空传感器快路径、并内置 `retainedFrameGraphPolicy` 与 `ScenePassDeclarations`。
+  - 0.6.0 `AmbientOcclusion` 升级为 UE 多级屏幕空间遮蔽接口（移除 `algorithm`/`thickness`/`resolutionScale` 等旧字段），`ScreenSpaceReflection` 移除 `waterTemporal`；`FrameDispatch` 移除 `consumedBindings`/`workBindings` 改为 `visitWorkBindings`；`bin` 改为 `binProjected`；`prewarmStandardScenePrograms` 更名为 `prepareStandardSceneSources`；`createMaterialPackVariantCompiler` 的 `freezeSnapshot` 更名为 `freezeDecodedVariant`。以上均已在项目层对齐并通过 `tsc --noEmit`、70 项 Vitest、21 项宿主单测与 `asset verify`。
+  - `chunk-A3NCRYH2.mjs` 中 `makeShaderDeviceAdapter` 仍以 `WeakRef` 缓存着色器模块，运动模糊 `integrateLongColor` / `uncoveredColor` 仍将静止背景置零；项目适配器保留了强引用表与静止背景颜色修复。
+- **性能与画质实测（`dist-r8-060-candidate-20261201`，SHA-256 `dd38ecb7...`，Chrome 158 WebGPU 1920×1080 SMAA）**：
+  - 轮盘/舞台/遮挡零重建改造与平面反射舞池门控使主厅与前后轮盘均达成 `uniqueGraphGenerations = 1`；环廊实走帧率 `2.98 -> 3.32 FPS`（P95 `408.7 -> 375.76 ms`）。
+  - 主厅（`3.58 FPS`，P50 `317.31 ms` / P95 `340.00 ms`）与后轮盘（`3.76 FPS`，P50 `239.24 ms` / P95 `332.20 ms`）尚未达到持续 `10 FPS`：GPU 队列延迟仅 `86.9–87.1 ms`，其余 `152–230 ms/帧` 仍在 0.6.0 Worker 主线程 JS/GC，需后续进一步抓取 0.6.0 Worker CPU 火焰图定位。
+  - 证据：`Cyberpunk/evidence/D189-phase2-ring/2026-12-01-R8移动锯齿与十帧优化/实机验收报告.md`。
+
+
+## 2026-12-03 · `Materials.standard` 自定义 `surfaceModule` 透射参数过滤与 WGSL 保留字 `active` 校验差异
+
+1. **`standardCustom` 参数过滤行为**：在 `@forgeax/engine@0.6.0`（`@forgeax/engine-render/dist/chunk-A3NCRYH2.mjs:1155`）中，`Materials.standard({ surfaceModule, parameters, values })` 调用 `deriveStandardLayerPlan(opts.parameters.filter(p => p.optional !== true), ...)`，且默认未设置 `colorSpace: 'linear'`。当从 `Materials.standard({ transmission: 1, ... })` 参考材质直接复用 `reference.parameters` 时，因 `transmission`/`ior`/`thickness`/`attenuationColor` 默认 `optional: true` 而被过滤，且仍会生成 `deferred` 通道。项目层在 `assets/pdr-step4-bar-waterfall.ts` 显式传入 `colorSpace: 'linear'`、将已赋值物理参数标为 `optional: false` 并仅保留 `forward` 通道，现状态已闭环。
+2. **构建期着色器校验与 Chrome Dawn 保留字差异**：WGSL 规范保留字 `active`（如 `let active = ...`）可通过 `forgeax project build` 构建期编译，但在 Chrome WebGPU（Dawn）运行期 `RenderSystem.extractSource` 报 `ShaderError: error: name 'active' is a reserved keyword`。已在 `assets/pdr-bar-outer-glazing.wgsl` 改名为 `dropAlive` 并对全项目自定义 WGSL 对照 W3C 保留字表完成扫描；建议构建期着色器编译器同步拦截全部 WGSL 保留字。
+3. **自定义 `.wgsl` 原地修改的 DDC 缓存键命中**：仅修改 `.wgsl` 文件内容而不改变 `#define_import_path`（如保持 `cyberpunk_pdr::bar_protective_glass_v2` 不变）时，`project build` 的材质变体 DDC 键未包含外部 `#define_import_path` 源文本哈希，会直接复用旧着色器产物。更新自定义 `surfaceModule` 内容时须同步递增 `#define_import_path` 版本号（如 `_v2 -> _v3`）以确保重新编译。
+4. **Apple Metal WebGPU 下 `pow(negative, 2.0)` 产生 `NaN` 并经 Bloom/DoF 放大为白色散景斑**：在 WGSL 规范（16.6 `pow`）及 Dawn → Metal `metal::powr(x, y)` 编译路径中，当底数 `x < 0`（含偶次幂 `pow((yWS - waterlineY) / w, 2.0)` 或 `sin`/`cos` 快速近似下溢 `-1e-7` 时的 `pow(0.5 + 0.5 * sin(...), 1.8)`）时返回 IEEE `NaN`，后处理 Bloom/DoF/镜头炫光阶段会将单像素 `NaN` 扩散为六边形亮白散景斑与中心镜像鬼影。项目层在 `pdr-bar-outer-glazing.wgsl`、`pdr-mimetic-water-curtain.wgsl`、`pdr-mimetic-plunge-pool.wgsl`、`pdr-bar-caustics.wgsl` 中已全部改为显式平方 `sq(x) = x * x` 与 `safe_pow(x, p) = pow(max(x, 1e-6), p)`。
+5. **插件启动期 `apply()` 首帧前 `GlobalTransform` 未传播与 `world.query` 游标视图复用**：`assets.instantiate()` 同轮尚未执行首帧 `TransformPropagate` 前，新建实体的 `GlobalTransform.world` 尚未写入世界矩阵，启动期几何裁剪应直接读取源网格局部顶点与 `Transform`；同时 `world.query()` 迭代中的 `row.get(Transform)` 返回复用游标视图，跨轮保存静止位姿时须在回调内即时拷贝 `pos`/`quat`/`scale` 数组。
+
+## 2026-12-04 · 楼梯扶手几何收口、高精植物/包厢重建与室内声景自然步频（v30–v35）
+
+1. **加载界面静音门控（`v35`）**：场景插件 `apply()` 在首帧反射探针与着色器预热（`80% · Waiting for the first frame`）前已完成挂载，若循环音源默认 `playing: true` 会在加载海报界面提前出声。现已在 `pdr-club-audio.ts` 默认锁死 `master` 总线静音并将全部循环音源置为 `playing: false, volume: 0`，由前端 `pdr-navigation-hud.ts` 通过 `MutationObserver` 监听 `#forgeax-loading[aria-hidden="true"]` 并在碰撞体就绪后联动解锁，确保加载界面零音乐/零音效抢跑。
+2. **单声道 FLAC 转码 `WAVE_FORMAT_EXTENSIBLE` 兼容提醒**：macOS `afconvert -f WAVE -d LEI16` 解码单声道 `.flac` 时默认写入 `wFormatTag = 65534`，Python 标准库 `wave` 模块无法直读；离线声学质检脚本统一显式传 `-c 2` 解码为双声道 PCM16 临时文件读取，正式导入引擎的 `.flac` 资产与 GUID 不受影响。
+3. **离线单文件 HTML（`single-html`）资源束字节范围与同线程纹理转码**：工程启用 `bundle-window-plugin.mjs`（按 HTTP `Range: bytes=start-end` 读取 `.bin` 资源束切片）及 UASTC 压缩纹理；导出单文件离线 HTML 时保持 `206 Partial Content` 字节范围响应、原生 SIMD `Uint8Array.fromBase64` 即时释放 DOM 节点与引擎内置同线程 `textureDerivations`（`inline` 执行器），确保 `file://` 断网冷启动零外部请求与稳定内存占用。
+4. **验证状态**：`tsc --noEmit`（0 错误）、`vitest run assets`（44 文件 / 130 项单测全绿）、256/256 物理碰撞体与一至二楼楼梯实走、室内黑砖/地毯/玻璃舞池脚步声自然步频（`walk = 0.88 m` 约 95 BPM）及加载界面全程静音均已在 Chrome WebGPU 实机验证。

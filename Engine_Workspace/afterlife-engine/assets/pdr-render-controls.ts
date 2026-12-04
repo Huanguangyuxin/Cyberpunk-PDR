@@ -1,6 +1,6 @@
 import type { Component, EntityHandle, World } from '@forgeax/engine/ecs';
 import {
-  AmbientOcclusion, AMBIENT_OCCLUSION_GTAO,
+  AmbientOcclusion,
   Camera, DirectionalLight, PointLight, RectAreaLight, ReflectionProbe, ScreenSpaceReflection,
   Skylight, SpotLight,
 } from '@forgeax/engine/render';
@@ -130,7 +130,7 @@ export function installRenderControls(world: World, cameras: EntityHandle[], own
     gtao: (enabled: boolean) => {
       for (const camera of cameras) {
         const current = world.hasComponent(camera, AmbientOcclusion);
-        if (enabled && !current) world.addComponent(camera, {component: AmbientOcclusion, data: {...GTAO, algorithm: AMBIENT_OCCLUSION_GTAO}}).unwrap();
+        if (enabled && !current) world.addComponent(camera, {component: AmbientOcclusion, data: {...GTAO}}).unwrap();
         if (!enabled && current) world.removeComponent(camera, AmbientOcclusion).unwrap();
       }
     },

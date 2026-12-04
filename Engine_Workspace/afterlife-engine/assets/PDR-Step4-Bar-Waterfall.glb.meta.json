@@ -1,0 +1,598 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "BW_BRONZE_MULLIONS",
+        "BW_CAUSTIC_SKIRT",
+        "BW_FLUTED_STONE_BACKING",
+        "BW_MIMETIC_WATER_CURTAIN",
+        "BW_PLUNGE_POOL",
+        "BW_PROTECTIVE_GLASS_ENCLOSURE",
+        "BW_WEIR_AND_TROUGH"
+      ],
+      "unsupportedExtensions": []
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step4-Bar-Waterfall.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_BRONZE_MULLIONS"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_CAUSTIC_SKIRT"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_FLUTED_STONE_BACKING"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_MIMETIC_WATER_CURTAIN"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_PLUNGE_POOL"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_PROTECTIVE_GLASS_ENCLOSURE"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BW_WEIR_AND_TROUGH"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:BW_BRONZE_MULLIONS": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2ef9bfceb5f3",
+          "slotName": "M_BW_Champagne_Bronze",
+          "sourceKey": "material:M_BW_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efa59eaa11d",
+          "slotName": "M_BW_Dark_Gunmetal",
+          "sourceKey": "material:M_BW_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efb8bdc12b4",
+          "slotName": "M_BW_EPDM_Gasket",
+          "sourceKey": "material:M_BW_EPDM_Gasket"
+        }
+      ]
+    },
+    "mesh:BW_CAUSTIC_SKIRT": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efcc5588a63",
+          "slotName": "M_BW_Floor_Caustic",
+          "sourceKey": "material:M_BW_Floor_Caustic"
+        }
+      ]
+    },
+    "mesh:BW_FLUTED_STONE_BACKING": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efdf99f4a1b",
+          "slotName": "M_BW_Wet_Obsidian_Slate",
+          "sourceKey": "material:M_BW_Wet_Obsidian_Slate"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efa59eaa11d",
+          "slotName": "M_BW_Dark_Gunmetal",
+          "sourceKey": "material:M_BW_Dark_Gunmetal"
+        }
+      ]
+    },
+    "mesh:BW_MIMETIC_WATER_CURTAIN": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efee1c794f0",
+          "slotName": "M_BW_Mimetic_Water_Curtain",
+          "sourceKey": "material:M_BW_Mimetic_Water_Curtain"
+        }
+      ]
+    },
+    "mesh:BW_PLUNGE_POOL": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2effe388f4f7",
+          "slotName": "M_BW_Plunge_Pool",
+          "sourceKey": "material:M_BW_Plunge_Pool"
+        }
+      ]
+    },
+    "mesh:BW_PROTECTIVE_GLASS_ENCLOSURE": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23a54-ede9-777f-98f3-b473cb188be8",
+          "slotName": "M_BW_Protective_Glass_Enclosure",
+          "sourceKey": "material:M_BW_Protective_Glass_Enclosure"
+        }
+      ]
+    },
+    "mesh:BW_WEIR_AND_TROUGH": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2f00144f1d52",
+          "slotName": "M_BW_Stainless_Weir",
+          "sourceKey": "material:M_BW_Stainless_Weir"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2efa59eaa11d",
+          "slotName": "M_BW_Dark_Gunmetal",
+          "sourceKey": "material:M_BW_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2f01e8202f45",
+          "slotName": "M_BW_Top_Cyan_Lens",
+          "sourceKey": "material:M_BW_Top_Cyan_Lens"
+        },
+        {
+          "defaultMaterialGuid": "01a2383b-9e40-7f52-b335-2f02436841fe",
+          "slotName": "M_BW_Bottom_Amber_Lens",
+          "sourceKey": "material:M_BW_Bottom_Amber_Lens"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef3e446c1a7",
+      "kind": "mesh",
+      "name": "BW_BRONZE_MULLIONS",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:BW_BRONZE_MULLIONS"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef4c169c0a1",
+      "kind": "mesh",
+      "name": "BW_CAUSTIC_SKIRT",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:BW_CAUSTIC_SKIRT"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef59175a06f",
+      "kind": "mesh",
+      "name": "BW_FLUTED_STONE_BACKING",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:BW_FLUTED_STONE_BACKING"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef68271c211",
+      "kind": "mesh",
+      "name": "BW_MIMETIC_WATER_CURTAIN",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:BW_MIMETIC_WATER_CURTAIN"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef74406c6b3",
+      "kind": "mesh",
+      "name": "BW_PLUNGE_POOL",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:BW_PLUNGE_POOL"
+    },
+    {
+      "guid": "01a23a54-ede8-7f7b-ac34-ae067ab9546e",
+      "kind": "mesh",
+      "name": "BW_PROTECTIVE_GLASS_ENCLOSURE",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:BW_PROTECTIVE_GLASS_ENCLOSURE"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef8cb0e47ed",
+      "kind": "mesh",
+      "name": "BW_WEIR_AND_TROUGH",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:BW_WEIR_AND_TROUGH"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2ef9bfceb5f3",
+      "kind": "material",
+      "name": "M_BW_Champagne_Bronze",
+      "sourceIndex": 0,
+      "sourceKey": "material:M_BW_Champagne_Bronze"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2efa59eaa11d",
+      "kind": "material",
+      "name": "M_BW_Dark_Gunmetal",
+      "sourceIndex": 1,
+      "sourceKey": "material:M_BW_Dark_Gunmetal"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2efb8bdc12b4",
+      "kind": "material",
+      "name": "M_BW_EPDM_Gasket",
+      "sourceIndex": 2,
+      "sourceKey": "material:M_BW_EPDM_Gasket"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2efcc5588a63",
+      "kind": "material",
+      "name": "M_BW_Floor_Caustic",
+      "sourceIndex": 3,
+      "sourceKey": "material:M_BW_Floor_Caustic"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2efdf99f4a1b",
+      "kind": "material",
+      "name": "M_BW_Wet_Obsidian_Slate",
+      "sourceIndex": 4,
+      "sourceKey": "material:M_BW_Wet_Obsidian_Slate"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2efee1c794f0",
+      "kind": "material",
+      "name": "M_BW_Mimetic_Water_Curtain",
+      "sourceIndex": 5,
+      "sourceKey": "material:M_BW_Mimetic_Water_Curtain"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2effe388f4f7",
+      "kind": "material",
+      "name": "M_BW_Plunge_Pool",
+      "sourceIndex": 6,
+      "sourceKey": "material:M_BW_Plunge_Pool"
+    },
+    {
+      "guid": "01a23a54-ede9-777f-98f3-b473cb188be8",
+      "kind": "material",
+      "name": "M_BW_Protective_Glass_Enclosure",
+      "sourceIndex": 7,
+      "sourceKey": "material:M_BW_Protective_Glass_Enclosure"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f00144f1d52",
+      "kind": "material",
+      "name": "M_BW_Stainless_Weir",
+      "sourceIndex": 8,
+      "sourceKey": "material:M_BW_Stainless_Weir"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f01e8202f45",
+      "kind": "material",
+      "name": "M_BW_Top_Cyan_Lens",
+      "sourceIndex": 9,
+      "sourceKey": "material:M_BW_Top_Cyan_Lens"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f02436841fe",
+      "kind": "material",
+      "name": "M_BW_Bottom_Amber_Lens",
+      "sourceIndex": 10,
+      "sourceKey": "material:M_BW_Bottom_Amber_Lens"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f03740ebd81",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f04415157ec",
+      "kind": "texture",
+      "name": "T_BW_Bronze_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:T_BW_Bronze_Normal"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f050ee22e6a",
+      "kind": "texture",
+      "name": "T_BW_Bronze_Base",
+      "sourceIndex": 1,
+      "sourceKey": "texture:T_BW_Bronze_Base"
+    },
+    {
+      "guid": "01a2383b-9e40-7f52-b335-2f0650b82f35",
+      "kind": "texture",
+      "name": "T_BW_Bronze_ORM",
+      "sourceIndex": 2,
+      "sourceKey": "texture:T_BW_Bronze_ORM"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29b9aba5352c",
+      "kind": "texture",
+      "name": "T_BW_ObsidianSlate_Normal",
+      "sourceIndex": 3,
+      "sourceKey": "texture:T_BW_ObsidianSlate_Normal"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29bac7a017e1",
+      "kind": "texture",
+      "name": "T_BW_ObsidianSlate_Base",
+      "sourceIndex": 4,
+      "sourceKey": "texture:T_BW_ObsidianSlate_Base"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29bbdc75d620",
+      "kind": "texture",
+      "name": "T_BW_ObsidianSlate_ORM",
+      "sourceIndex": 5,
+      "sourceKey": "texture:T_BW_ObsidianSlate_ORM"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29bcbb2abf3e",
+      "kind": "texture",
+      "name": "T_BW_Water_MacroNormal",
+      "sourceIndex": 6,
+      "sourceKey": "texture:T_BW_Water_MacroNormal"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29bda9e7809c",
+      "kind": "texture",
+      "name": "T_BW_Water_HydroPack",
+      "sourceIndex": 7,
+      "sourceKey": "texture:T_BW_Water_HydroPack"
+    },
+    {
+      "guid": "01a2383b-9e41-7292-807d-29be01e00f99",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

@@ -1,0 +1,1982 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "S6_2F_VIP_PORTALS_AND_DOORS",
+        "S6_BAR_BACKBAR_AND_PREP",
+        "S6_ENTRANCE_THRESHOLD",
+        "S6_HOLO_DIGIT_0",
+        "S6_HOLO_DIGIT_1",
+        "S6_HOLO_DIGIT_2",
+        "S6_HOLO_DIGIT_3",
+        "S6_HOLO_DIGIT_4",
+        "S6_HOLO_DIGIT_5",
+        "S6_HOLO_DIGIT_6",
+        "S6_HOLO_DIGIT_7",
+        "S6_HOLO_DIGIT_8",
+        "S6_HOLO_DIGIT_9",
+        "S6_MIRROR_MOUNT_STAGE",
+        "S6_MIRROR_MOUNT_VIP",
+        "S6_PERIMETER_WALL_CLOSURES",
+        "S6_SIDE_PORTAL_FRAMES",
+        "S6_STAGE_TRUSS_CLAMPS",
+        "S6_STREET_VESTIBULE_SHELL",
+        "S6_SUITE_DOOR_LEAF",
+        "S6_SUITE_INTERIOR_FURNITURE",
+        "S6_SUITE_MEDIA_CONSOLES",
+        "S6_SUITE_PORTAL_ARCHITRAVES"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step6-Architectural-Props.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_2F_VIP_PORTALS_AND_DOORS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_BAR_BACKBAR_AND_PREP_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_ENTRANCE_THRESHOLD_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_0_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_1_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_2_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_3_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_4_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_5_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_6_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_7_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_8_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_HOLO_DIGIT_9_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_MIRROR_MOUNT_STAGE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_MIRROR_MOUNT_VIP_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_PERIMETER_WALL_CLOSURES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_SIDE_PORTAL_FRAMES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_STAGE_TRUSS_CLAMPS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_STREET_VESTIBULE_SHELL_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_SUITE_DOOR_LEAF_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_SUITE_INTERIOR_FURNITURE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_SUITE_MEDIA_CONSOLES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_SUITE_PORTAL_ARCHITRAVES_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:S6_2F_VIP_PORTALS_AND_DOORS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69819cbdfb95",
+          "slotName": "S6_Coffer_Warm_Opal",
+          "sourceKey": "material:S6_Coffer_Warm_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69841bdb47bb",
+          "slotName": "S6_Quilted_Oxblood_Leather",
+          "sourceKey": "material:S6_Quilted_Oxblood_Leather"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        }
+      ]
+    },
+    "mesh:S6_BAR_BACKBAR_AND_PREP_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6988bda69e20",
+          "slotName": "S6_Backbar_Smoked_Mirror",
+          "sourceKey": "material:S6_Backbar_Smoked_Mirror"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69819cbdfb95",
+          "slotName": "S6_Coffer_Warm_Opal",
+          "sourceKey": "material:S6_Coffer_Warm_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6989b35bad7d",
+          "slotName": "S6_Spun_Bar_Copper",
+          "sourceKey": "material:S6_Spun_Bar_Copper"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698a5f4b9f3c",
+          "slotName": "S6_Cut_Crystal_Flask",
+          "sourceKey": "material:S6_Cut_Crystal_Flask"
+        }
+      ]
+    },
+    "mesh:S6_ENTRANCE_THRESHOLD_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_0_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_1_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_2_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_3_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_4_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_5_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_6_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_7_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_8_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_HOLO_DIGIT_9_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+          "slotName": "S6_Holo_Digit_Amber_Core",
+          "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+        }
+      ]
+    },
+    "mesh:S6_MIRROR_MOUNT_STAGE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        }
+      ]
+    },
+    "mesh:S6_MIRROR_MOUNT_VIP_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        }
+      ]
+    },
+    "mesh:S6_PERIMETER_WALL_CLOSURES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_SIDE_PORTAL_FRAMES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        }
+      ]
+    },
+    "mesh:S6_STAGE_TRUSS_CLAMPS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        }
+      ]
+    },
+    "mesh:S6_STREET_VESTIBULE_SHELL_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698c9dd82e17",
+          "slotName": "S6_Split_Dark_Basalt",
+          "sourceKey": "material:S6_Split_Dark_Basalt"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698d8b1225a8",
+          "slotName": "S6_Deep_Garnet_Lacquer",
+          "sourceKey": "material:S6_Deep_Garnet_Lacquer"
+        },
+        {
+          "slotName": "S6_Quilted_Oxblood_Leather",
+          "sourceKey": "material:S6_Quilted_Oxblood_Leather",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69819cbdfb95",
+          "slotName": "S6_Coffer_Warm_Opal",
+          "sourceKey": "material:S6_Coffer_Warm_Opal"
+        }
+      ]
+    },
+    "mesh:S6_SUITE_DOOR_LEAF_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        }
+      ]
+    },
+    "mesh:S6_SUITE_INTERIOR_FURNITURE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9bff1a43cc64",
+          "slotName": "S6_Tufted_Espresso_Bull_Hide",
+          "sourceKey": "material:S6_Tufted_Espresso_Bull_Hide"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c004dafa377",
+          "slotName": "S6_Claret_Velvet_Cushion",
+          "sourceKey": "material:S6_Claret_Velvet_Cushion"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c019dddfb31",
+          "slotName": "S6_Petrol_Teal_Velvet_Cushion",
+          "sourceKey": "material:S6_Petrol_Teal_Velvet_Cushion"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698a5f4b9f3c",
+          "slotName": "S6_Cut_Crystal_Flask",
+          "sourceKey": "material:S6_Cut_Crystal_Flask"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c0201eaaaa0",
+          "slotName": "S6_Single_Malt_Amber_Spirit",
+          "sourceKey": "material:S6_Single_Malt_Amber_Spirit"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6989b35bad7d",
+          "slotName": "S6_Spun_Bar_Copper",
+          "sourceKey": "material:S6_Spun_Bar_Copper"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c03ab3e6d77",
+          "slotName": "S6_Celadon_Ivory_Porcelain",
+          "sourceKey": "material:S6_Celadon_Ivory_Porcelain"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69819cbdfb95",
+          "slotName": "S6_Coffer_Warm_Opal",
+          "sourceKey": "material:S6_Coffer_Warm_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69841bdb47bb",
+          "slotName": "S6_Quilted_Oxblood_Leather",
+          "sourceKey": "material:S6_Quilted_Oxblood_Leather"
+        },
+        {
+          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c040d2dce72",
+          "slotName": "S6_Spun_Copper_Driver_Cone",
+          "sourceKey": "material:S6_Spun_Copper_Driver_Cone"
+        }
+      ]
+    },
+    "mesh:S6_SUITE_MEDIA_CONSOLES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698a5f4b9f3c",
+          "slotName": "S6_Cut_Crystal_Flask",
+          "sourceKey": "material:S6_Cut_Crystal_Flask"
+        }
+      ]
+    },
+    "mesh:S6_SUITE_PORTAL_ARCHITRAVES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+          "slotName": "S6_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6988bda69e20",
+          "slotName": "S6_Backbar_Smoked_Mirror",
+          "sourceKey": "material:S6_Backbar_Smoked_Mirror"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a23b7c-5d88-784f-bb54-cac6ddff35cb",
+      "kind": "mesh",
+      "name": "S6_2F_VIP_PORTALS_AND_DOORS_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:S6_2F_VIP_PORTALS_AND_DOORS_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-696b36bc6aa0",
+      "kind": "mesh",
+      "name": "S6_BAR_BACKBAR_AND_PREP_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:S6_BAR_BACKBAR_AND_PREP_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-696c61997d4f",
+      "kind": "mesh",
+      "name": "S6_ENTRANCE_THRESHOLD_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:S6_ENTRANCE_THRESHOLD_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-696dff71e4eb",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_0_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_0_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-696e200a126e",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_1_mesh",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_1_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-696f03f10a5e",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_2_mesh",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_2_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6970f48f0c39",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_3_mesh",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_3_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69717e7d0af0",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_4_mesh",
+      "sourceIndex": 7,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_4_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6972b2894d01",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_5_mesh",
+      "sourceIndex": 8,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_5_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697339694164",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_6_mesh",
+      "sourceIndex": 9,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_6_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6974f459490b",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_7_mesh",
+      "sourceIndex": 10,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_7_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6975027a9094",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_8_mesh",
+      "sourceIndex": 11,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_8_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69764b6d13e8",
+      "kind": "mesh",
+      "name": "S6_HOLO_DIGIT_9_mesh",
+      "sourceIndex": 12,
+      "sourceKey": "mesh:S6_HOLO_DIGIT_9_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697794fac922",
+      "kind": "mesh",
+      "name": "S6_MIRROR_MOUNT_STAGE_mesh",
+      "sourceIndex": 13,
+      "sourceKey": "mesh:S6_MIRROR_MOUNT_STAGE_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6978511f9c19",
+      "kind": "mesh",
+      "name": "S6_MIRROR_MOUNT_VIP_mesh",
+      "sourceIndex": 14,
+      "sourceKey": "mesh:S6_MIRROR_MOUNT_VIP_mesh"
+    },
+    {
+      "guid": "01a23bc5-ad0d-726f-864b-ba662b113d2b",
+      "kind": "mesh",
+      "name": "S6_PERIMETER_WALL_CLOSURES_mesh",
+      "sourceIndex": 15,
+      "sourceKey": "mesh:S6_PERIMETER_WALL_CLOSURES_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69798ee3dd0f",
+      "kind": "mesh",
+      "name": "S6_SIDE_PORTAL_FRAMES_mesh",
+      "sourceIndex": 16,
+      "sourceKey": "mesh:S6_SIDE_PORTAL_FRAMES_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697a5f54065a",
+      "kind": "mesh",
+      "name": "S6_STAGE_TRUSS_CLAMPS_mesh",
+      "sourceIndex": 17,
+      "sourceKey": "mesh:S6_STAGE_TRUSS_CLAMPS_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697b50abe865",
+      "kind": "mesh",
+      "name": "S6_STREET_VESTIBULE_SHELL_mesh",
+      "sourceIndex": 18,
+      "sourceKey": "mesh:S6_STREET_VESTIBULE_SHELL_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697c35dc7eb5",
+      "kind": "mesh",
+      "name": "S6_SUITE_DOOR_LEAF_mesh",
+      "sourceIndex": 19,
+      "sourceKey": "mesh:S6_SUITE_DOOR_LEAF_mesh"
+    },
+    {
+      "guid": "01a23f5f-99d6-74f6-b90e-73337fa36419",
+      "kind": "mesh",
+      "name": "S6_SUITE_INTERIOR_FURNITURE_mesh",
+      "sourceIndex": 20,
+      "sourceKey": "mesh:S6_SUITE_INTERIOR_FURNITURE_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697deeab550c",
+      "kind": "mesh",
+      "name": "S6_SUITE_MEDIA_CONSOLES_mesh",
+      "sourceIndex": 21,
+      "sourceKey": "mesh:S6_SUITE_MEDIA_CONSOLES_mesh"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9bfe4ddbe721",
+      "kind": "mesh",
+      "name": "S6_SUITE_PORTAL_ARCHITRAVES_mesh",
+      "sourceIndex": 22,
+      "sourceKey": "mesh:S6_SUITE_PORTAL_ARCHITRAVES_mesh"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+      "kind": "material",
+      "name": "S6_Folded_Blackened_Steel",
+      "sourceIndex": 0,
+      "sourceKey": "material:S6_Folded_Blackened_Steel"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+      "kind": "material",
+      "name": "S6_Brushed_Champagne_Bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+      "kind": "material",
+      "name": "S6_Honed_Black_Obsidian",
+      "sourceIndex": 2,
+      "sourceKey": "material:S6_Honed_Black_Obsidian"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69819cbdfb95",
+      "kind": "material",
+      "name": "S6_Coffer_Warm_Opal",
+      "sourceIndex": 3,
+      "sourceKey": "material:S6_Coffer_Warm_Opal"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
+      "kind": "material",
+      "name": "S6_Patinated_Smoked_Bronze",
+      "sourceIndex": 4,
+      "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+      "kind": "material",
+      "name": "S6_Recessed_Warm_Amber_LED",
+      "sourceIndex": 5,
+      "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69841bdb47bb",
+      "kind": "material",
+      "name": "S6_Quilted_Oxblood_Leather",
+      "sourceIndex": 6,
+      "sourceKey": "material:S6_Quilted_Oxblood_Leather"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+      "kind": "material",
+      "name": "S6_Smoked_Reeded_Glass",
+      "sourceIndex": 7,
+      "sourceKey": "material:S6_Smoked_Reeded_Glass"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698646067576",
+      "kind": "material",
+      "name": "S6_Anodized_Gunmetal",
+      "sourceIndex": 8,
+      "sourceKey": "material:S6_Anodized_Gunmetal"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+      "kind": "material",
+      "name": "S6_Brushed_304_Stainless",
+      "sourceIndex": 9,
+      "sourceKey": "material:S6_Brushed_304_Stainless"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6988bda69e20",
+      "kind": "material",
+      "name": "S6_Backbar_Smoked_Mirror",
+      "sourceIndex": 10,
+      "sourceKey": "material:S6_Backbar_Smoked_Mirror"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6989b35bad7d",
+      "kind": "material",
+      "name": "S6_Spun_Bar_Copper",
+      "sourceIndex": 11,
+      "sourceKey": "material:S6_Spun_Bar_Copper"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698a5f4b9f3c",
+      "kind": "material",
+      "name": "S6_Cut_Crystal_Flask",
+      "sourceIndex": 12,
+      "sourceKey": "material:S6_Cut_Crystal_Flask"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+      "kind": "material",
+      "name": "S6_Holo_Digit_Amber_Core",
+      "sourceIndex": 13,
+      "sourceKey": "material:S6_Holo_Digit_Amber_Core"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698c9dd82e17",
+      "kind": "material",
+      "name": "S6_Split_Dark_Basalt",
+      "sourceIndex": 14,
+      "sourceKey": "material:S6_Split_Dark_Basalt"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698d8b1225a8",
+      "kind": "material",
+      "name": "S6_Deep_Garnet_Lacquer",
+      "sourceIndex": 15,
+      "sourceKey": "material:S6_Deep_Garnet_Lacquer"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+      "kind": "material",
+      "name": "S6_Smoked_Fluted_Walnut",
+      "sourceIndex": 16,
+      "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+      "kind": "material",
+      "name": "S6_Cyber_Telemetry_Cyan",
+      "sourceIndex": 17,
+      "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9bff1a43cc64",
+      "kind": "material",
+      "name": "S6_Tufted_Espresso_Bull_Hide",
+      "sourceIndex": 18,
+      "sourceKey": "material:S6_Tufted_Espresso_Bull_Hide"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9c004dafa377",
+      "kind": "material",
+      "name": "S6_Claret_Velvet_Cushion",
+      "sourceIndex": 19,
+      "sourceKey": "material:S6_Claret_Velvet_Cushion"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9c019dddfb31",
+      "kind": "material",
+      "name": "S6_Petrol_Teal_Velvet_Cushion",
+      "sourceIndex": 20,
+      "sourceKey": "material:S6_Petrol_Teal_Velvet_Cushion"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9c0201eaaaa0",
+      "kind": "material",
+      "name": "S6_Single_Malt_Amber_Spirit",
+      "sourceIndex": 21,
+      "sourceKey": "material:S6_Single_Malt_Amber_Spirit"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9c03ab3e6d77",
+      "kind": "material",
+      "name": "S6_Celadon_Ivory_Porcelain",
+      "sourceIndex": 22,
+      "sourceKey": "material:S6_Celadon_Ivory_Porcelain"
+    },
+    {
+      "guid": "01a23f5f-99d7-72b3-9040-9c040d2dce72",
+      "kind": "material",
+      "name": "S6_Spun_Copper_Driver_Cone",
+      "sourceIndex": 23,
+      "sourceKey": "material:S6_Spun_Copper_Driver_Cone"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-699004b21ece",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-699149a37ae7",
+      "kind": "texture",
+      "name": "S6_Brushed_Metal_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:S6_Brushed_Metal_Normal"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-6992f372c184",
+      "kind": "texture",
+      "name": "S6_Reeded_Glass_Normal",
+      "sourceIndex": 1,
+      "sourceKey": "texture:S6_Reeded_Glass_Normal"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-69932aa0eac4",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

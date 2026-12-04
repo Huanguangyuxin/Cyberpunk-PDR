@@ -39,13 +39,34 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
       const startWithOcclusion=query.get('ao')!=='off' && renderDebug!=='gtao-off';
       let occlusionSent=false;
       let bookmarkSent=false,renderDiagnosticSent=false;
+      let lastLoadingVisible:boolean|undefined;
+      const isLoadingVisible=()=>{
+        const el=document.getElementById('forgeax-loading');
+        if(!el)return false;
+        if(el.getAttribute('aria-hidden')==='true')return false;
+        if(window.getComputedStyle(el).display==='none')return false;
+        return true;
+      };
       const focused=()=>document.hasFocus()&&document.visibilityState==='visible'&&document.activeElement===canvas;
       const render=()=>{
+        const loadingVisible=isLoadingVisible();
+        if(lastLoadingVisible!==loadingVisible){
+          lastLoadingVisible=loadingVisible;
+          port.postMessage({channel:NAV_CHANNEL,kind:'loading-screen',visible:loadingVisible});
+        }
         if(renderReadout)renderReadout.textContent='Render: '+JSON.stringify(status?.renderDiagnostics??null);
         const active=focused();
         if(liquidReadout)liquidReadout.textContent='Liquid runtime: '+JSON.stringify(status?.liquidDiagnostics??null);
         if(lastFocus!==active){lastFocus=active;port.postMessage({channel:NAV_CHANNEL,kind:'focus',focused:active});}
       };
+      const loadingEl=document.getElementById('forgeax-loading');
+      const loadingObserver=loadingEl&&typeof MutationObserver==='function'
+        ? new MutationObserver(()=>render())
+        : null;
+      if(loadingObserver&&loadingEl){
+        loadingObserver.observe(loadingEl,{attributes:true,attributeFilter:['aria-hidden','style','data-fading','class']});
+        yield ()=>loadingObserver.disconnect();
+      }
       const receive=(event:MessageEvent)=>{if(event.data?.channel!==NAV_CHANNEL||event.data.kind!=='status')return;
         status=event.data as NavigationStatus;lastSeen=Date.now();render();
         if(!occlusionSent){occlusionSent=true;port.postMessage({channel:NAV_CHANNEL,kind:'startup-occlusion',enabled:startWithOcclusion});}

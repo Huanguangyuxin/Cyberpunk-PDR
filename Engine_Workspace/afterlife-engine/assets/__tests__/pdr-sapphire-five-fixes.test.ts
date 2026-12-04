@@ -14,17 +14,11 @@ import {
   installMoireMitigation,
 } from '../pdr-moire-mitigation';
 import {
-  PORTAL_SPECS,
-  buildPortalFrameGeometry,
-  installPortalMetalFrames,
-} from '../pdr-portal-metal-frame';
-import {
   RELIEF_SLAB_VERTS,
   repairReliefBatchAttributes,
 } from '../pdr-relief-repair';
 import {
   STAIR_CONTRACT,
-  buildStairwellGeometry,
   buildStairwellLights,
   installStairwellFinish,
 } from '../pdr-stairwell-finish';
@@ -211,52 +205,7 @@ describe('Sapphire 11:18 five-item targeted fixes', () => {
     expect(totalRepaired).toBe(0);
   });
 
-  it('Item 2: hides legacy flat portal boxes and mounts folded blackened-steel casings with valid normals and clearance', () => {
-    const geo = buildPortalFrameGeometry();
-    for (const [finish, batch] of Object.entries(geo)) {
-      expect(batch.indices.length, finish).toBeGreaterThan(0);
-      expect(batch.position.length / 3).toBe(batch.normal.length / 3);
-      for (let i = 0; i < batch.normal.length; i += 3) {
-        const len = Math.hypot(batch.normal[i], batch.normal[i + 1], batch.normal[i + 2]);
-        expect(len).toBeCloseTo(1, 4);
-      }
-    }
-    expect(PORTAL_SPECS).toHaveLength(2);
-
-    const world = new World();
-    const assets = new AssetRegistry();
-    world.bindAssets(assets).unwrap();
-    const mesh = assets.create(createBoxGeometry(.1,.1,.1).unwrap()).unwrap();
-
-    const legacy = world.spawn(
-      {component: Name, data: {value: 'PDR/P2R_PORTAL_W_JAMB_0_BRONZE'}},
-      {component: MeshFilter, data: {assetHandle: mesh}},
-    ).unwrap();
-    const threshold = world.spawn(
-      {component: Name, data: {value: 'P2R_PORTAL_W_THRESHOLD'}},
-      {component: MeshFilter, data: {assetHandle: mesh}},
-    ).unwrap();
-
-    const handle = installPortalMetalFrames(world, assets);
-    expect(handle.read().hiddenLegacyParts).toBe(1);
-    expect(handle.read().mountedGroups).toBe(4);
-    expect(world.get(legacy, Visibility).unwrap().state).toBe(VisibilityStateValue.hidden);
-    expect(world.hasComponent(threshold, Visibility)).toBe(false);
-
-    handle.dispose();
-    expect(world.hasComponent(legacy, Visibility)).toBe(false);
-  });
-
-  it('Item 3: replaces bare ceiling strip, adds stairwell trim, and bounds all 12 warm lights inside stair pockets', () => {
-    const geo = buildStairwellGeometry();
-    for (const [finish, batch] of Object.entries(geo)) {
-      expect(batch.indices.length, finish).toBeGreaterThan(0);
-      for (let i = 0; i < batch.normal.length; i += 3) {
-        const len = Math.hypot(batch.normal[i], batch.normal[i + 1], batch.normal[i + 2]);
-        expect(len).toBeCloseTo(1, 4);
-      }
-    }
-
+  it('Item 3: replaces bare ceiling strip, upgrades step nosings, and bounds all 12 warm lights inside stair pockets', () => {
     const lights = buildStairwellLights();
     expect(lights).toHaveLength(12);
     for (const l of lights) {
@@ -267,19 +216,11 @@ describe('Sapphire 11:18 five-item targeted fixes', () => {
       expect(Math.abs(l.pos[0]) - l.range).toBeGreaterThan(12.5);
     }
 
-    // Both cheeks of each flight remain clear at the former projecting grip ends.
     const {stepZ0, riserHeight, nSteps, treadDepth, deckY, pocketCeilingY} = STAIR_CONTRACT;
     expect(nSteps).toBe(24);
     expect(nSteps * riserHeight).toBeCloseTo(4.05);
     expect(stepZ0 - nSteps * treadDepth).toBeCloseTo(-19.78);
     expect(pocketCeilingY - .085 - deckY).toBeCloseTo(2.265);
-    expect(Object.keys(geo)).toHaveLength(4);
-    for (const finish of [geo.brushedBronze, geo.blackenedSteel]) {
-      for (let i = 0; i < finish.position.length; i += 3) {
-        const [, y, z] = finish.position.slice(i, i + 3);
-        expect(Math.abs(z - (stepZ0 + .20)) < .001 && Math.abs(y - (.92 + riserHeight / 2)) < .05).toBe(false);
-      }
-    }
 
     const world = new World();
     const assets = new AssetRegistry();
@@ -331,7 +272,7 @@ describe('Sapphire 11:18 five-item targeted fixes', () => {
 
     const handle = await installMoireMitigation(world, assets);
     const report = handle.read();
-    expect(report.samplersUpgraded).toBe(11);
+    expect(report.samplersUpgraded).toBe(EXTRA_FINISH_SAMPLERS.length);
     expect(report.stabilizedCount).toBe(MOIRE_GUID_TARGETS.length);
     expect(report.taaPreserved).toBe(true);
 

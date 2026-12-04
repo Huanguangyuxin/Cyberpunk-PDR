@@ -56,19 +56,25 @@ export async function installStageShafts(world:World,assets:AssetRegistry,guid:s
    materialSlots:[{slotName:'Stage shaft scatter',defaultMaterial:material}],
   }).unwrap();
   const entity = world.spawn({component:Name,data:{value:'PDR/STAGE_SHAFT/'+lane}},
-   {component:Transform,data:{}},{component:MeshFilter,data:{assetHandle:mesh}},
+   {component:Transform,data:{scale:[0,0,0]}},{component:MeshFilter,data:{assetHandle:mesh}},
    {component:MeshRenderer,data:{materials:[material]}},
    {component:ShadowParticipation,data:{cast:false,receive:false}},
-   {component:Visibility,data:{state:VisibilityStateValue.hidden}}).unwrap();
-  return {entity,mesh};
+   {component:Visibility,data:{state:VisibilityStateValue.inherited}}).unwrap();
+  return {entity,mesh,visible:false};
  });
  return {
   update(lane:number,origin:number[],direction:number[],rotation:number[],visible:boolean){
-   const {entity}=shafts[lane];
-   world.set(entity,Visibility,{state:visible?VisibilityStateValue.inherited:VisibilityStateValue.hidden}).unwrap();
-   if(!visible)return;
+   const shaft=shafts[lane];
+   if(!visible){
+    if(shaft.visible){
+     world.set(shaft.entity,Transform,{scale:[0,0,0]}).unwrap();
+     shaft.visible=false;
+    }
+    return;
+   }
+   shaft.visible=true;
    const length=(origin[1]-stageDeck)/Math.max(.1,-direction[1]);
-   world.set(entity,Transform,{pos:origin,quat:rotation,scale:[length,length,length]}).unwrap();
+   world.set(shaft.entity,Transform,{pos:origin,quat:rotation,scale:[length,length,length]}).unwrap();
   },
   dispose(){
    for(const {entity,mesh} of shafts){world.despawn(entity).unwrap();assets.release(mesh).unwrap();}

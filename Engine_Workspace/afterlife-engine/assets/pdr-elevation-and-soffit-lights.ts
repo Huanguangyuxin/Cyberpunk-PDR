@@ -1,7 +1,7 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
-import {createBoxGeometry, packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
-import {Layer, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
+import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
+import {MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {connectVipToSharedRoof, isVipShell} from './pdr-vip-roof';
@@ -208,58 +208,7 @@ export function installElevationAndSoffitLights(
     }
   }
   if (vipRoof.length !== 4) throw new Error('Expected four VIP rooms attached to the shared roof');
-
-  const spawnStrip = (
-    name: string,
-    size: readonly [number, number, number],
-    pos: readonly [number, number, number],
-    mat: AssetHandle<'material'>,
-  ) => {
-    const geom = createBoxGeometry(size[0], size[1], size[2]).unwrap();
-    const h = assets.create(geom).unwrap();
-    createdAssets.push(h);
-    const e = world.spawn(
-      {component: Name, data: {value: name}},
-      {component: Transform, data: {pos: [...pos]}},
-      {component: Layer, data: {value: 0}},
-      {component: MeshFilter, data: {assetHandle: h}},
-      {component: MeshRenderer, data: {materials: geom.materialSlots.map(() => mat)}},
-    ).unwrap();
-    spawnedEntities.push(e);
-  };
-
-  // The imported roof, soffit coffers and their lenses are installed in their
-  // original architectural mesh slots. Only stair support geometry is spawned.
-  // 6. Spawn solid glossy black step risers + continuous under-stair sloped soffit for STAIR_E and STAIR_W
-  //    so the stairs to the 2nd floor read as a solid, smooth, reflective black structure with zero hollow gaps.
-  // D109: the generated support pieces borrow the same DCC-authored coated
-  // steel as the imported stairs; no separate hard-coded white-plastic lobe.
-  const stairBlackMat = cookedMaterials?.get('D109_STAIR_COATED_STEEL');
-  if (stairBlackMat === undefined) throw new Error('D109 Blender stair material donor missing');
-
-  for (const sx of [13.30, -13.30]) {
-    for (let k = 0; k < 19; k++) {
-      const zFront = -14.48 - k * 0.28;
-      const zMid = zFront - 0.14;
-      const rampU = Math.max(0, Math.min(1, (-14.46 - zMid) / 5.34));
-      const lift = DECK_LIFT * rampU;
-      const yTop = (k + 1) * 0.16 + lift;
-      const yBot = k * 0.16 + lift * (k / 19);
-      const h = Math.max(0.16, yTop - yBot + 0.02);
-      const yMid = yTop - h * 0.5;
-      // Solid step block (riser + underside)
-      spawnStrip(`PDR/STAIR_SOLID_STEP_${sx > 0 ? 'E' : 'W'}_${k}`, [1.38, h, 0.29], [sx, yMid, zMid], stairBlackMat);
-    }
-    // Under-stair solid support wall blocks from floor (y=0) up to each step so the stair is completely supported
-    for (let k = 2; k < 19; k += 2) {
-      const zMid = -14.62 - k * 0.28;
-      const rampU = Math.max(0, Math.min(1, (-14.46 - zMid) / 5.34));
-      const yTop = k * 0.16 + DECK_LIFT * rampU;
-      if (yTop > 0.2) {
-        spawnStrip(`PDR/STAIR_SUPPORT_${sx > 0 ? 'E' : 'W'}_${k}`, [1.36, yTop, 0.56], [sx, yTop * 0.5, zMid], stairBlackMat);
-      }
-    }
-  }
+  void cookedMaterials;
 
   return {
     read: () => ({

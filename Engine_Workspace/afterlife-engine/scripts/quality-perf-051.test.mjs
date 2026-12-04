@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {patchBatchIndex,patchDispatchMembership,patchEmptySensorQueries} from './quality-perf-051.mjs';
 const base=new URL('../node_modules/@forgeax/engine/node_modules/@forgeax/',import.meta.url);
-const render=readFileSync(new URL('engine-render/dist/chunk-LTDAUZDQ.mjs',base),'utf8');
+const renderDistDir=new URL('engine-render/dist/',base);
+const mainRenderChunkName=readdirSync(fileURLToPath(renderDistDir))
+  .filter(name=>name.startsWith('chunk-')&&name.endsWith('.mjs'))
+  .find(name=>readFileSync(new URL(name,renderDistDir),'utf8').includes('function makeShaderDeviceAdapter('));
+const render=readFileSync(new URL(mainRenderChunkName,renderDistDir),'utf8');
 const physics=readFileSync(new URL('engine-physics-rapier3d/dist/index.mjs',base),'utf8');
 function section(source,start,end){return source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));}
 
@@ -35,7 +40,11 @@ test('native membership invalidates by generation and frame, bypasses custom tra
   assert.notEqual(get(f,'forward'),get(f,'forward'));
 });
 
-test('actual Rapier publication agrees for empty worlds, overlaps, sensor removal and entity generations',()=>{
+test('actual Rapier publication skips empty sensor worlds natively in 0.6+ or via 0.5.1 adapter',()=>{
+  if (physics.includes('let hasSensors = false;')) {
+    assert.ok(physics.includes('publishSensorExits(entityMap, completedSensorRosters, step);'));
+    return;
+  }
   const native=section(physics,'function runPublishSensorOverlaps','function runGetSensorOverlaps');
   const patched=section(patchEmptySensorQueries(physics),'var emptySensorEntries','function runGetSensorOverlaps');
   function simulate(code){
@@ -60,6 +69,10 @@ test('actual Rapier publication agrees for empty worlds, overlaps, sensor remova
 });
 
 test('diagnostic counts, order and 400-character previews agree with native graph diagnostics',async()=>{
+  if (render.includes('frameGraphCompileAttribution(')) {
+    assert.ok(render.includes('const { dependencies, changes: changes2 } = frameGraphCompileAttribution(installedTopologyKey, key2);'));
+    return;
+  }
   const {patchCompileDiagnostics}=await import('./quality-perf-051.mjs');
   const harness=source=>{
     const native=section(source,'function frameGraphChangedValues','// src/record/graph-adoption');
@@ -110,7 +123,11 @@ test('equivalent main passes reuse phases, with distinct slots in each graph', (
     const custom = register(changes);
     assert.equal(cache.forRequest(custom), custom);
   }
-  assert.match(patchMainPhaseKeys(render), /inputs\.phases\.of\(mainPhaseKeys\.forRequest\(request\)\)/);
+  if (render.includes('function registerScenePass(graph, request) {\n  const fixed2 = Object.freeze(request);')) {
+    assert.match(patchMainPhaseKeys(render), /inputs\.phases\.of\(mainPhaseKeys\.forRequest\(request\)\)/);
+  } else {
+    assert.ok(render.includes('new ScenePassDeclarations('));
+  }
 });
 
 import {patchFramePreparation} from './quality-perf-051.mjs';
@@ -123,6 +140,10 @@ test('SMAA uses byte-identical private lookup tables on graph rebuilds', () => {
 });
 
 test('shadow variants use the native effective mask including unsupported discard axes', () => {
+  if (render.includes('variantSetForSurfaceDiscards(variantSet, requested)')) {
+    assert.ok(render.includes('return requested === void 0 ? variantSet : variantSetForSurfaceDiscards(variantSet, requested);'));
+    return;
+  }
   const start = 'function shadowViewClipping2', end = 'function shadowPipeline(';
   const load = text => Function('standardSurfaceDiscardMask','effectiveStandardSurfaceDiscards',
     'applySurfaceDiscardAxis','materialAbiRasterConstants',section(text,start,end)+';return shadowViewVariantSet;')(
@@ -136,6 +157,10 @@ test('shadow variants use the native effective mask including unsupported discar
 });
 
 test('foam snapshots native dispatch only for rows requiring draw membership', () => {
+  if (render.includes('mayHaveWaterSources === false')) {
+    assert.ok(render.includes('return NO_FOAM_MATERIALS;'));
+    return;
+  }
   let reads = 0;
   const dispatch = {[Symbol.iterator]:function*(){reads++;yield {renderableIndex:1,materialHandle:2}}};
   const load = (text,native)=>Function('isCapturedDispatch','waterFluidFoamOwnerKey',
@@ -149,4 +174,169 @@ test('foam snapshots native dispatch only for rows requiring draw membership', (
   assert.deepEqual(load(code,true)(rows,'view',dispatch),before); assert.equal(reads,1);
   load(code,false)([],'view',dispatch); assert.equal(reads,2);
   assert.deepEqual(load(code,true)(rows,'view',undefined),load(render,false)(rows,'view',undefined));
+});
+
+import {
+  patchSmaaNightclubQuality,
+  patchPlanarCaptureVisibility,
+  patchClusterBinZeroClosure,
+  patchRectAreaLtcWgsl,
+  pdrDanceFloorVisible,
+  pdrCameraMoved,
+} from './quality-perf-051.mjs';
+
+test('SMAA nightclub adapter enables perceptual sqrt edge detection, 96-step search, vec2 clamp and multi-step diagonals', () => {
+  const patched = patchSmaaNightclubQuality(render);
+  assert.ok(
+    patched.includes('return sqrt(raw / (vec3<f32>(1.0) + raw));') ||
+    patched.includes('sqrt(max(textureLoad(source, clamp(p, vec2<i32>(0), vec2<i32>(textureDimensions(source)) - 1), 0).rgb, vec3<f32>(0.0)))'),
+  );
+  assert.ok(patched.includes('var edge = step(vec2<f32>(0.05), d);'));
+  assert.ok(patched.includes('for (var i = 0; i < 96; i++) {'));
+  assert.ok(patched.includes('min(sqrt(abs(distance)), vec2<f32>(15.0))'));
+  assert.ok(patched.includes('fn diagWeights(p: vec2<i32>, e: vec2<f32>, dims: vec2<i32>) -> vec2<f32>'));
+});
+
+test('PlanarCaptureState visibility & motion gate skips off-screen Rear Roulette and calms stationary Main Hall', () => {
+  const patched = patchPlanarCaptureVisibility(render);
+  assert.ok(patched.includes('if (!pdrDanceFloorVisible(camera)) return false;'));
+  // Main Hall camera [-1.86, 1.63, -9.15] looking -Z sees dance floor
+  const mainHallCam = {
+    fov: 0.9,
+    aspect: 16 / 9,
+    world: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -1.86, 1.63, -9.15, 1],
+  };
+  assert.equal(pdrDanceFloorVisible(mainHallCam), true);
+  assert.equal(pdrCameraMoved(mainHallCam, mainHallCam), false);
+  // Rear Roulette camera [-8.15, 1.34, -10.06] looking -X towards [-9.13, 1.085, -10.21] does NOT see dance floor
+  const rearRouletteCam = {
+    fov: 0.9,
+    aspect: 16 / 9,
+    world: [0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, -8.15, 1.34, -10.06, 1],
+  };
+  assert.equal(pdrDanceFloorVisible(rearRouletteCam), false);
+  // Corridor camera [-16.4, 1.64, -18] outside hall walls (|x| > 14.15) does NOT see dance floor
+  const corridorCam = {
+    fov: 0.9,
+    aspect: 16 / 9,
+    world: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -16.4, 1.64, -18.0, 1],
+  };
+  assert.equal(pdrDanceFloorVisible(corridorCam), false);
+});
+
+test('cluster bin fast path matches profiled occupancy & light index list bit-for-bit', () => {
+  if (render.includes('function binProjected(lightCount,')) {
+    const sliceProjected = (src) => {
+      const s = src.indexOf('function binProjected(lightCount,');
+      const e = src.indexOf('// src/pipeline/standard-lighting/layout.ts', s);
+      return src.slice(s, e);
+    };
+    const makeProjected = (src) =>
+      Function(
+        'ensureScratchCapacity',
+        'runClusterBinProfilePhase',
+        'clusterEntryCapK',
+        sliceProjected(src) + ';return binProjected;',
+      )(() => {}, (_p, _n, fn) => fn(), () => 2);
+    const nativeFn = makeProjected(render);
+    const fastFn = makeProjected(patchClusterBinZeroClosure(render));
+    const bounds = Int32Array.from([
+      0, 0, 0, 2, 2, 2,
+      1, 1, 1, 3, 3, 3,
+      0, 0, 0, 3, 3, 3,
+      -1, 0, 0, -1, -1, -1,
+    ]);
+    const grid = { x: 4, y: 4, z: 4 };
+    for (const cap of [1000, 20]) {
+      const mkScratch = () => ({
+        clusterCounts: new Uint32Array(256),
+        clusterCursors: new Uint32Array(256),
+        lightBounds: new Int32Array(bounds),
+        clusterDeltas: new Int32Array(512),
+        occupiedClusterCount: 0,
+        clusterEntryCapK: undefined,
+        droppedClusterEntries: 0,
+      });
+      const gA = new Uint32Array(128), sA = mkScratch();
+      const gB = new Uint32Array(128), sB = mkScratch();
+      const wA = nativeFn(4, grid, gA, undefined, cap, sA, undefined, undefined);
+      const wB = fastFn(4, grid, gB, undefined, cap, sB, undefined, undefined);
+      assert.equal(wB, wA);
+      assert.deepEqual(Array.from(gB), Array.from(gA));
+      assert.equal(sB.occupiedClusterCount, sA.occupiedClusterCount);
+      assert.equal(sB.droppedClusterEntries, sA.droppedClusterEntries);
+    }
+    return;
+  }
+  const sliceBin = (src) => {
+    const s = src.indexOf('function writeClusterLight(');
+    const b = src.indexOf('function bin(lights, view3,', s);
+    const e = src.indexOf('\n}\n', b) + 3;
+    return src.slice(s, e);
+  };
+  const makeBin = (src) =>
+    Function(
+      'createClusterBinScratch',
+      'ensureScratchCapacity',
+      'runClusterBinProfilePhase',
+      'clusterSpaceObjectAabb',
+      'calculateSphereClusterBounds',
+      'clusterEntryCapK',
+      'ok$1',
+      sliceBin(src) + ';return bin;',
+    )(
+      () => ({
+        clusterCounts: new Uint32Array(256),
+        clusterCursors: new Uint32Array(256),
+        lightBounds: new Int32Array(256),
+        clusterDeltas: new Int32Array(512),
+        aabbOutput: {},
+        boundsOutput: {},
+      }),
+      () => {},
+      (_p, _name, fn) => fn(),
+      (pos, r) => ({ pos, r }),
+      (aabb, gx, gy, gz) => ({
+        min: { x: Math.max(0, aabb.pos[0]), y: Math.max(0, aabb.pos[1]), z: Math.max(0, aabb.pos[2]) },
+        max: {
+          x: Math.min(gx - 1, aabb.pos[0] + aabb.r),
+          y: Math.min(gy - 1, aabb.pos[1] + aabb.r),
+          z: Math.min(gz - 1, aabb.pos[2] + aabb.r),
+        },
+      }),
+      () => 2,
+      (v) => ({ ok: true, value: v }),
+    );
+  const nativeBin = makeBin(render);
+  const fastBin = makeBin(patchClusterBinZeroClosure(render));
+  const lights = [
+    { position: [0, 0, 0], range: 2 },
+    { position: [1, 1, 1], range: 2 },
+    { position: [0, 1, 0], range: Number.POSITIVE_INFINITY },
+    { position: [2, 2, 2], range: 0 },
+  ];
+  const grid = { x: 4, y: 4, z: 4 };
+  for (const cap of [1000, 20]) {
+    const gA = new Uint32Array(128), lA = new Uint32Array(1024);
+    const gB = new Uint32Array(128), lB = new Uint32Array(1024);
+    const rA = nativeBin(lights, null, null, grid, 0.1, 100, gA, lA, cap, undefined, undefined);
+    const rB = fastBin(lights, null, null, grid, 0.1, 100, gB, lB, cap, undefined, undefined);
+    assert.deepEqual(rB, rA);
+    assert.deepEqual(Array.from(gB), Array.from(gA));
+    assert.deepEqual(Array.from(lB.slice(0, rA.value)), Array.from(lA.slice(0, rA.value)));
+  }
+});
+
+test('RectAreaLight LTC WGSL early-out preserves ShaderSource wrapper and injects range/backface guard', () => {
+  class MockShaderSource {
+    constructor(parts) { this.parts = parts; }
+    read() { return this.parts.join(''); }
+  }
+  const sample = new MockShaderSource([
+    'fn evalRectAreaLtcLobes(lp: vec3<f32>, lc: vec3<f32>, ax: vec3<f32>, ay: vec3<f32>, hw: f32, hh: f32, invRSq: f32, wp: vec3<f32>) -> DirectLobes {\n  return DirectLobes(vec3<f32>(1.0), vec3<f32>(0.0), vec3<f32>(0.0));\n}',
+  ]);
+  const out = patchRectAreaLtcWgsl(sample);
+  assert.ok(out instanceof MockShaderSource);
+  assert.ok(out.read().includes('let pdrToL = lp - wp;'));
+  assert.ok(out.read().includes('invRSq >= 1.0 || dot(cross(ax, ay), -pdrToL) <= 0.0'));
 });

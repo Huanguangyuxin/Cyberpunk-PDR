@@ -11,7 +11,9 @@
         "WB020_STAGE_LED_ROOT"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

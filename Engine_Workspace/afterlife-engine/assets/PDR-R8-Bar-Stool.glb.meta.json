@@ -7,7 +7,9 @@
         "R8_Tailored_Swivel_Stool"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

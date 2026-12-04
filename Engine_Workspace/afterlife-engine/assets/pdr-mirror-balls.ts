@@ -70,8 +70,11 @@ function projectionTexture() {
 }
 
 export async function installMirrorBalls(world:World, assets:AssetRegistry, guids:readonly string[]) {
+  if (guids.length !== 3) {
+    throw new Error(`Mirror balls require 3 mesh GUIDs [ball, stageMount, vipMount], got ${guids.length}`);
+  }
   const loaded = await loadFixtureMeshes(assets,guids);
-  const [ballMesh,mountMesh] = loaded.rows;
+  const [ballMesh,stageMountMesh,vipMountMesh] = loaded.rows;
   const entities: EntityHandle[] = [];
   const fixtures: {id:string;ball:EntityHandle;projector:EntityHandle;isStage:boolean;side:1|-1}[] = [];
   const cookie = assets.create(projectionTexture()).unwrap();
@@ -85,10 +88,10 @@ export async function installMirrorBalls(world:World, assets:AssetRegistry, guid
       const isStage = id==='stage';
       const side: 1 | -1 = pos[0] >= 0 ? 1 : -1;
       const ballScale = isStage ? 1.25 : 1;
-      const mountHeightScale = isStage ? .04 : 1;
-      // Preserve the joint above the rotating stem while shortening the VIP mount
-      // to attach to the lower front rail of the existing stage truss.
-      const mountY = pos[1]+.34*(ballScale-mountHeightScale);
+      // Both `S6_MIRROR_MOUNT_STAGE` (mounted at `[0, 5.0614, -39.45]`) and
+      // `S6_MIRROR_MOUNT_VIP` (mounted at `[±12.02, 6.90, -30.71/-40.96]`) are
+      // authored in Blender at exact `[1, 1, 1]` metric scale — zero Y-squash!
+      const mountY = isStage ? pos[1] + .34 * (ballScale - .04) : pos[1];
       const spawnMesh = (suffix:string, template:typeof ballMesh, position:number[], scale:number[]) => {
         const entity = world.spawn(
           {component:Name,data:{value:`${fixtureName(id)}/${suffix}`}},
@@ -99,8 +102,7 @@ export async function installMirrorBalls(world:World, assets:AssetRegistry, guid
         entities.push(entity);
         return entity;
       };
-      const mountWidth = isStage ? .70 : 1;
-      spawnMesh('ceiling-mount',mountMesh,[pos[0],mountY,pos[2]],[mountWidth,mountHeightScale,mountWidth]);
+      spawnMesh('ceiling-mount',isStage ? stageMountMesh : vipMountMesh,[pos[0],mountY,pos[2]],[1,1,1]);
       const ball = spawnMesh('sphere',ballMesh,[...pos],[ballScale,ballScale,ballScale]);
       const projector = world.spawn(
         {component:Name,data:{value:projectorName(id)}},

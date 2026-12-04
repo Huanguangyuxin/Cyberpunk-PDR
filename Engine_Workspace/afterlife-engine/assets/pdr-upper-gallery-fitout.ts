@@ -17,8 +17,6 @@ const upperFitout = new Set([
   'Gallery honed walkway flags', 'Gallery inspection pulls', 'Gallery rail edge spline',
   'Gallery removable rail edge panels', 'Ledge cantilever bracket', 'Upper nickel standing ledge',
   'Landing threshold east', 'Landing threshold west',
-  'Door lining', 'Glazed skirting courses', 'Header diffuser', 'Header returns',
-  'Inside door head', 'Inside door lens', 'Jamb bead', 'Jamb skirting', 'Perforated bronze lintels',
   'PDR_SF_BRIDGE_TRUSS_GLOW_W', 'PDR_SF_BRIDGE_TRUSS_GLOW_E',
 ]);
 

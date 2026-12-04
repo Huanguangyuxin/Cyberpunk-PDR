@@ -1,0 +1,415 @@
+{
+  "license": "CC0 1.0 Universal (Public Domain)",
+  "clips": [
+    {
+      "file": "assets/audio/stage_black_sapphire_main.flac",
+      "channels": 2,
+      "durationSec": 31.658,
+      "bytes": 2225782,
+      "sha256": "7c2dcf3be7ccafc5e5828401fa6dab27216ff3c9371523ca2b20cf00674c4753",
+      "category": "stage-music-primary",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://opengameart.org/content/cyberpunk-beauty"
+    },
+    {
+      "file": "assets/audio/club_cyber_ambience_loop.flac",
+      "channels": 2,
+      "durationSec": 8.678,
+      "bytes": 226854,
+      "sha256": "884ea5fb844ff25e35d6c089c76dbb69feabcd7034de208dbf6a09b4b6173927",
+      "category": "club-ambient",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/323427/ + https://freesound.org/s/878130/"
+    },
+    {
+      "file": "assets/audio/bar_waterfall_loop.flac",
+      "channels": 2,
+      "durationSec": 12.0,
+      "bytes": 966950,
+      "sha256": "149de7b96635961f9514580ed15ad80ac877fa3452fda254fe2ab918e4333efd",
+      "category": "bar-waterfall",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/676173/ + https://freesound.org/s/511078/"
+    },
+    {
+      "file": "assets/audio/footstep_stone_01.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 3984,
+      "sha256": "521e5e2828523b5fbb32b09e745dc6d941c4d5da5b36efb2aa95b1eeaf1de1ab",
+      "category": "footstep-stone",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/footstep_stone_02.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 3890,
+      "sha256": "1c2742cec61539e4bc410249ac3183c9a62c03d5cb4369a7b6b74fbd28d7e067",
+      "category": "footstep-stone",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/footstep_stone_03.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 4294,
+      "sha256": "0301dcac84797dcf06f778bc29001b303380450bef4412eb94747c45e8df2078",
+      "category": "footstep-stone",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/footstep_stone_04.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 4329,
+      "sha256": "34b7a0f0b4d11b3871373086f64c4bd5e6594e9fa3f92934670c3ee27ce408e7",
+      "category": "footstep-stone",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/footstep_carpet_01.flac",
+      "channels": 1,
+      "durationSec": 0.2,
+      "bytes": 4613,
+      "sha256": "722d08d619ea8ccf70a970e890ae12cb133e6bf1cffaac3a2ff047bd7d3472c3",
+      "category": "footstep-carpet",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/463644/"
+    },
+    {
+      "file": "assets/audio/footstep_carpet_02.flac",
+      "channels": 1,
+      "durationSec": 0.2,
+      "bytes": 4728,
+      "sha256": "a91094743a72946d81ee4c6ac6f0d75aed2df23cbfc9d8432d5a6e6920cb7568",
+      "category": "footstep-carpet",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/463644/"
+    },
+    {
+      "file": "assets/audio/footstep_carpet_03.flac",
+      "channels": 1,
+      "durationSec": 0.2,
+      "bytes": 5783,
+      "sha256": "029e6fb1a90507e9e2475c4d032fbe984014c06c69350afc029d8c366cb717fb",
+      "category": "footstep-carpet",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/463644/"
+    },
+    {
+      "file": "assets/audio/footstep_carpet_04.flac",
+      "channels": 1,
+      "durationSec": 0.2,
+      "bytes": 5011,
+      "sha256": "f29126dc93ca732a0d2995f7b3b9c3cc06bcf598106334ca38d0892864754e7a",
+      "category": "footstep-carpet",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/463644/"
+    },
+    {
+      "file": "assets/audio/footstep_glass_01.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 3934,
+      "sha256": "24a7f5984fe47bfad6f080c42a0f1b7baa6a476ca45436b1a7b4e1342041e68a",
+      "category": "footstep-glass",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170501/"
+    },
+    {
+      "file": "assets/audio/footstep_glass_02.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 4229,
+      "sha256": "8981e99ac35cbeba591e16629b06773fff0882ced3c78cc9d28b4e0d16fd4e78",
+      "category": "footstep-glass",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170501/"
+    },
+    {
+      "file": "assets/audio/footstep_glass_03.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 4033,
+      "sha256": "187a1e04da50963ef68dd6fdb30ad2e4e238b62c83d3f5b7247d14b8e860448b",
+      "category": "footstep-glass",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170501/"
+    },
+    {
+      "file": "assets/audio/footstep_glass_04.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 4008,
+      "sha256": "0fbbce149cff866d012d716b73b23f204678d646b821eff4e6e6cac3f256b168",
+      "category": "footstep-glass",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170501/"
+    },
+    {
+      "file": "assets/audio/footstep_metal_01.flac",
+      "channels": 1,
+      "durationSec": 0.18,
+      "bytes": 3705,
+      "sha256": "db515095794d7fb9b8a05573df5826a0e39f13c7c2c5ce435ad93a95aa74cfe6",
+      "category": "footstep-metal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/148462/"
+    },
+    {
+      "file": "assets/audio/footstep_metal_02.flac",
+      "channels": 1,
+      "durationSec": 0.18,
+      "bytes": 3943,
+      "sha256": "f7074f76ac54aceb10fb754ae60811b949b6a4fa2c844f24a4ac8401f407ce83",
+      "category": "footstep-metal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/148462/"
+    },
+    {
+      "file": "assets/audio/footstep_metal_03.flac",
+      "channels": 1,
+      "durationSec": 0.18,
+      "bytes": 3946,
+      "sha256": "ce162db578104095d3bdc594c76fb987e7cf8e62e3b0b38c282966df75186cce",
+      "category": "footstep-metal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/148462/"
+    },
+    {
+      "file": "assets/audio/footstep_metal_04.flac",
+      "channels": 1,
+      "durationSec": 0.18,
+      "bytes": 4004,
+      "sha256": "cabfb55f3e8d0731370f22fb362ba8d36da5bdb196d3c4732ed94257452b4c37",
+      "category": "footstep-metal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/148462/"
+    },
+    {
+      "file": "assets/audio/footstep_wood_01.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 5193,
+      "sha256": "2ac6a2b893467157af53e0e6f1195c3c8bdec74632e050f983c3900d231bc408",
+      "category": "footstep-wood",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/761121/ + https://freesound.org/s/119914/"
+    },
+    {
+      "file": "assets/audio/footstep_wood_02.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 5489,
+      "sha256": "5e95ddf145b466023146346e0339a5fcece21d4cfae34dda723bf9ada7e2a2a2",
+      "category": "footstep-wood",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/761121/ + https://freesound.org/s/119914/"
+    },
+    {
+      "file": "assets/audio/footstep_wood_03.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 4635,
+      "sha256": "e92de73e6b0efa4388e73145b0bec3e18ca121cfa471bed36e8a31366e579983",
+      "category": "footstep-wood",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/761121/ + https://freesound.org/s/119914/"
+    },
+    {
+      "file": "assets/audio/footstep_wood_04.flac",
+      "channels": 1,
+      "durationSec": 0.21,
+      "bytes": 5144,
+      "sha256": "25210fd89267f587d19e40d6d7f768946a37fe1d2d873dbf696398740c4b8aa8",
+      "category": "footstep-wood",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/761121/ + https://freesound.org/s/119914/"
+    },
+    {
+      "file": "assets/audio/footstep_leather_01.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 3642,
+      "sha256": "cb225419489e0a588b176dd73676d99b5b471e5d09e9b89f0f4f8c64cea491bb",
+      "category": "footstep-leather",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/593145/ + https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/footstep_leather_02.flac",
+      "channels": 1,
+      "durationSec": 0.22,
+      "bytes": 4184,
+      "sha256": "26ea401ebf129cbbbe5188b258f9f7258bef3e1251e05e6d03bb1b10bc7eaec4",
+      "category": "footstep-leather",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/593145/ + https://freesound.org/s/170500/"
+    },
+    {
+      "file": "assets/audio/jump_takeoff_01.flac",
+      "channels": 1,
+      "durationSec": 0.17,
+      "bytes": 4121,
+      "sha256": "1380c52bff27e09a7a1f9ec007db6967054bb790408a9e29b2d528ce26ecc3e1",
+      "category": "jump-takeoff",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170501/ + https://freesound.org/s/880998/"
+    },
+    {
+      "file": "assets/audio/land_stone_01.flac",
+      "channels": 1,
+      "durationSec": 0.33,
+      "bytes": 7273,
+      "sha256": "82543d81a146966520138f61a0bd3db9d9110813c96e6c06f3b758efb80fe990",
+      "category": "land-stone",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/170504/"
+    },
+    {
+      "file": "assets/audio/land_carpet_01.flac",
+      "channels": 1,
+      "durationSec": 0.31,
+      "bytes": 10394,
+      "sha256": "5bdbbb30bddb7d0b33ea604d9d7104b125c47b6c0543bca32c2b8b4d5f38887a",
+      "category": "land-carpet",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/463644/"
+    },
+    {
+      "file": "assets/audio/land_wood_01.flac",
+      "channels": 1,
+      "durationSec": 0.34,
+      "bytes": 7888,
+      "sha256": "f580d3631730b9375e66c5e3339e99532956129de0053bc0c6f1861929cd36c4",
+      "category": "land-wood",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/880998/ + https://freesound.org/s/761121/"
+    },
+    {
+      "file": "assets/audio/land_metal_01.flac",
+      "channels": 1,
+      "durationSec": 0.32,
+      "bytes": 7830,
+      "sha256": "5366117f63822403b081785783d8dbec414b1096d8a5bbd251f766bd03d894be",
+      "category": "land-metal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/880998/ + https://freesound.org/s/148462/"
+    },
+    {
+      "file": "assets/audio/land_glass_01.flac",
+      "channels": 1,
+      "durationSec": 0.3,
+      "bytes": 7454,
+      "sha256": "77b0227f867b6d3198323f6df5944d7a0afd9ffb059503f25e48a201bbcdeda9",
+      "category": "land-glass",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/880998/"
+    },
+    {
+      "file": "assets/audio/land_leather_01.flac",
+      "channels": 1,
+      "durationSec": 0.34,
+      "bytes": 5892,
+      "sha256": "691da15a4a5ab6b419facacd64689b220412ade28883c8dc6bd2a35f641b7688",
+      "category": "land-leather",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/593145/ + https://freesound.org/s/880998/"
+    },
+    {
+      "file": "assets/audio/casino_card_deal_electro_01.flac",
+      "channels": 1,
+      "durationSec": 0.36,
+      "bytes": 7820,
+      "sha256": "ef64cc469c13545f94e05b902bd8bf891f4434a026f2f269d75ece34ec6d6584",
+      "category": "casino-card-electronic",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/571577/"
+    },
+    {
+      "file": "assets/audio/casino_card_deal_electro_02.flac",
+      "channels": 1,
+      "durationSec": 0.36,
+      "bytes": 9305,
+      "sha256": "b2b6ad37516ed9e4c9e47d7aee60138db1eaec06ce842b02197c1e98e0f24e76",
+      "category": "casino-card-electronic",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/787405/"
+    },
+    {
+      "file": "assets/audio/casino_holo_reveal_chime.flac",
+      "channels": 1,
+      "durationSec": 0.58,
+      "bytes": 16127,
+      "sha256": "da2005ae9086b7c3a7a13b8fed3d760bf12621f6b2fdbf2c954f4a406b24dd54",
+      "category": "casino-holo-reveal",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/856168/"
+    },
+    {
+      "file": "assets/audio/casino_chip_electro_pulse.flac",
+      "channels": 1,
+      "durationSec": 0.34,
+      "bytes": 9342,
+      "sha256": "66133d915e481a32a45155d7ee8ea3d1456d2e227fc6c88e61e3e910c35cad6a",
+      "category": "casino-chip-pulse",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/562942/"
+    },
+    {
+      "file": "assets/audio/suite_vip_lounge_loop.flac",
+      "channels": 2,
+      "durationSec": 17.455,
+      "bytes": 1330025,
+      "sha256": "dd8ace60fcd151189fe534b75a233ba3d9ea6cc10f1cec3e4427e964809cc64f",
+      "category": "private-suite-lounge-music",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/806889/"
+    },
+    {
+      "file": "assets/audio/vip_2f_velvet_pad_loop.flac",
+      "channels": 2,
+      "durationSec": 12.4,
+      "bytes": 535864,
+      "sha256": "8eead608c8bf94ca710fd8d2d7e4a265a9d75dbbe2df70a51c4342681e5e4fbc",
+      "category": "vip-2f-velvet-pad",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/878130/ + https://freesound.org/s/346387/"
+    },
+    {
+      "file": "assets/audio/street_night_rain_loop.flac",
+      "channels": 2,
+      "durationSec": 8.2,
+      "bytes": 481662,
+      "sha256": "b86a903f8f0a546a3b1900131acf9455b6d28a8b2a5ddf151e9a6128bbd82c43",
+      "category": "street-vestibule-rain",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/323427/"
+    },
+    {
+      "file": "assets/audio/door_suite_slide_open.flac",
+      "channels": 1,
+      "durationSec": 0.66,
+      "bytes": 25431,
+      "sha256": "decf5c86f14b0f8c393c99634d81d9fb4293a5d7f062b2de67b347e975993d9a",
+      "category": "suite-sliding-door-open",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/874651/"
+    },
+    {
+      "file": "assets/audio/door_suite_slide_close.flac",
+      "channels": 1,
+      "durationSec": 0.72,
+      "bytes": 27400,
+      "sha256": "570acdc1330619a7d47a65cf2185c680b2630bf89834709c3df7b16660348865",
+      "category": "suite-sliding-door-close",
+      "license": "CC0 1.0 Universal",
+      "sourceUrl": "https://freesound.org/s/874651/"
+    }
+  ]
+}

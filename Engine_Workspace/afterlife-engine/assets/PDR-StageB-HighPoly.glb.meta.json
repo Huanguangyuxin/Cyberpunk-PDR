@@ -1,0 +1,1496 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "STAGEB_2FCoves",
+        "STAGEB_BoothArmrest_Pads",
+        "STAGEB_BoothHolo_DE1_Cone",
+        "STAGEB_BoothHolo_DE1_DrinkArc",
+        "STAGEB_BoothHolo_DE1_MainRing",
+        "STAGEB_BoothHolo_DE3_Cone",
+        "STAGEB_BoothHolo_DE3_DrinkArc",
+        "STAGEB_BoothHolo_DE3_MainRing",
+        "STAGEB_BoothHolo_DE5_Cone",
+        "STAGEB_BoothHolo_DE5_DrinkArc",
+        "STAGEB_BoothHolo_DE5_MainRing",
+        "STAGEB_BoothHolo_DW1_Cone",
+        "STAGEB_BoothHolo_DW1_DrinkArc",
+        "STAGEB_BoothHolo_DW1_MainRing",
+        "STAGEB_BoothHolo_DW3_Cone",
+        "STAGEB_BoothHolo_DW3_DrinkArc",
+        "STAGEB_BoothHolo_DW3_MainRing",
+        "STAGEB_BoothHolo_DW5_Cone",
+        "STAGEB_BoothHolo_DW5_DrinkArc",
+        "STAGEB_BoothHolo_DW5_MainRing",
+        "STAGEB_Colonnade_Trim",
+        "STAGEB_FloorInlay",
+        "STAGEB_Sconces_1F"
+      ],
+      "unsupportedExtensions": []
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-StageB-HighPoly.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_2FCoves_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothArmrest_Pads_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_Cone_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_DrinkArc_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_MainRing_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_Colonnade_Trim_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_FloorInlay_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STAGEB_Sconces_1F_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:STAGEB_2FCoves_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07e6b26b5ac",
+          "slotName": "STAGEB_Mat_DarkBronze",
+          "sourceKey": "material:STAGEB_Mat_DarkBronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+          "slotName": "STAGEB_Mat_ChampagneGold",
+          "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a080edfde673",
+          "slotName": "STAGEB_Mat_WarmCoveDiffuser",
+          "sourceKey": "material:STAGEB_Mat_WarmCoveDiffuser"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothArmrest_Pads_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a08146b99a51",
+          "slotName": "STAGEB_Mat_DarkSteel",
+          "sourceKey": "material:STAGEB_Mat_DarkSteel"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+          "slotName": "STAGEB_Mat_ChampagneGold",
+          "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a082c3a8ddeb",
+          "slotName": "STAGEB_Mat_SmokedObsidian",
+          "sourceKey": "material:STAGEB_Mat_SmokedObsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a083731e53b4",
+          "slotName": "STAGEB_Mat_CyanFloorLED",
+          "sourceKey": "material:STAGEB_Mat_CyanFloorLED"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE1_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE1_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE1_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE3_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE3_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE3_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE5_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE5_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DE5_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW1_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW1_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW1_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW3_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW3_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW3_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW5_Cone_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW5_DrinkArc_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+          "slotName": "STAGEB_Mat_HoloMagenta",
+          "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+        }
+      ]
+    },
+    "mesh:STAGEB_BoothHolo_DW5_MainRing_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+          "slotName": "STAGEB_Mat_HoloCyan",
+          "sourceKey": "material:STAGEB_Mat_HoloCyan"
+        }
+      ]
+    },
+    "mesh:STAGEB_Colonnade_Trim_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a08146b99a51",
+          "slotName": "STAGEB_Mat_DarkSteel",
+          "sourceKey": "material:STAGEB_Mat_DarkSteel"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07e6b26b5ac",
+          "slotName": "STAGEB_Mat_DarkBronze",
+          "sourceKey": "material:STAGEB_Mat_DarkBronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+          "slotName": "STAGEB_Mat_ChampagneGold",
+          "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+        }
+      ]
+    },
+    "mesh:STAGEB_FloorInlay_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a08146b99a51",
+          "slotName": "STAGEB_Mat_DarkSteel",
+          "sourceKey": "material:STAGEB_Mat_DarkSteel"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a083731e53b4",
+          "slotName": "STAGEB_Mat_CyanFloorLED",
+          "sourceKey": "material:STAGEB_Mat_CyanFloorLED"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+          "slotName": "STAGEB_Mat_ChampagneGold",
+          "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07e6b26b5ac",
+          "slotName": "STAGEB_Mat_DarkBronze",
+          "sourceKey": "material:STAGEB_Mat_DarkBronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0862815eccb",
+          "slotName": "STAGEB_Mat_WarmStepLED",
+          "sourceKey": "material:STAGEB_Mat_WarmStepLED"
+        }
+      ]
+    },
+    "mesh:STAGEB_Sconces_1F_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07e6b26b5ac",
+          "slotName": "STAGEB_Mat_DarkBronze",
+          "sourceKey": "material:STAGEB_Mat_DarkBronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+          "slotName": "STAGEB_Mat_ChampagneGold",
+          "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+        },
+        {
+          "defaultMaterialGuid": "01a2364b-3ba6-757e-ba18-a0871856d269",
+          "slotName": "STAGEB_Mat_FlutedWarmGlass",
+          "sourceKey": "material:STAGEB_Mat_FlutedWarmGlass"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a067609f34e8",
+      "kind": "mesh",
+      "name": "STAGEB_2FCoves_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:STAGEB_2FCoves_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a068e1e9003a",
+      "kind": "mesh",
+      "name": "STAGEB_BoothArmrest_Pads_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:STAGEB_BoothArmrest_Pads_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06967dbc32b",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE1_Cone_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06a34d3e1f2",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE1_DrinkArc_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06b0d632581",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE1_MainRing_mesh",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE1_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06c03740dd0",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE3_Cone_mesh",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06d69cb96c9",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE3_DrinkArc_mesh",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06e1f0d1f15",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE3_MainRing_mesh",
+      "sourceIndex": 7,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE3_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a06f18bf7d84",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE5_Cone_mesh",
+      "sourceIndex": 8,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0708d0c5325",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE5_DrinkArc_mesh",
+      "sourceIndex": 9,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0710beef083",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DE5_MainRing_mesh",
+      "sourceIndex": 10,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DE5_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a072c72ff88c",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW1_Cone_mesh",
+      "sourceIndex": 11,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a073b4aa49b7",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW1_DrinkArc_mesh",
+      "sourceIndex": 12,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a074fa0d0c87",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW1_MainRing_mesh",
+      "sourceIndex": 13,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW1_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07571e37c58",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW3_Cone_mesh",
+      "sourceIndex": 14,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0768e40ff03",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW3_DrinkArc_mesh",
+      "sourceIndex": 15,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a077255e5fae",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW3_MainRing_mesh",
+      "sourceIndex": 16,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW3_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0780dba540e",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW5_Cone_mesh",
+      "sourceIndex": 17,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_Cone_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a079263c40d7",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW5_DrinkArc_mesh",
+      "sourceIndex": 18,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_DrinkArc_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07a58d89c43",
+      "kind": "mesh",
+      "name": "STAGEB_BoothHolo_DW5_MainRing_mesh",
+      "sourceIndex": 19,
+      "sourceKey": "mesh:STAGEB_BoothHolo_DW5_MainRing_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07bcdc37505",
+      "kind": "mesh",
+      "name": "STAGEB_Colonnade_Trim_mesh",
+      "sourceIndex": 20,
+      "sourceKey": "mesh:STAGEB_Colonnade_Trim_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07ceb1ceb26",
+      "kind": "mesh",
+      "name": "STAGEB_FloorInlay_mesh",
+      "sourceIndex": 21,
+      "sourceKey": "mesh:STAGEB_FloorInlay_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07d9afe3295",
+      "kind": "mesh",
+      "name": "STAGEB_Sconces_1F_mesh",
+      "sourceIndex": 22,
+      "sourceKey": "mesh:STAGEB_Sconces_1F_mesh"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07e6b26b5ac",
+      "kind": "material",
+      "name": "STAGEB_Mat_DarkBronze",
+      "sourceIndex": 0,
+      "sourceKey": "material:STAGEB_Mat_DarkBronze"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a07fa68a8a7b",
+      "kind": "material",
+      "name": "STAGEB_Mat_ChampagneGold",
+      "sourceIndex": 1,
+      "sourceKey": "material:STAGEB_Mat_ChampagneGold"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a080edfde673",
+      "kind": "material",
+      "name": "STAGEB_Mat_WarmCoveDiffuser",
+      "sourceIndex": 2,
+      "sourceKey": "material:STAGEB_Mat_WarmCoveDiffuser"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a08146b99a51",
+      "kind": "material",
+      "name": "STAGEB_Mat_DarkSteel",
+      "sourceIndex": 3,
+      "sourceKey": "material:STAGEB_Mat_DarkSteel"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a082c3a8ddeb",
+      "kind": "material",
+      "name": "STAGEB_Mat_SmokedObsidian",
+      "sourceIndex": 4,
+      "sourceKey": "material:STAGEB_Mat_SmokedObsidian"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a083731e53b4",
+      "kind": "material",
+      "name": "STAGEB_Mat_CyanFloorLED",
+      "sourceIndex": 5,
+      "sourceKey": "material:STAGEB_Mat_CyanFloorLED"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a084b5bdb7f6",
+      "kind": "material",
+      "name": "STAGEB_Mat_HoloCyan",
+      "sourceIndex": 6,
+      "sourceKey": "material:STAGEB_Mat_HoloCyan"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0857b3907e6",
+      "kind": "material",
+      "name": "STAGEB_Mat_HoloMagenta",
+      "sourceIndex": 7,
+      "sourceKey": "material:STAGEB_Mat_HoloMagenta"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0862815eccb",
+      "kind": "material",
+      "name": "STAGEB_Mat_WarmStepLED",
+      "sourceIndex": 8,
+      "sourceKey": "material:STAGEB_Mat_WarmStepLED"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a0871856d269",
+      "kind": "material",
+      "name": "STAGEB_Mat_FlutedWarmGlass",
+      "sourceIndex": 9,
+      "sourceKey": "material:STAGEB_Mat_FlutedWarmGlass"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a088b5843ddf",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a08903d9ca52",
+      "kind": "texture",
+      "name": "STAGEB_FlutedGlass_Emis",
+      "sourceIndex": 0,
+      "sourceKey": "texture:STAGEB_FlutedGlass_Emis"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a08abb19b3f5",
+      "kind": "texture",
+      "name": "STAGEB_FlutedGlass_Base",
+      "sourceIndex": 1,
+      "sourceKey": "texture:STAGEB_FlutedGlass_Base"
+    },
+    {
+      "guid": "01a2364b-3ba6-757e-ba18-a08bc0079d77",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

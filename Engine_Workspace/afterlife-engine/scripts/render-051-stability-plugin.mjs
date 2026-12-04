@@ -1,4 +1,18 @@
-import {patchFramePreparation, patchMainPhaseKeys, patchAdmissionKeys, patchBatchIndex, patchCompileDiagnostics, patchDispatchMembership, patchEmptySensorQueries} from './quality-perf-051.mjs';
+import {
+  patchFramePreparation,
+  patchMainPhaseKeys,
+  patchAdmissionKeys,
+  patchBatchIndex,
+  patchCompileDiagnostics,
+  patchDispatchMembership,
+  patchEmptySensorQueries,
+  patchSmaaNightclubQuality,
+  patchPlanarCaptureVisibility,
+  patchClusterBinZeroClosure,
+  patchDeferredRectAreaEarlyOut,
+  patchRendererZeroChurn,
+  patchReflectionBindFastCache,
+} from './quality-perf-051.mjs';
 // Source guards for ForgeAX Engine Render 0.5.1:
 //
 // 1) chunk-LTDAUZDQ.mjs (`makeShaderDeviceAdapter`):
@@ -273,8 +287,25 @@ export function render051StabilityPlugin() {
       const isEngineRender = path.includes('/@forgeax/engine-render/dist/');
       const isEngineApp = path.includes('/@forgeax/engine-app/dist/');
       const isAssetsRuntime = path.includes('/@forgeax/engine-assets-runtime/dist/');
-      if (path.endsWith('/@forgeax/engine-physics-rapier3d/dist/index.mjs') && source.includes('function runPublishSensorOverlaps(') && !source.includes('var emptySensorEntries =')) {
+      if (
+        path.endsWith('/@forgeax/engine-physics-rapier3d/dist/index.mjs') &&
+        source.includes('function runPublishSensorOverlaps(') &&
+        !source.includes('let hasSensors = false;') &&
+        !source.includes('var emptySensorEntries =')
+      ) {
         return {code: patchEmptySensorQueries(source), map: null};
+      }
+      if (
+        path.endsWith('/@forgeax/engine-types/dist/index.mjs') &&
+        source.includes('function fnv1a32(values) {\n  let hash = 2166136261;\n  for (const value of values) hash = Math.imul(hash ^ value, 16777619);\n  return hash >>> 0;\n}')
+      ) {
+        return {
+          code: source.replace(
+            'function fnv1a32(values) {\n  let hash = 2166136261;\n  for (const value of values) hash = Math.imul(hash ^ value, 16777619);\n  return hash >>> 0;\n}',
+            'function fnv1a32(values) {\n  let hash = 2166136261;\n  if (ArrayBuffer.isView(values) || Array.isArray(values)) {\n    const len = values.length;\n    for (let i = 0; i < len; i++) hash = Math.imul(hash ^ values[i], 16777619);\n  } else {\n    for (const value of values) hash = Math.imul(hash ^ value, 16777619);\n  }\n  return hash >>> 0;\n}',
+          ),
+          map: null,
+        };
       }
       if (!isEngineRender && !isEngineApp && !isAssetsRuntime) return null;
 
@@ -296,12 +327,46 @@ export function render051StabilityPlugin() {
 
       if (isEngineRender && code.includes('function buildMatchedMaterialHandlesByRenderable(') && !code.includes('var nativeMemberships =')) {
         code = patchFramePreparation(code);
-        code = patchMainPhaseKeys(patchAdmissionKeys(patchCompileDiagnostics(patchBatchIndex(patchDispatchMembership(code)))));
+        code = patchSmaaNightclubQuality(code);
+        code = patchPlanarCaptureVisibility(code);
+        code = patchClusterBinZeroClosure(code);
+        if (code.includes('var ReflectionLayout = class {') && !code.includes('fast = /* @__PURE__ */ new WeakMap();')) {
+          code = patchReflectionBindFastCache(code);
+        }
+        code = patchBatchIndex(patchDispatchMembership(code));
+        if (code.includes('const changedDependencies = frameGraphChangedDependencies(installedTopologyKey, key2);')) {
+          code = patchCompileDiagnostics(code);
+        }
+        if (code.includes('sceneDataAdmission: sceneData.sceneDataAdmission?.identity,')) {
+          code = patchAdmissionKeys(code);
+        }
+        if (code.includes('function registerScenePass(graph, request) {\n  const fixed2 = Object.freeze(request);')) {
+          code = patchMainPhaseKeys(code);
+        }
         changed = true;
       }
 
-      if (isEngineRender && code.includes('function sharedMaterialBindingDeclarations(')
-          && !code.includes('var bindingUnionsByFamily = new WeakMap();')) {
+      if (
+        isEngineRender &&
+        (code.includes('async function prepareStandardSceneSources(') ||
+          code.includes('async function prewarmStandardScenePrograms(')) &&
+        !code.includes('function patchRectAreaLtcWgsl(')
+      ) {
+        code = patchDeferredRectAreaEarlyOut(code);
+        changed = true;
+      }
+
+      if (isEngineRender && code.includes('var ReflectionProbeRecordOwner = class {') && !code.includes('const pdrFormatJoinCache = new WeakMap();')) {
+        code = patchRendererZeroChurn(code);
+        changed = true;
+      }
+
+      if (
+        isEngineRender &&
+        code.includes('function sharedMaterialBindingDeclarations(') &&
+        !code.includes('isRuntimeMaterialVariantFamily(') &&
+        !code.includes('var bindingUnionsByFamily = new WeakMap();')
+      ) {
         const patched = patchSharedBindingUnion(code);
         if (patched === null) this.error('Review the ForgeaX shared binding union adapter.');
         code = patched;
@@ -323,7 +388,10 @@ export function render051StabilityPlugin() {
       if (isEngineRender && code.includes('prewarmTemporal(entries.taaResolve, "forgeax.taa-resolve")')) {
         const patched = patchTaaTemplatePrewarm(code);
         if (patched === null) {
-          if (!code.includes(taaPrewarmRepl)) {
+          if (
+            !code.includes(taaPrewarmRepl) &&
+            !code.includes('if (entries.taaResolve !== void 0) {\n      await prewarmTemporal(entries.taaResolve, "forgeax.taa-resolve");')
+          ) {
             this.error('ForgeAX prewarmTemporal(taaResolve) changed. Review the 0.5.1 stability adapter.');
           }
         } else {
@@ -335,7 +403,10 @@ export function render051StabilityPlugin() {
       if (isEngineApp && code.includes('function drawFrame(activeRealm, activeRenderer,')) {
         const patched = patchDirectDrawLeaseCache(code);
         if (patched === null) {
-          if (!code.includes('let cachedDirectDrawLease = void 0;')) {
+          if (
+            !code.includes('let cachedDirectDrawLease = void 0;') &&
+            !code.includes('const source = activeRealm.sourceLease;')
+          ) {
             this.error('ForgeAX engine-worker-runtime drawFrame changed. Review the 0.5.1 stability adapter.');
           }
         } else {
@@ -347,7 +418,10 @@ export function render051StabilityPlugin() {
       if (isAssetsRuntime && code.includes('function copyRangeBytes(')) {
         const patched = patchCopyRangeBytesZeroAlloc(code);
         if (patched === null) {
-          if (!code.includes('const su = new Uint32Array(src.buffer')) {
+          if (
+            !code.includes('const su = new Uint32Array(src.buffer') &&
+            !code.includes('copyAssetRows(write.bytes, rowBytes, target,')
+          ) {
             this.error('ForgeAX engine-assets-runtime copyRangeBytes changed. Review the 0.5.1 stability adapter.');
           }
         } else {

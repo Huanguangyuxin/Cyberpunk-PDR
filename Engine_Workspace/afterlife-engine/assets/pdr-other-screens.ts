@@ -64,7 +64,7 @@ export async function installOtherScreens(world:World, assets:AssetRegistry, hal
       // Original glass contact plane at 554 mm; the new inset stone top is 690 mm.
       world.set(row.entity, Transform, {pos:[pos[0],pos[1]+.136,pos[2]]}).unwrap();
     }
-    if (adopted.length!==18 || glassware.length!==36 || tables.length!==10) {
+    if (adopted.length!==14 || glassware.length!==28 || tables.length!==6) {
       throw new Error(`Incomplete D189 furniture installation: ${adopted.length} seats, ${tables.length} refit tables, ${glassware.length} glass placements`);
     }
   } catch (error) {
@@ -72,7 +72,7 @@ export async function installOtherScreens(world:World, assets:AssetRegistry, hal
     throw error;
   }
   return {
-    read: () => ({ready:true, expectedAssemblies:18, adopted, stageSideTables:tables.length,
+    read: () => ({ready:true, expectedAssemblies:14, adopted, stageSideTables:tables.length,
       donorMeshes:loaded.rows.slice(0,2).map(r=>r.handle), stageTableMesh:tableDonor.handle,
       tableHeightM:.690, vipTableHeightM:.690+contactSpec.vipTableRise, glassware:glassware.length}),
     dispose,

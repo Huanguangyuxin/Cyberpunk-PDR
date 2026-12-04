@@ -739,7 +739,9 @@
         "VIP_W2_SHELL"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

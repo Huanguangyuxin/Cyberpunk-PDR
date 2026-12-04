@@ -3,9 +3,15 @@ import {installSapphireFiveFixes} from './pdr-sapphire-five-fixes';
 import {detachRetiredHallRenderers, fitBarStools, installStep1HighPoly} from './pdr-step1-highpoly';
 import {installStep2SapphireFoyer, SAPPHIRE_FOYER_SAMPLER_GUID, SAPPHIRE_FOYER_SCENE_GUID} from './pdr-step2-sapphire-foyer';
 import {installHallGrade} from './pdr-sapphire-hall-grade';
+import {installStageBCyberpunk, STAGE_B_HIGHPOLY_SCENE_GUID, STAGE_B_SAMPLER_GUID, stageBHoloMaterial} from './pdr-stage-b-cyberpunk';
+import {holoBarrierMaterial, installStep3HighPolyAndHolo, STEP3_MESH_GUIDS, STEP3_SAMPLER_GUID} from './pdr-step3-highpoly';
+import {barOuterGlazingMaterial, barWaterfallCausticsMaterial, installStep4BarWaterfall, mimeticPlungePoolMaterial, mimeticWaterCurtainMaterial, STEP4_BAR_WATERFALL_SCENE_GUID, STEP4_SAMPLER_GUID} from './pdr-step4-bar-waterfall';
+import {baccaratHoloBeamMaterial, baccaratHoloFieldMaterial, installStep5BaccaratTable, STEP5_BACCARAT_SCENE_GUID, STEP5_SAMPLER_GUID} from './pdr-step5-baccarat-table';
+import {installStep6ArchitecturalProps, STEP6_MIRROR_MOUNT_STAGE_GUID, STEP6_MIRROR_MOUNT_VIP_GUID, STEP6_SAMPLER_GUID, STEP6_SCENE_GUID} from './pdr-step6-architectural-props';
+import {installBotanicalMotion, STEP8_SAMPLER_GUID, step8BotanicalAssetRefs, type Step8BotanicalGuidConfig} from './pdr-botanical-motion';
+import {clubAudioAssetRefs, type ClubAudioGuidConfig, installClubAudio} from './pdr-club-audio';
 import {innerFinishAssets,innerFinishRefs} from './pdr-inner-door-finishes';
 import {installStreetFinishes,streetFinishAssets,streetMaterialRefs} from './pdr-street-finishes';
-import {mountArrivalTrim} from './pdr-arrival-trim';
 import {mountClubProjection} from './pdr-club-projection';
 import {catOpticalMaterial, installCatOptics} from './pdr-cat-optics';
 import {installGalleryLight} from './pdr-gallery-light';
@@ -23,8 +29,6 @@ import {nativeFloorAssets,nativeFloorGuid,nativeFloorMaterialKey} from './pdr-na
 import {installDisplayHierarchy} from './pdr-display-hierarchy';
 import {installElevationAndSoffitLights} from './pdr-elevation-and-soffit-lights';
 import type {AssetHandle} from '@forgeax/engine/types';
-import {collectorMaterial,installCollector} from './pdr-cobalt-collector';
-import {cobaltWaterMaterial,installCobaltFlow} from './pdr-cobalt-flow';
 import {installFoyerRefit} from './pdr-foyer-refit';
 import {installMirrorBalls} from './pdr-mirror-balls';
 import {heroRefractiveMaterial} from './pdr-hero-refractive-material';
@@ -85,7 +89,7 @@ const CAMERA_NAMES = ["CAM01_ENTRANCE", "CAM05_DEEP_REVERSE", "CAM02_BAR", "CAM0
 // The imported glTF is already Y-up; apply no additional axis/scale conversion.
 export const scene: Plugin.Object<{ readonly scene: string; readonly carpetScene:string;
   readonly rearFinishesScene:string; readonly hallFittingsScene:string; readonly installedFinishScene:string; readonly floorTrim:string;
-  readonly finishSamplers:readonly string[]; readonly vipPortals:string; readonly boothHall:string; readonly boothVip:string; readonly boothStageTable:string;
+  readonly finishSamplers:readonly string[]; readonly boothHall:string; readonly boothVip:string; readonly boothStageTable:string;
   readonly mirrorBallMeshes:readonly string[];
   readonly foyerPaving:Readonly<Record<string,string>>;
   readonly architecturalFinishes:Readonly<Record<ArchitecturalFinish,string>>;
@@ -98,12 +102,31 @@ export const scene: Plugin.Object<{ readonly scene: string; readonly carpetScene
   readonly step1HighPolyMeshes: readonly string[];
   readonly step2SapphireFoyerScene: string;
   readonly stageShaftMaterial:string;
+  readonly stageBHighPolyScene:string;
+  readonly stageBHoloCyan:string;
+  readonly stageBHoloMagenta:string;
+  readonly step3HighPolyMeshes:readonly string[];
+  readonly holoBarrierMaterial:string;
+  readonly step4WaterfallScene:string;
+  readonly step4WaterMaterial:string;
+  readonly step4PoolMaterial:string;
+  readonly step4OuterGlazingMaterial:string;
+  readonly step4CausticsMaterial:string;
+  readonly step5BaccaratScene:string;
+  readonly step5HoloFieldCyan:string;
+  readonly step5HoloFieldCoral:string;
+  readonly step5HoloBeamCyan:string;
+  readonly step5HoloBeamGold:string;
+  readonly step5HoloBeamCoral:string;
+  readonly step6ArchitecturalScene:string;
+  readonly step8Botanicals:Step8BotanicalGuidConfig;
+  readonly clubAudioClips:ClubAudioGuidConfig;
   readonly catBodyMaterial:string; readonly catEyeMaterial:string; readonly catSkinMaterial:string;
   readonly innerDoorFinishes:Readonly<Record<string,string>>;
   readonly streetFinishes:readonly string[];
   readonly phase2RingScene:string; readonly phase2InnerDoorScene:string;
   readonly glassMaterial: string; readonly heroGlassMeshes: readonly string[]; readonly liquidMaterials: readonly string[];
-  readonly collectorMaterial:string; readonly cobaltWater:string; readonly barCaustic:string; readonly heroRefractiveMaterial:string }> = {
+  readonly barCaustic:string; readonly heroRefractiveMaterial:string }> = {
   name: 'cyberpunk/newlayout-observer',
   inject: ['world', 'assets', 'gameHost'],
   async apply(ctx, config) {
@@ -198,10 +221,6 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield ()=>assets.release(fittingsAsset).unwrap();
       const fittings=assets.instantiate(fittingsAsset,world).unwrap();
       yield ()=>worldDespawnScene(world,fittings).unwrap();
-      const portalAsset=(await assets.load(assets.parseGuid(config.vipPortals),'scene')).unwrap();
-      yield ()=>assets.release(portalAsset).unwrap();
-      const portals=assets.instantiate(portalAsset,world).unwrap();
-      yield ()=>worldDespawnScene(world,portals).unwrap();
       const rearAsset = (await assets.load(assets.parseGuid(config.rearFinishesScene), 'scene')).unwrap();
       yield () => assets.release(rearAsset).unwrap();
       const rear = assets.instantiate(rearAsset, world).unwrap();
@@ -259,13 +278,13 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       let inspectionFill = false;
       const inspectionLight = world.spawn(
         { component: Name, data: { value: 'DIAGNOSTIC/geometry-inspection-not-art-lighting' } },
-        { component: Skylight, data: { intensity: 0.18, color: brandAmbient.sky, ambientIrradiance: artAmbient } },
+        { component: Skylight, data: { intensity: 0.30, color: brandAmbient.sky, ambientIrradiance: artAmbient } },
       ).unwrap();
       yield () => { if (world.get(inspectionLight, Skylight).ok) world.despawn(inspectionLight).unwrap(); };
       const roomProbe=world.spawn(
         {component:Name,data:{value:'PDR/new-layout-front-hall-reflection-probe'}},
         {component:Transform,data:{pos:[0,2.5,-10]}},
-        {component:ReflectionProbe,data:{halfExtents:[14,4.5,12],resolution:64,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.65,boxProjection:false}},
+        {component:ReflectionProbe,data:{halfExtents:[14,4.5,12],resolution:64,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.90,boxProjection:false}},
       ).unwrap();
       yield ()=>world.despawn(roomProbe).unwrap();
       // D059: capture actual nearby fixtures above the hero drinks. A small
@@ -295,7 +314,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           world.addComponent(entity, { component: CameraView, data: { enabled: false } }).unwrap();
         } else world.set(entity, CameraView, { enabled: false }).unwrap();
         // The player and authored cameras share the same hall grade, including the reset baseline.
-        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_SMAA, exposureMode: 0, exposure: 0.84,
+        world.set(entity, Camera, { autoAspect: false, aspect: 16 / 9, tonemap: TONEMAP_ACES_FILMIC, antialias: ANTIALIAS_SMAA, exposureMode: 0, exposure: 1.04,
           whitePoint: 4, ...CAMERA_BLOOM }).unwrap();
         if(world.hasComponent(entity,AmbientOcclusion))world.set(entity,AmbientOcclusion,GTAO).unwrap();
         else world.addComponent(entity,{component:AmbientOcclusion,data:GTAO}).unwrap();
@@ -365,7 +384,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       };
       const hallCollisionSources=new Map<number,AssetHandle<'mesh'>>();
       const collisionRoster: {name:string;entity:number;mesh:number}[]=[];
-      const collisionPending=new Set(collisionSourceNames.filter(name=>isSolidMesh(name)&&!/^(?:BOOTH_F[12][123]|SSB_TABLE_F1[123])$/.test(name)&&!plantRepair.removedNames.has(name)));
+      const collisionPending=new Set(collisionSourceNames.filter(name=>isSolidMesh(name)&&!/^(?:BOOTH_D[EW][24]|SSB_TABLE_D[EW][24]|BOOTH_F[12][123]|SSB_TABLE_F1[123])$/.test(name)&&!plantRepair.removedNames.has(name)));
       // D189 phase 2: the old internal flights and the closed entrance-door
       // collider would plug the new level portals and the retained AFTERIMAGE
       // inner door. Register the 24 new solid ring meshes on the same native
@@ -402,6 +421,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         // so the controller enforces the door plane at z=0.15 (DOOR_HINGE_Z)
         // inside the real 2.2 m wall opening. Open door -> null -> walkable.
         suiteConstraint:phase2.suites.constrain,
+        entranceDoorAngle:()=>phase2.readEntranceDoor().angle,
         doorBarrier:phase2.readEntranceDoor().blocking
           ? {z:0.15,halfWidth:1.15,clearance:BODY.radius+0.02}
           : null,
@@ -444,6 +464,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       };
       let controls:ReturnType<typeof installRenderControls>|undefined;
       let requestedControls=false;
+      let loadingScreenVisible=true;
+      let syncClubAudioEntered:(()=>void)|null=null;
       const publishControls=()=>{
         if(controls)port.postMessage({channel:RENDER_CONTROL_CHANNEL,kind:'status',state:controls.read()});
       };
@@ -464,6 +486,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         if(m.kind==='render-diagnostic'&&['head-left-lit','head-left-clear','head-right-lit','head-right-clear','head-sweep','head-sweep-no-taa'].includes(m.mode)){headTestMode=m.mode;diagnosticShadowState=!m.mode.endsWith('-clear');}
         if(m.kind==='inspect'){liquidDiagnosticsRequested=m.liquidDiagnostics===true;renderDiagnosticsRequested=m.renderDiagnostics===true;}
         if(m.kind==='bookmark'&&typeof m.view==='string'&&Object.hasOwn(BOOKMARKS,m.view))pendingBookmark=m.view as keyof typeof BOOKMARKS;
+        if(m.kind==='loading-screen'&&typeof m.visible==='boolean'){
+          loadingScreenVisible=m.visible;
+          syncClubAudioEntered?.();
+        }
         if((m.kind==='focus'||m.kind==='capture')&&typeof m.focused==='boolean'){
           keyboardAllowed=m.focused;if(!keyboardAllowed){physical!.clearInput();mouseLookCaptured=false;}
           else if(m.kind==='capture')mouseLookCaptured=true;
@@ -509,18 +535,20 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield hallClearance.dispose;
       const foyerRefit=installFoyerRefit(world,assets);
       yield foyerRefit.dispose;
-      const arrival=mountArrivalTrim(world,assets);
-      yield arrival.dispose;
       for(const name of foyerRefit.emptyNodes){
         if(collisionPending.delete(name)){
           collisionExcluded.push(name);
           collisionExpected--;
         }
       }
-      const cobaltFlow=await installCobaltFlow(world,assets,config.cobaltWater,config.heroRefractiveMaterial);
-      yield cobaltFlow.dispose;
-      const collector=await installCollector(world,assets,cobaltFlow.collector,config.collectorMaterial);
-      yield collector.dispose;
+      const step4BarWaterfall = await installStep4BarWaterfall(world, assets, {
+        sceneGuid: config.step4WaterfallScene,
+        waterMaterialGuid: config.step4WaterMaterial,
+        poolMaterialGuid: config.step4PoolMaterial,
+        outerGlazingMaterialGuid: config.step4OuterGlazingMaterial,
+        causticsMaterialGuid: config.step4CausticsMaterial,
+      });
+      yield step4BarWaterfall.dispose;
       // D189 phase 2: installElevationAndSoffitLights spawns
       // PDR/STAIR_SOLID_STEP_* / PDR/STAIR_SUPPORT_* strips for the retired
       // internal flights AFTER installPhase2Ring ran. Re-run the hide pass once
@@ -550,16 +578,6 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:1.05,boxProjection:true}},
       ).unwrap());
       yield ()=>{for(const probe of galleryProbes)world.despawn(probe).unwrap();};
-      // D189 phase 2: the separate street entrance used to open onto pure
-      // white void with no floor. Mount a shallow dark vestibule, and register
-      // its four returned boxes as real static trimesh colliders BEFORE the
-      // collision-attach system is allowed to run (fitoutReady gates it).
-      for (const name of phase2.mountStreetVestibule()) {
-        if (!collisionPending.has(name)) {
-          collisionPending.add(name);
-          collisionExpected++;
-        }
-      }
       const sapphireFoyer = await installStep2SapphireFoyer(world, assets, config.step2SapphireFoyerScene, hallCollisionSources);
       yield sapphireFoyer.dispose;
       for (const name of sapphireFoyer.retiredColliderNames) {
@@ -609,8 +627,27 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield galleryLight.dispose;
       if(renderer){
         const {profile}=renderer.inspect({fields:['profile']});
-        // Native clustered lighting supports 256 simultaneous local lights (ForgeaX 0.5.1).
-        const result=renderer.setProfile({...profile,renderPath:'auto',lightCount:256,volumetricFog:fogProfiles.high});
+        // Native clustered lighting supports 256 simultaneous local lights (ForgeaX 0.5.1/0.6.0).
+        // Keep full 1080p SSR resolutionScale=1 while trimming redundant 1024 linear raymarch steps to 128.
+        const result=renderer.setProfile({
+          ...profile,
+          renderPath:'auto',
+          lightCount:256,
+          volumetricFog:fogProfiles.high,
+          ...(profile.quality ? {
+            quality:{
+              ...profile.quality,
+              ssr:{
+                ...profile.quality.ssr,
+                quality:'high',
+                resolutionScale:1,
+                hizIterations:48,
+                linearIterations:128,
+                refineSteps:4,
+              },
+            },
+          } : {}),
+        });
         if(!result.ok)throw result.error;
       }
       const hqLights=installSuiteHqLights(world);
@@ -619,16 +656,60 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       const sapphireFixes = await installSapphireFiveFixes(world, assets);
       yield sapphireFixes.dispose;
       sapphireFoyer.mountLights();
+      step4BarWaterfall.mountLights();
       const hallCeilingLighting = await installHallCeilingLighting(world,assets);
       yield hallCeilingLighting.dispose;
       const rouletteSettlement = await installRouletteSettlement(world,assets,config.rouletteSettlementMeshes);
       yield rouletteSettlement.dispose;
+      const step5BaccaratTable = await installStep5BaccaratTable(world, assets, {
+        sceneGuid: config.step5BaccaratScene,
+        holoFieldCyanGuid: config.step5HoloFieldCyan,
+        holoFieldCoralGuid: config.step5HoloFieldCoral,
+        holoBeamCyanGuid: config.step5HoloBeamCyan,
+        holoBeamGoldGuid: config.step5HoloBeamGold,
+        holoBeamCoralGuid: config.step5HoloBeamCoral,
+        hallCollisionSources,
+      });
+      yield step5BaccaratTable.dispose;
+      for (const name of step5BaccaratTable.retiredColliderNames) {
+        if (collisionPending.delete(name)) {
+          collisionExcluded.push(name);
+          collisionExpected--;
+        }
+      }
+      for (const name of step5BaccaratTable.solidColliderNames) {
+        if (!collisionPending.has(name)) {
+          collisionPending.add(name);
+          collisionExpected++;
+        }
+      }
+      const step6Props = await installStep6ArchitecturalProps(world, assets, {
+        sceneGuid: config.step6ArchitecturalScene,
+        suites: phase2.suites,
+      });
+      yield step6Props.dispose;
+      for (const name of step6Props.retiredColliderNames) {
+        if (collisionPending.delete(name)) {
+          collisionExcluded.push(name);
+          collisionExpected--;
+        }
+      }
+      for (const name of step6Props.solidColliderNames) {
+        if (!collisionPending.has(name)) {
+          collisionPending.add(name);
+          collisionExpected++;
+        }
+      }
       const step1HighPoly = await installStep1HighPoly(world, assets, config.step1HighPolyMeshes);
       yield step1HighPoly.dispose;
       const quality=installCameraControls(world,cameraEntities,renderer,wetFloor.setPlanar,()=>stageMist.read().enabled,()=>ctx.gameHost?.drawingBufferSize?.());
       yield quality.dispose;
       const hallGrade = installHallGrade(world,assets);
       yield hallGrade.dispose;
+      const stageBCyberpunk = await installStageBCyberpunk(world,assets,config.stageBHighPolyScene,config.stageBHoloCyan,config.stageBHoloMagenta);
+      yield stageBCyberpunk.dispose;
+      const step3HighPoly = await installStep3HighPolyAndHolo(world,assets,config.step3HighPolyMeshes,config.holoBarrierMaterial,config.headMeshes);
+      yield step3HighPoly.dispose;
       // Leave dynamicResolution off by default: changing renderExtent triggers a Render Graph rebuild in 0.5.1.
       // Users can still toggle it on demand from the Render Controls panel.
       controls=installRenderControls(world,cameraEntities,{
@@ -654,7 +735,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield catOptics.dispose;
       const retiredHall = detachRetiredHallRenderers(world, new Set([
         ...step1HighPoly.read().replaced.map(row => row.legacy),
+        ...step3HighPoly.retiredLegacyNames,
         ...sapphireFoyer.retiredRenderers,
+        ...step5BaccaratTable.retiredColliderNames,
+        ...step6Props.retiredRendererNames,
         'BAR_CANOPY', 'STAGE_MOVING_HEAD_3', 'STAGE_MOVING_HEAD_4',
       ]), isRetiredStairVisual);
       yield retiredHall.dispose;
@@ -662,6 +746,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield ()=>guards.dispose();
       const upperGallery = installUpperGalleryFitout(world, assets);
       yield upperGallery.dispose;
+      const botanicalMotion = await installBotanicalMotion(world, assets, config.step8Botanicals);
+      yield botanicalMotion.dispose;
       // Register native collision after the final bridge, gallery and stair geometry is in place.
       // Camera resets also need the final landing positions.
       for (const camera of cameras) camera.saved.pos = Array.from(world.get(camera.entity, Transform).unwrap().pos);
@@ -670,6 +756,10 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield hallOcclusion.dispose;
       const dynamicLod=installDynamicLod(world,assets);
       yield dynamicLod.dispose;
+      const clubAudio=await installClubAudio(world,assets,config.clubAudioClips);
+      yield clubAudio.dispose;
+      syncClubAudioEntered=()=>clubAudio.setSceneEntered(!loadingScreenVisible&&collisionReady);
+      syncClubAudioEntered();
       const projection=mountClubProjection(world,assets);
       if(requestedControls)publishControls();
       enterEntrance();
@@ -678,12 +768,37 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         fn: () => {
           const dt = Math.min(0.05, Math.max(0, world.getResource(Time).delta));
           const doorFirstPerson = cameras[selected].name.startsWith('FP_');
-          const eye=world.get(cameras[selected].entity,Transform).unwrap().pos;
+          const activeCamTransform=world.get(cameras[selected].entity,Transform).unwrap();
+          const eye=activeCamTransform.pos;
           hallOcclusion.update(eye,selected===7);
           projection.update(dt,eye);
           rouletteSettlement.tick();
+          const sceneElapsed=world.getResource(Time).elapsed;
+          step5BaccaratTable.tick(sceneElapsed);
+          botanicalMotion.tick(sceneElapsed);
           phase2.suites.advance(world.getResource(Time).delta,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
           phase2.tickEntranceDoor(dt, collisionReady && doorFirstPerson ? physical!.position() : undefined);
+          const physSnapshot=doorFirstPerson&&physical?physical.motionSnapshot():null;
+          const entranceDoorInfo=phase2.readEntranceDoor();
+          clubAudio.tick({
+            dt,
+            elapsed:sceneElapsed,
+            rouletteElapsed:rouletteSettlement.elapsedSeconds(),
+            cameraPos:eye,
+            cameraQuat:activeCamTransform.quat,
+            firstPersonActive:doorFirstPerson,
+            sceneEntered:!loadingScreenVisible&&collisionReady,
+            capsulePos:physSnapshot?.position,
+            capsuleFeetY:physSnapshot?.feetY,
+            capsuleGrounded:physSnapshot?.grounded,
+            capsuleJumps:physSnapshot?.jumps,
+            capsuleLandings:physSnapshot?.landings,
+            capsuleLandingSpeed:physSnapshot?.lastLandingSpeed,
+            sprint:Boolean(physSnapshot?.sprint),
+            entranceDoorAngle:entranceDoorInfo.angle,
+            entranceDoorTargetOpen:entranceDoorInfo.target,
+            suites:phase2.suites.read(),
+          });
           wetFloor.syncSSR();
           if(isolationMode&&!isolationApplied){
             if(isolationMode==='vip-direct-off')brandLighting.muteVipLights();
@@ -721,8 +836,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           movingHeads.tick(diagnosticShadowState!==null&&!headTestMode,headTestMode?(headTestMode.startsWith('head-sweep')?'sweep':headTestMode.startsWith('head-left')?'left':'right'):undefined,entity=>controls?.isMuted(entity)??false);
           mirrorBalls.tick();
           stageMist.tick();
+          stageBCyberpunk.tick(world.getResource(Time).elapsed);
           liquidMotion.tick();
-          cobaltFlow.tick();
           if (!world.hasResource(INPUT_SNAPSHOT_RESOURCE_KEY)) return;
           const input = world.getResource<InputSnapshot>(INPUT_SNAPSHOT_RESOURCE_KEY);
           const elapsed=world.getResource(Time).elapsed;
@@ -762,6 +877,9 @@ const readScaleBounds = (rootNames: readonly string[]) => {
             }).unwrap();
           }
           keys.set('KeyL', fillDown);
+          const muteDown = hotKey('KeyK');
+          if (muteDown && !keys.get('KeyK')) clubAudio.toggleMute();
+          keys.set('KeyK', muteDown);
           for (let i = 0; i < cameras.length; i++) {
             const code = keyCodes[i];
             const down = hotKey(code) || (i >= 9 && hotKey(['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','KeyT','KeyY','KeyU'][i-9]));
@@ -860,7 +978,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         }
         shadowRequests=selected.map(r=>r.entity);shadowZone=zone;shadowState=diagnosticShadowState;
       };chooseShadowLights();
-      readRenderDiagnostics=()=>{const h=hierarchy.read();return {observationBookmark:activeObservationBookmark,headTest:headTestMode?{mode:headTestMode,fog:false,bloom:false,onlyLights:['L24_STAGE_HEAD_3','L25_STAGE_HEAD_4'],...movingHeads.read()}:null,shadowMode:headTestMode?'head-interaction-test':diagnosticShadowState===null?'normal':diagnosticShadowState?'frozen-on':'frozen-off',shadowZone,isolationMode,bloom:headTestMode?false:bloomOverride??true,frozenHeadDirections:diagnosticShadowState===null?null:movingHeads.read().fixtures.map(f=>f.direction),sourceHousingLinks:ownMasks.size,shadowLights:shadowRequests.map(e=>({name:world.get(e,Name).unwrap().value,castShadow:world.get(e,SpotLight).unwrap().castShadow,intensity:world.get(e,SpotLight).unwrap().intensity,direction:Array.from(world.get(e,SpotLight).unwrap().direction)})),hierarchy:{objects:h.objects,layers:h.transparentLayers,deduplicatedMeshTemplates:h.deduplicated.length,reducedPrints:h.reducedPrints},carpets:carpetSummary,wallResponse:wallResponse.read(),finishes:finishes.read(),wallRenewal:wallRenewal.read(),hallClearance:hallClearance.read(),foyerRefit:foyerRefit.removed,wetFloor:wetFloor.read(),ceilingBands:brandLighting.read(),vipRoof:elevationAndSoffit.read().vipRoof,vipBalls:mirrorBalls.readVip(),stageMirrorBall:mirrorBalls.readStage(),stageCues:movingHeads.readCues(),plants:plantRepair.read(),stageLed:'ForgeAX official plaque / native emissive + Bloom; old8cd bounce slots31/32 now matched VIP1 ceiling emitters'};};
+      readRenderDiagnostics=()=>{const h=hierarchy.read();return {observationBookmark:activeObservationBookmark,headTest:headTestMode?{mode:headTestMode,fog:false,bloom:false,onlyLights:['L24_STAGE_HEAD_3','L25_STAGE_HEAD_4'],...movingHeads.read()}:null,shadowMode:headTestMode?'head-interaction-test':diagnosticShadowState===null?'normal':diagnosticShadowState?'frozen-on':'frozen-off',shadowZone,isolationMode,bloom:headTestMode?false:bloomOverride??true,frozenHeadDirections:diagnosticShadowState===null?null:movingHeads.read().fixtures.map(f=>f.direction),sourceHousingLinks:ownMasks.size,shadowLights:shadowRequests.map(e=>({name:world.get(e,Name).unwrap().value,castShadow:world.get(e,SpotLight).unwrap().castShadow,intensity:world.get(e,SpotLight).unwrap().intensity,direction:Array.from(world.get(e,SpotLight).unwrap().direction)})),hierarchy:{objects:h.objects,layers:h.transparentLayers,deduplicatedMeshTemplates:h.deduplicated.length,reducedPrints:h.reducedPrints},carpets:carpetSummary,wallResponse:wallResponse.read(),finishes:finishes.read(),wallRenewal:wallRenewal.read(),hallClearance:hallClearance.read(),foyerRefit:foyerRefit.removed,wetFloor:wetFloor.read(),ceilingBands:brandLighting.read(),vipRoof:elevationAndSoffit.read().vipRoof,vipBalls:mirrorBalls.readVip(),stageMirrorBall:mirrorBalls.readStage(),stageCues:movingHeads.readCues(),plants:plantRepair.read(),botanicalMotion:botanicalMotion.read(),step6Props:step6Props.read(),stageLed:'ForgeAX official plaque / native emissive + Bloom; old8cd bounce slots31/32 now matched VIP1 ceiling emitters'};};
       const measurementNames = [...collisionSourceNames];
       world.insertResource(CALIBRATION_RESOURCE, {
         inspectAsset: (eye:readonly number[],target:readonly number[]) => {
@@ -898,22 +1016,19 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const {exposure,exposureMode,rangeEv,tonemap,bloomIntensity,bloomThreshold} = world.get(cameras[selected].entity,Camera).unwrap();
           return {...hallCeilingLighting.read(),camera:{exposure,exposureMode,rangeEv:Array.from(rangeEv),tonemap,bloomIntensity,bloomThreshold}};
         },
-        readCobaltFlow: () => ({...cobaltFlow.read(world.getResource(Time).elapsed),collector:collector.read()}),
-        setCobaltLayerVisible: (which:'cover'|'water',visible:boolean) => cobaltFlow.setLayerVisible(which,visible),
-        setCobaltFlowPhase: (seconds:number|null) => cobaltFlow.setPhase(seconds),
         readLightRefinement: () => readLightRefinement(),
         tuneLight: (name:string,data:any) => lighting.set(name,data),
         setEnvironment: (intensity:number) => {world.set(inspectionLight,Skylight,{intensity}).unwrap();return intensity;},
         setProbe: (intensity:number) => {world.set(roomProbe,ReflectionProbe,{intensity}).unwrap();return intensity;},
         setExposure: (exposure:number) => {if(!Number.isFinite(exposure)||exposure<=0)throw new Error('positive exposure required');quality.setExposure(exposure);return exposure;},
         setAmbient: (rgb:number[]) => {if(rgb.length!==3||!rgb.every(x=>Number.isFinite(x)&&x>=0))throw new Error('finite irradiance required');world.set(inspectionLight,Skylight,{ambientIrradiance:rgb}).unwrap();return rgb;},
-        readHallSurfaces: () => ({retired: retiredHall.read(), replacements: step1HighPoly.read().replaced, sapphireFoyer: sapphireFoyer.read(), hierarchy: hierarchy.read()}),
+        readHallSurfaces: () => ({retired: retiredHall.read(), replacements: step1HighPoly.read().replaced, step3HighPoly: step3HighPoly.read(), sapphireFoyer: sapphireFoyer.read(), hierarchy: hierarchy.read()}),
         readGlassGuards: () => guards.read(),
         readHallOcclusion: () => hallOcclusion.read(),
         readOtherScreens: () => otherScreens.read(),
         readPlants: () => plantRepair.read(),
         readStageMist: () => stageMist.read(),
-        readPhase2: () => ({...phase2.read(),arrival:arrival.read(),projection:projection.read(),catSkins:projection.readSkins(renderer),
+        readPhase2: () => ({...phase2.read(),projection:projection.read(),catSkins:projection.readSkins(renderer),
           skinPaletteUploadBytes:renderer?.inspect({fields:['renderScene']}).renderScene.gpuDriven.paletteUploadBytes,
           catOptics:catOptics.read(),clubLighting:clubLighting.read(),hqLights:hqLights.read(),dynamicLod:dynamicLod.read(),galleryOptics:galleryLight.read(),galleryProbes:galleryProbes.map(e=>world.get(e,ReflectionProbe).unwrap()),solidNames:[...PHASE2_SOLID_NAMES],
           retiredColliders:[...PHASE2_RETIRED_COLLIDERS],
@@ -963,6 +1078,13 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           position: Array.from(world.get(cameras[selected].entity, Transform).unwrap().pos),
           lens: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, Camera).unwrap())),
           view: JSON.parse(JSON.stringify(world.get(cameras[selected].entity, CameraView).unwrap()))}),
+        readStep5Baccarat: () => step5BaccaratTable.read(),
+        readStep6ArchitecturalProps: () => step6Props.read(),
+        readClubAudio: () => clubAudio.read(),
+        readBotanicals: () => botanicalMotion.read(),
+        setAudioMuted: (muted:boolean) => clubAudio.setMuted(muted),
+        triggerFootstep: (surface:'stone'|'carpet'|'glass'|'metal'|'wood'='stone') => clubAudio.triggerDiagnosticStep(surface),
+        triggerCasinoDeal: () => clubAudio.triggerDiagnosticCasinoDeal(),
       });
       yield () => world.removeResource(CALIBRATION_RESOURCE);
       // D189 stage-side verification facade: the same source-owned calibration
@@ -1030,9 +1152,19 @@ export default definePack({
     ...foyerPavingAssets(),
     ...streetFinishAssets(),
     ...innerFinishAssets(),
-    'material/cobalt-water':cobaltWaterMaterial(),
-    'material/cobalt-collector':collectorMaterial(),
     'material/stage-shaft':stageShaftMaterial(),
+    'material/stage-b-holo-cyan':stageBHoloMaterial('cyan'),
+    'material/stage-b-holo-magenta':stageBHoloMaterial('magenta'),
+    'material/holo-barrier':holoBarrierMaterial(),
+    'material/bar-mimetic-water-curtain':mimeticWaterCurtainMaterial(),
+    'material/bar-mimetic-plunge-pool':mimeticPlungePoolMaterial(),
+    'material/bar-outer-glazing':barOuterGlazingMaterial(),
+    'material/bar-waterfall-caustics':barWaterfallCausticsMaterial(),
+    'material/baccarat-holo-field-cyan':baccaratHoloFieldMaterial('cyan'),
+    'material/baccarat-holo-field-coral':baccaratHoloFieldMaterial('coral'),
+    'material/baccarat-holo-beam-cyan':baccaratHoloBeamMaterial('cyan'),
+    'material/baccarat-holo-beam-gold':baccaratHoloBeamMaterial('gold'),
+    'material/baccarat-holo-beam-coral':baccaratHoloBeamMaterial('coral'),
     'material/cat-body':catOpticalMaterial('body'),
     'material/cat-eyes':catOpticalMaterial('eyes'),
     'material/cat-skinned-body':catOpticalMaterial('skinned-body'),
@@ -1045,12 +1177,29 @@ export default definePack({
     'plugin/hud': {kind:'plugin',module:{specifier:'./pdr-navigation-hud.ts',export:'default'},config:{hud:{$asset:'01cf39db-5c41-4350-ba15-165fa6f1705e'}}},
     'plugin/scene': { kind: 'plugin', module: { specifier: './pdr-newlayout.pack.ts', export: 'scene' },
       config: {
-        collectorMaterial: {$asset:nativeFloorGuid('material/cobalt-collector')},
         stageShaftMaterial: {$asset:nativeFloorGuid('material/stage-shaft')},
+        stageBHighPolyScene: {$asset:STAGE_B_HIGHPOLY_SCENE_GUID},
+        stageBHoloCyan: {$asset:nativeFloorGuid('material/stage-b-holo-cyan')},
+        stageBHoloMagenta: {$asset:nativeFloorGuid('material/stage-b-holo-magenta')},
+        step3HighPolyMeshes: STEP3_MESH_GUIDS.map(guid => ({$asset: guid})),
+        holoBarrierMaterial: {$asset:nativeFloorGuid('material/holo-barrier')},
+        step4WaterfallScene: {$asset:STEP4_BAR_WATERFALL_SCENE_GUID},
+        step4WaterMaterial: {$asset:nativeFloorGuid('material/bar-mimetic-water-curtain')},
+        step4PoolMaterial: {$asset:nativeFloorGuid('material/bar-mimetic-plunge-pool')},
+        step4OuterGlazingMaterial: {$asset:nativeFloorGuid('material/bar-outer-glazing')},
+        step4CausticsMaterial: {$asset:nativeFloorGuid('material/bar-waterfall-caustics')},
+        step5BaccaratScene: {$asset:STEP5_BACCARAT_SCENE_GUID},
+        step5HoloFieldCyan: {$asset:nativeFloorGuid('material/baccarat-holo-field-cyan')},
+        step5HoloFieldCoral: {$asset:nativeFloorGuid('material/baccarat-holo-field-coral')},
+        step5HoloBeamCyan: {$asset:nativeFloorGuid('material/baccarat-holo-beam-cyan')},
+        step5HoloBeamGold: {$asset:nativeFloorGuid('material/baccarat-holo-beam-gold')},
+        step5HoloBeamCoral: {$asset:nativeFloorGuid('material/baccarat-holo-beam-coral')},
+        step6ArchitecturalScene: {$asset:STEP6_SCENE_GUID},
+        step8Botanicals: step8BotanicalAssetRefs(),
+        clubAudioClips: clubAudioAssetRefs(),
         catBodyMaterial: {$asset:nativeFloorGuid('material/cat-body')},
         catEyeMaterial: {$asset:nativeFloorGuid('material/cat-eyes')},
         catSkinMaterial: {$asset:nativeFloorGuid('material/cat-skinned-body')},
-        cobaltWater: {$asset:nativeFloorGuid('material/cobalt-water')},
         finishSamplers: [
           {$asset:'3dcce482-4212-5a60-afd5-ec70d5d21ba4'}, // Optical touchscreens, clamp addressing
           {$asset:'01a2067f-8d28-70c7-9157-9e309d0fbe6d'}, // Phase-two suites, foyer and gallery
@@ -1061,18 +1210,23 @@ export default definePack({
           {$asset:'01a1e1aa-9c13-78a7-bb8e-26220ccb2b02'}, // PDR-D186-Floor-Detail
           {$asset:'01a218e5-b63f-7669-aea6-70d4af41a52a'}, // PDR-Step1-HighPoly
           {$asset:SAPPHIRE_FOYER_SAMPLER_GUID}, // PDR-Step2-Sapphire-Foyer
+          {$asset:STAGE_B_SAMPLER_GUID}, // PDR-StageB-HighPoly fluted warm glass
+          {$asset:STEP3_SAMPLER_GUID}, // PDR-Step3-Props-Stairs high-poly textures
+          {$asset:STEP4_SAMPLER_GUID}, // PDR-Step4-Bar-Waterfall high-poly slate & hydrodynamic maps
+          {$asset:STEP5_SAMPLER_GUID}, // PDR-Step5-Baccarat-Table Punto Banco layout & OLED scoreboard
+          {$asset:STEP6_SAMPLER_GUID}, // PDR-Step6-Architectural-Props brushed metal & vertical reeded glass
+          {$asset:STEP8_SAMPLER_GUID}, // PDR-Step8-Botanicals 4-species PBR venation & volcanic moss substrate
         ],
         rouletteSettlementMeshes: [{$asset:'01a21e55-f2c5-7622-8f77-190458e4e1e6'}, {$asset:'01a21e55-f2c5-7622-8f77-19054ebd35e1'}, {$asset:'01a21e55-f2c5-7622-8f77-1906023ebf7a'}, {$asset:'01a21eb4-5a10-71e5-a065-54e7f39c7f67'}],
         barStoolMesh: {$asset:'01a21ddf-afab-7c88-8884-0e73696a28ea'},
         rearFinishesScene: {$asset:'01a1f1e6-7408-7160-9905-6beed420cf57'},
-        vipPortals: {$asset:'01a1f2e6-b2e8-7deb-909c-34bae56cb4dd'},
         // D189 stage-side refit v3: one reusable U-shaped module covers all
         // Ten dance-floor bays use this donor. The foyer uses two electronic display terminals.
         boothHall: {$asset:'01a20441-ef87-7ab0-a9b6-7cc3f86ef8c0'},
         boothStageTable: {$asset:'01a20441-ef88-765d-95f6-75749ae16277'},
         boothVip: {$asset:'01a1f2e3-ee3b-7fd0-99df-25f9d8c8c051'},
         hallFittingsScene: {$asset:'01a1eef9-abd7-7b12-8e6a-22ab8af23940'}, installedFinishScene: {$asset:INSTALLED_FINISH_SCENE}, floorTrim: {$asset:INSTALLED_FLOOR_TRIM},
-        mirrorBallMeshes:[{$asset:'01a1e1f9-4c7e-7345-a5b5-9c5d8f1d8101'},{$asset:'01a1e1f9-4c7e-7345-a5b5-9c5e91ee3b34'}],
+        mirrorBallMeshes:[{$asset:'01a1e1f9-4c7e-7345-a5b5-9c5d8f1d8101'},{$asset:STEP6_MIRROR_MOUNT_STAGE_GUID},{$asset:STEP6_MIRROR_MOUNT_VIP_GUID}],
         foyerPaving:foyerPavingRefs(),
         architecturalFinishes: Object.fromEntries(Object.entries(architecturalFinishGuids).map(([finish,guid])=>[finish,{$asset:guid}])),
         originalFloor:{standard:floorRefs(false,false),planar:floorRefs(false,true)},

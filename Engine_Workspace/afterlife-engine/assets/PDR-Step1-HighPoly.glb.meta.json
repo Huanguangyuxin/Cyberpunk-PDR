@@ -9,7 +9,9 @@
         "HP_STAGE_MONITOR"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

@@ -40,8 +40,146 @@ export function shouldMouseLook(input: Pick<InputSnapshot['mouse'],'pointerLocke
  *  door is open so the hall -> ring passage stays completely walkable. */
 export interface DoorBarrier {z:number;halfWidth:number;clearance:number}
 
+const ENTRANCE_HINGE_X = 1.032;
+const ENTRANCE_HINGE_Z = 0.15;
+const ENTRANCE_LEAF_LEN = 1.032;
+const ENTRANCE_LEAF_HALF_THICK = 0.056;
+
+type LeafHit = {t: number; na: number; nc: number};
+
+function firstRectHit(
+  a: number, c: number, da: number, dc: number,
+  a0: number, a1: number, c0: number, c1: number, rad: number,
+): LeafHit | undefined {
+  let best: LeafHit | undefined;
+  const record = (t: number, na: number, nc: number) => {
+    if (t >= -1e-8 && t <= 1 && da * na + dc * nc < -1e-10 && (!best || t < best.t)) {
+      best = {t: Math.max(0, t), na, nc};
+    }
+  };
+  const clipVal = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  const oa = a - clipVal(a, a0, a1);
+  const oc = c - clipVal(c, c0, c1);
+  const dist = Math.hypot(oa, oc);
+  if (dist < rad - 1e-7) {
+    if (dist > 1e-8) record(0, oa / dist, oc / dist);
+    else {
+      const faces: [number, number, number][] = [
+        [a - a0, -1, 0], [a1 - a, 1, 0], [c - c0, 0, -1], [c1 - c, 0, 1],
+      ];
+      const face = faces.reduce((p, q) => (p[0] < q[0] ? p : q));
+      record(0, face[1], face[2]);
+    }
+    return best;
+  }
+  if (Math.abs(da) > 1e-10) {
+    for (const [edge, n] of [[a0, -1], [a1, 1]] as const) {
+      const t = (edge + n * rad - a) / da;
+      const along = c + t * dc;
+      if (along >= c0 && along <= c1) record(t, n, 0);
+    }
+  }
+  if (Math.abs(dc) > 1e-10) {
+    for (const [edge, n] of [[c0, -1], [c1, 1]] as const) {
+      const t = (edge + n * rad - c) / dc;
+      const along = a + t * da;
+      if (along >= a0 && along <= a1) record(t, 0, n);
+    }
+  }
+  const speed2 = da * da + dc * dc;
+  if (speed2 > 1e-14) {
+    for (const [ca, sa] of [[a0, -1], [a1, 1]] as const) {
+      for (const [cc, sc] of [[c0, -1], [c1, 1]] as const) {
+        const ra = a - ca;
+        const rc = c - cc;
+        const radial = ra * da + rc * dc;
+        const disc = radial * radial - speed2 * (ra * ra + rc * rc - rad * rad);
+        if (disc < 0) continue;
+        const t = (-radial - Math.sqrt(disc)) / speed2;
+        const na = (ra + t * da) / rad;
+        const nc = (rc + t * dc) / rad;
+        if (na * sa >= -1e-7 && nc * sc >= -1e-7) record(t, na, nc);
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * Exact continuous 2D capsule-vs-OBB sweep collision against BOTH hinged
+ * AFTERIMAGE glass entrance door leaves (`PDR/INNER_DOOR_W` & `PDR/INNER_DOOR_E`)
+ * across ALL swing angles `doorAngle ∈ [0, 85°]` — preventing the player from
+ * walking through the open glass door panes as well as the closed doorway!
+ */
+export function constrainHingedEntranceDoors(
+  p: ArrayLike<number>,
+  delta: [number, number, number],
+  doorAngle: number,
+) {
+  const halfH = BODY.halfHeight + BODY.radius;
+  if (p[1] + halfH < 0.02 || p[1] - halfH > 2.68) return;
+  if (Math.abs(p[0]) > 2.5 && Math.abs(p[0] + delta[0]) > 2.5) return;
+  if (Math.abs(p[2] - 0.65) > 2.5 && Math.abs(p[2] + delta[2] - 0.65) > 2.5) return;
+
+  const rad = BODY.radius + BODY.skin;
+  const halfLen = ENTRANCE_LEAF_LEN * 0.5;
+  const cosA = Math.cos(doorAngle);
+  const sinA = Math.sin(doorAngle);
+
+  const leaves = [-1, 1].map(sign => {
+    const hx = sign * ENTRANCE_HINGE_X;
+    const hz = ENTRANCE_HINGE_Z;
+    const ux = -sign * cosA;
+    const uz = sinA;
+    const nx = -uz;
+    const nz = ux;
+    return {mx: hx + halfLen * ux, mz: hz + halfLen * uz, ux, uz, nx, nz};
+  });
+
+  let x = p[0];
+  let z = p[2];
+  let dx = delta[0];
+  let dz = delta[2];
+
+  for (let pass = 0; pass < 3; pass++) {
+    let earliest: {t: number; wx: number; wz: number} | undefined;
+    for (const lf of leaves) {
+      const rx = x - lf.mx;
+      const rz = z - lf.mz;
+      const a = rx * lf.ux + rz * lf.uz;
+      const c = rx * lf.nx + rz * lf.nz;
+      const da = dx * lf.ux + dz * lf.uz;
+      const dc = dx * lf.nx + dz * lf.nz;
+      const hit = firstRectHit(a, c, da, dc, -halfLen, halfLen, -ENTRANCE_LEAF_HALF_THICK, ENTRANCE_LEAF_HALF_THICK, rad);
+      if (hit && (!earliest || hit.t < earliest.t)) {
+        earliest = {
+          t: hit.t,
+          wx: hit.na * lf.ux + hit.nc * lf.nx,
+          wz: hit.na * lf.uz + hit.nc * lf.nz,
+        };
+      }
+    }
+    if (!earliest) {
+      x += dx;
+      z += dz;
+      break;
+    }
+    x += dx * earliest.t;
+    z += dz * earliest.t;
+    dx *= 1 - earliest.t;
+    dz *= 1 - earliest.t;
+    const inward = dx * earliest.wx + dz * earliest.wz;
+    dx -= inward * earliest.wx;
+    dz -= inward * earliest.wz;
+    if (Math.hypot(dx, dz) < 1e-8) break;
+  }
+
+  delta[0] = x - p[0];
+  delta[2] = z - p[2];
+}
+
 export function installPhysicalNavigation(world:World, initialEye:readonly number[],
-  view:()=>{active:boolean;yaw:number;eyeHeight:number;camera:EntityHandle;suiteConstraint?:(position:ArrayLike<number>, delta:[number,number,number])=>void;doorBarrier?:DoorBarrier|null}) {
+  view:()=>{active:boolean;yaw:number;eyeHeight:number;camera:EntityHandle;suiteConstraint?:(position:ArrayLike<number>, delta:[number,number,number])=>void;entranceDoorAngle?:()=>number;doorBarrier?:DoorBarrier|null}) {
   const entity=world.spawn(
     {component:Name,data:{value:'PDR/first-person-capsule-1.75m'}},
     {component:Transform,data:{pos:[initialEye[0],initialEye[1]-BODY.eyeHeight+centerAboveFeet,initialEye[2]]}},
@@ -51,6 +189,7 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       autoStepMaxHeight:BODY.step,autoStepMinWidth:.15,snapToGroundDist:BODY.snap}},
   ).unwrap();
   let velocityY=0,jumpPending=false,jumpHeld=false,jumps=0,landings=0,ticks=0;
+  let airborneTicks=0,lastGroundedFeetY=initialEye[1]-BODY.eyeHeight,lastLandingSpeed=0;
   let pendingReset: number[]|null=null;
   let diagnostic:{right:number;forward:number;sprint:boolean;jump:boolean;remaining:number}|null=null;
   let lastInput={right:0,forward:0,sprint:false,jump:false},lastDelta=[0,0,0],lastSource='none';
@@ -58,7 +197,8 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
   const trace:Record<string,unknown>[]=[];
   const reset=(eye:readonly number[],eyeHeight:number)=>{
     pendingReset=[eye[0],eye[1]-eyeHeight+centerAboveFeet,eye[2]];
-    velocityY=0;jumpPending=false;jumpHeld=false;diagnostic=null;
+    velocityY=0;jumpPending=false;jumpHeld=false;diagnostic=null;airborneTicks=0;
+    lastGroundedFeetY=eye[1]-eyeHeight;
   };
   const sample=(input:InputSnapshot)=>{
     lastInput={right:Number(input.keyboard.downCode('KeyD'))-Number(input.keyboard.downCode('KeyA')),
@@ -89,7 +229,8 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
         if(diagnostic.jump){jumpPending=true;diagnostic.jump=false;lastSource='engine-diagnostic';}}
       else if(diagnostic)diagnostic=null;
       const wasGrounded=world.get(entity,CharacterController).unwrap().grounded;
-      if(jumpPending&&wasGrounded){velocityY=BODY.jumpSpeed;jumps++;}
+      const preFeetY=world.get(entity,Transform).unwrap().pos[1]-centerAboveFeet;
+      if(jumpPending&&wasGrounded){velocityY=BODY.jumpSpeed;jumps++;lastGroundedFeetY=preFeetY;}
       jumpPending=false;
       if(wasGrounded&&velocityY<0)velocityY=0;
       const verticalDelta=velocityY*dt-.5*BODY.gravity*dt*dt;
@@ -102,6 +243,9 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       // result, so the native Rapier3D solver still owns the final motion and
       // gravity / ground snap / autostep behave exactly as before.
       v.suiteConstraint?.(world.get(entity,Transform).unwrap().pos,desired);
+      if (v.entranceDoorAngle) {
+        constrainHingedEntranceDoors(world.get(entity,Transform).unwrap().pos, desired, v.entranceDoorAngle());
+      }
       const barrier=v.doorBarrier;
       if(barrier){
         const from=world.get(entity,Transform).unwrap().pos;
@@ -116,7 +260,19 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
       }
       const actual=pw.moveAndSlide(entity,vec3.create(...desired));lastDelta=Array.from(actual);
       const grounded=world.get(entity,CharacterController).unwrap().grounded;
-      if(grounded&&velocityY<0){velocityY=0;if(!wasGrounded)landings++;}
+      const postFeetY=world.get(entity,Transform).unwrap().pos[1]-centerAboveFeet;
+      if(!grounded){
+        airborneTicks++;
+      } else {
+        const heightDelta=Math.abs(postFeetY-lastGroundedFeetY);
+        if(!wasGrounded&&(airborneTicks>=3||heightDelta>=0.16||velocityY<-1.0)){
+          lastLandingSpeed=Math.max(Math.abs(velocityY),Math.sqrt(2*BODY.gravity*Math.max(0.08,heightDelta)));
+          landings++;
+        }
+        if(velocityY<0)velocityY=0;
+        airborneTicks=0;
+        lastGroundedFeetY=postFeetY;
+      }
       // A ceiling may stop ascent; never keep pressing an upward velocity into it.
       if(verticalDelta>0&&actual[1]<verticalDelta*.2)velocityY=Math.min(0,velocityY);
       if(Math.hypot(desired[0],desired[2])>.001&&Math.hypot(actual[0],actual[2])<Math.hypot(desired[0],desired[2])*.3)blockedTicks++;
@@ -128,13 +284,14 @@ export function installPhysicalNavigation(world:World, initialEye:readonly numbe
     }});
   world.addSystem(FixedUpdate,walkSystem).unwrap();
   return {entity,sample,reset,read,position,
+    motionSnapshot:()=>{const p=position();return {position:p,feetY:p[1]-centerAboveFeet,grounded:world.get(entity,CharacterController).unwrap().grounded,sprint:lastInput.sprint,jumps,landings,lastLandingSpeed};},
     clearInput:()=>{lastInput={right:0,forward:0,sprint:false,jump:false};jumpPending=false;jumpHeld=false;},
     requestJump:()=>{jumpPending=true;lastSource='engine-diagnostic';},
     // Explicit diagnostic intent uses this SAME fixed system and native solver, never teleports per step.
     diagnostic:(right:number,forward:number,ticks:number,jump=false,sprint=false)=>{
       diagnostic={right,forward,remaining:Math.min(1800,Math.max(1,Math.floor(ticks))),jump,sprint};
     },
-    clearTrace:()=>{trace.length=0;blockedTicks=0;jumps=0;landings=0;},
+    clearTrace:()=>{trace.length=0;blockedTicks=0;jumps=0;landings=0;lastLandingSpeed=0;},
     dispose:()=>{world.removeSystem(FixedUpdate,walkSystem).unwrap();world.despawn(entity).unwrap();},
   };
 }

@@ -1,0 +1,1481 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "BC_CASINO_LOUNGE_SEATING",
+        "BC_DEALER_HARDWARE",
+        "BC_HOLO_CARD_B1",
+        "BC_HOLO_CARD_B2",
+        "BC_HOLO_CARD_P1",
+        "BC_HOLO_CARD_P2",
+        "BC_HOLO_CROWN_CORE",
+        "BC_HOLO_CROWN_INNER",
+        "BC_HOLO_CROWN_OUTER",
+        "BC_HOLO_FAN_BANCO",
+        "BC_HOLO_FAN_CROWN",
+        "BC_HOLO_FAN_PUNTO",
+        "BC_HOLO_SCORE_B",
+        "BC_HOLO_SCORE_P",
+        "BC_PLAYER_BETS",
+        "BC_TABLETOP_LAYOUT"
+      ],
+      "unsupportedExtensions": []
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step5-Baccarat-Table.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_CASINO_LOUNGE_SEATING_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_DEALER_HARDWARE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CARD_B1_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CARD_B2_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CARD_P1_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CARD_P2_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CROWN_CORE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CROWN_INNER_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_CROWN_OUTER_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_FAN_BANCO_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_FAN_CROWN_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_FAN_PUNTO_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_SCORE_B_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_HOLO_SCORE_P_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_PLAYER_BETS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:BC_TABLETOP_LAYOUT_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:BC_CASINO_LOUNGE_SEATING_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616cdb72528d",
+          "slotName": "BC_Brushed_Champagne_Bronze",
+          "sourceKey": "material:BC_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80cf5853bbf3",
+          "slotName": "BC_Aged_Patinated_Bronze",
+          "sourceKey": "material:BC_Aged_Patinated_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d017c6a5f0",
+          "slotName": "BC_Quilted_Oxblood_Leather",
+          "sourceKey": "material:BC_Quilted_Oxblood_Leather"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d1f90882cf",
+          "slotName": "BC_Oxblood_Leather_Welt",
+          "sourceKey": "material:BC_Oxblood_Leather_Welt"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d21185d28e",
+          "slotName": "BC_Honed_Obsidian_Stone",
+          "sourceKey": "material:BC_Honed_Obsidian_Stone"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d3c97c7f05",
+          "slotName": "BC_Warm_Plinth_Cove_LED",
+          "sourceKey": "material:BC_Warm_Plinth_Cove_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d4137f4d40",
+          "slotName": "BC_Warm_Crystal_Diffuser",
+          "sourceKey": "material:BC_Warm_Crystal_Diffuser"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6179d28e84aa",
+          "slotName": "BC_Cut_Crystal_Glassware",
+          "sourceKey": "material:BC_Cut_Crystal_Glassware"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617a2a8cfe42",
+          "slotName": "BC_Single_Malt_Amber",
+          "sourceKey": "material:BC_Single_Malt_Amber"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6175a8b59bc0",
+          "slotName": "BC_VIP_Plaque_Imperial_Crimson",
+          "sourceKey": "material:BC_VIP_Plaque_Imperial_Crimson"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6171b6e9a6be",
+          "slotName": "BC_Chip_Ivory_Gold_Accent",
+          "sourceKey": "material:BC_Chip_Ivory_Gold_Accent"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6170a323aefa",
+          "slotName": "BC_Chip_Obsidian_Clay",
+          "sourceKey": "material:BC_Chip_Obsidian_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6172e4daa88c",
+          "slotName": "BC_Chip_Oxblood_Clay",
+          "sourceKey": "material:BC_Chip_Oxblood_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6174c9c8eda0",
+          "slotName": "BC_VIP_Plaque_Deep_Jade",
+          "sourceKey": "material:BC_VIP_Plaque_Deep_Jade"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616d3d2343e0",
+          "slotName": "BC_Anodized_Black_Ceramic",
+          "sourceKey": "material:BC_Anodized_Black_Ceramic"
+        },
+        {
+          "defaultMaterialGuid": "01a23b43-f919-7891-8c38-80d5f600fe6a",
+          "slotName": "BC_Dark_Emerald_Glass_Bottle",
+          "sourceKey": "material:BC_Dark_Emerald_Glass_Bottle"
+        }
+      ]
+    },
+    "mesh:BC_DEALER_HARDWARE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616cdb72528d",
+          "slotName": "BC_Brushed_Champagne_Bronze",
+          "sourceKey": "material:BC_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616d3d2343e0",
+          "slotName": "BC_Anodized_Black_Ceramic",
+          "sourceKey": "material:BC_Anodized_Black_Ceramic"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616e79955ab9",
+          "slotName": "BC_Machined_Gunmetal",
+          "sourceKey": "material:BC_Machined_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616f55d5f7db",
+          "slotName": "BC_Polished_Chrome",
+          "sourceKey": "material:BC_Polished_Chrome"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6170a323aefa",
+          "slotName": "BC_Chip_Obsidian_Clay",
+          "sourceKey": "material:BC_Chip_Obsidian_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6171b6e9a6be",
+          "slotName": "BC_Chip_Ivory_Gold_Accent",
+          "sourceKey": "material:BC_Chip_Ivory_Gold_Accent"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6172e4daa88c",
+          "slotName": "BC_Chip_Oxblood_Clay",
+          "sourceKey": "material:BC_Chip_Oxblood_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6173290e1a14",
+          "slotName": "BC_Chip_Sapphire_Clay",
+          "sourceKey": "material:BC_Chip_Sapphire_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6174c9c8eda0",
+          "slotName": "BC_VIP_Plaque_Deep_Jade",
+          "sourceKey": "material:BC_VIP_Plaque_Deep_Jade"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6175a8b59bc0",
+          "slotName": "BC_VIP_Plaque_Imperial_Crimson",
+          "sourceKey": "material:BC_VIP_Plaque_Imperial_Crimson"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6176de99769e",
+          "slotName": "BC_Cyber_Playing_Card_Stock",
+          "sourceKey": "material:BC_Cyber_Playing_Card_Stock"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61771d069013",
+          "slotName": "BC_Laser_Scanner_Cyan",
+          "sourceKey": "material:BC_Laser_Scanner_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61786acdca44",
+          "slotName": "BC_Smoked_Optical_Acrylic",
+          "sourceKey": "material:BC_Smoked_Optical_Acrylic"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6179d28e84aa",
+          "slotName": "BC_Cut_Crystal_Glassware",
+          "sourceKey": "material:BC_Cut_Crystal_Glassware"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617a2a8cfe42",
+          "slotName": "BC_Single_Malt_Amber",
+          "sourceKey": "material:BC_Single_Malt_Amber"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617beb82d62b",
+          "slotName": "BC_Rail_Scoreboard_OLED",
+          "sourceKey": "material:BC_Rail_Scoreboard_OLED"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CARD_B1_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617cad54a470",
+          "slotName": "BC_Holo_Wire_Coral",
+          "sourceKey": "material:BC_Holo_Wire_Coral"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617ec81b72c9",
+          "slotName": "BC_Holo_Field_Coral",
+          "sourceKey": "material:BC_Holo_Field_Coral"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CARD_B2_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617cad54a470",
+          "slotName": "BC_Holo_Wire_Coral",
+          "sourceKey": "material:BC_Holo_Wire_Coral"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617ec81b72c9",
+          "slotName": "BC_Holo_Field_Coral",
+          "sourceKey": "material:BC_Holo_Field_Coral"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CARD_P1_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61800ab010f7",
+          "slotName": "BC_Holo_Field_Cyan",
+          "sourceKey": "material:BC_Holo_Field_Cyan"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CARD_P2_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61800ab010f7",
+          "slotName": "BC_Holo_Field_Cyan",
+          "sourceKey": "material:BC_Holo_Field_Cyan"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CROWN_CORE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61800ab010f7",
+          "slotName": "BC_Holo_Field_Cyan",
+          "sourceKey": "material:BC_Holo_Field_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CROWN_INNER_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617cad54a470",
+          "slotName": "BC_Holo_Wire_Coral",
+          "sourceKey": "material:BC_Holo_Wire_Coral"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61800ab010f7",
+          "slotName": "BC_Holo_Field_Cyan",
+          "sourceKey": "material:BC_Holo_Field_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617ec81b72c9",
+          "slotName": "BC_Holo_Field_Coral",
+          "sourceKey": "material:BC_Holo_Field_Coral"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_CROWN_OUTER_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_FAN_BANCO_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6181897289ea",
+          "slotName": "BC_Holo_Beam_Fan",
+          "sourceKey": "material:BC_Holo_Beam_Fan"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_FAN_CROWN_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6181897289ea",
+          "slotName": "BC_Holo_Beam_Fan",
+          "sourceKey": "material:BC_Holo_Beam_Fan"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_FAN_PUNTO_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6181897289ea",
+          "slotName": "BC_Holo_Beam_Fan",
+          "sourceKey": "material:BC_Holo_Beam_Fan"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_SCORE_B_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617cad54a470",
+          "slotName": "BC_Holo_Wire_Coral",
+          "sourceKey": "material:BC_Holo_Wire_Coral"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        }
+      ]
+    },
+    "mesh:BC_HOLO_SCORE_P_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+          "slotName": "BC_Holo_Wire_Cyan",
+          "sourceKey": "material:BC_Holo_Wire_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-617d160156f3",
+          "slotName": "BC_Holo_Wire_Gold",
+          "sourceKey": "material:BC_Holo_Wire_Gold"
+        }
+      ]
+    },
+    "mesh:BC_PLAYER_BETS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6170a323aefa",
+          "slotName": "BC_Chip_Obsidian_Clay",
+          "sourceKey": "material:BC_Chip_Obsidian_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6171b6e9a6be",
+          "slotName": "BC_Chip_Ivory_Gold_Accent",
+          "sourceKey": "material:BC_Chip_Ivory_Gold_Accent"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6173290e1a14",
+          "slotName": "BC_Chip_Sapphire_Clay",
+          "sourceKey": "material:BC_Chip_Sapphire_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6174c9c8eda0",
+          "slotName": "BC_VIP_Plaque_Deep_Jade",
+          "sourceKey": "material:BC_VIP_Plaque_Deep_Jade"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616cdb72528d",
+          "slotName": "BC_Brushed_Champagne_Bronze",
+          "sourceKey": "material:BC_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6172e4daa88c",
+          "slotName": "BC_Chip_Oxblood_Clay",
+          "sourceKey": "material:BC_Chip_Oxblood_Clay"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-6175a8b59bc0",
+          "slotName": "BC_VIP_Plaque_Imperial_Crimson",
+          "sourceKey": "material:BC_VIP_Plaque_Imperial_Crimson"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616d3d2343e0",
+          "slotName": "BC_Anodized_Black_Ceramic",
+          "sourceKey": "material:BC_Anodized_Black_Ceramic"
+        }
+      ]
+    },
+    "mesh:BC_TABLETOP_LAYOUT_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-618257563a48",
+          "slotName": "BC_PuntoBanco_Antiglare_Print",
+          "sourceKey": "material:BC_PuntoBanco_Antiglare_Print"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616cdb72528d",
+          "slotName": "BC_Brushed_Champagne_Bronze",
+          "sourceKey": "material:BC_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-616d3d2343e0",
+          "slotName": "BC_Anodized_Black_Ceramic",
+          "sourceKey": "material:BC_Anodized_Black_Ceramic"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61833a270f14",
+          "slotName": "BC_Projector_Optical_Lens",
+          "sourceKey": "material:BC_Projector_Optical_Lens"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61771d069013",
+          "slotName": "BC_Laser_Scanner_Cyan",
+          "sourceKey": "material:BC_Laser_Scanner_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23aff-ee2c-7273-956c-61844c224887",
+          "slotName": "BC_Emitter_Amber_Ring",
+          "sourceKey": "material:BC_Emitter_Amber_Ring"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a23b43-f918-763d-9e97-a6966e26db36",
+      "kind": "mesh",
+      "name": "BC_CASINO_LOUNGE_SEATING_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:BC_CASINO_LOUNGE_SEATING_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2b-7ace-bd85-9184f4772c44",
+      "kind": "mesh",
+      "name": "BC_DEALER_HARDWARE_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:BC_DEALER_HARDWARE_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-615e2b4e545c",
+      "kind": "mesh",
+      "name": "BC_HOLO_CARD_B1_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:BC_HOLO_CARD_B1_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-615f261a09b2",
+      "kind": "mesh",
+      "name": "BC_HOLO_CARD_B2_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:BC_HOLO_CARD_B2_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6160f389039c",
+      "kind": "mesh",
+      "name": "BC_HOLO_CARD_P1_mesh",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:BC_HOLO_CARD_P1_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616112d8699d",
+      "kind": "mesh",
+      "name": "BC_HOLO_CARD_P2_mesh",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:BC_HOLO_CARD_P2_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6162ee20e755",
+      "kind": "mesh",
+      "name": "BC_HOLO_CROWN_CORE_mesh",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:BC_HOLO_CROWN_CORE_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6163a79a1163",
+      "kind": "mesh",
+      "name": "BC_HOLO_CROWN_INNER_mesh",
+      "sourceIndex": 7,
+      "sourceKey": "mesh:BC_HOLO_CROWN_INNER_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6164cf7cdcdd",
+      "kind": "mesh",
+      "name": "BC_HOLO_CROWN_OUTER_mesh",
+      "sourceIndex": 8,
+      "sourceKey": "mesh:BC_HOLO_CROWN_OUTER_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61654f2f2185",
+      "kind": "mesh",
+      "name": "BC_HOLO_FAN_BANCO_mesh",
+      "sourceIndex": 9,
+      "sourceKey": "mesh:BC_HOLO_FAN_BANCO_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61669e1ea154",
+      "kind": "mesh",
+      "name": "BC_HOLO_FAN_CROWN_mesh",
+      "sourceIndex": 10,
+      "sourceKey": "mesh:BC_HOLO_FAN_CROWN_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61673ef31fb4",
+      "kind": "mesh",
+      "name": "BC_HOLO_FAN_PUNTO_mesh",
+      "sourceIndex": 11,
+      "sourceKey": "mesh:BC_HOLO_FAN_PUNTO_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6168cbb202d2",
+      "kind": "mesh",
+      "name": "BC_HOLO_SCORE_B_mesh",
+      "sourceIndex": 12,
+      "sourceKey": "mesh:BC_HOLO_SCORE_B_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616992ddf0b3",
+      "kind": "mesh",
+      "name": "BC_HOLO_SCORE_P_mesh",
+      "sourceIndex": 13,
+      "sourceKey": "mesh:BC_HOLO_SCORE_P_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616aa62b40b1",
+      "kind": "mesh",
+      "name": "BC_PLAYER_BETS_mesh",
+      "sourceIndex": 14,
+      "sourceKey": "mesh:BC_PLAYER_BETS_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616bcb436f43",
+      "kind": "mesh",
+      "name": "BC_TABLETOP_LAYOUT_mesh",
+      "sourceIndex": 15,
+      "sourceKey": "mesh:BC_TABLETOP_LAYOUT_mesh"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616cdb72528d",
+      "kind": "material",
+      "name": "BC_Brushed_Champagne_Bronze",
+      "sourceIndex": 0,
+      "sourceKey": "material:BC_Brushed_Champagne_Bronze"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80cf5853bbf3",
+      "kind": "material",
+      "name": "BC_Aged_Patinated_Bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:BC_Aged_Patinated_Bronze"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d017c6a5f0",
+      "kind": "material",
+      "name": "BC_Quilted_Oxblood_Leather",
+      "sourceIndex": 2,
+      "sourceKey": "material:BC_Quilted_Oxblood_Leather"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d1f90882cf",
+      "kind": "material",
+      "name": "BC_Oxblood_Leather_Welt",
+      "sourceIndex": 3,
+      "sourceKey": "material:BC_Oxblood_Leather_Welt"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d21185d28e",
+      "kind": "material",
+      "name": "BC_Honed_Obsidian_Stone",
+      "sourceIndex": 4,
+      "sourceKey": "material:BC_Honed_Obsidian_Stone"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d3c97c7f05",
+      "kind": "material",
+      "name": "BC_Warm_Plinth_Cove_LED",
+      "sourceIndex": 5,
+      "sourceKey": "material:BC_Warm_Plinth_Cove_LED"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d4137f4d40",
+      "kind": "material",
+      "name": "BC_Warm_Crystal_Diffuser",
+      "sourceIndex": 6,
+      "sourceKey": "material:BC_Warm_Crystal_Diffuser"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6179d28e84aa",
+      "kind": "material",
+      "name": "BC_Cut_Crystal_Glassware",
+      "sourceIndex": 7,
+      "sourceKey": "material:BC_Cut_Crystal_Glassware"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617a2a8cfe42",
+      "kind": "material",
+      "name": "BC_Single_Malt_Amber",
+      "sourceIndex": 8,
+      "sourceKey": "material:BC_Single_Malt_Amber"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6175a8b59bc0",
+      "kind": "material",
+      "name": "BC_VIP_Plaque_Imperial_Crimson",
+      "sourceIndex": 9,
+      "sourceKey": "material:BC_VIP_Plaque_Imperial_Crimson"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6171b6e9a6be",
+      "kind": "material",
+      "name": "BC_Chip_Ivory_Gold_Accent",
+      "sourceIndex": 10,
+      "sourceKey": "material:BC_Chip_Ivory_Gold_Accent"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6170a323aefa",
+      "kind": "material",
+      "name": "BC_Chip_Obsidian_Clay",
+      "sourceIndex": 11,
+      "sourceKey": "material:BC_Chip_Obsidian_Clay"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6172e4daa88c",
+      "kind": "material",
+      "name": "BC_Chip_Oxblood_Clay",
+      "sourceIndex": 12,
+      "sourceKey": "material:BC_Chip_Oxblood_Clay"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6174c9c8eda0",
+      "kind": "material",
+      "name": "BC_VIP_Plaque_Deep_Jade",
+      "sourceIndex": 13,
+      "sourceKey": "material:BC_VIP_Plaque_Deep_Jade"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616d3d2343e0",
+      "kind": "material",
+      "name": "BC_Anodized_Black_Ceramic",
+      "sourceIndex": 14,
+      "sourceKey": "material:BC_Anodized_Black_Ceramic"
+    },
+    {
+      "guid": "01a23b43-f919-7891-8c38-80d5f600fe6a",
+      "kind": "material",
+      "name": "BC_Dark_Emerald_Glass_Bottle",
+      "sourceIndex": 15,
+      "sourceKey": "material:BC_Dark_Emerald_Glass_Bottle"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616e79955ab9",
+      "kind": "material",
+      "name": "BC_Machined_Gunmetal",
+      "sourceIndex": 16,
+      "sourceKey": "material:BC_Machined_Gunmetal"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-616f55d5f7db",
+      "kind": "material",
+      "name": "BC_Polished_Chrome",
+      "sourceIndex": 17,
+      "sourceKey": "material:BC_Polished_Chrome"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6173290e1a14",
+      "kind": "material",
+      "name": "BC_Chip_Sapphire_Clay",
+      "sourceIndex": 18,
+      "sourceKey": "material:BC_Chip_Sapphire_Clay"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6176de99769e",
+      "kind": "material",
+      "name": "BC_Cyber_Playing_Card_Stock",
+      "sourceIndex": 19,
+      "sourceKey": "material:BC_Cyber_Playing_Card_Stock"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61771d069013",
+      "kind": "material",
+      "name": "BC_Laser_Scanner_Cyan",
+      "sourceIndex": 20,
+      "sourceKey": "material:BC_Laser_Scanner_Cyan"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61786acdca44",
+      "kind": "material",
+      "name": "BC_Smoked_Optical_Acrylic",
+      "sourceIndex": 21,
+      "sourceKey": "material:BC_Smoked_Optical_Acrylic"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617beb82d62b",
+      "kind": "material",
+      "name": "BC_Rail_Scoreboard_OLED",
+      "sourceIndex": 22,
+      "sourceKey": "material:BC_Rail_Scoreboard_OLED"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617cad54a470",
+      "kind": "material",
+      "name": "BC_Holo_Wire_Coral",
+      "sourceIndex": 23,
+      "sourceKey": "material:BC_Holo_Wire_Coral"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617d160156f3",
+      "kind": "material",
+      "name": "BC_Holo_Wire_Gold",
+      "sourceIndex": 24,
+      "sourceKey": "material:BC_Holo_Wire_Gold"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617ec81b72c9",
+      "kind": "material",
+      "name": "BC_Holo_Field_Coral",
+      "sourceIndex": 25,
+      "sourceKey": "material:BC_Holo_Field_Coral"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-617fb85d3ecb",
+      "kind": "material",
+      "name": "BC_Holo_Wire_Cyan",
+      "sourceIndex": 26,
+      "sourceKey": "material:BC_Holo_Wire_Cyan"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61800ab010f7",
+      "kind": "material",
+      "name": "BC_Holo_Field_Cyan",
+      "sourceIndex": 27,
+      "sourceKey": "material:BC_Holo_Field_Cyan"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6181897289ea",
+      "kind": "material",
+      "name": "BC_Holo_Beam_Fan",
+      "sourceIndex": 28,
+      "sourceKey": "material:BC_Holo_Beam_Fan"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-618257563a48",
+      "kind": "material",
+      "name": "BC_PuntoBanco_Antiglare_Print",
+      "sourceIndex": 29,
+      "sourceKey": "material:BC_PuntoBanco_Antiglare_Print"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61833a270f14",
+      "kind": "material",
+      "name": "BC_Projector_Optical_Lens",
+      "sourceIndex": 30,
+      "sourceKey": "material:BC_Projector_Optical_Lens"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-61844c224887",
+      "kind": "material",
+      "name": "BC_Emitter_Amber_Ring",
+      "sourceIndex": 31,
+      "sourceKey": "material:BC_Emitter_Amber_Ring"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6185a617d192",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6186369affbf",
+      "kind": "texture",
+      "name": "BC_Rail_Scoreboard",
+      "sourceIndex": 0,
+      "sourceKey": "texture:BC_Rail_Scoreboard"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-618739286ef8",
+      "kind": "texture",
+      "name": "BC_PuntoBanco_Table_Print",
+      "sourceIndex": 1,
+      "sourceKey": "texture:BC_PuntoBanco_Table_Print"
+    },
+    {
+      "guid": "01a23aff-ee2c-7273-956c-6188374c1139",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

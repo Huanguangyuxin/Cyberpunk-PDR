@@ -1,7 +1,7 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle,World} from '@forgeax/engine/ecs';
 import {MeshFilter,MeshRenderer,Visibility,VisibilityStateValue} from '@forgeax/engine/render';
-import {GlobalTransform,Name} from '@forgeax/engine/scene';
+import {GlobalTransform,Name,Transform} from '@forgeax/engine/scene';
 
 type Footprint = readonly [number,number,number,number]; // min/max X, min/max Z
 const sideOpenings = [[-22.4,-20.0],[-16.6,-13.8]] as const;
@@ -37,11 +37,11 @@ function footprint(bounds:ArrayLike<number>,m:ArrayLike<number>):Footprint {
 }
 
 export function installHallOcclusion(world:World,assets:AssetRegistry) {
-  type Row={entity:EntityHandle; box:Footprint; prior:number|undefined; hidden:boolean};
+  type Row={entity:EntityHandle; box:Footprint; scale:[number,number,number]; hidden:boolean};
   const rows:Row[]=[];
   let ready=false,lastX=Infinity,lastY=Infinity,lastZ=Infinity;
   function collect(){
-    for(const r of world.query({read:[Name,GlobalTransform,MeshFilter,MeshRenderer]}).unwrap()){
+    for(const r of world.query({read:[Name,GlobalTransform,Transform,MeshFilter,MeshRenderer]}).unwrap()){
       // Only static fitout geometry. Moving leaves and rigs keep their native culling.
       const name=r.get(Name).value;
       if(!name.startsWith('PDR/P2R_VIP_') || /_LEAF_[01]|_CAT_|_PROJECTED_CHIP_/.test(name))continue;
@@ -51,13 +51,14 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
       if(old.ok && old.value.state===VisibilityStateValue.hidden)continue;
       const box=footprint(mesh.value.aabb,r.get(GlobalTransform).world);
       if(box[0]<=14 && box[1]>=-14 && box[2]<=0)continue;
-      rows.push({entity:r.entity,box,prior:old.ok?old.value.state:undefined,hidden:false});
+      const s=r.get(Transform).scale;
+      const baseScale:[number,number,number]=s&&s.length>=3?[s[0],s[1],s[2]]:[1,1,1];
+      rows.push({entity:r.entity,box,scale:baseScale,hidden:false});
     }
     ready=true;
   }
   function show(row:Row) {
-    if(row.prior===undefined)world.removeComponent(row.entity,Visibility).unwrap();
-    else world.set(row.entity,Visibility,{state:row.prior}).unwrap();
+    world.set(row.entity,Transform,{scale:row.scale}).unwrap();
     row.hidden=false;
   }
   return {
@@ -70,9 +71,9 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
         const hidden=hiddenFromHall(x,y,z,row.box);
         if(hidden===row.hidden)continue;
         if(!hidden){show(row);continue;}
-        const data={state:VisibilityStateValue.hidden};
-        if(row.prior===undefined)world.addComponent(row.entity,{component:Visibility,data}).unwrap();
-        else world.set(row.entity,Visibility,data).unwrap();
+        // Collapse scale to zero instead of mutating Visibility so sceneDataAdmission
+        // stays constant and walking never triggers a RenderGraph rebuild.
+        world.set(row.entity,Transform,{scale:[0,0,0]}).unwrap();
         row.hidden=true;
       }
     },

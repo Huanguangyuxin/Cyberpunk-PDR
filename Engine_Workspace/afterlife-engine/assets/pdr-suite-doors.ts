@@ -1,12 +1,14 @@
 import type {World,EntityHandle} from '@forgeax/engine/ecs';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import {Name,Transform} from '@forgeax/engine/scene';
-import {MeshFilter} from '@forgeax/engine/render';
+import {MeshFilter,MeshRenderer} from '@forgeax/engine/render';
+import type {AssetHandle} from '@forgeax/engine/types';
 import {BODY} from './pdr-physical-navigation';
 import {meshPositions} from './pdr-mesh-channels';
 
 type Box = {x0:number; x1:number; z0:number; z1:number};
-type Leaf = {sign:number; box:Box; parts:{entity:EntityHandle; base:number[]}[]};
+type LeafPart = {entity:EntityHandle; base:number[]; quat?:[number,number,number,number]};
+type Leaf = {sign:number; box:Box; parts:LeafPart[]};
 type Suite = {id:string; x:number; z:number; half:number; travel:number; fraction:number; target:boolean; holdSeconds:number; leaves:Leaf[]};
 export type SuiteDoorReadout = {
   label:string; automatic:true; mounted:boolean; target:boolean; open:boolean; settled:boolean;
@@ -33,7 +35,11 @@ function occupied(s:Suite,p:ArrayLike<number>) {
 function applyPose(world:World,s:Suite) {
   for(const leaf of s.leaves)for(const part of leaf.parts) {
     const [x,y,z]=part.base;
-    world.set(part.entity,Transform,{pos:[x,y,z+leaf.sign*s.travel*s.fraction]}).unwrap();
+    if(part.quat){
+      world.set(part.entity,Transform,{pos:[x,y,z+leaf.sign*s.travel*s.fraction],quat:part.quat,scale:[1,1,1]}).unwrap();
+    }else{
+      world.set(part.entity,Transform,{pos:[x,y,z+leaf.sign*s.travel*s.fraction]}).unwrap();
+    }
   }
 }
 
@@ -139,6 +145,33 @@ export function mountSuiteDoors(world:World,assets:AssetRegistry) {
   return {
     nearby(p?:ArrayLike<number>){const s=p&&nearest(p);return s?state(s,p):undefined;},
     read(){return Array.from(rooms.values(),s=>({...state(s),id:s.id,x:s.x,z:s.z}));},
+    replaceLeafVisuals(leafMesh:AssetHandle<'mesh'>,leafMaterials:readonly AssetHandle<'material'>[]){
+      let upgradedLeaves=0,despawnedSubParts=0;
+      for(const s of rooms.values()){
+        for(const [leafIdx,leaf] of s.leaves.entries()){
+          const mainPart=leaf.parts.find(part=>/_LEAF_[01]$/.test(world.get(part.entity,Name).unwrap().value))??leaf.parts[0];
+          for(const part of leaf.parts){
+            if(part.entity===mainPart.entity)continue;
+            world.despawn(part.entity).unwrap();
+            despawnedSubParts++;
+          }
+          const cx=(leaf.box.x0+leaf.box.x1)*.5;
+          const cy=1.166;
+          const cz=(leaf.box.z0+leaf.box.z1)*.5;
+          const rot:[number,number,number,number]=leafIdx===0?[0,0,0,1]:[0,1,0,0];
+          leaf.parts=[{entity:mainPart.entity,base:[cx,cy,cz],quat:rot}];
+          world.set(mainPart.entity,Transform,{
+            pos:[cx,cy,cz+leaf.sign*s.travel*s.fraction],
+            quat:rot,
+            scale:[1,1,1],
+          }).unwrap();
+          world.set(mainPart.entity,MeshFilter,{assetHandle:leafMesh}).unwrap();
+          world.set(mainPart.entity,MeshRenderer,{materials:[...leafMaterials]}).unwrap();
+          upgradedLeaves++;
+        }
+      }
+      return {upgradedLeaves,despawnedSubParts};
+    },
     advance(dt:number,p?:ArrayLike<number>){
       if(!p)return;
       const elapsed=clip(dt,0,.25);

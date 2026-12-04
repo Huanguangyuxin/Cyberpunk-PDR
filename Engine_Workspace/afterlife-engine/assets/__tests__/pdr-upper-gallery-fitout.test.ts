@@ -5,7 +5,7 @@ import {UPPER_DECK_RISE} from '../pdr-upper-level';
 
 it('carries the gallery finish and its lighting together while keeping the arrival, fixed roof and ground finish in place', () => {
   for (const name of ['SF_BRIDGE_TRUSS','SF_BRIDGE_BALUSTRADE','WB018_ROOF_LIGHT_BANDS_COOL',
-    'Landing threshold east','D113_CARPET_VIP_E1/BODY','Inside door head','L18_PORTAL']) {
+    'Landing threshold east','D113_CARPET_VIP_E1/BODY','L18_PORTAL']) {
     expect(upperFitoutRise(name)).toBe(UPPER_DECK_RISE);
   }
   for(const name of ['D115_CARPET_EAST_01/BODY','ARCH_ROOF_SLAB','SF_ENTRANCE_PORTAL','BAR_STOOL_01','L13_ENTRY']) {

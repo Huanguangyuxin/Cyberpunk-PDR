@@ -6,18 +6,27 @@
 // Passing `preparation ? "validated" : "immediate"` still reuses any completed
 // validated module first (line 63369) and falls back to immediate creation only
 // when pre-warming skipped the residual variant.
-const target =
-  'preparation || entryShadowShaderId === SHADOW_CASTER_SHADER_ID ? "validated" : "immediate",';
-const replacement =
-  'preparation ? "validated" : "immediate",';
+const CANDIDATES = [
+  [
+    'const mode = preparation || stock ? "validated" : "immediate";',
+    'const mode = preparation ? "validated" : "immediate";',
+  ],
+  [
+    'preparation || entryShadowShaderId === SHADOW_CASTER_SHADER_ID ? "validated" : "immediate",',
+    'preparation ? "validated" : "immediate",',
+  ],
+];
 
 export function patchResidualShadowCasterMode(source) {
-  const index = source.indexOf(target);
-  if (index < 0) return null;
-  if (source.indexOf(target, index + target.length) >= 0) {
-    throw new Error('ForgeAX 0.5.1 ShadowCaster lookup matched multiple times; review adapter.');
+  for (const [target, replacement] of CANDIDATES) {
+    const index = source.indexOf(target);
+    if (index < 0) continue;
+    if (source.indexOf(target, index + target.length) >= 0) {
+      throw new Error('ForgeAX ShadowCaster lookup matched multiple times; review adapter.');
+    }
+    return source.slice(0, index) + replacement + source.slice(index + target.length);
   }
-  return source.slice(0, index) + replacement + source.slice(index + target.length);
+  return null;
 }
 
 export function shadowCaster051Plugin() {
@@ -30,8 +39,8 @@ export function shadowCaster051Plugin() {
       if (!source.includes('function resolveShadowMaterialPipeline(')) return null;
       const patched = patchResidualShadowCasterMode(source);
       if (patched === null) {
-        if (source.includes(replacement)) return null;
-        this.error('ForgeAX resolveShadowMaterialPipeline changed. Review the 0.5.1 ShadowCaster adapter.');
+        if (CANDIDATES.some(([, repl]) => source.includes(repl))) return null;
+        this.error('ForgeAX resolveShadowMaterialPipeline changed. Review the ShadowCaster adapter.');
       }
       return { code: patched, map: null };
     },

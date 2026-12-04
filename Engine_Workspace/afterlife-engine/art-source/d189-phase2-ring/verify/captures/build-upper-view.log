@@ -1,0 +1,133 @@
+/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/build.py:118: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+17:39:53 | INFO: Starting glTF 2.0 export
+17:39:53 | INFO: Extracting primitive: P2R_HALL_WALL_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Finished glTF 2.0 export in 0.01219797134399414 s
+
+17:39:53 | INFO: Starting glTF 2.0 export
+17:39:53 | INFO: Extracting primitive: P2R_AFTERIMAGE_THRESHOLD_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_E_1_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_E_2_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_FRONT_L_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_FRONT_R_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_REAR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_W_1_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_AMBER_W_2_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_CEILING_DOWNLIGHTS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_CONNECTOR_E_FLOOR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_CONNECTOR_W_FLOOR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_FOOT_E_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_FOOT_W_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_GUARD_E_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_GUARD_W_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_INNER_SKIRT_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_E_CEILING_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_E_FLOOR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_E_WALLS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_W_CEILING_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_W_FLOOR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_POCKET_W_WALLS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PORTAL_E_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PORTAL_E_THRESHOLD_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PORTAL_W_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PORTAL_W_THRESHOLD_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_BAY_1_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_BAY_2_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_BAY_3_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_RESERVE_1_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_RESERVE_2_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_PRIVATE_RESERVE_3_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_REAR_ACOUSTIC_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_REAR_ACOUSTIC_SKIRT_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_CEILING_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_FLOOR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_WALL_E_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_WALL_FRONT_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_WALL_REAR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_RING_WALL_W_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_SKIRT_E_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_SKIRT_FRONT_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_SKIRT_REAR_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_SKIRT_W_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_E_LANDING_BOTTOM_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_E_LANDING_TOP_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_E_NOSING_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_E_RAILS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_E_TREADS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_W_LANDING_BOTTOM_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_W_LANDING_TOP_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_W_NOSING_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_W_RAILS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STAIR_W_TREADS_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STREET_CANOPY_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_STREET_DOOR_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_UPPER_E_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Extracting primitive: P2R_UPPER_W_FRAME_mesh
+17:39:53 | INFO: Primitives created: 1
+17:39:53 | INFO: Finished glTF 2.0 export in 0.04638481140136719 s
+
+Info: Saved as "D189-Phase2-Ring.blend"
+PHASE2_BUILD_OK {"sceneMeshes": 58, "solid": 24, "ring": "/Users/arkliang/Documents/ChatGPT/chatGPT\u5de5\u4f5c\u6587\u4ef6\u5939/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/assets/D189-Phase2-Ring.glb", "wall": "/Users/arkliang/Documents/ChatGPT/chatGPT\u5de5\u4f5c\u6587\u4ef6\u5939/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/assets/D189-Phase2-Wall.glb"}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

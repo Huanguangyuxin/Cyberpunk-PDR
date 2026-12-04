@@ -1,0 +1,693 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "S3_CEIL_DOWNLIGHT_POD",
+        "S3_LUXURY_PLANTER",
+        "S3_TOUR_SPEAKER_STACK",
+        "S3_VIP_LOUNGE_CHAIR",
+        "S3_VIP_LOUNGE_TABLE",
+        "STEP3_STAIRWELL_ARCH"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step3-Props-Stairs.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S3_CEIL_DOWNLIGHT_POD_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S3_LUXURY_PLANTER_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S3_TOUR_SPEAKER_STACK_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S3_VIP_LOUNGE_CHAIR_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S3_VIP_LOUNGE_TABLE_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:STEP3_STAIRWELL_ARCH_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:S3_CEIL_DOWNLIGHT_POD_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51e6c11aa95",
+          "slotName": "S3_Warm_Silk_Opal",
+          "sourceKey": "material:S3_Warm_Silk_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51ffae70e36",
+          "slotName": "S3_Cyan_Telemetry_LED",
+          "sourceKey": "material:S3_Cyan_Telemetry_LED"
+        }
+      ]
+    },
+    "mesh:S3_LUXURY_PLANTER_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5205fb44ed1",
+          "slotName": "S3_Antique_Bronze",
+          "sourceKey": "material:S3_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b521c4a69ef3",
+          "slotName": "S3_Handrail_Warm_LED",
+          "sourceKey": "material:S3_Handrail_Warm_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b522807985d4",
+          "slotName": "S3_Honed_Obsidian_Stone",
+          "sourceKey": "material:S3_Honed_Obsidian_Stone"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b523381cef52",
+          "slotName": "S3_Botanical_Frond",
+          "sourceKey": "material:S3_Botanical_Frond"
+        }
+      ]
+    },
+    "mesh:S3_TOUR_SPEAKER_STACK_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b524244d329d",
+          "slotName": "S3_Touring_Polyurea",
+          "sourceKey": "material:S3_Touring_Polyurea"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5257bb6269b",
+          "slotName": "S3_Carbon_Kevlar_Cone",
+          "sourceKey": "material:S3_Carbon_Kevlar_Cone"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5268537cae5",
+          "slotName": "S3_Perforated_Hex_Grille",
+          "sourceKey": "material:S3_Perforated_Hex_Grille"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51ffae70e36",
+          "slotName": "S3_Cyan_Telemetry_LED",
+          "sourceKey": "material:S3_Cyan_Telemetry_LED"
+        }
+      ]
+    },
+    "mesh:S3_VIP_LOUNGE_CHAIR_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b527f9d8e8e0",
+          "slotName": "S3_Fluted_Oxblood_Leather",
+          "sourceKey": "material:S3_Fluted_Oxblood_Leather"
+        }
+      ]
+    },
+    "mesh:S3_VIP_LOUNGE_TABLE_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5205fb44ed1",
+          "slotName": "S3_Antique_Bronze",
+          "sourceKey": "material:S3_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b522807985d4",
+          "slotName": "S3_Honed_Obsidian_Stone",
+          "sourceKey": "material:S3_Honed_Obsidian_Stone"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b521c4a69ef3",
+          "slotName": "S3_Handrail_Warm_LED",
+          "sourceKey": "material:S3_Handrail_Warm_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b528e281a1e0",
+          "slotName": "S3_Fluted_Warm_Crystal",
+          "sourceKey": "material:S3_Fluted_Warm_Crystal"
+        }
+      ]
+    },
+    "mesh:STEP3_STAIRWELL_ARCH_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+          "slotName": "S3_Champagne_Bronze",
+          "sourceKey": "material:S3_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+          "slotName": "S3_Dark_Gunmetal",
+          "sourceKey": "material:S3_Dark_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b521c4a69ef3",
+          "slotName": "S3_Handrail_Warm_LED",
+          "sourceKey": "material:S3_Handrail_Warm_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5205fb44ed1",
+          "slotName": "S3_Antique_Bronze",
+          "sourceKey": "material:S3_Antique_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b528e281a1e0",
+          "slotName": "S3_Fluted_Warm_Crystal",
+          "sourceKey": "material:S3_Fluted_Warm_Crystal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51ffae70e36",
+          "slotName": "S3_Cyan_Telemetry_LED",
+          "sourceKey": "material:S3_Cyan_Telemetry_LED"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b51e6c11aa95",
+          "slotName": "S3_Warm_Silk_Opal",
+          "sourceKey": "material:S3_Warm_Silk_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b529dfe300b5",
+          "slotName": "S3_Waypoint_Plaque_Face",
+          "sourceKey": "material:S3_Waypoint_Plaque_Face"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51686cdff3d",
+      "kind": "mesh",
+      "name": "S3_CEIL_DOWNLIGHT_POD_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:S3_CEIL_DOWNLIGHT_POD_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5170688e2ed",
+      "kind": "mesh",
+      "name": "S3_LUXURY_PLANTER_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:S3_LUXURY_PLANTER_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5181f05da2d",
+      "kind": "mesh",
+      "name": "S3_TOUR_SPEAKER_STACK_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:S3_TOUR_SPEAKER_STACK_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51915749b51",
+      "kind": "mesh",
+      "name": "S3_VIP_LOUNGE_CHAIR_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:S3_VIP_LOUNGE_CHAIR_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51aefae16c8",
+      "kind": "mesh",
+      "name": "S3_VIP_LOUNGE_TABLE_mesh",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:S3_VIP_LOUNGE_TABLE_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51b27c03444",
+      "kind": "mesh",
+      "name": "STEP3_STAIRWELL_ARCH_mesh",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:STEP3_STAIRWELL_ARCH_mesh"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51cebf8f2cf",
+      "kind": "material",
+      "name": "S3_Dark_Gunmetal",
+      "sourceIndex": 0,
+      "sourceKey": "material:S3_Dark_Gunmetal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51d89fd7c6a",
+      "kind": "material",
+      "name": "S3_Champagne_Bronze",
+      "sourceIndex": 1,
+      "sourceKey": "material:S3_Champagne_Bronze"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51e6c11aa95",
+      "kind": "material",
+      "name": "S3_Warm_Silk_Opal",
+      "sourceIndex": 2,
+      "sourceKey": "material:S3_Warm_Silk_Opal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b51ffae70e36",
+      "kind": "material",
+      "name": "S3_Cyan_Telemetry_LED",
+      "sourceIndex": 3,
+      "sourceKey": "material:S3_Cyan_Telemetry_LED"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5205fb44ed1",
+      "kind": "material",
+      "name": "S3_Antique_Bronze",
+      "sourceIndex": 4,
+      "sourceKey": "material:S3_Antique_Bronze"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b521c4a69ef3",
+      "kind": "material",
+      "name": "S3_Handrail_Warm_LED",
+      "sourceIndex": 5,
+      "sourceKey": "material:S3_Handrail_Warm_LED"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b522807985d4",
+      "kind": "material",
+      "name": "S3_Honed_Obsidian_Stone",
+      "sourceIndex": 6,
+      "sourceKey": "material:S3_Honed_Obsidian_Stone"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b523381cef52",
+      "kind": "material",
+      "name": "S3_Botanical_Frond",
+      "sourceIndex": 7,
+      "sourceKey": "material:S3_Botanical_Frond"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b524244d329d",
+      "kind": "material",
+      "name": "S3_Touring_Polyurea",
+      "sourceIndex": 8,
+      "sourceKey": "material:S3_Touring_Polyurea"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5257bb6269b",
+      "kind": "material",
+      "name": "S3_Carbon_Kevlar_Cone",
+      "sourceIndex": 9,
+      "sourceKey": "material:S3_Carbon_Kevlar_Cone"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5268537cae5",
+      "kind": "material",
+      "name": "S3_Perforated_Hex_Grille",
+      "sourceIndex": 10,
+      "sourceKey": "material:S3_Perforated_Hex_Grille"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b527f9d8e8e0",
+      "kind": "material",
+      "name": "S3_Fluted_Oxblood_Leather",
+      "sourceIndex": 11,
+      "sourceKey": "material:S3_Fluted_Oxblood_Leather"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b528e281a1e0",
+      "kind": "material",
+      "name": "S3_Fluted_Warm_Crystal",
+      "sourceIndex": 12,
+      "sourceKey": "material:S3_Fluted_Warm_Crystal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b529dfe300b5",
+      "kind": "material",
+      "name": "S3_Waypoint_Plaque_Face",
+      "sourceIndex": 13,
+      "sourceKey": "material:S3_Waypoint_Plaque_Face"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52a739e82b0",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52b7386445b",
+      "kind": "texture",
+      "name": "S3_BotanicalLeaf_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:S3_BotanicalLeaf_Normal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52cdf7a2ffe",
+      "kind": "texture",
+      "name": "S3_BotanicalLeaf_Base",
+      "sourceIndex": 1,
+      "sourceKey": "texture:S3_BotanicalLeaf_Base"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52d4bb3e0d5",
+      "kind": "texture",
+      "name": "S3_BotanicalLeaf_ORM",
+      "sourceIndex": 2,
+      "sourceKey": "texture:S3_BotanicalLeaf_ORM"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52e550b125c",
+      "kind": "texture",
+      "name": "S3_Polyurea_Normal",
+      "sourceIndex": 3,
+      "sourceKey": "texture:S3_Polyurea_Normal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b52ffbf0d642",
+      "kind": "texture",
+      "name": "S3_Polyurea_Base",
+      "sourceIndex": 4,
+      "sourceKey": "texture:S3_Polyurea_Base"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5305b3765e3",
+      "kind": "texture",
+      "name": "S3_Polyurea_ORM",
+      "sourceIndex": 5,
+      "sourceKey": "texture:S3_Polyurea_ORM"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b53138614463",
+      "kind": "texture",
+      "name": "S3_HexGrille_Normal",
+      "sourceIndex": 6,
+      "sourceKey": "texture:S3_HexGrille_Normal"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b532daea1230",
+      "kind": "texture",
+      "name": "S3_HexGrille_Base",
+      "sourceIndex": 7,
+      "sourceKey": "texture:S3_HexGrille_Base"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b533074573c6",
+      "kind": "texture",
+      "name": "S3_HexGrille_ORM",
+      "sourceIndex": 8,
+      "sourceKey": "texture:S3_HexGrille_ORM"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5341aab9e91",
+      "kind": "texture",
+      "name": "S3_FlutedCrystal_Emis",
+      "sourceIndex": 9,
+      "sourceKey": "texture:S3_FlutedCrystal_Emis"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b535bea25329",
+      "kind": "texture",
+      "name": "S3_FlutedCrystal_Base",
+      "sourceIndex": 10,
+      "sourceKey": "texture:S3_FlutedCrystal_Base"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b536b31b8161",
+      "kind": "texture",
+      "name": "S3_WaypointSign_Emis",
+      "sourceIndex": 11,
+      "sourceKey": "texture:S3_WaypointSign_Emis"
+    },
+    {
+      "guid": "01a23748-9e63-7c40-9a1e-b5370f7adc3a",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

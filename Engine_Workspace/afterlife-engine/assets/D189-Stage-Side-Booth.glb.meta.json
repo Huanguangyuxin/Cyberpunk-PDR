@@ -8,9 +8,7 @@
         "D189 Stage Side Booth Table"
       ],
       "unsupportedExtensions": []
-    },
-    "compressionMode": "uastc",
-    "mipmap": true
+    }
   },
   "importer": "gltf",
   "kind": "external-asset-package",
@@ -102,63 +100,68 @@
     "mesh:D189 Stage Side Booth Module": {
       "materialSlots": [
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757511666cd1",
-          "slotName": "SSB Merlot channel leather",
-          "sourceKey": "material:SSB Merlot channel leather"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efa944dcbe4f",
+          "slotName": "HTB_Obsidian_Shell",
+          "sourceKey": "material:HTB_Obsidian_Shell"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-75769a5abc5f",
-          "slotName": "SSB Merlot piping",
-          "sourceKey": "material:SSB Merlot piping"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efaae97c17b1",
+          "slotName": "HTB_Brushed_Titanium",
+          "sourceKey": "material:HTB_Brushed_Titanium"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-75770202a331",
-          "slotName": "SSB Graphite plinth",
-          "sourceKey": "material:SSB Graphite plinth"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efabc3576e49",
+          "slotName": "HTB_Champagne_Gold",
+          "sourceKey": "material:HTB_Champagne_Gold"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-7578f8c68017",
-          "slotName": "SSB Dark bronze",
-          "sourceKey": "material:SSB Dark bronze"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efac7ecb307b",
+          "slotName": "HTB_Oxblood_Leather",
+          "sourceKey": "material:HTB_Oxblood_Leather"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-75792a85ac73",
-          "slotName": "SSB Smoked amber fluted glass",
-          "sourceKey": "material:SSB Smoked amber fluted glass"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efad9a87e470",
+          "slotName": "HTB_Charcoal_Leather",
+          "sourceKey": "material:HTB_Charcoal_Leather"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757a4aa9f5a4",
-          "slotName": "SSB Warm plinth light",
-          "sourceKey": "material:SSB Warm plinth light"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efae05fefedb",
+          "slotName": "HTB_Cyan_Glow",
+          "sourceKey": "material:HTB_Cyan_Glow"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757b78a9fb81",
-          "slotName": "SSB Plinth reflector",
-          "sourceKey": "material:SSB Plinth reflector"
-        },
-        {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757c2a04385d",
-          "slotName": "SSB Floor warm spill",
-          "sourceKey": "material:SSB Floor warm spill"
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efafd748bb73",
+          "slotName": "HTB_Warm_UnderGlow",
+          "sourceKey": "material:HTB_Warm_UnderGlow"
         }
       ]
     },
     "mesh:D189 Stage Side Booth Table": {
       "materialSlots": [
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757daea77d45",
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efb0089025bd",
           "slotName": "M07 Satin aggregate table",
           "sourceKey": "material:M07 Satin aggregate table"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757ea2f39513",
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efb15d73f4e2",
           "slotName": "SSB Champagne table metal",
           "sourceKey": "material:SSB Champagne table metal"
         },
         {
-          "defaultMaterialGuid": "01a20441-ef88-765d-95f6-757f250f3bc9",
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efb229ecfbb9",
           "slotName": "SSB Warm lamp lens",
           "sourceKey": "material:SSB Warm lamp lens"
+        },
+        {
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efa944dcbe4f",
+          "slotName": "HTB_Obsidian_Shell",
+          "sourceKey": "material:HTB_Obsidian_Shell"
+        },
+        {
+          "defaultMaterialGuid": "01a2357c-0d1f-7f65-87ae-efae05fefedb",
+          "slotName": "HTB_Cyan_Glow",
+          "sourceKey": "material:HTB_Cyan_Glow"
         }
       ]
     }
@@ -179,192 +182,81 @@
       "sourceKey": "mesh:D189 Stage Side Booth Table"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757511666cd1",
+      "guid": "01a2357c-0d1f-7f65-87ae-efa944dcbe4f",
       "kind": "material",
-      "name": "SSB Merlot channel leather",
+      "name": "HTB_Obsidian_Shell",
       "sourceIndex": 0,
-      "sourceKey": "material:SSB Merlot channel leather"
+      "sourceKey": "material:HTB_Obsidian_Shell"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-75769a5abc5f",
+      "guid": "01a2357c-0d1f-7f65-87ae-efaae97c17b1",
       "kind": "material",
-      "name": "SSB Merlot piping",
+      "name": "HTB_Brushed_Titanium",
       "sourceIndex": 1,
-      "sourceKey": "material:SSB Merlot piping"
+      "sourceKey": "material:HTB_Brushed_Titanium"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-75770202a331",
+      "guid": "01a2357c-0d1f-7f65-87ae-efabc3576e49",
       "kind": "material",
-      "name": "SSB Graphite plinth",
+      "name": "HTB_Champagne_Gold",
       "sourceIndex": 2,
-      "sourceKey": "material:SSB Graphite plinth"
+      "sourceKey": "material:HTB_Champagne_Gold"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-7578f8c68017",
+      "guid": "01a2357c-0d1f-7f65-87ae-efac7ecb307b",
       "kind": "material",
-      "name": "SSB Dark bronze",
+      "name": "HTB_Oxblood_Leather",
       "sourceIndex": 3,
-      "sourceKey": "material:SSB Dark bronze"
+      "sourceKey": "material:HTB_Oxblood_Leather"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-75792a85ac73",
+      "guid": "01a2357c-0d1f-7f65-87ae-efad9a87e470",
       "kind": "material",
-      "name": "SSB Smoked amber fluted glass",
+      "name": "HTB_Charcoal_Leather",
       "sourceIndex": 4,
-      "sourceKey": "material:SSB Smoked amber fluted glass"
+      "sourceKey": "material:HTB_Charcoal_Leather"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757a4aa9f5a4",
+      "guid": "01a2357c-0d1f-7f65-87ae-efae05fefedb",
       "kind": "material",
-      "name": "SSB Warm plinth light",
+      "name": "HTB_Cyan_Glow",
       "sourceIndex": 5,
-      "sourceKey": "material:SSB Warm plinth light"
+      "sourceKey": "material:HTB_Cyan_Glow"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757b78a9fb81",
+      "guid": "01a2357c-0d1f-7f65-87ae-efafd748bb73",
       "kind": "material",
-      "name": "SSB Plinth reflector",
+      "name": "HTB_Warm_UnderGlow",
       "sourceIndex": 6,
-      "sourceKey": "material:SSB Plinth reflector"
+      "sourceKey": "material:HTB_Warm_UnderGlow"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757c2a04385d",
-      "kind": "material",
-      "name": "SSB Floor warm spill",
-      "sourceIndex": 7,
-      "sourceKey": "material:SSB Floor warm spill"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-757daea77d45",
+      "guid": "01a2357c-0d1f-7f65-87ae-efb0089025bd",
       "kind": "material",
       "name": "M07 Satin aggregate table",
-      "sourceIndex": 8,
+      "sourceIndex": 7,
       "sourceKey": "material:M07 Satin aggregate table"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757ea2f39513",
+      "guid": "01a2357c-0d1f-7f65-87ae-efb15d73f4e2",
       "kind": "material",
       "name": "SSB Champagne table metal",
-      "sourceIndex": 9,
+      "sourceIndex": 8,
       "sourceKey": "material:SSB Champagne table metal"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-757f250f3bc9",
+      "guid": "01a2357c-0d1f-7f65-87ae-efb229ecfbb9",
       "kind": "material",
       "name": "SSB Warm lamp lens",
-      "sourceIndex": 10,
+      "sourceIndex": 9,
       "sourceKey": "material:SSB Warm lamp lens"
     },
     {
-      "guid": "01a20441-ef88-765d-95f6-75807d3d38db",
+      "guid": "01a2357c-0d1f-7f65-87ae-efb3f4e7bcea",
       "kind": "scene",
       "name": "Scene",
       "sourceIndex": 0,
       "sourceKey": "scene:Scene"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-7581fe32d124",
-      "kind": "texture",
-      "name": "merlot-normal",
-      "sourceIndex": 0,
-      "sourceKey": "texture:merlot-normal"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-75828035586c",
-      "kind": "texture",
-      "name": "merlot-color",
-      "sourceIndex": 1,
-      "sourceKey": "texture:merlot-color"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758353f2686d",
-      "kind": "texture",
-      "name": "merlot-orm",
-      "sourceIndex": 2,
-      "sourceKey": "texture:merlot-orm"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-7584d2508538",
-      "kind": "texture",
-      "name": "dark-bronze-normal",
-      "sourceIndex": 3,
-      "sourceKey": "texture:dark-bronze-normal"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-7585f547c978",
-      "kind": "texture",
-      "name": "dark-bronze-color",
-      "sourceIndex": 4,
-      "sourceKey": "texture:dark-bronze-color"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-75865ff64686",
-      "kind": "texture",
-      "name": "dark-bronze-orm",
-      "sourceIndex": 5,
-      "sourceKey": "texture:dark-bronze-orm"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-7587894b7024",
-      "kind": "texture",
-      "name": "smoked-amber-normal",
-      "sourceIndex": 6,
-      "sourceKey": "texture:smoked-amber-normal"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-7588dd0e7a2a",
-      "kind": "texture",
-      "name": "smoked-amber-color",
-      "sourceIndex": 7,
-      "sourceKey": "texture:smoked-amber-color"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758979cc3915",
-      "kind": "texture",
-      "name": "smoked-amber-orm",
-      "sourceIndex": 8,
-      "sourceKey": "texture:smoked-amber-orm"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758a80714a65",
-      "kind": "texture",
-      "name": "spill",
-      "sourceIndex": 9,
-      "sourceKey": "texture:spill"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758be5aa03ad",
-      "kind": "texture",
-      "name": "stone-normal",
-      "sourceIndex": 10,
-      "sourceKey": "texture:stone-normal"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758cc733c67e",
-      "kind": "texture",
-      "name": "stone-color",
-      "sourceIndex": 11,
-      "sourceKey": "texture:stone-color"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758d292495c3",
-      "kind": "texture",
-      "name": "stone-orm",
-      "sourceIndex": 12,
-      "sourceKey": "texture:stone-orm"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758ed2c9fb36",
-      "kind": "texture",
-      "name": "D189 table lamp local irradiance",
-      "sourceIndex": 13,
-      "sourceKey": "texture:D189 table lamp local irradiance"
-    },
-    {
-      "guid": "01a20441-ef88-765d-95f6-758f06d44824",
-      "kind": "sampler",
-      "sourceIndex": 0,
-      "sourceKey": "sampler"
     }
   ]
 }

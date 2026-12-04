@@ -23,7 +23,9 @@
         "SF_WALL_STAGE_CROWN"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",
@@ -743,6 +745,16 @@
           "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
           "slotName": "SF_Mesh_Glass",
           "sourceKey": "material:SF_Mesh_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a2368a-a776-7229-933a-6cc5b7915225",
+          "slotName": "SF_Mesh_Glass_Side",
+          "sourceKey": "material:SF_Mesh_Glass_Side"
+        },
+        {
+          "defaultMaterialGuid": "01a2373e-9aaf-7a46-9741-23a0bb53f311",
+          "slotName": "SF_Holo_Emitter_Diode",
+          "sourceKey": "material:SF_Holo_Emitter_Diode"
         }
       ]
     },
@@ -1312,144 +1324,158 @@
       "sourceKey": "material:SF_Crystal_Chandelier_Rod"
     },
     {
+      "guid": "01a2373e-9aaf-7a46-9741-23a0bb53f311",
+      "kind": "material",
+      "name": "SF_Holo_Emitter_Diode",
+      "sourceIndex": 5,
+      "sourceKey": "material:SF_Holo_Emitter_Diode"
+    },
+    {
       "guid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
       "kind": "material",
       "name": "SF_Mesh_Glass",
-      "sourceIndex": 5,
+      "sourceIndex": 6,
       "sourceKey": "material:SF_Mesh_Glass"
+    },
+    {
+      "guid": "01a2368a-a776-7229-933a-6cc5b7915225",
+      "kind": "material",
+      "name": "SF_Mesh_Glass_Side",
+      "sourceIndex": 7,
+      "sourceKey": "material:SF_Mesh_Glass_Side"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff3b707031f",
       "kind": "material",
       "name": "SF_Forged_Steel",
-      "sourceIndex": 6,
+      "sourceIndex": 8,
       "sourceKey": "material:SF_Forged_Steel"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff491464fa4",
       "kind": "material",
       "name": "SF_Structural_Rebar",
-      "sourceIndex": 7,
+      "sourceIndex": 9,
       "sourceKey": "material:SF_Structural_Rebar"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
       "kind": "material",
       "name": "SF_Obsidian_Marble",
-      "sourceIndex": 8,
+      "sourceIndex": 10,
       "sourceKey": "material:SF_Obsidian_Marble"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff693fdaf6f",
       "kind": "material",
       "name": "SF_Oxblood_Leather",
-      "sourceIndex": 9,
+      "sourceIndex": 11,
       "sourceKey": "material:SF_Oxblood_Leather"
     },
     {
       "guid": "01a21c9b-f99a-7777-9bfb-e22a720abbb8",
       "kind": "material",
       "name": "SF_Patinated_Bronze_Plate",
-      "sourceIndex": 10,
+      "sourceIndex": 12,
       "sourceKey": "material:SF_Patinated_Bronze_Plate"
     },
     {
       "guid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
       "kind": "material",
       "name": "SF_Smoked_Folded_Metal",
-      "sourceIndex": 11,
+      "sourceIndex": 13,
       "sourceKey": "material:SF_Smoked_Folded_Metal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
       "kind": "material",
       "name": "SF_Warm_Gold_LED",
-      "sourceIndex": 12,
+      "sourceIndex": 14,
       "sourceKey": "material:SF_Warm_Gold_LED"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff97440cb8e",
       "kind": "material",
       "name": "SF_Deco_Carpet",
-      "sourceIndex": 13,
+      "sourceIndex": 15,
       "sourceKey": "material:SF_Deco_Carpet"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffa94695fde",
       "kind": "material",
       "name": "SF_Emerald_Felt",
-      "sourceIndex": 14,
+      "sourceIndex": 16,
       "sourceKey": "material:SF_Emerald_Felt"
-    },
-    {
-      "guid": "01a21b34-64fc-778c-a42d-5ffb8db8c642",
-      "kind": "material",
-      "name": "SF_Holo_Cyan_Pillar",
-      "sourceIndex": 15,
-      "sourceKey": "material:SF_Holo_Cyan_Pillar"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffcf5a8ecb4",
       "kind": "material",
       "name": "SF_Holo_Gold_Chips",
-      "sourceIndex": 16,
+      "sourceIndex": 17,
       "sourceKey": "material:SF_Holo_Gold_Chips"
     },
     {
-      "guid": "01a21ca0-2b2c-7d73-a81b-fc060214b6fd",
+      "guid": "01a21b34-64fc-778c-a42d-5ffb8db8c642",
       "kind": "material",
-      "name": "SF_Brushed_Graphite_Jamb",
-      "sourceIndex": 17,
-      "sourceKey": "material:SF_Brushed_Graphite_Jamb"
-    },
-    {
-      "guid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
-      "kind": "material",
-      "name": "SF_Honed_Warm_Mineral",
+      "name": "SF_Holo_Cyan_Pillar",
       "sourceIndex": 18,
-      "sourceKey": "material:SF_Honed_Warm_Mineral"
-    },
-    {
-      "guid": "01a21b34-64fc-778c-a42d-5ffd31e97ace",
-      "kind": "material",
-      "name": "SF_Afterimage_Sign",
-      "sourceIndex": 19,
-      "sourceKey": "material:SF_Afterimage_Sign"
-    },
-    {
-      "guid": "01a21b34-64fc-778c-a42d-5ffef3c5ff29",
-      "kind": "material",
-      "name": "SF_Vent_Cavity",
-      "sourceIndex": 20,
-      "sourceKey": "material:SF_Vent_Cavity"
+      "sourceKey": "material:SF_Holo_Cyan_Pillar"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-609ee58e35ed",
       "kind": "material",
       "name": "SF_Roulette_Antiglare_Print",
-      "sourceIndex": 21,
+      "sourceIndex": 19,
       "sourceKey": "material:SF_Roulette_Antiglare_Print"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-609f4e4b1350",
       "kind": "material",
       "name": "SF_Roulette_Enamel_Numbers",
-      "sourceIndex": 22,
+      "sourceIndex": 20,
       "sourceKey": "material:SF_Roulette_Enamel_Numbers"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a0b63be8ce",
       "kind": "material",
       "name": "SF_Roulette_Rotor_Black_Ceramic",
-      "sourceIndex": 23,
+      "sourceIndex": 21,
       "sourceKey": "material:SF_Roulette_Rotor_Black_Ceramic"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a1bd1bc0c0",
       "kind": "material",
       "name": "SF_Roulette_Porcelain_Ball",
-      "sourceIndex": 24,
+      "sourceIndex": 22,
       "sourceKey": "material:SF_Roulette_Porcelain_Ball"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc060214b6fd",
+      "kind": "material",
+      "name": "SF_Brushed_Graphite_Jamb",
+      "sourceIndex": 23,
+      "sourceKey": "material:SF_Brushed_Graphite_Jamb"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
+      "kind": "material",
+      "name": "SF_Honed_Warm_Mineral",
+      "sourceIndex": 24,
+      "sourceKey": "material:SF_Honed_Warm_Mineral"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffd31e97ace",
+      "kind": "material",
+      "name": "SF_Afterimage_Sign",
+      "sourceIndex": 25,
+      "sourceKey": "material:SF_Afterimage_Sign"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ffef3c5ff29",
+      "kind": "material",
+      "name": "SF_Vent_Cavity",
+      "sourceIndex": 26,
+      "sourceKey": "material:SF_Vent_Cavity"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5fff1de5bf08",
@@ -1473,207 +1499,221 @@
       "sourceKey": "texture:SF_MeshGlass_Base"
     },
     {
+      "guid": "01a2368a-a777-7964-9d14-79737e58925a",
+      "kind": "texture",
+      "name": "SF_MeshGlassSide_Emissive",
+      "sourceIndex": 2,
+      "sourceKey": "texture:SF_MeshGlassSide_Emissive"
+    },
+    {
+      "guid": "01a2368a-a777-7964-9d14-7974c7b7644e",
+      "kind": "texture",
+      "name": "SF_MeshGlassSide_Base",
+      "sourceIndex": 3,
+      "sourceKey": "texture:SF_MeshGlassSide_Base"
+    },
+    {
       "guid": "01a21b34-64fc-778c-a42d-600216e53ccd",
       "kind": "texture",
       "name": "SF_ForgedSteel_Normal",
-      "sourceIndex": 2,
+      "sourceIndex": 4,
       "sourceKey": "texture:SF_ForgedSteel_Normal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-60034d0f7f76",
       "kind": "texture",
       "name": "SF_ForgedSteel_Base",
-      "sourceIndex": 3,
+      "sourceIndex": 5,
       "sourceKey": "texture:SF_ForgedSteel_Base"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-60040f30a524",
       "kind": "texture",
       "name": "SF_ForgedSteel_ORM",
-      "sourceIndex": 4,
+      "sourceIndex": 6,
       "sourceKey": "texture:SF_ForgedSteel_ORM"
     },
     {
       "guid": "01a21d31-1849-7d6c-9457-eed9ab269df8",
       "kind": "texture",
       "name": "SF_SatinBrace_ORM",
-      "sourceIndex": 5,
+      "sourceIndex": 7,
       "sourceKey": "texture:SF_SatinBrace_ORM"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-6005804e3926",
       "kind": "texture",
       "name": "SF_ObsidianMarble_Normal",
-      "sourceIndex": 6,
+      "sourceIndex": 8,
       "sourceKey": "texture:SF_ObsidianMarble_Normal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-60062afb098f",
       "kind": "texture",
       "name": "SF_ObsidianMarble_Base",
-      "sourceIndex": 7,
+      "sourceIndex": 9,
       "sourceKey": "texture:SF_ObsidianMarble_Base"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-600714f0a5eb",
       "kind": "texture",
       "name": "SF_ObsidianMarble_ORM",
-      "sourceIndex": 8,
+      "sourceIndex": 10,
       "sourceKey": "texture:SF_ObsidianMarble_ORM"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-60086cae0faf",
       "kind": "texture",
       "name": "SF_QuiltedLeather_Normal",
-      "sourceIndex": 9,
+      "sourceIndex": 11,
       "sourceKey": "texture:SF_QuiltedLeather_Normal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-6009ab6c1f26",
       "kind": "texture",
       "name": "SF_QuiltedLeather_Base",
-      "sourceIndex": 10,
+      "sourceIndex": 12,
       "sourceKey": "texture:SF_QuiltedLeather_Base"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-600ac0d5d5a7",
       "kind": "texture",
       "name": "SF_QuiltedLeather_ORM",
-      "sourceIndex": 11,
+      "sourceIndex": 13,
       "sourceKey": "texture:SF_QuiltedLeather_ORM"
     },
     {
       "guid": "01a21c9b-f99b-7742-b0d9-29092babfc52",
       "kind": "texture",
       "name": "SF_PatinatedBronze_Normal",
-      "sourceIndex": 12,
+      "sourceIndex": 14,
       "sourceKey": "texture:SF_PatinatedBronze_Normal"
     },
     {
       "guid": "01a21c9b-f99b-7742-b0d9-290af396c6c5",
       "kind": "texture",
       "name": "SF_PatinatedBronze_Base",
-      "sourceIndex": 13,
+      "sourceIndex": 15,
       "sourceKey": "texture:SF_PatinatedBronze_Base"
     },
     {
       "guid": "01a21c9b-f99b-7742-b0d9-290be9fef13f",
       "kind": "texture",
       "name": "SF_PatinatedBronze_ORM",
-      "sourceIndex": 14,
+      "sourceIndex": 16,
       "sourceKey": "texture:SF_PatinatedBronze_ORM"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-601131749036",
       "kind": "texture",
       "name": "SF_DecoCarpet_Normal",
-      "sourceIndex": 15,
+      "sourceIndex": 17,
       "sourceKey": "texture:SF_DecoCarpet_Normal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-6012e1ee6466",
       "kind": "texture",
       "name": "SF_DecoCarpet_Base",
-      "sourceIndex": 16,
+      "sourceIndex": 18,
       "sourceKey": "texture:SF_DecoCarpet_Base"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-fa9deac85d20",
       "kind": "texture",
       "name": "SF_DecoCarpet_ORM",
-      "sourceIndex": 17,
+      "sourceIndex": 19,
       "sourceKey": "texture:SF_DecoCarpet_ORM"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-fa9e1c94493d",
       "kind": "texture",
       "name": "SF_GamingFelt_Normal",
-      "sourceIndex": 18,
+      "sourceIndex": 20,
       "sourceKey": "texture:SF_GamingFelt_Normal"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-fa9fbae6d22f",
       "kind": "texture",
       "name": "SF_GamingFelt_Base",
-      "sourceIndex": 19,
+      "sourceIndex": 21,
       "sourceKey": "texture:SF_GamingFelt_Base"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-faa0fc9f192c",
       "kind": "texture",
       "name": "SF_GamingFelt_ORM",
-      "sourceIndex": 20,
+      "sourceIndex": 22,
       "sourceKey": "texture:SF_GamingFelt_ORM"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-faa1efe707bc",
       "kind": "texture",
       "name": "SF_HoloCyan_Matrix",
-      "sourceIndex": 21,
-      "sourceKey": "texture:SF_HoloCyan_Matrix"
-    },
-    {
-      "guid": "01a21ca0-2b2c-7d73-a81b-fc075e220da4",
-      "kind": "texture",
-      "name": "SF_BrushedGunmetal_Normal",
-      "sourceIndex": 22,
-      "sourceKey": "texture:SF_BrushedGunmetal_Normal"
-    },
-    {
-      "guid": "01a21ca0-2b2c-7d73-a81b-fc087b9a20b2",
-      "kind": "texture",
-      "name": "SF_BrushedGunmetal_Base",
       "sourceIndex": 23,
-      "sourceKey": "texture:SF_BrushedGunmetal_Base"
-    },
-    {
-      "guid": "01a21ca0-2b2c-7d73-a81b-fc091c24ed35",
-      "kind": "texture",
-      "name": "SF_BrushedGunmetal_ORM",
-      "sourceIndex": 24,
-      "sourceKey": "texture:SF_BrushedGunmetal_ORM"
-    },
-    {
-      "guid": "01a21c98-281e-7d6e-b482-2afeb48fd8cf",
-      "kind": "texture",
-      "name": "SF_HonedMineral_Normal",
-      "sourceIndex": 25,
-      "sourceKey": "texture:SF_HonedMineral_Normal"
-    },
-    {
-      "guid": "01a21c98-281e-7d6e-b482-2aff7c6d47a6",
-      "kind": "texture",
-      "name": "SF_HonedMineral_Base",
-      "sourceIndex": 26,
-      "sourceKey": "texture:SF_HonedMineral_Base"
-    },
-    {
-      "guid": "01a21c98-281e-7d6e-b482-2b00a0a4beb7",
-      "kind": "texture",
-      "name": "SF_HonedMineral_ORM",
-      "sourceIndex": 27,
-      "sourceKey": "texture:SF_HonedMineral_ORM"
-    },
-    {
-      "guid": "01a21b34-64fd-70ca-bb73-faa250e50d3b",
-      "kind": "texture",
-      "name": "SF_Afterimage_Header",
-      "sourceIndex": 28,
-      "sourceKey": "texture:SF_Afterimage_Header"
+      "sourceKey": "texture:SF_HoloCyan_Matrix"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a210f927e8",
       "kind": "texture",
       "name": "SF_Roulette_Table_Print",
-      "sourceIndex": 29,
+      "sourceIndex": 24,
       "sourceKey": "texture:SF_Roulette_Table_Print"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a3af376cb0",
       "kind": "texture",
       "name": "SF_Roulette_Wheel_Print",
-      "sourceIndex": 30,
+      "sourceIndex": 25,
       "sourceKey": "texture:SF_Roulette_Wheel_Print"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc075e220da4",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_Normal",
+      "sourceIndex": 26,
+      "sourceKey": "texture:SF_BrushedGunmetal_Normal"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc087b9a20b2",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_Base",
+      "sourceIndex": 27,
+      "sourceKey": "texture:SF_BrushedGunmetal_Base"
+    },
+    {
+      "guid": "01a21ca0-2b2c-7d73-a81b-fc091c24ed35",
+      "kind": "texture",
+      "name": "SF_BrushedGunmetal_ORM",
+      "sourceIndex": 28,
+      "sourceKey": "texture:SF_BrushedGunmetal_ORM"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2afeb48fd8cf",
+      "kind": "texture",
+      "name": "SF_HonedMineral_Normal",
+      "sourceIndex": 29,
+      "sourceKey": "texture:SF_HonedMineral_Normal"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2aff7c6d47a6",
+      "kind": "texture",
+      "name": "SF_HonedMineral_Base",
+      "sourceIndex": 30,
+      "sourceKey": "texture:SF_HonedMineral_Base"
+    },
+    {
+      "guid": "01a21c98-281e-7d6e-b482-2b00a0a4beb7",
+      "kind": "texture",
+      "name": "SF_HonedMineral_ORM",
+      "sourceIndex": 31,
+      "sourceKey": "texture:SF_HonedMineral_ORM"
+    },
+    {
+      "guid": "01a21b34-64fd-70ca-bb73-faa250e50d3b",
+      "kind": "texture",
+      "name": "SF_Afterimage_Header",
+      "sourceIndex": 32,
+      "sourceKey": "texture:SF_Afterimage_Header"
     },
     {
       "guid": "01a21b34-64fd-70ca-bb73-faa3eec4fe03",

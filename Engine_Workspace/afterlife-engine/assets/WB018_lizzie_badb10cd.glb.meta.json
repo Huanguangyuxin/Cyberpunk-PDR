@@ -10,7 +10,9 @@
         "WB018_STAGE_FLANK_PANELS"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

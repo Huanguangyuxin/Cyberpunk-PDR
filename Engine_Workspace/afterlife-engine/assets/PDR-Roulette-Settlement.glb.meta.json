@@ -10,7 +10,9 @@
         "SETTLE_RAIL_DISPLAY"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

@@ -1,0 +1,13 @@
+{
+  "base": "http://127.0.0.1:64782/",
+  "width": 1440,
+  "height": 810,
+  "chrome": "157.0.8103.80",
+  "startedAt": "2026-11-23T07:43:36.530Z",
+  "baseline": null,
+  "poses": [],
+  "walks": [],
+  "errors": [],
+  "failure": "page.waitForFunction: Timeout 150000ms exceeded.",
+  "finishedAt": "2026-11-23T07:46:07.012Z"
+}

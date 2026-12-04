@@ -10,6 +10,17 @@ const windows = new URL('./bundle-window-plugin.mjs', import.meta.url).href;
 registerHooks({
   load(url, context, next) {
     const loaded = next(url, context);
+    if (url.endsWith('/@forgeax/engine-shader-compiler/dist/index.mjs')) {
+      const source = typeof loaded.source === 'string' ? loaded.source : Buffer.from(loaded.source).toString();
+      for (const fnName of ['freezeDecodedVariant', 'freezeSnapshot']) {
+        const target = `      const decoded = ${fnName}(\n        deserialize(inflateSync(previous.payload, { maxOutputLength: MAX_RETAINED_BYTES }))\n      );`;
+        const replacement = `      const decoded = previous.decoded ??= ${fnName}(\n        deserialize(inflateSync(previous.payload, { maxOutputLength: MAX_RETAINED_BYTES }))\n      );`;
+        if (source.includes(target)) {
+          return { ...loaded, source: source.replace(target, () => replacement) };
+        }
+      }
+      return loaded;
+    }
     if (!url.includes('/@forgeax/engine-devkit/dist/') || !url.endsWith('.mjs')) return loaded;
     const source = typeof loaded.source === 'string' ? loaded.source : Buffer.from(loaded.source).toString();
     const corrected = routeVerifiedPreviewRanges(source);

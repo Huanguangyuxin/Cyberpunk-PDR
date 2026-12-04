@@ -1,0 +1,131 @@
+{
+  "totalTris": 98946,
+  "objects": {
+    "BW_FLUTED_STONE_BACKING": {
+      "tris": 32810,
+      "materials": 2,
+      "engineBoundsM": {
+        "x": [
+          9.6852,
+          13.23
+        ],
+        "y": [
+          0.272,
+          0.918
+        ],
+        "z": [
+          -13.702,
+          -3.7505
+        ]
+      }
+    },
+    "BW_WEIR_AND_TROUGH": {
+      "tris": 300,
+      "materials": 4,
+      "engineBoundsM": {
+        "x": [
+          9.6591,
+          13.23
+        ],
+        "y": [
+          0.272,
+          0.918
+        ],
+        "z": [
+          -13.7038,
+          -3.7242
+        ]
+      }
+    },
+    "BW_BRONZE_MULLIONS": {
+      "tris": 2456,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          9.6462,
+          13.2633
+        ],
+        "y": [
+          0.268,
+          0.9218
+        ],
+        "z": [
+          -13.7376,
+          -3.6986
+        ]
+      }
+    },
+    "BW_MIMETIC_WATER_CURTAIN": {
+      "tris": 44616,
+      "materials": 1,
+      "engineBoundsM": {
+        "x": [
+          9.6804,
+          13.2139
+        ],
+        "y": [
+          0.293,
+          0.911
+        ],
+        "z": [
+          -13.6864,
+          -3.7411
+        ]
+      }
+    },
+    "BW_PLUNGE_POOL": {
+      "tris": 12672,
+      "materials": 1,
+      "engineBoundsM": {
+        "x": [
+          9.6594,
+          13.2159
+        ],
+        "y": [
+          0.2755,
+          0.3059
+        ],
+        "z": [
+          -13.6898,
+          -3.7236
+        ]
+      }
+    },
+    "BW_CAUSTIC_SKIRT": {
+      "tris": 108,
+      "materials": 1,
+      "engineBoundsM": {
+        "x": [
+          9.2339,
+          13.23
+        ],
+        "y": [
+          0.0195,
+          0.0195
+        ],
+        "z": [
+          -13.7325,
+          -3.3
+        ]
+      }
+    },
+    "BW_PROTECTIVE_GLASS_ENCLOSURE": {
+      "tris": 5984,
+      "materials": 1,
+      "engineBoundsM": {
+        "x": [
+          9.6511,
+          13.2108
+        ],
+        "y": [
+          0.2808,
+          0.9092
+        ],
+        "z": [
+          -13.6852,
+          -3.7146
+        ]
+      }
+    }
+  }
+}

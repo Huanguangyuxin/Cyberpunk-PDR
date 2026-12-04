@@ -10,15 +10,15 @@ import {stageWingWash,wingWashColor,wingWashCone} from './pdr-stage-wing-wash';
 type RGB = readonly [number, number, number];
 
 export const brandAmbient = {
-  irradiance: [0.31, 0.34, 0.38],
-  sky: [0.81, 0.89, 1.0],
+  irradiance: [0.14, 0.16, 0.24],
+  sky: [0.24, 0.36, 0.62],
 };
 
 const violet: RGB = [.07, .29, 1];
 const iceBlue: RGB = [.09, .38, 1];
 const frameRed: RGB = [1, .085, .035];
 const vipLight: RGB = [1, .78, .64];
-const vipStripRadiance = 8;
+const vipStripRadiance = 26;
 const lampAmber: RGB = [1, .45, .16];
 const coral: RGB = [1, .29, .20];
 const coralLight: RGB = [1, .43, .36];
@@ -37,25 +37,25 @@ const plaqueEmission: RGB = [1, .073, .018];
 const stripSources = new Map<number, {pos:RGB; width:number; height:number; intensity:number; range:number; mount:string; color?:RGB; rotation?:readonly [number,number,number,number]}>([
   [2,{pos:[12.196407,3.069895,-6.718037],width:4.5509,height:.034,intensity:385,range:5.6,color:[1,.64,.36],rotation:[.489329,-.468608,.529535,.510448],mount:'Amber opal on upper canopy folded lip'}],
   [3,{pos:[12.091407,2.714585,-11.688037],width:4.5325,height:.034,intensity:310,range:5,color:[1,.64,.36],rotation:[.489309,-.468587,.529553,.510467],mount:'Amber opal on lower canopy folded lip'}],
-  [13,{pos:[0,7.411,-.2305],width:16,height:.029,intensity:345,range:23,color:[1,.76,.55],mount:'Arrival ceiling concealed amber return'}],
-  [18,{pos:[0,3.305,-20.65],width:16,height:.14,intensity:240,range:13,color:[1,.74,.50],mount:'Bridge south soffit bay opal'}],
+  [13,{pos:[0,7.411,-.2305],width:16,height:.029,intensity:165,range:23,color:[.20,.64,1],mount:'Arrival ceiling concealed cyan return'}],
+  [18,{pos:[0,3.305,-20.65],width:16,height:.14,intensity:145,range:13,color:[.14,.58,1],mount:'Bridge south soffit bay electric cyan'}],
   [4, {pos:[13.711,2.405,-8.35],width:.046,height:1.84,intensity:215,range:2.25,color:[1,.56,.28],mount:'Bottle shelf upper opal channel'}],
   [5, {pos:[13.711,2.405,-12.55],width:.046,height:1.84,intensity:225,range:2.25,color:[1,.56,.28],mount:'Bottle shelf upper opal channel'}],
-  [6,{pos:[-13.44,6.480,-7.375],width:13.5,height:.095,intensity:440,range:7.4,color:[1,.77,.57],rotation:[0.424264,-0.565685,0.424264,0.565685],mount:'West portrait overhead shielded wall washer'}],
-  [7,{pos:[-8.15,7.419,-19.277],width:10.1,height:.046,intensity:655,range:11,color:[1,.83,.68],mount:'Arrival ceiling north return west segment'}],
-  [8, {pos:[-13.777,7.419,-5.10],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling west cove south segment'}],
-  [9, {pos:[-13.777,7.419,-14.41],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling west cove north segment'}],
-  [10,{pos:[13.777,7.419,-5.10],width:.046,height:8.8,intensity:430,range:18,color:[1,.81,.64],mount:'Arrival ceiling east cove south segment'}],
-  [11,{pos:[13.777,7.419,-14.41],width:.046,height:8.8,intensity:615,range:11,color:[1,.83,.68],mount:'Arrival ceiling east cove north segment'}],
-  [15,{pos:[-10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W2_SHELL gallery valance grazer'}],
-  [16,{pos:[-8.642,3.255,-35.3],width:4.18,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
-  [17,{pos:[8.642,3.255,-35.3],width:4.18,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
-  [28,{pos:[10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E2_SHELL gallery valance grazer'}],
-  [29,{pos:[-8.642,3.255,-24.7],width:2.98,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.327578,-0.626652,0.327578,0.626652],mount:'B2 soffit grazing side seats'}],
-  [30,{pos:[8.642,3.255,-24.7],width:2.98,height:.14,intensity:525,range:7.4,color:[1,.74,.55],rotation:[0.626652,-0.327578,0.626652,0.327578],mount:'B2 soffit grazing side seats'}],
+  [6,{pos:[-13.44,6.480,-7.375],width:13.5,height:.095,intensity:260,range:7.4,color:[.38,.72,1],rotation:[0.424264,-0.565685,0.424264,0.565685],mount:'West portrait overhead shielded wall washer'}],
+  [7,{pos:[-8.15,7.419,-19.277],width:10.1,height:.046,intensity:310,range:11,color:[.28,.66,1],mount:'Arrival ceiling north return west segment'}],
+  [8, {pos:[-13.777,7.419,-5.10],width:.046,height:8.8,intensity:220,range:18,color:[1,.38,.44],mount:'Arrival ceiling west cove south segment'}],
+  [9, {pos:[-13.777,7.419,-14.41],width:.046,height:8.8,intensity:220,range:18,color:[1,.38,.44],mount:'Arrival ceiling west cove north segment'}],
+  [10,{pos:[13.777,7.419,-5.10],width:.046,height:8.8,intensity:220,range:18,color:[1,.38,.44],mount:'Arrival ceiling east cove south segment'}],
+  [11,{pos:[13.777,7.419,-14.41],width:.046,height:8.8,intensity:300,range:11,color:[1,.42,.36],mount:'Arrival ceiling east cove north segment'}],
+  [15,{pos:[-10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:6.8,color:[1,.76,.48],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W2_SHELL gallery valance grazer'}],
+  [16,{pos:[-12.15,2.92,-35.30],width:.28,height:3.60,intensity:42,range:7.2,color:[1,.68,.36],mount:'1F West north booth bay concealed longitudinal warm soffit grazer'}],
+  [17,{pos:[12.15,2.92,-35.30],width:.28,height:3.60,intensity:42,range:7.2,color:[1,.68,.36],mount:'1F East north booth bay concealed longitudinal warm soffit grazer'}],
+  [28,{pos:[10.68,7.005,-38.55],width:6.08,height:1.08,intensity:vipStripRadiance,range:6.8,color:[1,.76,.48],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E2_SHELL gallery valance grazer'}],
+  [29,{pos:[-12.15,2.92,-24.65],width:.28,height:3.50,intensity:40,range:7.2,color:[1,.68,.36],mount:'1F West south booth bay concealed longitudinal warm soffit grazer'}],
+  [30,{pos:[12.15,2.92,-24.65],width:.28,height:3.50,intensity:40,range:7.2,color:[1,.68,.36],mount:'1F East south booth bay concealed longitudinal warm soffit grazer'}],
   // D113: retire the two8cd plaque bounce slots; match real missing VIP1 emitters.
-  [31,{pos:[-10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W1_SHELL gallery valance grazer; reused source31'}],
-  [32,{pos:[10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:5.4,color:[.93,.96,1],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E1_SHELL gallery valance grazer; reused source32'}],
+  [31,{pos:[-10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:6.8,color:[1,.76,.48],rotation:[0.3241069,-0.6284542,0.3241069,0.6284542],mount:'VIP_W1_SHELL gallery valance grazer; reused source31'}],
+  [32,{pos:[10.68,7.005,-28.35],width:6.08,height:1.08,intensity:vipStripRadiance,range:6.8,color:[1,.76,.48],rotation:[0.6284542,-0.3241069,0.6284542,0.3241069],mount:'VIP_E1_SHELL gallery valance grazer; reused source32'}],
 ]);
 
 function fixtureColor(number: number): RGB {
@@ -64,8 +64,8 @@ function fixtureColor(number: number): RGB {
   if (number === 25) return [1, .47, .20];
   if (number >= 22 && number <= 27) return number % 2 === 0 ? coralLight : coral;
   if (number <= 3) return [1, .79, .53]; // Bar counter and glassware.
-  if (number <= 14) return number === 13 ? [1,.73,.55] : [.61,.82,.88]; // Foyer ceiling wash.
-  if (number === 18) return [.53, .77, .84]; // Bridge threshold.
+  if (number <= 14) return number === 13 ? [.18,.62,1] : [.22,.52,.96]; // Foyer cool electric-blue wash.
+  if (number === 18) return [.12, .62, 1]; // Bridge electric-cyan threshold.
   if (number === 19 || number === 20) return wingWashColor;
   if (number === 21) return [.12, .35, 1]; // Local rose accent at the dance floor.
   return [.80, .89, 1];
@@ -98,17 +98,17 @@ const fixtureAdjustments = new Map<number, FixtureAdjustment>([
   [10, {pos:[-8.2,8.45,-9.5], intensity:1080, range:24.0}],
   [11, {pos:[-8.2,8.45,-15.5], intensity:1150, range:24.0}],
   // D095: Place L12..L14 at y = 8.45m (just below the flush ceiling light bands at y = 8.58m) with wide 54..82 deg wash cones
-  [12, {pos:[-6.5,7.502,-3.5], direction:[.10,-.96,-.26], intensity:660, range:22, cone:[50,78]}],
-  [13, {pos:[0,7.411,-.2305], direction:[-.14,-.98,-.10], intensity:720, range:22, cone:[50,78]}],
-  [14, {pos:[-5,7.502,-14.8], direction:[.10,-.96,-.24], intensity:660, range:22, cone:[50,78]}],
+  [12, {pos:[-6.5,7.502,-3.5], direction:[.10,-.96,-.26], intensity:290, range:22, cone:[44,72]}],
+  [13, {pos:[0,7.411,-.2305], direction:[-.14,-.98,-.10], intensity:320, range:22, cone:[44,72]}],
+  [14, {pos:[-5,7.502,-14.8], direction:[.10,-.96,-.24], intensity:290, range:22, cone:[44,72]}],
   [15, {pos:[-12.305,6.562,-38.3], intensity:85, range:9.0, cone:[40,68]}],
   // D095: L16 & L17 sit under the raised West & East 2nd-floor soffits (y = 2.86m, z = -37.2m)
   // with wide 62..88 deg downward/inward cones to wash the northern ground-floor booths & round tables.
-  [16, {pos:[-10.45,2.86,-37.2], direction:[.22,-.975,0], intensity:380, range:15.0, cone:[54,82]}],
-  [17, {pos:[10.45,2.86,-37.2], direction:[-.22,-.975,0], intensity:380, range:15.0, cone:[54,82]}],
+  [16, {pos:[-10.45,2.86,-37.2], direction:[.22,-.975,0], intensity:240, range:15.0, cone:[50,78]}],
+  [17, {pos:[10.45,2.86,-37.2], direction:[-.22,-.975,0], intensity:240, range:15.0, cone:[50,78]}],
   // D095: L18_PORTAL sits directly under the raised 2nd-floor bridge soffit (y = 2.94m, z = -21.20m)
   // to illuminate the ground-floor bridge underpass and central transition zone without shadow cast blockage.
-  [18, {pos:[0,2.94,-21.20], direction:[0,-.985,-.17], intensity:680, range:20, cone:[58,84]}],
+  [18, {pos:[0,2.94,-21.20], direction:[0,-.985,-.17], intensity:320, range:20, cone:[52,78]}],
   ...stageWingWash.map(wash => [wash.slot, {pos:wash.position,direction:wash.direction,
     intensity:1150,range:7.4,cone:wingWashCone}] as const),
   [21, {intensity:0}], // The centre dance floor has no third blue luminaire.
@@ -241,11 +241,11 @@ const practicals = new Map<string, Practical>([
   ['M_OPAL_PINK_DIM', [lampAmber, 1.55]],
   ['M_OPAL_PINK', [lampAmber, 1.7]],
   ['WB015_M_STEP_LED', [iceBlue, 3.8]],
-  ['WB015_M_PLINTH_PINK', [iceBlue, 4.2]],
-  ['WB015_M_FRAME_PINK', [frameRed, 2.7]],
-  ['WB015_M_COVE_BLUE', [violet, 4.8]],
-  ['WB015_M_UPLIGHT', [iceBlue, 3.7]],
-  ['M18_BASE_LED_PINK', [iceBlue, 4.2]],
+  ['WB015_M_PLINTH_PINK', [[1, .68, .34], 1.85]],
+  ['WB015_M_FRAME_PINK', [[1, .66, .32], 1.35]],
+  ['WB015_M_COVE_BLUE', [iceBlue, 2.2]],
+  ['WB015_M_UPLIGHT', [[1, .70, .38], 1.65]],
+  ['M18_BASE_LED_PINK', [[1, .70, .38], 1.75]],
   ['M18_TALL_PANEL_PINK', [coral, 3.2]],
   ['M18_BAND_COOL', [[1,.76,.55], 1.9]],
   ['M18_BAND_COOL_DIM', [iceBlue, 3.4]],

@@ -1,0 +1,35 @@
+{
+  "base": "http://127.0.0.1:64782/",
+  "plain": false,
+  "args": [
+    "--force-color-profile=srgb",
+    "--force-device-scale-factor=1",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--disable-gpu-driver-bug-workarounds",
+    "--disable-dawn-features=tiered_adapter_limits"
+  ],
+  "chrome": "157.0.8103.80",
+  "errors": [],
+  "gpu": {
+    "navigatorGpu": true,
+    "adapter": "ok",
+    "reason": null
+  },
+  "ready": true,
+  "state": {
+    "loadingHidden": "true",
+    "fps": "FPS 41.0",
+    "fatalVisible": false,
+    "fatalText": "\n      \n        Unable to start the game.\n        \n          \n            Diagnostics\n            Copy diagnostics\n          \n          \n          \n        \n        Reload\n      \n    ",
+    "canvas": {
+      "w": 1280,
+      "h": 720
+    },
+    "title": "Cyberpunk PDR - Optics019 local engine extension"
+  },
+  "shot": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-final/DIAG_webgpu.jpg",
+  "pngBytes": 1024752
+}

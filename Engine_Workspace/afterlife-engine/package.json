@@ -42,7 +42,7 @@
     }
   },
   "dependencies": {
-    "@forgeax/engine": "0.5.1"
+    "@forgeax/engine": "0.6.0"
   },
   "devDependencies": {
     "@types/node": "20.19.40",

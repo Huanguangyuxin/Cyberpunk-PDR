@@ -1141,7 +1141,9 @@
         "P2R_VIP_CAT_ARMATURES"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

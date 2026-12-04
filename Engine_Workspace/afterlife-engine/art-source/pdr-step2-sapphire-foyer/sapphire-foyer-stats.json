@@ -1,5 +1,5 @@
 {
-  "totalTris": 78648,
+  "totalTris": 120220,
   "objects": {
     "SF_BRIDGE_TRUSS": {
       "tris": 9932,
@@ -20,8 +20,8 @@
       }
     },
     "SF_BRIDGE_BALUSTRADE": {
-      "tris": 8128,
-      "materials": 6,
+      "tris": 46004,
+      "materials": 8,
       "engineBoundsM": {
         "x": [
           -13.98,
@@ -29,10 +29,10 @@
         ],
         "y": [
           3.231,
-          4.8
+          4.801
         ],
         "z": [
-          -22.745,
+          -44.007,
           -19.655
         ]
       }
@@ -92,19 +92,19 @@
       }
     },
     "SF_CASINO_CHANDELIERS": {
-      "tris": 11088,
+      "tris": 14784,
       "materials": 3,
       "engineBoundsM": {
         "x": [
           -10.567,
-          1.117
+          10.567
         ],
         "y": [
           4.79,
           8.25
         ],
         "z": [
-          -10.609,
+          -12.259,
           -3.341
         ]
       }

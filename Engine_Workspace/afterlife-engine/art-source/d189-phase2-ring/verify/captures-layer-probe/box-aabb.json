@@ -1,0 +1,2643 @@
+[
+  {
+    "name": "Tile head trim",
+    "status": "measured",
+    "min": [
+      -13.96,
+      0.02,
+      -19.81
+    ],
+    "max": [
+      14,
+      9.2,
+      -0.02
+    ],
+    "size": [
+      27.96,
+      9.18,
+      19.79
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_WALL_E",
+    "status": "measured",
+    "min": [
+      17.6,
+      0,
+      -47.6
+    ],
+    "max": [
+      17.85,
+      3.2,
+      3.6
+    ],
+    "size": [
+      0.25,
+      3.2,
+      51.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_WALL_W",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0,
+      -47.6
+    ],
+    "max": [
+      -17.6,
+      3.2,
+      3.6
+    ],
+    "size": [
+      0.25,
+      3.2,
+      51.2
+    ]
+  },
+  {
+    "name": "Service recess",
+    "status": "measured",
+    "min": [
+      -13.95,
+      1.67,
+      -19.79
+    ],
+    "max": [
+      13.95,
+      9.2,
+      -0.02
+    ],
+    "size": [
+      27.9,
+      7.53,
+      19.77
+    ]
+  },
+  {
+    "name": "West graphite cassette",
+    "status": "measured",
+    "min": [
+      -13.91,
+      1.78,
+      -19.79
+    ],
+    "max": [
+      -13.9,
+      9.2,
+      -0.02
+    ],
+    "size": [
+      0.01,
+      7.41,
+      19.77
+    ]
+  },
+  {
+    "name": "Wrapped satin east wall panels",
+    "status": "measured",
+    "min": [
+      13.9,
+      1.78,
+      -19.79
+    ],
+    "max": [
+      13.91,
+      9.2,
+      -0.02
+    ],
+    "size": [
+      0.01,
+      7.41,
+      19.77
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_W_WALLS",
+    "status": "measured",
+    "min": [
+      -21.2,
+      0,
+      -22.65
+    ],
+    "max": [
+      -17.85,
+      6.4,
+      -9.25
+    ],
+    "size": [
+      3.35,
+      6.4,
+      13.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_E_WALLS",
+    "status": "measured",
+    "min": [
+      17.85,
+      0,
+      -22.65
+    ],
+    "max": [
+      21.2,
+      6.4,
+      -9.25
+    ],
+    "size": [
+      3.35,
+      6.4,
+      13.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_LEAF_E",
+    "status": "measured",
+    "min": [
+      0.39,
+      -0.02,
+      -6.78
+    ],
+    "max": [
+      7.47,
+      4.21,
+      9.66
+    ],
+    "size": [
+      7.07,
+      4.23,
+      16.44
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_LEAF_W",
+    "status": "measured",
+    "min": [
+      -7.47,
+      -0.02,
+      -6.78
+    ],
+    "max": [
+      -0.39,
+      4.21,
+      9.66
+    ],
+    "size": [
+      7.07,
+      4.23,
+      16.44
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_W_RAILS",
+    "status": "measured",
+    "min": [
+      -20.96,
+      0.02,
+      -22.48
+    ],
+    "max": [
+      -14,
+      4.7,
+      -11.48
+    ],
+    "size": [
+      6.96,
+      4.68,
+      11
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_E_RAILS",
+    "status": "measured",
+    "min": [
+      14,
+      0.02,
+      -22.48
+    ],
+    "max": [
+      20.96,
+      4.7,
+      -11.48
+    ],
+    "size": [
+      6.96,
+      4.68,
+      11
+    ]
+  },
+  {
+    "name": "PDR/P2R_SKIRT_W",
+    "status": "measured",
+    "min": [
+      -17.62,
+      0.07,
+      -47.6
+    ],
+    "max": [
+      -17.6,
+      0.95,
+      3.6
+    ],
+    "size": [
+      0.02,
+      0.88,
+      51.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_SKIRT_E",
+    "status": "measured",
+    "min": [
+      17.6,
+      0.07,
+      -47.6
+    ],
+    "max": [
+      17.62,
+      0.95,
+      3.6
+    ],
+    "size": [
+      0.02,
+      0.88,
+      51.2
+    ]
+  },
+  {
+    "name": "Garnet glazed running bond",
+    "status": "measured",
+    "min": [
+      -13.95,
+      0,
+      -19.79
+    ],
+    "max": [
+      13.95,
+      1.95,
+      -0.02
+    ],
+    "size": [
+      27.9,
+      1.94,
+      19.77
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_E_TREADS",
+    "status": "measured",
+    "min": [
+      18.15,
+      -0.01,
+      -17.88
+    ],
+    "max": [
+      20.85,
+      3.65,
+      -11.5
+    ],
+    "size": [
+      2.7,
+      3.66,
+      6.38
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_W_TREADS",
+    "status": "measured",
+    "min": [
+      -20.85,
+      -0.01,
+      -17.88
+    ],
+    "max": [
+      -18.15,
+      3.65,
+      -11.5
+    ],
+    "size": [
+      2.7,
+      3.66,
+      6.38
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_W_NOSING",
+    "status": "measured",
+    "min": [
+      -20.85,
+      0.15,
+      -17.63
+    ],
+    "max": [
+      -18.15,
+      3.65,
+      -11.5
+    ],
+    "size": [
+      2.7,
+      3.5,
+      6.13
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_E_NOSING",
+    "status": "measured",
+    "min": [
+      18.15,
+      0.15,
+      -17.63
+    ],
+    "max": [
+      20.85,
+      3.65,
+      -11.5
+    ],
+    "size": [
+      2.7,
+      3.5,
+      6.13
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_WALL_E",
+    "status": "measured",
+    "min": [
+      3,
+      0,
+      3.55
+    ],
+    "max": [
+      3.12,
+      3.1,
+      7.2
+    ],
+    "size": [
+      0.12,
+      3.1,
+      3.65
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_WALL_W",
+    "status": "measured",
+    "min": [
+      -3.12,
+      0,
+      3.55
+    ],
+    "max": [
+      -3,
+      3.1,
+      7.2
+    ],
+    "size": [
+      0.12,
+      3.1,
+      3.65
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_CEILING",
+    "status": "measured",
+    "min": [
+      -17.6,
+      3,
+      -47.6
+    ],
+    "max": [
+      17.6,
+      3.2,
+      3.6
+    ],
+    "size": [
+      35.2,
+      0.2,
+      51.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_FRAME",
+    "status": "measured",
+    "min": [
+      -14.34,
+      0,
+      -16.69
+    ],
+    "max": [
+      -13.96,
+      2.92,
+      -13.71
+    ],
+    "size": [
+      0.38,
+      2.92,
+      2.98
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_FRAME",
+    "status": "measured",
+    "min": [
+      13.96,
+      0,
+      -16.69
+    ],
+    "max": [
+      14.34,
+      2.92,
+      -13.71
+    ],
+    "size": [
+      0.38,
+      2.92,
+      2.98
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_RESERVE_2",
+    "status": "measured",
+    "min": [
+      -21.8,
+      0,
+      -34.55
+    ],
+    "max": [
+      -17.9,
+      3.1,
+      -31.85
+    ],
+    "size": [
+      3.9,
+      3.1,
+      2.7
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_RESERVE_3",
+    "status": "measured",
+    "min": [
+      -21.8,
+      0,
+      -39.55
+    ],
+    "max": [
+      -17.9,
+      3.1,
+      -36.85
+    ],
+    "size": [
+      3.9,
+      3.1,
+      2.7
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_RESERVE_1",
+    "status": "measured",
+    "min": [
+      -21.8,
+      0,
+      -29.55
+    ],
+    "max": [
+      -17.9,
+      3.1,
+      -26.85
+    ],
+    "size": [
+      3.9,
+      3.1,
+      2.7
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_FRAME",
+    "status": "measured",
+    "min": [
+      -14.34,
+      3.3,
+      -22.49
+    ],
+    "max": [
+      -13.96,
+      6.52,
+      -19.91
+    ],
+    "size": [
+      0.38,
+      3.22,
+      2.58
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_FRAME",
+    "status": "measured",
+    "min": [
+      13.96,
+      3.3,
+      -22.49
+    ],
+    "max": [
+      14.34,
+      6.52,
+      -19.91
+    ],
+    "size": [
+      0.38,
+      3.22,
+      2.58
+    ]
+  },
+  {
+    "name": "PDR/P2R_FOOT_W_FRAME",
+    "status": "measured",
+    "min": [
+      -17.89,
+      0,
+      -12.49
+    ],
+    "max": [
+      -17.56,
+      2.92,
+      -9.91
+    ],
+    "size": [
+      0.33,
+      2.92,
+      2.58
+    ]
+  },
+  {
+    "name": "PDR/P2R_FOOT_E_FRAME",
+    "status": "measured",
+    "min": [
+      17.56,
+      0,
+      -12.49
+    ],
+    "max": [
+      17.89,
+      2.92,
+      -9.91
+    ],
+    "size": [
+      0.33,
+      2.92,
+      2.58
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_BAY_1",
+    "status": "measured",
+    "min": [
+      -17.7,
+      0.01,
+      -29.48
+    ],
+    "max": [
+      -17.54,
+      2.55,
+      -26.92
+    ],
+    "size": [
+      0.16,
+      2.54,
+      2.56
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_BAY_2",
+    "status": "measured",
+    "min": [
+      -17.7,
+      0.01,
+      -34.48
+    ],
+    "max": [
+      -17.54,
+      2.55,
+      -31.92
+    ],
+    "size": [
+      0.16,
+      2.54,
+      2.56
+    ]
+  },
+  {
+    "name": "PDR/P2R_PRIVATE_BAY_3",
+    "status": "measured",
+    "min": [
+      -17.7,
+      0.01,
+      -39.48
+    ],
+    "max": [
+      -17.54,
+      2.55,
+      -36.92
+    ],
+    "size": [
+      0.16,
+      2.54,
+      2.56
+    ]
+  },
+  {
+    "name": "PDR/P2R_INNER_SKIRT",
+    "status": "measured",
+    "min": [
+      -14.32,
+      0.01,
+      -44.32
+    ],
+    "max": [
+      14.32,
+      0.14,
+      0.3
+    ],
+    "size": [
+      28.64,
+      0.13,
+      44.62
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_2_E",
+    "status": "measured",
+    "min": [
+      0.83,
+      0.2,
+      0.13
+    ],
+    "max": [
+      1.06,
+      2.59,
+      2.22
+    ],
+    "size": [
+      0.23,
+      2.39,
+      2.09
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_2_W",
+    "status": "measured",
+    "min": [
+      -1.06,
+      0.2,
+      0.13
+    ],
+    "max": [
+      -0.83,
+      2.59,
+      2.22
+    ],
+    "size": [
+      0.23,
+      2.39,
+      2.09
+    ]
+  },
+  {
+    "name": "PDR/P2R_GUARD_E",
+    "status": "measured",
+    "min": [
+      14,
+      3.65,
+      -22.5
+    ],
+    "max": [
+      21.2,
+      4.67,
+      -17.88
+    ],
+    "size": [
+      7.2,
+      1.02,
+      4.62
+    ]
+  },
+  {
+    "name": "PDR/P2R_GUARD_W",
+    "status": "measured",
+    "min": [
+      -21.2,
+      3.65,
+      -22.5
+    ],
+    "max": [
+      -14,
+      4.67,
+      -17.88
+    ],
+    "size": [
+      7.2,
+      1.02,
+      4.62
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_W_CEILING",
+    "status": "measured",
+    "min": [
+      -21.2,
+      6.4,
+      -22.4
+    ],
+    "max": [
+      -17.85,
+      6.62,
+      -9.5
+    ],
+    "size": [
+      3.35,
+      0.22,
+      12.9
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_E_CEILING",
+    "status": "measured",
+    "min": [
+      17.85,
+      6.4,
+      -22.4
+    ],
+    "max": [
+      21.2,
+      6.62,
+      -9.5
+    ],
+    "size": [
+      3.35,
+      0.22,
+      12.9
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -12.4
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -12.04
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -20.36
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -12.4
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -12.04
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -20.36
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_E_2",
+    "status": "measured",
+    "min": [
+      17.56,
+      0.02,
+      -47.6
+    ],
+    "max": [
+      17.6,
+      0.07,
+      -12.4
+    ],
+    "size": [
+      0.03,
+      0.05,
+      35.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_W_2",
+    "status": "measured",
+    "min": [
+      -17.6,
+      0.02,
+      -47.6
+    ],
+    "max": [
+      -17.56,
+      0.07,
+      -12.4
+    ],
+    "size": [
+      0.03,
+      0.05,
+      35.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_W_LANDING_TOP",
+    "status": "measured",
+    "min": [
+      -21,
+      3.35,
+      -22.4
+    ],
+    "max": [
+      -18,
+      3.65,
+      -17.88
+    ],
+    "size": [
+      3,
+      0.3,
+      4.52
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_E_LANDING_TOP",
+    "status": "measured",
+    "min": [
+      18,
+      3.35,
+      -22.4
+    ],
+    "max": [
+      21,
+      3.65,
+      -17.88
+    ],
+    "size": [
+      3,
+      0.3,
+      4.52
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      0,
+      -13.66
+    ],
+    "max": [
+      -13.78,
+      3.1,
+      -13.3
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      0,
+      -17.1
+    ],
+    "max": [
+      -13.78,
+      3.1,
+      -16.74
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      3.3,
+      -20
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -19.64
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      3.3,
+      -22.76
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -22.4
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      3.3,
+      -20
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -19.64
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      3.3,
+      -22.76
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -22.4
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_JAMB_1_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      0,
+      -13.66
+    ],
+    "max": [
+      14.38,
+      3.1,
+      -13.3
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_JAMB_0_GRAPHITE",
+    "status": "measured",
+    "min": [
+      13.78,
+      0,
+      -17.1
+    ],
+    "max": [
+      14.38,
+      3.1,
+      -16.74
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.36
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_LINTEL",
+    "status": "measured",
+    "min": [
+      13.78,
+      6.26,
+      -20
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -12.4
+    ],
+    "size": [
+      0.6,
+      0.14,
+      7.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_LINTEL",
+    "status": "measured",
+    "min": [
+      -14.38,
+      6.26,
+      -20
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -12.4
+    ],
+    "size": [
+      0.6,
+      0.14,
+      7.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_FLOOR",
+    "status": "measured",
+    "min": [
+      -17.6,
+      -0.01,
+      -47.6
+    ],
+    "max": [
+      17.6,
+      0.01,
+      3.6
+    ],
+    "size": [
+      35.2,
+      0.02,
+      51.2
+    ]
+  },
+  {
+    "name": "PDR/P2R_STREET_DOOR_FRAME",
+    "status": "measured",
+    "min": [
+      -1.69,
+      0,
+      3.56
+    ],
+    "max": [
+      1.69,
+      2.92,
+      3.89
+    ],
+    "size": [
+      3.38,
+      2.92,
+      0.33
+    ]
+  },
+  {
+    "name": "PDR/P2R_CEILING_DOWNLIGHTS",
+    "status": "measured",
+    "min": [
+      -16.06,
+      2.98,
+      -46.06
+    ],
+    "max": [
+      16.06,
+      3,
+      2.06
+    ],
+    "size": [
+      32.12,
+      0.02,
+      48.12
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_WALL_REAR",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0,
+      -47.85
+    ],
+    "max": [
+      17.85,
+      3.2,
+      -47.6
+    ],
+    "size": [
+      35.7,
+      3.2,
+      0.25
+    ]
+  },
+  {
+    "name": "PDR/P2R_RING_WALL_FRONT",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0,
+      3.6
+    ],
+    "max": [
+      17.85,
+      3.2,
+      3.85
+    ],
+    "size": [
+      35.7,
+      3.2,
+      0.25
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -12.4
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -12.26
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -20.14
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -12.4
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -12.26
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -20.14
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      5.35,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_CONNECTOR_E_FLOOR",
+    "status": "measured",
+    "min": [
+      14,
+      3.35,
+      -22.4
+    ],
+    "max": [
+      18,
+      3.65,
+      -20
+    ],
+    "size": [
+      4,
+      0.3,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_CONNECTOR_W_FLOOR",
+    "status": "measured",
+    "min": [
+      -18,
+      3.35,
+      -22.4
+    ],
+    "max": [
+      -14,
+      3.65,
+      -20
+    ],
+    "size": [
+      4,
+      0.3,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_E_1",
+    "status": "measured",
+    "min": [
+      17.56,
+      0.02,
+      -10
+    ],
+    "max": [
+      17.6,
+      0.07,
+      3.6
+    ],
+    "size": [
+      0.03,
+      0.05,
+      13.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_W_1",
+    "status": "measured",
+    "min": [
+      -17.6,
+      0.02,
+      -10
+    ],
+    "max": [
+      -17.56,
+      0.07,
+      3.6
+    ],
+    "size": [
+      0.03,
+      0.05,
+      13.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_LINTEL_UPPER",
+    "status": "measured",
+    "min": [
+      -14.38,
+      2.94,
+      -16.6
+    ],
+    "max": [
+      -13.78,
+      3.1,
+      -13.8
+    ],
+    "size": [
+      0.6,
+      0.16,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_LINTEL_UPPER",
+    "status": "measured",
+    "min": [
+      13.78,
+      2.94,
+      -16.6
+    ],
+    "max": [
+      14.38,
+      3.1,
+      -13.8
+    ],
+    "size": [
+      0.6,
+      0.16,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      0,
+      -13.8
+    ],
+    "max": [
+      -13.78,
+      3.1,
+      -13.66
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      0,
+      -16.74
+    ],
+    "max": [
+      -13.78,
+      3.1,
+      -16.6
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      3.3,
+      -20
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -19.86
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      3.3,
+      -22.54
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -22.4
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      3.3,
+      -20
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -19.86
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      -14.38,
+      3.3,
+      -22.54
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -22.4
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_JAMB_1_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      0,
+      -13.8
+    ],
+    "max": [
+      14.38,
+      3.1,
+      -13.66
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_JAMB_0_BRONZE",
+    "status": "measured",
+    "min": [
+      13.78,
+      0,
+      -16.74
+    ],
+    "max": [
+      14.38,
+      3.1,
+      -16.6
+    ],
+    "size": [
+      0.6,
+      3.1,
+      0.14
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_RING_SILL",
+    "status": "measured",
+    "min": [
+      17.68,
+      1.05,
+      -22.4
+    ],
+    "max": [
+      17.76,
+      1.09,
+      -12.4
+    ],
+    "size": [
+      0.08,
+      0.04,
+      10
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_RING_SILL",
+    "status": "measured",
+    "min": [
+      -17.76,
+      1.05,
+      -22.4
+    ],
+    "max": [
+      -17.68,
+      1.09,
+      -12.4
+    ],
+    "size": [
+      0.08,
+      0.04,
+      10
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_LINTEL",
+    "status": "measured",
+    "min": [
+      -14.38,
+      2.8,
+      -16.6
+    ],
+    "max": [
+      -13.78,
+      2.94,
+      -13.8
+    ],
+    "size": [
+      0.6,
+      0.14,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_LINTEL",
+    "status": "measured",
+    "min": [
+      13.78,
+      2.8,
+      -16.6
+    ],
+    "max": [
+      14.38,
+      2.94,
+      -13.8
+    ],
+    "size": [
+      0.6,
+      0.14,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_HEAD_REVEAL",
+    "status": "measured",
+    "min": [
+      13.74,
+      6.36,
+      -20
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -12.4
+    ],
+    "size": [
+      0.03,
+      0.05,
+      7.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_HEAD_REVEAL",
+    "status": "measured",
+    "min": [
+      -13.77,
+      6.36,
+      -20
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -12.4
+    ],
+    "size": [
+      0.03,
+      0.05,
+      7.6
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_BACK",
+    "status": "measured",
+    "min": [
+      -3.06,
+      0,
+      7.2
+    ],
+    "max": [
+      3.06,
+      3.1,
+      7.32
+    ],
+    "size": [
+      6.12,
+      3.1,
+      0.12
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_LINTEL",
+    "status": "measured",
+    "min": [
+      13.78,
+      6.26,
+      -22.4
+    ],
+    "max": [
+      14.38,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      0.14,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_LINTEL",
+    "status": "measured",
+    "min": [
+      -14.38,
+      6.26,
+      -22.4
+    ],
+    "max": [
+      -13.78,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.6,
+      0.14,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_CEILING",
+    "status": "measured",
+    "min": [
+      -3.06,
+      3.1,
+      3.55
+    ],
+    "max": [
+      3.06,
+      3.18,
+      7.2
+    ],
+    "size": [
+      6.12,
+      0.08,
+      3.65
+    ]
+  },
+  {
+    "name": "PDR/P2R_REAR_ACOUSTIC",
+    "status": "measured",
+    "min": [
+      -14.3,
+      0,
+      -44.35
+    ],
+    "max": [
+      14.3,
+      9.25,
+      -44.32
+    ],
+    "size": [
+      28.6,
+      9.25,
+      0.03
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_REVEAL_1",
+    "status": "measured",
+    "min": [
+      13.74,
+      1.05,
+      -12.42
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -12.38
+    ],
+    "size": [
+      0.03,
+      5.35,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_REVEAL_0",
+    "status": "measured",
+    "min": [
+      13.74,
+      1.05,
+      -20.02
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -19.98
+    ],
+    "size": [
+      0.03,
+      5.35,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_REVEAL_1",
+    "status": "measured",
+    "min": [
+      -13.77,
+      1.05,
+      -12.42
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -12.38
+    ],
+    "size": [
+      0.03,
+      5.35,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_REVEAL_0",
+    "status": "measured",
+    "min": [
+      -13.77,
+      1.05,
+      -20.02
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -19.98
+    ],
+    "size": [
+      0.03,
+      5.35,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_W_FLOOR",
+    "status": "measured",
+    "min": [
+      -21.2,
+      -0.01,
+      -22.4
+    ],
+    "max": [
+      -17.85,
+      0.01,
+      -9.5
+    ],
+    "size": [
+      3.35,
+      0.02,
+      12.9
+    ]
+  },
+  {
+    "name": "PDR/P2R_POCKET_E_FLOOR",
+    "status": "measured",
+    "min": [
+      17.85,
+      -0.01,
+      -22.4
+    ],
+    "max": [
+      21.2,
+      0.01,
+      -9.5
+    ],
+    "size": [
+      3.35,
+      0.02,
+      12.9
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_0_E",
+    "status": "measured",
+    "min": [
+      0.91,
+      0.03,
+      1.14
+    ],
+    "max": [
+      0.98,
+      2.66,
+      1.22
+    ],
+    "size": [
+      0.07,
+      2.62,
+      0.08
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_0_W",
+    "status": "measured",
+    "min": [
+      -0.98,
+      0.03,
+      1.14
+    ],
+    "max": [
+      -0.91,
+      2.66,
+      1.22
+    ],
+    "size": [
+      0.07,
+      2.62,
+      0.08
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_1_E",
+    "status": "measured",
+    "min": [
+      0.9,
+      0.89,
+      1.02
+    ],
+    "max": [
+      0.99,
+      1.51,
+      1.33
+    ],
+    "size": [
+      0.09,
+      0.63,
+      0.31
+    ]
+  },
+  {
+    "name": "PDR/P2R_ENTRANCE_SKIN_1_W",
+    "status": "measured",
+    "min": [
+      -0.99,
+      0.89,
+      1.02
+    ],
+    "max": [
+      -0.9,
+      1.51,
+      1.33
+    ],
+    "size": [
+      0.09,
+      0.63,
+      0.31
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_GUIDE_E",
+    "status": "measured",
+    "min": [
+      2.96,
+      0.16,
+      3.7
+    ],
+    "max": [
+      3,
+      0.21,
+      7.05
+    ],
+    "size": [
+      0.04,
+      0.05,
+      3.35
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_GUIDE_W",
+    "status": "measured",
+    "min": [
+      -3,
+      0.16,
+      3.7
+    ],
+    "max": [
+      -2.96,
+      0.21,
+      7.05
+    ],
+    "size": [
+      0.04,
+      0.05,
+      3.35
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_REVEAL_1",
+    "status": "measured",
+    "min": [
+      13.74,
+      3.3,
+      -20.02
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -19.98
+    ],
+    "size": [
+      0.03,
+      3.1,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_REVEAL_0",
+    "status": "measured",
+    "min": [
+      13.74,
+      3.3,
+      -22.42
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -22.38
+    ],
+    "size": [
+      0.03,
+      3.1,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_REVEAL_1",
+    "status": "measured",
+    "min": [
+      -13.77,
+      3.3,
+      -20.02
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -19.98
+    ],
+    "size": [
+      0.03,
+      3.1,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_REVEAL_0",
+    "status": "measured",
+    "min": [
+      -13.77,
+      3.3,
+      -22.42
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -22.38
+    ],
+    "size": [
+      0.03,
+      3.1,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_PILASTER_E",
+    "status": "measured",
+    "min": [
+      2.92,
+      0.3,
+      6.89
+    ],
+    "max": [
+      2.98,
+      2.8,
+      6.95
+    ],
+    "size": [
+      0.06,
+      2.5,
+      0.06
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_PILASTER_W",
+    "status": "measured",
+    "min": [
+      -2.98,
+      0.3,
+      6.89
+    ],
+    "max": [
+      -2.92,
+      2.8,
+      6.95
+    ],
+    "size": [
+      0.06,
+      2.5,
+      0.06
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_FLOOR",
+    "status": "measured",
+    "min": [
+      -3.06,
+      -0.04,
+      3.55
+    ],
+    "max": [
+      3.06,
+      0,
+      7.2
+    ],
+    "size": [
+      6.12,
+      0.04,
+      3.65
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_REVEAL_HEAD",
+    "status": "measured",
+    "min": [
+      -13.77,
+      2.76,
+      -16.6
+    ],
+    "max": [
+      -13.74,
+      2.8,
+      -13.8
+    ],
+    "size": [
+      0.03,
+      0.05,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_REVEAL_HEAD",
+    "status": "measured",
+    "min": [
+      13.74,
+      2.76,
+      -16.6
+    ],
+    "max": [
+      13.77,
+      2.8,
+      -13.8
+    ],
+    "size": [
+      0.03,
+      0.05,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_REVEAL_0",
+    "status": "measured",
+    "min": [
+      -13.77,
+      0.02,
+      -16.62
+    ],
+    "max": [
+      -13.74,
+      2.78,
+      -16.58
+    ],
+    "size": [
+      0.03,
+      2.76,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_REVEAL_1",
+    "status": "measured",
+    "min": [
+      -13.77,
+      0.02,
+      -13.82
+    ],
+    "max": [
+      -13.74,
+      2.78,
+      -13.78
+    ],
+    "size": [
+      0.03,
+      2.76,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_REVEAL_1",
+    "status": "measured",
+    "min": [
+      13.74,
+      0.02,
+      -13.82
+    ],
+    "max": [
+      13.77,
+      2.78,
+      -13.78
+    ],
+    "size": [
+      0.03,
+      2.76,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_REVEAL_0",
+    "status": "measured",
+    "min": [
+      13.74,
+      0.02,
+      -16.62
+    ],
+    "max": [
+      13.77,
+      2.78,
+      -16.58
+    ],
+    "size": [
+      0.03,
+      2.76,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_SILL_0",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -20
+    ],
+    "max": [
+      14.38,
+      1.09,
+      -16.6
+    ],
+    "size": [
+      0.6,
+      0.04,
+      3.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_SILL_0",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -20
+    ],
+    "max": [
+      -13.78,
+      1.09,
+      -16.6
+    ],
+    "size": [
+      0.6,
+      0.04,
+      3.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_E_HEAD_REVEAL",
+    "status": "measured",
+    "min": [
+      13.74,
+      6.36,
+      -22.4
+    ],
+    "max": [
+      13.77,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.03,
+      0.05,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_UPPER_W_HEAD_REVEAL",
+    "status": "measured",
+    "min": [
+      -13.77,
+      6.36,
+      -22.4
+    ],
+    "max": [
+      -13.74,
+      6.4,
+      -20
+    ],
+    "size": [
+      0.03,
+      0.05,
+      2.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_E_SILL_1",
+    "status": "measured",
+    "min": [
+      13.78,
+      1.05,
+      -13.8
+    ],
+    "max": [
+      14.38,
+      1.09,
+      -12.4
+    ],
+    "size": [
+      0.6,
+      0.04,
+      1.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_VIEW_W_SILL_1",
+    "status": "measured",
+    "min": [
+      -14.38,
+      1.05,
+      -13.8
+    ],
+    "max": [
+      -13.78,
+      1.09,
+      -12.4
+    ],
+    "size": [
+      0.6,
+      0.04,
+      1.4
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_E_THRESHOLD",
+    "status": "measured",
+    "min": [
+      13.9,
+      0.01,
+      -16.6
+    ],
+    "max": [
+      14.45,
+      0.03,
+      -13.8
+    ],
+    "size": [
+      0.55,
+      0.02,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_PORTAL_W_THRESHOLD",
+    "status": "measured",
+    "min": [
+      -14.45,
+      0.01,
+      -16.6
+    ],
+    "max": [
+      -13.9,
+      0.03,
+      -13.8
+    ],
+    "size": [
+      0.55,
+      0.02,
+      2.8
+    ]
+  },
+  {
+    "name": "PDR/P2R_REAR_ACOUSTIC_SKIRT",
+    "status": "measured",
+    "min": [
+      -14.3,
+      0.06,
+      -44.38
+    ],
+    "max": [
+      14.3,
+      1.05,
+      -44.35
+    ],
+    "size": [
+      28.6,
+      0.99,
+      0.02
+    ]
+  },
+  {
+    "name": "PDR/P2R_SKIRT_REAR",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0.07,
+      -47.61
+    ],
+    "max": [
+      17.85,
+      0.95,
+      -47.59
+    ],
+    "size": [
+      35.7,
+      0.88,
+      0.02
+    ]
+  },
+  {
+    "name": "PDR/P2R_SKIRT_FRONT",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0.07,
+      3.59
+    ],
+    "max": [
+      17.85,
+      0.95,
+      3.61
+    ],
+    "size": [
+      35.7,
+      0.88,
+      0.02
+    ]
+  },
+  {
+    "name": "PDR/P2R_STREET_CANOPY",
+    "status": "measured",
+    "min": [
+      -1.6,
+      2.86,
+      3.55
+    ],
+    "max": [
+      1.6,
+      2.91,
+      3.87
+    ],
+    "size": [
+      3.2,
+      0.05,
+      0.32
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_SIGN",
+    "status": "measured",
+    "min": [
+      -1.15,
+      1.77,
+      7.14
+    ],
+    "max": [
+      1.15,
+      2.07,
+      7.18
+    ],
+    "size": [
+      2.3,
+      0.3,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_AFTERIMAGE_THRESHOLD",
+    "status": "measured",
+    "min": [
+      -2.45,
+      0.01,
+      0.16
+    ],
+    "max": [
+      2.45,
+      0.03,
+      0.44
+    ],
+    "size": [
+      4.9,
+      0.02,
+      0.28
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_COVE",
+    "status": "measured",
+    "min": [
+      -2.8,
+      3.05,
+      3.69
+    ],
+    "max": [
+      2.8,
+      3.09,
+      3.74
+    ],
+    "size": [
+      5.6,
+      0.04,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_VEST_SIGN_RAIL",
+    "status": "measured",
+    "min": [
+      -1.25,
+      1.68,
+      7.14
+    ],
+    "max": [
+      1.25,
+      1.72,
+      7.18
+    ],
+    "size": [
+      2.5,
+      0.04,
+      0.05
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_FRONT_L",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0.02,
+      3.56
+    ],
+    "max": [
+      -1.6,
+      0.07,
+      3.6
+    ],
+    "size": [
+      16.25,
+      0.05,
+      0.04
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_FRONT_R",
+    "status": "measured",
+    "min": [
+      1.6,
+      0.02,
+      3.56
+    ],
+    "max": [
+      17.85,
+      0.07,
+      3.6
+    ],
+    "size": [
+      16.25,
+      0.05,
+      0.04
+    ]
+  },
+  {
+    "name": "PDR/P2R_AMBER_REAR",
+    "status": "measured",
+    "min": [
+      -17.85,
+      0.02,
+      -47.6
+    ],
+    "max": [
+      17.85,
+      0.07,
+      -47.56
+    ],
+    "size": [
+      35.7,
+      0.05,
+      0.03
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_W_LANDING_BOTTOM",
+    "status": "measured",
+    "min": [
+      -21,
+      0.01,
+      -11.5
+    ],
+    "max": [
+      -18,
+      0.01,
+      -9.5
+    ],
+    "size": [
+      3,
+      0,
+      2
+    ]
+  },
+  {
+    "name": "PDR/P2R_STAIR_E_LANDING_BOTTOM",
+    "status": "measured",
+    "min": [
+      18,
+      0.01,
+      -11.5
+    ],
+    "max": [
+      21,
+      0.01,
+      -9.5
+    ],
+    "size": [
+      3,
+      0,
+      2
+    ]
+  }
+]

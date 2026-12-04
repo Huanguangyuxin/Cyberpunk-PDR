@@ -9,15 +9,18 @@ import {ringFittings, type OpticalPoint} from './pdr-gallery-optics';
 const recessed = ringFittings.slice(0, 34).map((fitting, index) => {
   const rear = fitting.depth > 44;
   const {origin, direction} = fitting.apertures[1];
+  // Unified Black Sapphire palette matching the Main Hall: clean twilight-cyan primary
+  // pools with warm champagne-gold relief highlights (bright & welcoming, never eerie).
+  const warmRelief = index % 3 === 1;
   return {
     name: `PDR_GALLERY_APERTURE_${index}`,
     origin,
     direction,
-    intensity: rear ? 56 : 50,
-    inner: 28,
-    outer: 58,
+    intensity: rear ? 38 : 34,
+    inner: 22,
+    outer: 48,
     range: 5.4,
-    color: [1, .78, .54] as OpticalPoint,
+    color: (warmRelief ? [1, .68, .38] : [.56, .78, 1]) as OpticalPoint,
   };
 });
 

@@ -29,8 +29,8 @@ export const EXTRA_FINISH_SAMPLERS = [
   '01a18cc0-f159-7553-a50c-52c159caf512',
   '01a18cc0-f159-7553-a50c-52c220f2a531',
   '01a1be65-c947-7e80-98cb-4b38d48db76d',
-  // D189-VIP-Portals.glb (9 textures, including 31x anisotropic brushed champagne)
-  '01a1f2e6-b2e8-7deb-909c-34c4e6c4a857',
+  // PDR-Step6-Architectural-Props.glb (brushed metal & vertical reeded glass normal maps)
+  '01a23b7c-5d89-7a59-bb06-69932aa0eac4',
   // WB018_lizzie_badb10cd.glb (20 textures)
   '01a19ac5-5ad3-745b-a280-3f3fd8fa7d72',
   '01a1be65-d15a-708c-94c4-47a83856648d',
@@ -44,6 +44,8 @@ export const EXTRA_FINISH_SAMPLERS = [
   '01a1be65-d978-7088-95d4-9fd535de013f',
   // PDR_Carpets_D113.glb (5 textures)
   '01a1bf45-9bff-7c0d-8252-411c3b524c9e',
+  // D189-Phase2-Ring.glb foyer optical display sampler
+  '3dcce482-4212-5a60-afd5-ec70d5d21ba4',
 ] as const;
 
 export interface SpecularAaTarget {
@@ -63,14 +65,14 @@ export interface SpecularAaTarget {
 export const MOIRE_GUID_TARGETS: readonly SpecularAaTarget[] = [
   {label: 'M13 brushed charcoal technical panels', guid: '01a1f324-57a0-7a86-935e-cb5f02e13824', maxNormalScale: 0.46},
   {label: 'M03 satin folded nickel', guid: '01a1f2e9-c89e-79d5-aab1-94e880850638', maxNormalScale: 0.42},
-  {label: 'M11 graphite cassette', guid: '01a1f2e6-b2e8-7deb-909c-34b59abfc425', maxNormalScale: 0.48},
-  {label: 'Brushed champagne frame', guid: '01a1f2e6-b2e8-7deb-909c-34b80b3c008f', maxNormalScale: 0.36},
   {label: 'VIP fluted gallery walnut', guid: '6c7a2d7a-230e-580d-9ceb-f6974b88cf97', maxNormalScale: 0.50},
   {label: 'D180_T1_DarkBrushedSteel', guid: '01a1e0f1-0b81-7437-aab4-5bbd1e0e0302', maxNormalScale: 0.36},
   {label: 'D180_W1_GraphiteAcousticRib', guid: '01a1e0f1-0b81-7437-aab4-5bbe507e970f', maxNormalScale: 0.34},
   {label: 'D180_W1b_BlackAnodizedPerf', guid: '01a1e0f1-0b81-7437-aab4-5bbce3827afb', maxNormalScale: 0.40},
   {label: 'D180_F1_BasaltAntiSlipTile', guid: '01a1e0f1-0b81-7437-aab4-5bc130d43605', maxNormalScale: 0.50},
   {label: 'D181_W2_SatinGraphiteTile', guid: '01a1e111-cbad-7225-8995-f9a5cb21b7a7', maxNormalScale: 0.32},
+  {label: 'SF_Champagne_Bronze', guid: '01a21b34-64fc-778c-a42d-5feed700887b', minRoughness: 0.33},
+  {label: 'SF_Mesh_Glass', guid: '01a21b34-64fc-778c-a42d-5ff2c73bc270', minRoughness: 0.29},
   {label: 'WB015_M_CHROME', guid: '01a18cc0-f159-7553-a50c-525e2463b8e6', minRoughness: 0.28},
   {label: 'M_CHROME (WB015)', guid: '01a18cc0-f159-7553-a50c-521faf9c38d5', minRoughness: 0.28},
   {label: 'M_CHROME (WB018)', guid: '01a19ac5-5ad3-745b-a280-3f2f6532bf2e', minRoughness: 0.28},

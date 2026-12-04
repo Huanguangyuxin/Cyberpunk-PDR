@@ -1,0 +1,113 @@
+{
+  "totalTris": 61206,
+  "objects": {
+    "STEP3_STAIRWELL_ARCH": {
+      "tris": 43020,
+      "materials": 8,
+      "engineBoundsM": {
+        "x": [
+          -20.95,
+          20.95
+        ],
+        "y": [
+          0.012,
+          6.4
+        ],
+        "z": [
+          -22.35,
+          -9.197
+        ]
+      }
+    },
+    "S3_TOUR_SPEAKER_STACK": {
+      "tris": 7406,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -0.457,
+          0.457
+        ],
+        "y": [
+          0.0,
+          2.108
+        ],
+        "z": [
+          -0.4,
+          0.397
+        ]
+      }
+    },
+    "S3_VIP_LOUNGE_CHAIR": {
+      "tris": 3794,
+      "materials": 3,
+      "engineBoundsM": {
+        "x": [
+          -0.315,
+          0.315
+        ],
+        "y": [
+          0.0,
+          0.825
+        ],
+        "z": [
+          -0.315,
+          0.287
+        ]
+      }
+    },
+    "S3_VIP_LOUNGE_TABLE": {
+      "tris": 2634,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -0.35,
+          0.35
+        ],
+        "y": [
+          0.0,
+          0.802
+        ],
+        "z": [
+          -0.35,
+          0.35
+        ]
+      }
+    },
+    "S3_LUXURY_PLANTER": {
+      "tris": 3024,
+      "materials": 6,
+      "engineBoundsM": {
+        "x": [
+          -0.366,
+          0.368
+        ],
+        "y": [
+          0.0,
+          1.231
+        ],
+        "z": [
+          -0.357,
+          0.374
+        ]
+      }
+    },
+    "S3_CEIL_DOWNLIGHT_POD": {
+      "tris": 1328,
+      "materials": 4,
+      "engineBoundsM": {
+        "x": [
+          -0.22,
+          0.22
+        ],
+        "y": [
+          -0.554,
+          -0.516
+        ],
+        "z": [
+          -0.22,
+          0.22
+        ]
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
-import {MeshFilter, RectAreaLight, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
+import {MeshFilter, MeshRenderer, RectAreaLight, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {GlobalTransform, Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
 import {readableMesh} from './pdr-mesh-channels';
 
@@ -35,6 +35,7 @@ export const SAPPHIRE_FOYER_SOLID_COLLIDERS: readonly string[] = [
   'SF_CASINO_BANQUETTE',
   'SF_CASINO_TABLES',
   'SF_BRIDGE_BALUSTRADE',
+  'SF_ENTRANCE_PORTAL',
 ];
 
 export const SAPPHIRE_FOYER_RETIRED_COLLIDERS: readonly string[] = [
@@ -43,6 +44,8 @@ export const SAPPHIRE_FOYER_RETIRED_COLLIDERS: readonly string[] = [
   'Portal lintel',
   'RAIL_BRIDGE_NORTH',
   'RAIL_DECK_SOUTH',
+  'RAIL_GAL_W',
+  'RAIL_GAL_E',
   'Portrait lounge plinth',
   'PDR/P2R_CLUB_ROULETTE_A_BASE',
   'PDR/P2R_CLUB_ROULETTE_A_CARCASS',
@@ -66,6 +69,8 @@ const RETIRED_EXACT_VISUALS = new Set<string>([
   'Bridge supporting webs',
   'RAIL_BRIDGE_NORTH',
   'RAIL_DECK_SOUTH',
+  'RAIL_GAL_W',
+  'RAIL_GAL_E',
   'PDR/SOFFIT_BRIDGE_STRIP_0',
   'PDR/SOFFIT_BRIDGE_STRIP_1',
   'PDR/SOFFIT_BRIDGE_BEAM_SOUTH',
@@ -89,6 +94,10 @@ const RETIRED_EXACT_VISUALS = new Set<string>([
   'PDR/INNER_DOOR_FRAME',
   'Entrance service bezel',
   'Stamped vent louvers',
+  // Retire legacy skinny white hanging pendants over East bar (replaced by symmetric 2x Black Sapphire chandeliers)
+  'Opal pendant envelopes',
+  'Pendant cable',
+  'Pendant ferrule',
 ]);
 
 const RETIRED_PREFIXES = [
@@ -126,14 +135,10 @@ const CLIP_RULES: readonly ClipRule[] = [
     name: 'ARCH_DECK_BEAMS_FASCIA',
     shouldDrop: (_wx, _wy, wz) => wz > -22.65,
   },
-  // Drop West-foyer hanging opal pendants where the new Black Sapphire chandeliers hang; keep East bar pendants intact
+  // Drop the orphaned center ceiling chandelier rosette (`x ≈ 0, z ≈ -9.50`) while keeping the 2 West Casino rosettes (`x ≈ -9.45`)
   {
-    name: 'Opal pendant envelopes',
-    shouldDrop: (wx, _wy, wz) => wx < -5.0 && wz > -15.5,
-  },
-  {
-    name: 'Pendant ferrule',
-    shouldDrop: (wx, _wy, wz) => wx < -5.0 && wz > -15.5,
+    name: 'ARCH_ROOF_BEAMS',
+    shouldDrop: wx => wx > -4.0,
   },
 ];
 
@@ -271,6 +276,19 @@ export async function installStep2SapphireFoyer(
           else hallCollisionSources.delete(row.entity);
         });
       }
+      // Mirror the 2 sculpted champagne-bronze ceiling rosettes (`ARCH_ROOF_BEAMS`: `[-9.45, y, -4.45/-9.15]`)
+      // onto the 2 symmetric East Bar chandeliers (`[+9.45, y, -6.45/-11.15]`) via pure translation `[+18.90, 0, -2.00]`!
+      if (row.name === 'ARCH_ROOF_BEAMS' && world.hasComponent(row.entity, MeshRenderer)) {
+        const mats = Array.from(world.get(row.entity, MeshRenderer).unwrap().materials);
+        const eastRosettes = world.spawn(
+          {component: Name, data: {value: 'PDR/SF_EAST_BAR_CHANDELIER_ROSETTES'}},
+          {component: Transform, data: {pos: [18.90, 0.0, -2.00], quat: [0, 0, 0, 1], scale: [1, 1, 1]}},
+          {component: GlobalTransform, data: {}},
+          {component: MeshFilter, data: {assetHandle: next}},
+          {component: MeshRenderer, data: {materials: mats}},
+        ).unwrap();
+        undo.push(() => world.despawn(eastRosettes).unwrap());
+      }
       clippedSummary.push({name: row.name, droppedTris, keptTris});
     }
 
@@ -318,8 +336,9 @@ export async function installStep2SapphireFoyer(
     mountLight('PDR_SF_BRIDGE_TRUSS_GLOW_E', [6.5, 2.15, -21.20], 9.0, 1.4, 9.5, [1.0, 0.72, 0.42], 6.5, upQuat);
     // Warm architectural wash across the Black Sapphire casino hammered bronze sunburst feature wall (width spans Z = 8.8 m)
     mountLight('PDR_SF_CASINO_WALL_GRAZE', [-11.8, 3.65, -6.80], 8.8, 1.8, 12.5, [1.0, 0.76, 0.48], 7.0, westQuat);
-    // Center foyer chandelier warm downlight
-    mountLight('PDR_SF_FOYER_CHANDELIER', [0.0, 4.95, -9.50], 1.8, 1.8, 42, [1.0, 0.74, 0.44], 9.5, downQuat);
+    // Symmetric East Bar Black Sapphire Crystal Chandeliers (`x = +9.45`, matching West Casino `PDR_CASINO_FIRST/SECOND`)
+    mountLight('PDR_SF_BAR_CHANDELIER_1', [9.45, 4.72, -6.45], 1.45, 1.45, 52, [1.0, 0.72, 0.42], 8.5, downQuat);
+    mountLight('PDR_SF_BAR_CHANDELIER_2', [9.45, 4.72, -11.15], 1.45, 1.45, 52, [1.0, 0.72, 0.42], 8.5, downQuat);
     // South entrance AFTERIMAGE portal warm wash (aimed +Z onto z = 0 portal & honed mineral wall)
     mountLight('PDR_SF_PORTAL_WASH', [0.0, 3.15, -2.35], 5.2, 1.6, 11.0, [1.0, 0.75, 0.46], 6.5, southQuat);
   };

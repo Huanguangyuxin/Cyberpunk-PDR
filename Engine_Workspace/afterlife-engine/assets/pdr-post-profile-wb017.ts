@@ -65,28 +65,18 @@ export const CAMERA_BLOOM = {
 } as const satisfies Partial<CameraData>;
 
 /**
- * GTAO high uses 36 depth candidates at the bounded internal scene resolution.
+ * ForgeaX 0.6.0 UE multi-level AmbientOcclusion at high quality (100), inheriting
+ * calibrated 0.6.0 radius/bias defaults (-1 = AMBIENT_OCCLUSION_INHERIT).
  */
 export const GTAO = {
-  algorithm: 1,            // AMBIENT_OCCLUSION_ALGORITHMS[1] === 'gtao'; integrator may use the existing AMBIENT_OCCLUSION_GTAO constant.
-  application: 0,          // AMBIENT_OCCLUSION_LIGHTING (0.5.1 default)
-  sceneColorStrength: 0.95, // 0.5.1 default
-  sampleCount: 0,          // 0.5.1 default (0 = derived from quality)
-  quality: 2,              // high = 36 depth candidates.
-  radius: 0.3,             // unchanged: covers chair legs, stool bases, booth seats and table pedestals.
-  intensity: 0.8,          // unchanged raw-visibility exponent.
-  /**
-   * 1.0 -> .35 m. Thin occluders (rail posts, chair legs, stool poles, truss tubes) stop darkening surfaces up to 1 m
-   * behind them. Main fix for dark AO halos ("contact shadows too black") without weakening true contact.
-   */
-  thickness: 0.35,
-  /** 1 -> 1.5. Concentrates the depth candidates near the pixel: crisper contact under feet/bases, softer far lift. */
-  distanceExponent: 1.5,
-  distanceFallOff: 1,      // unchanged (Three r184 default).
-  bias: 0,                 // unchanged; engine already compensates 12-bit octahedral normal quantisation.
-  /** Kept 0: AO never darkens direct light, so neon/spot-lit areas keep their colour and contact is not crushed to black. */
-  directLightingStrength: 0,
-  resolutionScale: 1,      // Full resolution preserves small relief and furniture contact.
+  enabled: true,
+  radius: -1,
+  bias: -1,
+  intensity: 0.65,
+  power: 2,
+  fadeDistance: 80,
+  fadeRadius: 50,
+  quality: 100,
 } as const satisfies AmbientOcclusionData;
 
 /**
@@ -105,7 +95,6 @@ export const SSR = {
    * response. Fade begins at .496 and ends at .62; rough mortar/walls remain
    * excluded. Dry appearance comes from the material/film mask, not disabling SSR. */
   maxRoughness: 0.62,
-  waterTemporal: 0,        // WaterSsrTemporalValue.auto (0.5.1 default)
 } as const satisfies ScreenSpaceReflectionData;
 
 /**
@@ -148,16 +137,13 @@ export function validatePostProfile(
   req('camera.bloomThreshold', cam.bloomThreshold, x => x >= 0 && x <= 65504, '[0,65504]');
   req('camera.bloomSmoothWidth', cam.bloomSmoothWidth, x => x >= 0 && x <= 1, '[0,1]');
   req('camera.bloomRadius', cam.bloomRadius, x => x >= 0 && x <= 1, '[0,1]');
-  req('gtao.algorithm', ao.algorithm, x => x === 1, '1 (gtao); 0 would be SSAO and is not allowed here');
-  req('gtao.quality', ao.quality, x => x === 0 || x === 1 || x === 2, '0|1|2');
-  req('gtao.radius', ao.radius, x => x > 0, '> 0');
-  req('gtao.bias', ao.bias, x => x >= 0, '>= 0');
-  req('gtao.intensity', ao.intensity, x => x >= 0, '>= 0');
-  req('gtao.thickness', ao.thickness, x => x > 0, '> 0');
-  req('gtao.distanceExponent', ao.distanceExponent, x => x >= 0, '>= 0');
-  req('gtao.distanceFallOff', ao.distanceFallOff, x => x >= 0 && x <= 1, '[0,1]');
-  req('gtao.resolutionScale', ao.resolutionScale, x => x >= 0.25 && x <= 1, '[0.25,1]');
-  req('gtao.directLightingStrength', ao.directLightingStrength, x => x >= 0 && x <= 1, '[0,1]');
+  req('gtao.quality', ao.quality, x => x === -1 || (x >= 0 && x <= 100), '-1|[0,100]');
+  req('gtao.radius', ao.radius, x => x === -1 || x > 0, '-1|> 0');
+  req('gtao.bias', ao.bias, x => x === -1 || x >= 0, '-1|>= 0');
+  req('gtao.intensity', ao.intensity, x => x === -1 || x >= 0, '-1|>= 0');
+  req('gtao.power', ao.power, x => x === -1 || x > 0, '-1|> 0');
+  req('gtao.fadeDistance', ao.fadeDistance, x => x === -1 || x > 0, '-1|> 0');
+  req('gtao.fadeRadius', ao.fadeRadius, x => x === -1 || x > 0, '-1|> 0');
   req('ssr.maxDistance', ssr.maxDistance, x => x > 0, '> 0 (engine also checks against camera view range)');
   req('ssr.thickness', ssr.thickness, x => x > 0, '> 0');
   req('ssr.maxRoughness', ssr.maxRoughness, x => x >= 0 && x <= 1, '[0,1]');

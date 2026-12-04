@@ -99,7 +99,7 @@ it('retires bridge pillars and legacy casino, clips front ARCH_COLUMNS with coll
   // Architectural lights are deferred until mountLights() (after 32-light fixed budget check)
   expect(mod.read().lights).toHaveLength(0);
   mod.mountLights();
-  expect(mod.read().lights).toHaveLength(5);
+  expect(mod.read().lights).toHaveLength(6);
 
   // Dispose restores original handle & visibility
   mod.dispose();

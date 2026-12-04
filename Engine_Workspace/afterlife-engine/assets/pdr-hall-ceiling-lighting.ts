@@ -14,12 +14,12 @@ export async function installHallCeilingLighting(world: World, assets: AssetRegi
     for (const {entity, materials} of bindings) world.set(entity, MeshRenderer, {materials}).unwrap();
     for (const material of copies.values()) assets.release(material).unwrap();
   };
-  const spot = (name: string, position: number[], intensity: number, inner: number, outer: number) => {
+  const spot = (name: string, position: number[], intensity: number, inner: number, outer: number, color: [number, number, number] = [.46, .74, 1], range = 12.8) => {
     lights.push(world.spawn(
       {component: Name, data: {value: name}},
       {component: Transform, data: {pos: position}},
-      {component: SpotLight, data: {direction: [0,-1,0], color: [1,.69,.38], intensity,
-        innerConeDeg: inner, outerConeDeg: outer, range: 9.2, castShadow: false}},
+      {component: SpotLight, data: {direction: [0,-1,0], color, intensity,
+        innerConeDeg: inner, outerConeDeg: outer, range, castShadow: false}},
     ).unwrap());
   };
   try {
@@ -67,11 +67,11 @@ export async function installHallCeilingLighting(world: World, assets: AssetRegi
       }
       if (recessed) {
         // Measured from the raised fixture origin. The lens is at -0.520 m, the lip at -0.543 m.
-        spot('PDR/HALL_DOWNLIGHT/'+row.name,[row.pos[0],row.pos[1]-.552,row.pos[2]],390,16,32);
+        spot('PDR/HALL_DOWNLIGHT/'+row.name,[row.pos[0],row.pos[1]-.552,row.pos[2]],240,30,58,[.46,.74,1],12.8);
       }
     }
     // Each five-strip stage bank is wired as one broad pool, clear of the louvres.
-    for (const side of [-1,1]) spot('PDR/STAGE_OPAL_BANK/'+(side<0?'W':'E'),[side*3.52,7.29,-39.20],245,19,40);
+    for (const side of [-1,1]) spot('PDR/STAGE_OPAL_BANK/'+(side<0?'W':'E'),[side*3.52,7.29,-39.20],210,22,44,[1,.34,.22],10.5);
   } catch (error) {restore(); throw error;}
   const setEmission = (enabled: boolean) => {
     for (const [handle, intensity] of nominal) {

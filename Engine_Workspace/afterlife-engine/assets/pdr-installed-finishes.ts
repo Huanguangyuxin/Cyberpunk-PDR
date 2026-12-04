@@ -5,7 +5,6 @@ import {Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
 import type {AssetHandle, MaterialRootAsset} from '@forgeax/engine/types';
 import type {ArchitecturalFinish} from './pdr-installed-finish-ids';
 import {retilePbr} from './pdr-native-floor-material';
-import {installFloorAccents} from './pdr-floor-accents';
 
 import barMetal from './pdr-bar-metal.json';
 import {installBarMetalStrips,openBarCanopy} from './pdr-bar-metal';
@@ -163,7 +162,6 @@ export async function installFinishes(
   let scene:AssetHandle<'scene'>|undefined;
   let root:ReturnType<typeof assets.instantiate>|undefined;
   let barStrips:ReturnType<typeof installBarMetalStrips>|undefined;
-  let floorAccents:ReturnType<typeof installFloorAccents>|undefined;
   try{
     // Use the same warm opal as the recessed D189 nosings. The original
     // cool-white edge would otherwise overdraw the new warmer inset.
@@ -239,7 +237,6 @@ export async function installFinishes(
       }
       rebound.push({entity:row.entity,original,installed});
     }
-    floorAccents = installFloorAccents(world,assets,{tread:await material(['tread',1])});
     scene = (await assets.load(assets.parseGuid(sceneGuid),'scene')).unwrap();
     root = assets.instantiate(scene,world);
     if(!root.ok)throw root.error;
@@ -268,7 +265,6 @@ export async function installFinishes(
         world.set(entity,MeshFilter,{assetHandle:value?installed:original}).unwrap();
       }
       for(const {entity} of panels)visible(entity,value);
-      floorAccents?.setEnabled(value);
       for(const {entity,installed,original} of rebound){
         if(world.hasComponent(entity,MeshRenderer))world.set(entity,MeshRenderer,{materials:value?installed:original}).unwrap();
       }
@@ -296,7 +292,7 @@ export async function installFinishes(
     const read = ()=>({enabled,panels:panels.map(row=>row.name),upperFloors,coverage,
       hiddenPublicCarpetMeshes:enabled?publicRugs.map(rug=>rug.name):[],
       hiddenFloorPrints:enabled?['ARCH_FLOOR_INLAY']:[],
-      vipRugScale:enabled ? .48 : 1,floorAccents:floorAccents?.read()??[]});
+      vipRugScale:enabled ? .48 : 1,floorAccents:['S6_ENTRANCE_THRESHOLD']});
     const readBarSurfaces=()=>rows.flatMap(row=>{
       const authored=barFinishes[row.name];
       if(!authored || !world.hasComponent(row.entity,MeshRenderer))return [];
@@ -316,7 +312,6 @@ export async function installFinishes(
 
   function release(){
     barStrips?.dispose();
-    floorAccents?.dispose();
     if(root?.ok)worldDespawnScene(world,root.value).unwrap();
     if(scene!==undefined)assets.release(scene).unwrap();
     for(const mesh of visualMeshes)assets.release(mesh.installed).unwrap();

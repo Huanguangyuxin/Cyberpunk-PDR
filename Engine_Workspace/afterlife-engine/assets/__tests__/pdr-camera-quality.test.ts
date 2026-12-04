@@ -19,7 +19,7 @@ it('enables compatible high effects and restores them on every camera with the a
   const high=controls.read();
   expect(high.antialias).toBe('smaa');
   expect(high.fogQuality).toBe('high');
-  expect(GTAO).toMatchObject({quality:2,resolutionScale:1});
+  expect(GTAO).toMatchObject({enabled:true,quality:100});
   expect(high.effects).toMatchObject({planar:true,contactShadows:true,autoExposure:true,lensFlare:true,
     motionBlur:true,weightedTransparency:true,depthOfField:true,stereo:false,dynamicResolution:false,diffuseGi:false,tracedReflections:false});
   expect(high.unavailable.diffuseGi).toBeTruthy();

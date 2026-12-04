@@ -34,7 +34,7 @@ export function installPracticalLights(world:World, assets:AssetRegistry) {
   const booths=rows.filter(row=>boothPattern.test(row.name));
   const tables=new Map(rows.filter(row=>row.name.startsWith('SSB_TABLE_'))
     .map(row=>[row.name.slice('SSB_TABLE_'.length),row] as const));
-  if(booths.length!==18)throw Error('Missing authored table receiver');
+  if(booths.length!==14)throw Error('Missing authored table receiver');
   const dark=(handle:AssetHandle<'material'>)=>{
     let copy=darkVariants.get(handle);
     if(copy!==undefined)return copy;

@@ -1,0 +1,2896 @@
+{
+  "base": "http://127.0.0.1:64782/",
+  "width": 1440,
+  "height": 810,
+  "chrome": "157.0.8103.80",
+  "startedAt": "2026-11-23T05:40:52.984Z",
+  "baseline": {
+    "ok": true,
+    "collision": {
+      "ready": true,
+      "expected": 149,
+      "pending": 0,
+      "admitted": 149,
+      "excludedCount": 30,
+      "phase2Pending": 0,
+      "entranceExcluded": [
+        "DECOR_ENTRANCE_DOORS"
+      ],
+      "entranceRoster": [
+        {
+          "name": "ARCH_WALL_SOUTH",
+          "entity": 184,
+          "mesh": 1435
+        }
+      ]
+    },
+    "phase2": {
+      "sceneNodes": 58,
+      "renamed": 58,
+      "hiddenOriginalStairs": 64,
+      "hallWallBound": true,
+      "wallSlot": "WB015_M_WALL_NAVY",
+      "solidNames": 24,
+      "retiredColliders": [
+        "DECOR_ENTRANCE_DOORS",
+        "STAIR_E",
+        "STAIR_W",
+        "STAIR_E_GLASS",
+        "STAIR_W_GLASS"
+      ],
+      "portalCut": {
+        "entities": 4,
+        "removed": 1672
+      },
+      "wallBounds": [
+        {
+          "name": "ARCH_WALLS_WEN",
+          "entity": 185,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 312,
+          "aabbFallbackCount": 0,
+          "min": [
+            -14.300000190734863,
+            0,
+            -44.29999923706055
+          ],
+          "max": [
+            14.300000190734863,
+            9.25,
+            0.30000001192092896
+          ],
+          "dimensions": [
+            28.600000381469727,
+            9.25,
+            44.599999248981476
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 733,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "ringBounds": [
+        {
+          "name": "PDR/P2R_RING_FLOOR",
+          "entity": 960,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.600000381469727,
+            -0.012000000104308128,
+            -47.599998474121094
+          ],
+          "max": [
+            17.600000381469727,
+            0.012000000104308128,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            35.20000076293945,
+            0.024000000208616257,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_E",
+          "entity": 961,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.600000381469727,
+            0,
+            -47.599998474121094
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            0.25,
+            3.200000047683716,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_W",
+          "entity": 964,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            -47.599998474121094
+          ],
+          "max": [
+            -17.600000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            0.25,
+            3.200000047683716,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_FRONT",
+          "entity": 962,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            3.5999999046325684
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            3.8499999046325684
+          ],
+          "dimensions": [
+            35.70000076293945,
+            3.200000047683716,
+            0.25
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_REAR",
+          "entity": 963,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            -47.849998474121094
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            -47.599998474121094
+          ],
+          "dimensions": [
+            35.70000076293945,
+            3.200000047683716,
+            0.25
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_CEILING",
+          "entity": 959,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 144,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.600000381469727,
+            3,
+            -47.599998474121094
+          ],
+          "max": [
+            17.600000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            35.20000076293945,
+            0.20000004768371582,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_FLOOR",
+          "entity": 944,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            -0.012000000104308128,
+            -22.399999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.024000000208616257,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_WALLS",
+          "entity": 945,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            0,
+            -22.649999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            6.400000095367432,
+            -9.25
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            6.400000095367432,
+            13.399999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_CEILING",
+          "entity": 942,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            6.400000095367432,
+            -22.399999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            6.619999885559082,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.2199997901916504,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_LANDING_BOTTOM",
+          "entity": 975,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21,
+            0.009999999776482582,
+            -11.5
+          ],
+          "max": [
+            -18,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3,
+            0.0020000003278255463,
+            2
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_TREADS",
+          "entity": 980,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 528,
+          "aabbFallbackCount": 0,
+          "min": [
+            -20.850000381469727,
+            -0.00800000037997961,
+            -17.8799991607666
+          ],
+          "max": [
+            -18.149999618530273,
+            3.6500000953674316,
+            -11.5
+          ],
+          "dimensions": [
+            2.700000762939453,
+            3.6580000957474113,
+            6.379999160766602
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_LANDING_TOP",
+          "entity": 977,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            -18,
+            3.6500000953674316,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            3,
+            0.3000001907348633,
+            4.520000457763672
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_CONNECTOR_W_FLOOR",
+          "entity": 933,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -18,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            -14,
+            3.6500000953674316,
+            -20
+          ],
+          "dimensions": [
+            4,
+            0.3000001907348633,
+            2.3999996185302734
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_PORTAL_W_THRESHOLD",
+          "entity": 949,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -14.449999809265137,
+            0.012000000104308128,
+            -16.600000381469727
+          ],
+          "max": [
+            -13.899999618530273,
+            0.02800000086426735,
+            -13.800000190734863
+          ],
+          "dimensions": [
+            0.5500001907348633,
+            0.01600000075995922,
+            2.8000001907348633
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_GUARD_W",
+          "entity": 937,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            3.6500000953674316,
+            -22.4950008392334
+          ],
+          "max": [
+            -14,
+            4.670000076293945,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            7.200000762939453,
+            1.0199999809265137,
+            4.615001678466797
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_FLOOR",
+          "entity": 940,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            -0.012000000104308128,
+            -22.399999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.024000000208616257,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_WALLS",
+          "entity": 941,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            0,
+            -22.649999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            6.400000095367432,
+            -9.25
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            6.400000095367432,
+            13.399999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_CEILING",
+          "entity": 939,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            6.400000095367432,
+            -22.399999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            6.619999885559082,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.2199997901916504,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_LANDING_BOTTOM",
+          "entity": 970,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            18,
+            0.009999999776482582,
+            -11.5
+          ],
+          "max": [
+            21,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3,
+            0.0020000003278255463,
+            2
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_TREADS",
+          "entity": 974,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 528,
+          "aabbFallbackCount": 0,
+          "min": [
+            18.149999618530273,
+            -0.00800000037997961,
+            -17.8799991607666
+          ],
+          "max": [
+            20.850000381469727,
+            3.6500000953674316,
+            -11.5
+          ],
+          "dimensions": [
+            2.700000762939453,
+            3.6580000957474113,
+            6.379999160766602
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_LANDING_TOP",
+          "entity": 971,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            18,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            21,
+            3.6500000953674316,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            3,
+            0.3000001907348633,
+            4.520000457763672
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_CONNECTOR_E_FLOOR",
+          "entity": 988,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            14,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            18,
+            3.6500000953674316,
+            -20
+          ],
+          "dimensions": [
+            4,
+            0.3000001907348633,
+            2.3999996185302734
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_PORTAL_E_THRESHOLD",
+          "entity": 947,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            13.899999618530273,
+            0.012000000104308128,
+            -16.600000381469727
+          ],
+          "max": [
+            14.449999809265137,
+            0.02800000086426735,
+            -13.800000190734863
+          ],
+          "dimensions": [
+            0.5500001907348633,
+            0.01600000075995922,
+            2.8000001907348633
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_GUARD_E",
+          "entity": 936,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            14,
+            3.6500000953674316,
+            -22.4950008392334
+          ],
+          "max": [
+            21.200000762939453,
+            4.670000076293945,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            7.200000762939453,
+            1.0199999809265137,
+            4.615001678466797
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "navigation": {
+      "mode": "first-person",
+      "camera": "FP_AISLE",
+      "freeMove": true,
+      "eyeHeightM": 1.64,
+      "position": [
+        -0.000002179364628318581,
+        0.8894766569137573,
+        -1.100005865097046
+      ],
+      "grounded": true,
+      "backend": "ForgeaX native Rapier3D"
+    }
+  },
+  "poses": [
+    {
+      "name": "R0_出生点朝正门",
+      "eye": [
+        0,
+        1.64,
+        -1.1
+      ],
+      "target": [
+        0,
+        1.5,
+        5
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          0,
+          1.64,
+          -1.1
+        ],
+        "target": [
+          0,
+          1.5,
+          5
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-route/R0_出生点朝正门.jpg",
+      "fps": "FPS 19.0"
+    }
+  ],
+  "walks": [
+    {
+      "name": "R1_出生点向南穿内门并西行",
+      "reset": [
+        0,
+        1.64,
+        -1.1
+      ],
+      "steps": [
+        {
+          "label": "向南穿内门到前段环廊",
+          "right": 0,
+          "forward": -1,
+          "ticks": 90,
+          "elapsedTicks": 116,
+          "position": [
+            -0.00007799454760970548,
+            0.9018327593803406,
+            3.0932068824768066
+          ],
+          "feetY": 0.011832759380340563,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 49,
+          "sample": [
+            {
+              "tick": 996,
+              "p": [
+                -3.393905601001279e-8,
+                0.8890766501426697,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0009233498573303356,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1014,
+              "p": [
+                -4.009290250905906e-7,
+                0.8894766569137573,
+                -1.1000003814697266
+              ],
+              "feetY": -0.0005233430862426891,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1032,
+              "p": [
+                -5.081626568426145e-7,
+                0.8900020122528076,
+                -0.7733336091041565
+              ],
+              "feetY": 0.000002012252807603865,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1050,
+              "p": [
+                0.000005024592610425316,
+                0.8900404572486877,
+                0.06667927652597427
+              ],
+              "feetY": 0.00004045724868773082,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1068,
+              "p": [
+                0.00005991477519273758,
+                0.9017035961151123,
+                0.9020155668258667
+              ],
+              "feetY": 0.011703596115112291,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1086,
+              "p": [
+                0.000172801039298065,
+                0.90152907371521,
+                1.742011547088623
+              ],
+              "feetY": 0.011529073715209948,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1104,
+              "p": [
+                0.00002573193341959268,
+                0.9017044305801392,
+                2.5798697471618652
+              ],
+              "feetY": 0.011704430580139147,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1122,
+              "p": [
+                -0.00007831742550479248,
+                0.9017606973648071,
+                3.0932066440582275
+              ],
+              "feetY": 0.011760697364807116,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1140,
+              "p": [
+                -0.00007799454760970548,
+                0.9019327759742737,
+                3.0932068824768066
+              ],
+              "feetY": 0.011932775974273668,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "前段环廊向西",
+          "right": -1,
+          "forward": 0,
+          "ticks": 300,
+          "elapsedTicks": 312,
+          "position": [
+            -13.998841285705566,
+            0.9020329713821411,
+            3.093385696411133
+          ],
+          "feetY": 0.0120329713821411,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 153,
+          "sample": [
+            {
+              "tick": 996,
+              "p": [
+                -3.393905601001279e-8,
+                0.8890766501426697,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0009233498573303356,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1053,
+              "p": [
+                0.000015898553101578727,
+                0.8892091512680054,
+                0.20668832957744598
+              ],
+              "feetY": -0.0007908487319946422,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1110,
+              "p": [
+                -0.00006789661711081862,
+                0.9021173715591431,
+                2.8598718643188477
+              ],
+              "feetY": 0.012117371559143053,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1167,
+              "p": [
+                -1.2133817672729492,
+                0.9020674824714661,
+                3.093205451965332
+              ],
+              "feetY": 0.012067482471466051,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1224,
+              "p": [
+                -3.8730852603912354,
+                0.901606023311615,
+                3.093205451965332
+              ],
+              "feetY": 0.011606023311614977,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1281,
+              "p": [
+                -6.532802104949951,
+                0.9016937613487244,
+                3.0932223796844482
+              ],
+              "feetY": 0.011693761348724352,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1338,
+              "p": [
+                -9.192794799804688,
+                0.901165246963501,
+                3.093226671218872
+              ],
+              "feetY": 0.011165246963500963,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1395,
+              "p": [
+                -11.852229118347168,
+                0.9024292826652527,
+                3.0933971405029297
+              ],
+              "feetY": 0.012429282665252672,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1452,
+              "p": [
+                -13.998841285705566,
+                0.901932954788208,
+                3.093385696411133
+              ],
+              "feetY": 0.011932954788207994,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "继续向西进西带",
+          "right": -1,
+          "forward": 0,
+          "ticks": 60,
+          "elapsedTicks": 76,
+          "position": [
+            -16.798837661743164,
+            0.9018080234527588,
+            3.0932676792144775
+          ],
+          "feetY": 0.011808023452758776,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 178,
+          "sample": [
+            {
+              "tick": 996,
+              "p": [
+                -3.393905601001279e-8,
+                0.8890766501426697,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0009233498573303356,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1062,
+              "p": [
+                0.00004958638601237908,
+                0.9018211960792542,
+                0.6220180988311768
+              ],
+              "feetY": 0.011821196079254137,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1128,
+              "p": [
+                -0.00007775305857649073,
+                0.9020327925682068,
+                3.0932066440582275
+              ],
+              "feetY": 0.012032792568206774,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1194,
+              "p": [
+                -2.473324775695801,
+                0.9009822607040405,
+                3.093210220336914
+              ],
+              "feetY": 0.010982260704040514,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1260,
+              "p": [
+                -5.5528106689453125,
+                0.9019312262535095,
+                3.0932185649871826
+              ],
+              "feetY": 0.011931226253509508,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1326,
+              "p": [
+                -8.632779121398926,
+                0.9015259742736816,
+                3.0932257175445557
+              ],
+              "feetY": 0.011525974273681627,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1392,
+              "p": [
+                -11.71226692199707,
+                0.9017287492752075,
+                3.0933969020843506
+              ],
+              "feetY": 0.011728749275207506,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1458,
+              "p": [
+                -14.138842582702637,
+                0.9019999504089355,
+                3.0933854579925537
+              ],
+              "feetY": 0.011999950408935534,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1524,
+              "p": [
+                -16.798837661743164,
+                0.9019080400466919,
+                3.0932676792144775
+              ],
+              "feetY": 0.011908040046691881,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 1025,
+        "position": [
+          -4.44968094370779e-7,
+          0.8893038630485535,
+          -1.100000262260437
+        ],
+        "feetY": -0.0006961369514465465,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 10,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 1529,
+        "position": [
+          -16.798837661743164,
+          0.9018080234527588,
+          3.0932676792144775
+        ],
+        "feetY": 0.011808023452758776,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 178,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "R2_出生点向北到西侧门洞",
+      "reset": [
+        0,
+        1.64,
+        -1.1
+      ],
+      "steps": [
+        {
+          "label": "大厅内向北",
+          "right": 0,
+          "forward": 1,
+          "ticks": 300,
+          "elapsedTicks": 316,
+          "position": [
+            0.0008138383855111897,
+            0.8897939324378967,
+            -15.09804630279541
+          ],
+          "feetY": -0.0002060675621032848,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 119,
+          "sample": [
+            {
+              "tick": 1530,
+              "p": [
+                -3.393905601001279e-8,
+                0.8890766501426697,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0009233498573303356,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1572,
+              "p": [
+                0.000014206696505425498,
+                0.8900440335273743,
+                -1.2400060892105103
+              ],
+              "feetY": 0.000044033527374254255,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1614,
+              "p": [
+                -0.00003346767698531039,
+                0.8885917067527771,
+                -3.2000045776367188
+              ],
+              "feetY": -0.0014082932472229137,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1656,
+              "p": [
+                -0.000017111200577346608,
+                0.890417218208313,
+                -5.159881114959717
+              ],
+              "feetY": 0.00041721820831297496,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1698,
+              "p": [
+                -0.000009040137229021639,
+                0.8899797797203064,
+                -7.119807243347168
+              ],
+              "feetY": -0.000020220279693616838,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1740,
+              "p": [
+                -0.000042754119931487367,
+                0.8899802565574646,
+                -9.079690933227539
+              ],
+              "feetY": -0.000019743442535413713,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1782,
+              "p": [
+                -0.0001223917497554794,
+                0.8920217752456665,
+                -11.039328575134277
+              ],
+              "feetY": 0.0020217752456664906,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1824,
+              "p": [
+                0.0009803699795156717,
+                0.8886374831199646,
+                -12.998557090759277
+              ],
+              "feetY": -0.0013625168800354137,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1866,
+              "p": [
+                0.0008207233622670174,
+                0.890024721622467,
+                -14.95805835723877
+              ],
+              "feetY": 0.000024721622467027693,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "向西穿平层门洞",
+          "right": -1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 365,
+          "position": [
+            -15.844756126403809,
+            0.9020516872406006,
+            -15.097296714782715
+          ],
+          "feetY": 0.012051687240600573,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 241,
+          "sample": [
+            {
+              "tick": 1530,
+              "p": [
+                -3.393905601001279e-8,
+                0.8890766501426697,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0009233498573303356,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1620,
+              "p": [
+                -0.000033532069210195914,
+                0.8891913294792175,
+                -3.48000431060791
+              ],
+              "feetY": -0.000808670520782484,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1710,
+              "p": [
+                -0.00004450492633623071,
+                0.8896311521530151,
+                -7.679732799530029
+              ],
+              "feetY": -0.0003688478469848766,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1800,
+              "p": [
+                -0.0001437473838450387,
+                0.8900336623191833,
+                -11.87913703918457
+              ],
+              "feetY": 0.00003366231918333629,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1890,
+              "p": [
+                -0.23253610730171204,
+                0.8899707198143005,
+                -15.098013877868652
+              ],
+              "feetY": -0.000029280185699476213,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1980,
+              "p": [
+                -4.431662082672119,
+                0.8923512101173401,
+                -15.09778881072998
+              ],
+              "feetY": 0.0023512101173400746,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2070,
+              "p": [
+                -8.631031036376953,
+                0.8895116448402405,
+                -15.097304344177246
+              ],
+              "feetY": -0.0004883551597595348,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2160,
+              "p": [
+                -12.829901695251465,
+                0.8898975849151611,
+                -15.097257614135742
+              ],
+              "feetY": -0.00010241508483888051,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2250,
+              "p": [
+                -15.844756126403809,
+                0.9020516872406006,
+                -15.097296714782715
+              ],
+              "feetY": 0.012051687240600573,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 1569,
+        "position": [
+          -8.533820050615759e-7,
+          0.8897767663002014,
+          -1.1000007390975952
+        ],
+        "feetY": -0.0002232336997985973,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 14,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 2250,
+        "position": [
+          -15.844756126403809,
+          0.9020516872406006,
+          -15.097296714782715
+        ],
+        "feetY": 0.012051687240600573,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 241,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "R3_前段环廊已知可用对照",
+      "reset": [
+        0,
+        1.64,
+        2
+      ],
+      "steps": [
+        {
+          "label": "向西至西南角",
+          "right": -1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 365,
+          "position": [
+            -15.865625381469727,
+            0.9018504619598389,
+            1.9997931718826294
+          ],
+          "feetY": 0.011850461959838854,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 135,
+          "sample": [
+            {
+              "tick": 2253,
+              "p": [
+                -3.142277904544244e-8,
+                0.8903000354766846,
+                2
+              ],
+              "feetY": 0.000300035476684557,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2301,
+              "p": [
+                -0.4666175842285156,
+                0.8987597823143005,
+                2.0002951622009277
+              ],
+              "feetY": 0.008759782314300524,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2349,
+              "p": [
+                -2.706639051437378,
+                0.9018681645393372,
+                2.0000569820404053
+              ],
+              "feetY": 0.011868164539337145,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2397,
+              "p": [
+                -4.946368217468262,
+                0.9020057320594788,
+                2.000028133392334
+              ],
+              "feetY": 0.012005732059478746,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2445,
+              "p": [
+                -7.186349391937256,
+                0.9013988375663757,
+                2.0000252723693848
+              ],
+              "feetY": 0.011398837566375719,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2493,
+              "p": [
+                -9.426321983337402,
+                0.9019458293914795,
+                2.0000221729278564
+              ],
+              "feetY": 0.011945829391479479,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2541,
+              "p": [
+                -11.665684700012207,
+                0.9023862481117249,
+                1.9999914169311523
+              ],
+              "feetY": 0.01238624811172484,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2589,
+              "p": [
+                -13.90562915802002,
+                0.90191251039505,
+                1.9999754428863525
+              ],
+              "feetY": 0.011912510395050036,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2637,
+              "p": [
+                -15.865625381469727,
+                0.901950478553772,
+                1.9997931718826294
+              ],
+              "feetY": 0.01195047855377196,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 2291,
+        "position": [
+          -1.443137023215968e-7,
+          0.8941006660461426,
+          2.000000238418579
+        ],
+        "feetY": 0.004100666046142565,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 13,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 2657,
+        "position": [
+          -15.865625381469727,
+          0.901950478553772,
+          1.9997931718826294
+        ],
+        "feetY": 0.01195047855377196,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 135,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    }
+  ],
+  "errors": [],
+  "fpsAtReady": "FPS 20.0",
+  "hudCollision": "碰撞：149/149 已就绪",
+  "navStatus": {
+    "collisionReady": true,
+    "admitted": 149,
+    "total": 149,
+    "firstPerson": true,
+    "freeMove": true,
+    "grounded": true,
+    "position": [
+      -15.865625381469727,
+      0.9020504951477051,
+      1.9997931718826294
+    ]
+  },
+  "fps": "FPS 30.0",
+  "frames": 1117,
+  "fatal": null,
+  "renderReadout": "",
+  "finishedAt": "2026-11-23T05:42:16.757Z"
+}

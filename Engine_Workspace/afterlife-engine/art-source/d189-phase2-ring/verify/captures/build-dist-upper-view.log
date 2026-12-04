@@ -1,0 +1,1026 @@
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: UASTC LDR 4x4 Effort Level (0-4): 0
+Encoding slice 0
+Encoding slice 1
+Encoding slice 2
+Encoding slice 3
+Encoding slice 4
+Encoding slice 5
+Encoding slice 6
+Encoding slice 7
+Encoding slice 8
+Encoding slice 9
+Encoding slice 10
+Encoding slice 11
+basis_compressor::process: Success
+Total slices: 12
+Slice: 0, alpha: 0, orig width/height: 2048x2048, width/height: 2048x2048, first_block: 0, image_index: 0, mip_level: 0, iframe: 0
+Slice: 1, alpha: 0, orig width/height: 1024x1024, width/height: 1024x1024, first_block: 262144, image_index: 0, mip_level: 1, iframe: 0
+Slice: 2, alpha: 0, orig width/height: 512x512, width/height: 512x512, first_block: 327680, image_index: 0, mip_level: 2, iframe: 0
+Slice: 3, alpha: 0, orig width/height: 256x256, width/height: 256x256, first_block: 344064, image_index: 0, mip_level: 3, iframe: 0
+Slice: 4, alpha: 0, orig width/height: 128x128, width/height: 128x128, first_block: 348160, image_index: 0, mip_level: 4, iframe: 0
+Slice: 5, alpha: 0, orig width/height: 64x64, width/height: 64x64, first_block: 349184, image_index: 0, mip_level: 5, iframe: 0
+Slice: 6, alpha: 0, orig width/height: 32x32, width/height: 32x32, first_block: 349440, image_index: 0, mip_level: 6, iframe: 0
+Slice: 7, alpha: 0, orig width/height: 16x16, width/height: 16x16, first_block: 349504, image_index: 0, mip_level: 7, iframe: 0
+Slice: 8, alpha: 0, orig width/height: 8x8, width/height: 8x8, first_block: 349520, image_index: 0, mip_level: 8, iframe: 0
+Slice: 9, alpha: 0, orig width/height: 4x4, width/height: 4x4, first_block: 349524, image_index: 0, mip_level: 9, iframe: 0
+Slice: 10, alpha: 0, orig width/height: 2x2, width/height: 4x4, first_block: 349525, image_index: 0, mip_level: 10, iframe: 0
+Slice: 11, alpha: 0, orig width/height: 1x1, width/height: 4x4, first_block: 349526, image_index: 0, mip_level: 11, iframe: 0
+Mode: ETC1S Quality (0-255): 128, Comp Level (Effort, 0-6): 0
+basis_compressor::process: Success
+
+new URL("rapier_wasm3d_bg.wasm",import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 470.9s of this 474.2s build (99%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin forgeax:pack buildStart (98%, 462.8s, 1 call)
+  - plugin forgeax:plugin-programs generateBundle (1%, 2.8s, 1 call)
+  - plugin forgeax:shader buildStart (1%, 2.6s, 1 call)
+  - plugin forgeax:execution-worker-entries load (0%, 1.1s, 242 calls)
+4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin forgeax:execution-worker-entries resolveId (1846 calls)
+  - plugin forgeax:plugin-programs load (237 calls)
+  - plugin forgeax:execution-worker-entries transform (243 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+{"ok":true,"command":"project build","value":{"schemaVersion":"1.0.0","target":"browser","project":{"id":"afterlife-engine","name":"Cyberpunk PDR - Optics019 local engine extension"},"base":"/","runtime":{"packIndexUrl":"pack-index.json","shaderManifestUrl":"shaders/manifest.json"},"manifestPath":"/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/dist-d189-phase2-ring/forgeax-dist.json","entry":"index.html","artifactCount":211,"artifactBytes":377460869,"largestArtifacts":[{"path":"assets/bundles/d257ef55eecff84d43467b3f36f95636888e1a5849c1f129baf4a2834038066a.bin","bytes":143034666},{"path":"assets/bundles/448b8d4a77ac5e8db98531a2856ca572e122b31b4c499141ff04c3af09b435fe.bin","bytes":57304515},{"path":"assets/bundles/d9c0f87b90ec36d98422a0ac9368c946fa953548bf0d3c33c8bc54f934810574.bin","bytes":37700688}]},"artifacts":[],"omitted":{"fields":["value.artifacts"],"flag":"--detail"}}

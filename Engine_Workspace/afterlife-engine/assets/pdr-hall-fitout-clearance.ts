@@ -1,24 +1,34 @@
 import type {World,EntityHandle} from '@forgeax/engine/ecs';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {AssetHandle,MeshAsset} from '@forgeax/engine/types';
-import {createBoxGeometry,packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
+import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {MeshFilter,MeshRenderer,Visibility,VisibilityStateValue} from '@forgeax/engine/render';
 import {Name,Transform} from '@forgeax/engine/scene';
 import spec from './pdr-hall-fitout-spec.json';
-import {installLegacyFixtureFit} from './pdr-legacy-fixture-fit';
 import {readableMesh} from './pdr-mesh-channels';
 
 const removal:Record<string,string[]>=spec.remove;
 const fits:Record<string,(typeof spec.fits)[keyof typeof spec.fits]>=spec.fits;
+const LEGACY_STAGE_TRUSS_POSE_DY:Readonly<Record<string,number>>={
+  STAGE_MOVING_HEAD_1:-0.23,
+  STAGE_MOVING_HEAD_2:-0.23,
+  STAGE_MOVING_HEAD_5:-0.23,
+  STAGE_MOVING_HEAD_6:-0.23,
+  L22_STAGE_HEAD_1:-0.23,
+  L27_STAGE_HEAD_6:-0.23,
+};
 type Mesh=AssetHandle<'mesh'>;
 export function installHallFitoutClearance(world:World,assets:AssetRegistry,collisionSources:Map<number,Mesh>){
   const rows=Array.from(world.query({read:[Name,MeshFilter,MeshRenderer]}).unwrap(),q=>({
     name:q.get(Name).value,entity:q.entity,handle:q.get(MeshFilter).assetHandle,materials:Array.from(q.get(MeshRenderer).materials)}));
+  const stageMoves=Array.from(world.query({read:[Name,Transform]}).unwrap(),r=>({
+    e:r.entity,n:r.get(Name).value,p:Array.from(r.get(Transform).pos),
+  })).filter(r=>LEGACY_STAGE_TRUSS_POSE_DY[r.n]!==undefined);
+  if(stageMoves.length!==Object.keys(LEGACY_STAGE_TRUSS_POSE_DY).length)
+    throw new Error('Incomplete stage truss fixture poses '+stageMoves.map(r=>r.n));
   const replacements:{e:EntityHandle,before:Mesh,after:Mesh}[]=[];
   const originals:{e:EntityHandle,state:number|undefined}[]=[];
-  const pivots:EntityHandle[]=[];
-  let block:Mesh|undefined,enabled=false;
-  let previousFixtures:ReturnType<typeof installLegacyFixtureFit>|undefined;
+  let enabled=false;
   const audit:Record<string,{removed:number,adjusted:number}>={};
   const show=(e:EntityHandle,state:number|undefined)=>{
     if(state===undefined){
@@ -28,18 +38,17 @@ export function installHallFitoutClearance(world:World,assets:AssetRegistry,coll
   };
   function setEnabled(on:boolean){
     if(on===enabled)return;
-    previousFixtures?.setEnabled(on);
+    for(const r of stageMoves){
+      const dy=LEGACY_STAGE_TRUSS_POSE_DY[r.n];
+      world.set(r.e,Transform,{pos:on?[r.p[0],r.p[1]+dy,r.p[2]]:r.p}).unwrap();
+    }
     for(const r of replacements)world.set(r.e,MeshFilter,{assetHandle:on?r.after:r.before}).unwrap();
     for(const r of originals)show(r.e,on?VisibilityStateValue.hidden:r.state);
-    for(const e of pivots)show(e,on?VisibilityStateValue.inherited:VisibilityStateValue.hidden);
     enabled=on;
   }
   function dispose(){
     setEnabled(false);
-    previousFixtures?.dispose();
     for(const r of replacements){assets.release(r.after);collisionSources.delete(r.e);}
-    for(const e of pivots)world.despawn(e);
-    if(block!==undefined)assets.release(block);
   }
   try{
     for(const r of rows){
@@ -103,20 +112,7 @@ export function installHallFitoutClearance(world:World,assets:AssetRegistry,coll
     }
     if(Object.keys(audit).length!==Object.keys(removal).length+Object.keys(fits).length
       ||originals.length!==spec.hidden.length)throw new Error('Incomplete hall fitout bindings');
-    const mount=rows.find(r=>r.name==='PDR/MOVING_HEAD_0/mount');
-    if(!mount)throw new Error('Missing fitted stage mount');
-    const socket=assets.read(mount.handle).unwrap().materialSlots[0];
-    const [w,h,d]=spec.pivot.dimensions;
-    const geometry=createBoxGeometry(w,h,d).unwrap();
-    block=assets.create({...geometry,materialSlots:geometry.materialSlots.map(s=>({...s,defaultMaterial:socket.defaultMaterial}))}).unwrap();
-    for(const [i,x] of spec.pivot.x.entries())pivots.push(world.spawn(
-      {component:Name,data:{value:'PDR/stage-yaw-pivot-'+i}},
-      {component:Transform,data:{pos:[x,spec.pivot.y,spec.pivot.z]}},
-      {component:MeshFilter,data:{assetHandle:block}},
-      {component:MeshRenderer,data:{materials:geometry.materialSlots.map(()=>mount.materials[0]??0)}},
-    ).unwrap());
-    previousFixtures=installLegacyFixtureFit(world,assets);
     setEnabled(true);
-    return {setEnabled,dispose,read:()=>({enabled,audit,originalCollisionOwners:collisionSources.size,stagePivots:pivots.length,retired:spec.hidden,fixtures:previousFixtures?.read()})};
+    return {setEnabled,dispose,read:()=>({enabled,audit,originalCollisionOwners:collisionSources.size,stagePivots:0,retired:spec.hidden,fixtures:{enabled,owners:stageMoves.map(r=>r.n),clampParts:0}})};
   }catch(error){dispose();throw error;}
 }

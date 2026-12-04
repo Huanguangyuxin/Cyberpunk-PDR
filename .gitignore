@@ -5,6 +5,10 @@
 **/dist/
 **/release/
 **/__pycache__/
+**/*.pyc
+**/*.blend1
+**/*.blend2
+**/*jtOx3x
 **/.DS_Store
 **/.env
 **/.env.*

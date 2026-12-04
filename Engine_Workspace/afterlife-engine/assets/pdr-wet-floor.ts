@@ -75,8 +75,8 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   retained.push(cooked);
   const handle=assets.copy(cooked).unwrap(),source=assets.read(handle).unwrap();
   materials.push(handle);
-  const hallPaving=guid===installed.standard[0]||guid===installed.planar[0];
-  const finish=hallPaving?{baseColor:[.29,.275,.26,1],roughness:.59,specular:.50}:undefined;
+  const hallPaving=guid===installed.standard[0]||guid===installed.planar[0]||guid===installed.standard[1]||guid===installed.planar[1];
+  const finish=hallPaving?{baseColor:[.13,.135,.155,1],roughness:.33,specular:.80}:undefined;
   assets.update(handle,{values:{...source.values,...finish,wetMaskTexture:bind(maskTexture),filmNormalTexture:bind(filmTexture)}}).unwrap();
   materialCache.set(guid,handle);
   return handle;

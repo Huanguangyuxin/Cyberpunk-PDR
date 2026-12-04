@@ -15,8 +15,7 @@ import type {World, EntityHandle} from '@forgeax/engine/ecs';
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {readableMesh} from './pdr-mesh-channels';
-import {createBoxGeometry} from '@forgeax/engine/geometry';
-import {Layer, Materials, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
+import {MeshFilter, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {Name, Transform, GlobalTransform, worldDespawnScene} from '@forgeax/engine/scene';
 import {INNER_HINGE_X as DOOR_HINGE_X, INNER_HINGE_Z as DOOR_HINGE_Z, prepareInnerDoor} from './pdr-inner-door';
 import {BODY} from './pdr-physical-navigation';
@@ -133,13 +132,6 @@ export interface Phase2Ring {
   /** Retire the legacy door fittings and mount the authored frame and hinged leaves.
    *  Call at the end of the fitout chain, after every finish owner has run. */
   mountEntranceDoors(): void;
-  /** Stand a readable bronze jamb + amber reveal around both level portals. */
-  mountPortalJambs(): number;
-  /** Finish the upper connector jambs at the hall wall. */
-  mountUpperJambs(): number;
-  /** Build the shallow street vestibule beyond the separate outer entrance.
-   *  Returns the runtime names that MUST be registered as static colliders. */
-  mountStreetVestibule(): readonly string[];
   /** Request open / closed; the swing is animated by tickEntranceDoor(). */
   setEntranceDoor(open: boolean): EntranceDoorState;
   /** Advance the swing. Safe to call every frame; no-ops once settled. */
@@ -319,174 +311,6 @@ export async function installPhase2Ring(
     doorMounted = true;
   };
 
-  let portalJambsMounted = false;
-  let portalJambCount = 0;
-  let upperJambsMounted = false;
-  let upperJambCount = 0;
-  let vestibuleMounted = false;
-  let vestibuleCount = 0;
-  const vestibuleColliderNames: string[] = [];
-
-  // Self-contained runtime materials. Reading a material handle back off an
-  // instantiated GLB entity is unreliable (its slot can be an unresolved
-  // reference) and a missing finish would fail the whole project startup.
-  // Same Materials.standard pattern as installElevationAndSoffitLights. No
-  // native PointLight / SpotLight / RectAreaLight is added: the 32-light
-  // budget and the emissive-only ring lighting stay untouched.
-  type Finishes = {bronze: AssetHandle<'material'>; amber: AssetHandle<'material'>;
-    graphite: AssetHandle<'material'>; burgundy: AssetHandle<'material'>};
-  let finishes: Finishes | null = null;
-  const getFinishes = (): Finishes => {
-    if (!finishes) {
-      const bronze = assets.create(Materials.standard({
-        baseColor: [0.48, 0.33, 0.16, 1], metallic: 0.82, roughness: 0.30,
-        emissive: [0.18, 0.10, 0.03], emissiveIntensity: 0.6,
-      })).unwrap();
-      const amber = assets.create(Materials.standard({
-        baseColor: [0.02, 0.015, 0.01, 1], metallic: 0.0, roughness: 0.40,
-        emissive: [1.0, 0.55, 0.18], emissiveIntensity: 3.0,
-      })).unwrap();
-      const graphite = assets.create(Materials.standard({
-        baseColor: [0.085, 0.09, 0.11, 1], metallic: 0.32, roughness: 0.62,
-        emissive: [0.02, 0.02, 0.03], emissiveIntensity: 0.35,
-      })).unwrap();
-      const burgundy = assets.create(Materials.standard({
-        baseColor: [0.20, 0.045, 0.065, 1], metallic: 0.15, roughness: 0.58,
-        emissive: [0.06, 0.01, 0.02], emissiveIntensity: 0.5,
-      })).unwrap();
-      held.push(bronze, amber, graphite, burgundy);
-      finishes = {bronze, amber, graphite, burgundy};
-    }
-    return finishes;
-  };
-  const spawnBox = (
-    name: string, size: readonly [number, number, number],
-    pos: readonly [number, number, number], mat: AssetHandle<'material'>,
-    bucket: 'jamb' | 'upper' | 'vest', solid = false,
-  ): void => {
-    const geom = createBoxGeometry(size[0], size[1], size[2]).unwrap();
-    const handle = assets.create(geom).unwrap();
-    held.push(handle);
-    const entity = world.spawn(
-      {component: Name, data: {value: name}},
-      {component: Transform, data: {pos: [...pos]}},
-      {component: Layer, data: {value: 0}},
-      {component: MeshFilter, data: {assetHandle: handle}},
-      {component: MeshRenderer, data: {materials: geom.materialSlots.map(() => mat)}},
-    ).unwrap();
-    undo.push(() => world.despawn(entity).unwrap());
-    if (bucket === 'jamb') portalJambCount++;
-    else if (bucket === 'upper') upperJambCount++;
-    else {
-      vestibuleCount++;
-      if (solid) vestibuleColliderNames.push(name);
-    }
-  };
-
-  /** A portal cut through the brick skin alone reads as a hole in the wall.
-   *  Each edge gets a dark graphite outer leaf (covering the 0.50 m over-clip
-   *  band) and a thin bronze inner leaf, all across the full wall thickness,
-   *  with an amber reveal exactly on the clear 2.8 m opening. Nothing here is
-   *  a collider; the 24 registered ring solids stay as-is. */
-  const mountPortalJambs = (): number => {
-    if (portalJambsMounted) return portalJambCount;
-    const f = getFinishes();
-    const [z0, z1] = PORTAL_Z;
-    const zc = (z0 + z1) / 2, zlen = z1 - z0;
-    const h = PORTAL_JAMB_HEIGHT;
-    const g = PORTAL_JAMB_GRAPHITE, b = PORTAL_JAMB_BRONZE;
-    const lining = .008;
-    for (const [side, tag] of [[-1, 'W'], [1, 'E']] as const) {
-      const jx = side * PORTAL_JAMB_X, rx = side * PORTAL_REVEAL_X;
-      const P = (n: string) => 'PDR/P2R_PORTAL_' + tag + '_' + n;
-      // Left edge: outer band toward -z; right edge: outer band toward +z.
-      spawnBox(P('JAMB_0_GRAPHITE'), [PORTAL_JAMB_THICK, h, g],
-        [jx, h / 2, z0 - PORTAL_TRIM_WIDTH + g / 2], f.graphite, 'jamb');
-      spawnBox(P('JAMB_0_BRONZE'), [PORTAL_JAMB_THICK, h, b + lining],
-        [jx, h / 2, z0 - (b - lining) / 2], f.bronze, 'jamb');
-      spawnBox(P('JAMB_1_BRONZE'), [PORTAL_JAMB_THICK, h, b + lining],
-        [jx, h / 2, z1 + (b - lining) / 2], f.bronze, 'jamb');
-      spawnBox(P('JAMB_1_GRAPHITE'), [PORTAL_JAMB_THICK, h, g],
-        [jx, h / 2, z1 + PORTAL_TRIM_WIDTH - g / 2], f.graphite, 'jamb');
-      // Lintel only over the clear opening; the tall jambs already cover the
-      // over-clip bands up to 3.10 m.
-      spawnBox(P('LINTEL'), [PORTAL_JAMB_THICK, PORTAL_LINTEL_BRONZE_TOP - 2.80 + lining, zlen - 2*lining],
-        [jx, (2.80 + PORTAL_LINTEL_BRONZE_TOP) / 2, zc], f.bronze, 'jamb');
-      spawnBox(P('LINTEL_UPPER'), [PORTAL_JAMB_THICK, h - PORTAL_LINTEL_BRONZE_TOP, zlen - 2*lining],
-        [jx, (PORTAL_LINTEL_BRONZE_TOP + h) / 2, zc], f.graphite, 'jamb');
-      for (const [i, z] of [z0, z1].entries()) {
-        spawnBox(P('REVEAL_' + i), [PORTAL_REVEAL_THICK, 2.7375, 0.045],
-          [rx, 1.38875, z], f.amber, 'jamb');
-      }
-      spawnBox(P('REVEAL_HEAD'), [PORTAL_REVEAL_THICK, 0.045, zlen + .045],
-        [rx, 2.78, zc], f.amber, 'jamb');
-    }
-    portalJambsMounted = true;
-    return portalJambCount;
-  };
-
-  const mountUpperJambs = (): number => {
-    if (upperJambsMounted) return upperJambCount;
-    const f = getFinishes();
-    const thick = PORTAL_JAMB_THICK;
-    for (const [side, tag] of [[-1, 'W'], [1, 'E']] as const) {
-      const jx = side * PORTAL_JAMB_X, rx = side * PORTAL_REVEAL_X;
-      const U = (n: string) => 'PDR/P2R_UPPER_' + tag + '_' + n;
-      const [u0, u1] = UPPER_Z;
-      const uzc = (u0 + u1) / 2, ulen = u1 - u0;
-      const uh = UPPER_HEAD - UPPER_SILL;
-      const uyc = (UPPER_SILL + UPPER_HEAD) / 2;
-      const lining = 0.006;
-      // Side bands butt against one another. The copper inner face sits
-      // clear of the structural return to avoid coplanar reflections.
-      spawnBox(U('JAMB_0_GRAPHITE'), [thick, uh, PORTAL_JAMB_GRAPHITE],
-        [jx, uyc, u0 - PORTAL_TRIM_WIDTH + PORTAL_JAMB_GRAPHITE / 2], f.graphite, 'upper');
-      spawnBox(U('JAMB_0_BRONZE'), [thick, uh, PORTAL_JAMB_BRONZE + lining],
-        [jx, uyc, u0 - (PORTAL_JAMB_BRONZE - lining) / 2], f.bronze, 'upper');
-      spawnBox(U('JAMB_1_BRONZE'), [thick, uh, PORTAL_JAMB_BRONZE + lining],
-        [jx, uyc, u1 + (PORTAL_JAMB_BRONZE - lining) / 2], f.bronze, 'upper');
-      spawnBox(U('JAMB_1_GRAPHITE'), [thick, uh, PORTAL_JAMB_GRAPHITE],
-        [jx, uyc, u1 + PORTAL_TRIM_WIDTH - PORTAL_JAMB_GRAPHITE / 2], f.graphite, 'upper');
-      spawnBox(U('LINTEL'), [thick, PORTAL_JAMB_BRONZE, ulen - 2 * lining],
-        [jx, UPPER_HEAD - PORTAL_JAMB_BRONZE / 2, uzc], f.bronze, 'upper');
-      spawnBox(U('HEAD_REVEAL'), [PORTAL_REVEAL_THICK, 0.045, ulen + .045],
-        [rx, UPPER_HEAD - 0.0225, uzc], f.amber, 'upper');
-      for (const [i, z] of [u0, u1].entries()) {
-        spawnBox(U('REVEAL_' + i), [PORTAL_REVEAL_THICK, uh - .045, 0.045],
-          [rx, uyc - .0225, z], f.amber, 'upper');
-      }
-    }
-    upperJambsMounted = true;
-    return upperJambCount;
-  };
-
-  /** Beyond the separate street entrance there used to be no geometry at all:
-   *  looking straight through the open inner door showed a plain white void,
-   *  and walking out left the capsule with no floor. A shallow dark vestibule
-   *  gives the exterior real depth. Four of its boxes are returned so the pack
-   *  can register them as native static trimesh colliders. */
-  const mountStreetVestibule = (): readonly string[] => {
-    if (vestibuleMounted) return vestibuleColliderNames;
-    const f = getFinishes();
-    const [z0, z1] = VEST_Z;
-    const zc = (z0 + z1) / 2, zlen = z1 - z0;
-    const h = VEST_TOP, w = VEST_X * 2 + 0.12;
-    const P = (n: string) => 'PDR/P2R_VEST_' + n;
-    spawnBox(P('FLOOR'), [w, 0.04, zlen], [0, -0.02, zc], f.graphite, 'vest', true);
-    for (const [side, tag] of [[-1, 'W'], [1, 'E']] as const) {
-      spawnBox(P('WALL_' + tag), [0.12, h, zlen],
-        [side * (VEST_X + 0.06), h / 2, zc], f.graphite, 'vest', true);
-      spawnBox(P('GUIDE_' + tag), [0.035, 0.05, zlen - 0.30],
-        [side * (VEST_X - 0.02), 0.18, zc], f.amber, 'vest');
-      spawnBox(P('PILASTER_' + tag), [0.06, 2.50, 0.06],
-        [side * (VEST_X - 0.05), 1.55, z1 - 0.28], f.bronze, 'vest');
-    }
-    spawnBox(P('BACK'), [w, h, 0.12], [0, h / 2, z1 + 0.06], f.burgundy, 'vest', true);
-    spawnBox(P('CEILING'), [w, 0.08, zlen], [0, h + 0.04, zc], f.graphite, 'vest');
-    vestibuleMounted = true;
-    return vestibuleColliderNames;
-  };
-
   try {
     // 1. Formally imported scene. Mesh nodes are already in Y-up metres.
     const ringAsset = (await assets.load(assets.parseGuid(ringSceneGuid), 'scene')).unwrap();
@@ -550,9 +374,6 @@ export async function installPhase2Ring(
       hideRetiredVisuals,
       cutUpperOpenings,
       mountEntranceDoors,
-      mountPortalJambs,
-      mountUpperJambs,
-      mountStreetVestibule,
       setEntranceDoor,
       tickEntranceDoor,
       readEntranceDoor,
@@ -563,9 +384,9 @@ export async function installPhase2Ring(
       read: () => ({sceneNodes: renamed, renamed, hiddenOriginalStairs,
         hiddenRetiredVisuals: hiddenOriginalStairs, hallWallBound: true, wallSlot,
         portalCut: {entities: 0, removed: 0}, upperCut: {...upperCut},
-        entranceDoor: readEntranceDoor(), innerDoorFinishes: innerDoor.finishes, portalJambs: portalJambCount,
-        upperJambs: upperJambCount,
-        streetVestibule: vestibuleCount, vestibuleColliders: [...vestibuleColliderNames]}),
+        entranceDoor: readEntranceDoor(), innerDoorFinishes: innerDoor.finishes, portalJambs: 0,
+        upperJambs: 0,
+        streetVestibule: 1, vestibuleColliders: ['S6_STREET_VESTIBULE_SHELL']}),
     };
   } catch (error) {
     return fail(error);

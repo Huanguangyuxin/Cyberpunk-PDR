@@ -1,8 +1,91 @@
-# AFTERIMAGE · ForgeaX 0.5.1
+# AFTERIMAGE · 夜总会室内展示（ForgeaX 0.6.0 · 2026-12-04 v35）
 
-当前发行目录为 [dist](dist)。在本目录运行 `play-engine.command` 可打开第一人称预览。使用 Chrome 直接打开[离线 HTML](../../Deliverables/Cyberpunk-PDR.html)也可进入场景。
+当前最新作者验证包为 `dist-r8-060-silent-loading-v35-20261204`（同步发布至本目录 `dist/`，共 370 项运行产物；历史对照启动器 `打开夜总会主厅.command` 仍保留指向 `dist-original-hall-sapphire-r8-quality-perf5`）。
 
-## 历史开发记录
+- **本机预览（ForgeaX 0.6.0）**：
+  ```sh
+  node scripts/forgeax-native.mjs project preview --dist dist --port 64888 --json
+  ```
+  在支持 WebGPU 的桌面 Chrome 打开 [http://localhost:64888/](http://localhost:64888/) 进入第一人称漫游（`WASD` 自然步频行走、`Shift` 快步、`Space` 跳跃、鼠标环视、`R` 返回门口，右上角可切换机位与画质）。
+- **2026-12-04（v30–v35）更新要点**：
+  - 加载界面（`#forgeax-loading`）显示期间主总线与全部循环音源保持静音停播，待首帧就绪且物理碰撞体全部加载完成后平滑渐入夜店音乐与空间声景；
+  - 四间 VIP 包厢双开感应滑门与全套包厢高模家具（沙发、茶几、控制台、吧柜、玻璃展柜）重建；
+  - 环廊与包厢 8 类高精植物盆栽/玻璃生态缸重建（独立根系摆动相位与玻璃内壁安全净距），走廊高频噪声源静音收口；
+  - 室内光滑黑砖、玻璃舞池与短绒地毯 CC0 拟音脚步声校准，常规步行步幅调至自然室内慢行节奏（约 95 BPM，快步约 127 BPM）；
+  - 东西两侧上二楼楼梯间扶手、竖向水晶壁灯、壁柱及二楼门洞收口重构，消除门框悬空与穿模，保持 256/256 碰撞体完整可通行。
+
+---
+
+# 历史说明 · 夜总会 · ForgeaX 0.5.1
+
+当前默认发行包为 `dist-original-hall-sapphire-r8-quality-perf5`。双击[主厅启动器](../../../../../Cyberpunk/打开夜总会主厅.command)或本目录的 `play-engine.command` 进入。默认从[第一人称入口](http://127.0.0.1:64875/)直接行走。前厅两张轮盘桌可从[入口桌](http://127.0.0.1:64875/?view=roulette-settlement)或[舞台侧桌](http://127.0.0.1:64875/?view=roulette-stage-side)看全息筹码逐枚结算，也可[俯看下注区的号码](http://127.0.0.1:64875/?view=roulette-board)。单独查看可用[主厅机位](http://127.0.0.1:64875/?view=design-lounge)或[走廊](http://127.0.0.1:64875/?view=walk-gallery)。新灯带可直达[吧台后墙](http://127.0.0.1:64875/?view=bar-wall-sign)。本版可从[桥下看舞台](http://127.0.0.1:64875/?view=under-bridge)，或在[二楼看台](http://127.0.0.1:64875/?view=redesign-gallery)俯瞰。东吧台设有[旋转凳近景](http://127.0.0.1:64875/?view=bar-stool-detail)与[吊灯近景](http://127.0.0.1:64875/?view=bar-pendant-detail)。ForgeaX 从本目录的 `forge.json` 构建。 台口灯具可直接打开[舞台天花](http://127.0.0.1:64875/?view=stage-ceiling)与[灯具近景](http://127.0.0.1:64875/?view=stage-ceiling-detail)。
+
+前厅、大厅墙面、地坪和吊顶的同机位实拍及东西楼梯上下行记录见[本次验收](../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-27-R8前厅与主厅墙顶/after)。旧发行包、R5 原启动器文本及退役主厅方案存于[工程外归档](../../../../../PDR历史发行归档/2026-11-27-R8换版/发行索引.json)。
+
+## D184 · 历史版本
+
+一楼前厅卡座相向排列，主厅卡座沿两侧墙分组。一楼盆栽及对应碰撞已移除。前厅、吧台与卡座区使用玄武岩防滑砖，舞池使用黑色陶瓷砖。墙地材质默认启用，可在「灯光与画质」面板中切换。Chrome 已实测切换并走过原入口盆栽位置。
+
+在本目录使用 PowerShell 构建与预览。
+
+```powershell
+pnpm install --frozen-lockfile
+$env:FORGEAX_EXECUTION_WORKERS='{"render":false}'
+pnpm exec forgeax project build --json
+pnpm exec forgeax project preview --json
+```
+
+用 Chrome 打开预览命令返回的地址。可追加 `?view=seating-foyer` 查看前厅卡座，或追加 `?view=tile-detail` 看地砖近景。点击画面后用 WASD 移动，按 R 回门口。
+
+[Blender 材质源](../../Engine_Optics_019/artwork/D182-wall-floor/source/) · [地砖同机位对照](../../Engine_Optics_019/evidence/D184-tile-comparison.png) · [前厅实拍](../../Engine_Optics_019/evidence/D184-foyer.png) · [浏览器验证记录](../../Engine_Optics_019/evidence/D184-browser-receipt.json)
+
+`Deliverables/Cyberpunk-PDR.html` 对应历史 D122。当前 D184 通过上述工程入口构建。
+
+# D122 当前地毯材质修正（2026-11-10，有限独立复核）
+
+当前可玩预览 http://localhost:64096/?view=carpet-front-west 。按R回门口、WASD移动、空格跳跃；点击画面环视，Esc释放。地毯为低对比织染断菱/摄影纤维和簇状微法线、克制sheen的密实短绒近似；保D115约669㎡/四VIP、32灯/布局/人体193碰撞及D121新广告。Blender源在 ../artwork/D122-carpet-pile/source/D122-carpet-pile.blend；421284tri/原36MiB图预算，源GUID保持。实际Engine近/斜/边界/1.64m图与独审、重载后行走转向已观察；极近纤维仍偏粗扁，不是逐丝蓬松长毛。旧D115单HTML保留未重包，未推Git。证据和实际范围以项目PROGRESS D122与integration-receipt为准。下文历史。
+
+# D115 连续一楼地毯（2026-11-09，有限独立复核）
+
+当前Blender源artwork/D115-ground-floor-carpet、最终GLB07a7fab4，约669㎡两连续翼包含内吧；中央完整发光主路/湿核/舞台保硬面，两条局部窄带穿插。4VIP exact、421284tri/36MiB，原3GLB/布局/人体/32灯/193碰撞/控制未改。源空间/8张同源Engine图有限复核与最终HTML HTTP启动/W/兼容转向/reload重复W已观察；入口 http://127.0.0.1:53681/Cyberpunk-PDR-D115.html ，桌面/通用SHA85e161ff。原生早期7–8FPS保留，后续延长10/12，用户自然视口12–24，性能余量有限，非全馆保证。具体hash/失败/限项见项目PROGRESS最新D115与D115-receipt。直接fileD115未观察。下文历史。
+
+# D114 大面积花纹短绒与软圆边（2026-11-09）
+
+当前地毯源为artwork/D114-plush-carpet的edge-r2，实际导入沿用PDR_Carpets_D113.glb稳定资产名/GUID。吧台前约56㎡覆盖6凳/4站桌，共17毯；原创30cm织花与CC0摄影纤维、原生sheen、细弯绒丝，45mm内收圆角/28mm渐薄软边。6张同源Engine图与独立空间/视觉有限复核通过，非长毛逐丝/全馆终验。原三场景GLB、家具/人体/193碰撞/第一人称、干湿域与D113四VIP灯带/32灯保留。当前入口 http://127.0.0.1:53681/Cyberpunk-PDR-D114.html；实际该HTML启动/W/兼容环视/重载后重复输入已观察，桌面/通用同6b0ded08字节。D114直接file模式未观察，不套D113旧通过。完整hash/限项只看项目PROGRESS最新D114与D114-receipt。下文历史。
+
+# D113 当前灯带与地毯已接入（2026-11-09，有限画面复核）
+
+四VIP顶灯专用粉色6.5自发光与4个650Rect局部照明，32灯内复用原牌后两个弱Point名额；其余照明/曝光/Bloom不变。17块原创干燥短绒地毯独立GLB，吧台客区/4包厢/卡座与桌椅分区，不铺主要通道/楼梯/中央湿舞池。原三GLB与建筑家具/人体/193碰撞保留。8张真实Engine图及独立空间/视觉有限复核在evidence/D113-*；织物细纤维及VIP完整毯面未终验。桌面/通用HTML同af425c06，首次file启动/W/兼容环视已观察，重载UI超时并受file协议策略阻断，未判通过。完整状态只看项目PROGRESS最新D113和D113-receipt；无SDK改动。下文历史。
+
+# D112 历史材质迭代（2026-11-09；工业风格仍部分改善）
+
+当前真实DCC源 `../artwork/D112-industrial-floor-r2/source/D112-industrial-floor-r2.blend`：暗炭蓝非金属工业涂层/复合板、60×30cm普通模块与60cm舞池模块、弱缝/细短槽；4K母图，运行2K基色/法线/ORM。公开cooked Standard Surface保UV0原精度、UV1只管宏湿膜；原干湿分区/193碰撞/9机位/第一人称保留。两墙保摄影PBR/specular .35，8条前厅Rect辐亮度1500→825，其余灯光/曝光/Bloom不变。6张同源Engine及有限独审确认旧双格/云斑修复和墙受光；工业风格仍较均质且有大块镜面紫亮，不称完整还原。包房地毯仅研究，未制作。新版 `../../Deliverables/Cyberpunk-PDR-D112.html`/桌面同字节，实际file://出图、W/兼容环视/重载已观察；见项目PROGRESS及D112-receipt。下方为历史。
+
+# D111 瓷砖与墙面精修（2026-11-09，R3）
+
+本轮基于D110，仅精修30/60cm釉面瓷砖及2m周期暗炭蓝旧漆/抹灰墙的色/粗糙度/微法线。保原几何、灯光、干湿分区、材质类别和193碰撞/第一人称。R1规则色块和R2程序豹点均在实际图审被退回，保留证据。R3只改两墙，采用Poly Haven官方 blue_plaster_weathered (Amal Kumar/CC0)的真实PBR表面并整体暗炭蓝校色，包括四瓷砖在内的38项非墙材料保持R1。实际DCC源 `../artwork/D111-tile-wall/source/D111-tile-wall-r3.blend` 与 `exports/D111-material-library-r3.glb` 冻结；真实4视角及HTML行走/环视/重载已观察，独立有限材质复核见项目PROGRESS最新D111；不是全光学终验。当前入口 ../../Deliverables/Cyberpunk-PDR-D111.html。
+
+# D110 材质受光交互修正（2026-11-09）
+
+当前候选恢复干燥釉面砖、漆钢/裸钢和覆膜桌面的高光，保粗砂浆、粗墙、座垫及原深厅湿域。DCC位于 `../artwork/D110-material-response/`，源/材质库均经真实Blender导出；运行时不再把前厅强制成roughness>=.58，SSR门槛同步.62。布局/人体/灯光曝光不变，新增3个仅诊断相机书签。本轮双视角/灯带OFF/实际HTML受光验证结果在项目PROGRESS最新D110；不等于全金属/全光学通过。新版入口../../Deliverables/Cyberpunk-PDR-D110.html，桌面和通用HTML同SHA。
+
+# D109 当前材质重建（2026-11-09）
+
+在 D108 的场景/灯光/控制基础上，实际 Blender5.2.3 重建40种PBR材料：非金属瓷砖与粗砂浆、漆墙/漆钢、裸露不锈钢、抛光深色客用台面、覆膜桌面、皮革/乙烯基、塑料和橡胶分别设定。完整源、1K贴图、参数表和两种光色的真实Cycles样板位于 `../artwork/D109-material-rebuild/`。普通椅子实际使用D051替换模型，其3种材料也已同步。
+
+原GLB几何BIN前缀、accessors、UV/法线和所有node字段不变，仅14共享mesh改材质引用；原独立材质槽保留，源侧 `.meta` 经正式asset import登记。没有新增mesh/改布局，也没有用调曝光、Bloom或灯强掩盖材质。重建材质不再被运行时颜色覆盖；湿地仍是等效表面模型，非完整多层水膜光路。
+
+新版HTML `../../Deliverables/Cyberpunk-PDR-D109.html` 的最终状态、实际引擎图与启动结果，以 `../../docs/PROGRESS.md` 最新D109为准；R6四机位、独立有限图审和HTML实际启动结果已记录；不等于全部美术/光学验收。D108及首次导入失败保留。以下为历史。
+
+# D108 灯带照明修复（2026-11-09）
+
+最新作者源为本目录。沿用 D107 场景、家具、193 碰撞及第一人称；14 个原有灯位改为引擎原生有限长条面光源，分别贴合前厅屋盖、桥下与 VIP 顶棚的真实灯带。16 个聚光灯保留投影/阴影/雾光用途，牌后仅留 2 个 8cd、1.35m 短程弱光，总数仍为 32。面光源强度为辐亮度缩放，不与 Point/Spot 的 cd 数值混用。没有改全局曝光、Bloom 或环境光，没有改 SDK 核心。
+
+新版交付 `../../Deliverables/Cyberpunk-PDR-D108.html`；通用入口 `../../Deliverables/Cyberpunk-PDR.html` 以项目最新 PROGRESS 的实际同步状态为准。使用本机 HTTP 预览、点击“进入场景”，点击场景接收键鼠，WASD/鼠标/Space/R 沿用。直接 file:// 打开未作本轮验收。修前、候选及最终实际画面分开存放于 `../evidence/D108-*`。当前阶段和实际通过范围只看 `../../docs/PROGRESS.md` 最新 D108，以下为历史。
+
+本项目通过公开配置 `package.json#forgeax.startupTimeoutMs=120000` 保留有界启动等待；请让场景标签处于前台。最终 HTML SHA-256 `087fcee9cbd26656c61fc57953279f3e3f4359690f055a2da898a0c18061ddf6`。本机 Chrome 的 HTML 出图、前进输入及重载已实际观察成功；这不等于其它机器或全部光学终验。U Git 归档根目录的 `python3 serve-html.py` 可再次打开随附 HTML。
+
+# D060工程与HTML更新（2026-11-02）
 
 当前D059作者源已正式重新package成单HTML：`../../Deliverables/Cyberpunk-PDR.html`，143631358bytes，SHA256 **0b51d84398b697f3f6163a3b31b1e6be53813a93595338b2cce58e2e7ba82a2e**；152内嵌资源，package构建manifest **db03b29dd8b5f0ac54299d35a9c4f825c5b18177678aa6064f87d73fa50101b3**。实际Chrome以同文件loopback HTTP前台点击进入后出图，HUD33FPS；直接file://未验证。旧D057与D059构建身份保历史，不冒充同一构建。下方D059“HTML未更新”是此前交付时状态；本轮用户已明确要求更新UGit。
 

@@ -1,0 +1,5733 @@
+{
+  "base": "http://127.0.0.1:64782/",
+  "width": 1440,
+  "height": 810,
+  "chrome": "157.0.8103.80",
+  "startedAt": "2026-11-23T11:11:45.733Z",
+  "baseline": {
+    "ok": true,
+    "collision": {
+      "ready": true,
+      "expected": 153,
+      "pending": 0,
+      "admitted": 153,
+      "excludedCount": 30,
+      "phase2Pending": 0,
+      "entranceExcluded": [
+        "DECOR_ENTRANCE_DOORS"
+      ],
+      "entranceRoster": [
+        {
+          "name": "ARCH_WALL_SOUTH",
+          "entity": 184,
+          "mesh": 1435
+        }
+      ]
+    },
+    "phase2": {
+      "sceneNodes": 58,
+      "renamed": 58,
+      "hiddenOriginalStairs": 64,
+      "hallWallBound": true,
+      "wallSlot": "WB015_M_WALL_NAVY",
+      "solidNames": 24,
+      "retiredColliders": [
+        "DECOR_ENTRANCE_DOORS",
+        "STAIR_E",
+        "STAIR_W",
+        "STAIR_E_GLASS",
+        "STAIR_W_GLASS"
+      ],
+      "portalCut": {
+        "entities": 4,
+        "removed": 3012
+      },
+      "upperCut": {
+        "entities": 3,
+        "removed": 2232
+      },
+      "stairViewCut": {
+        "entities": 6,
+        "removed": 4992
+      },
+      "entranceDoor": {
+        "mounted": true,
+        "target": true,
+        "open": true,
+        "settled": true,
+        "angle": 1.4835298641951802,
+        "leaves": 2,
+        "skins": 3,
+        "swingEntities": 8,
+        "frameSections": 3,
+        "leafTriangles": {
+          "west": 220,
+          "east": 220
+        },
+        "nearby": false,
+        "blocking": false
+      },
+      "portalJambs": 18,
+      "stairViewFrames": 22,
+      "upperJambs": 16,
+      "streetVestibule": 12,
+      "vestibuleColliders": [
+        "PDR/P2R_VEST_FLOOR",
+        "PDR/P2R_VEST_WALL_W",
+        "PDR/P2R_VEST_WALL_E",
+        "PDR/P2R_VEST_BACK"
+      ],
+      "wallBounds": [
+        {
+          "name": "ARCH_WALLS_WEN",
+          "entity": 185,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 456,
+          "aabbFallbackCount": 0,
+          "min": [
+            -14.300000190734863,
+            0,
+            -44.29999923706055
+          ],
+          "max": [
+            14.300000190734863,
+            9.25,
+            0.30000001192092896
+          ],
+          "dimensions": [
+            28.600000381469727,
+            9.25,
+            44.599999248981476
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 733,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "ringBounds": [
+        {
+          "name": "PDR/P2R_RING_FLOOR",
+          "entity": 960,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.600000381469727,
+            -0.012000000104308128,
+            -47.599998474121094
+          ],
+          "max": [
+            17.600000381469727,
+            0.012000000104308128,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            35.20000076293945,
+            0.024000000208616257,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_E",
+          "entity": 961,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.600000381469727,
+            0,
+            -47.599998474121094
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            0.25,
+            3.200000047683716,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_W",
+          "entity": 964,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            -47.599998474121094
+          ],
+          "max": [
+            -17.600000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            0.25,
+            3.200000047683716,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_FRONT",
+          "entity": 962,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            3.5999999046325684
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            3.8499999046325684
+          ],
+          "dimensions": [
+            35.70000076293945,
+            3.200000047683716,
+            0.25
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_WALL_REAR",
+          "entity": 963,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.850000381469727,
+            0,
+            -47.849998474121094
+          ],
+          "max": [
+            17.850000381469727,
+            3.200000047683716,
+            -47.599998474121094
+          ],
+          "dimensions": [
+            35.70000076293945,
+            3.200000047683716,
+            0.25
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_RING_CEILING",
+          "entity": 959,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 144,
+          "aabbFallbackCount": 0,
+          "min": [
+            -17.600000381469727,
+            3,
+            -47.599998474121094
+          ],
+          "max": [
+            17.600000381469727,
+            3.200000047683716,
+            3.5999999046325684
+          ],
+          "dimensions": [
+            35.20000076293945,
+            0.20000004768371582,
+            51.19999837875366
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_FLOOR",
+          "entity": 944,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            -0.012000000104308128,
+            -22.399999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.024000000208616257,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_WALLS",
+          "entity": 945,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            0,
+            -22.649999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            6.400000095367432,
+            -9.25
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            6.400000095367432,
+            13.399999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_W_CEILING",
+          "entity": 942,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            6.400000095367432,
+            -22.399999618530273
+          ],
+          "max": [
+            -17.850000381469727,
+            6.619999885559082,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.2199997901916504,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_LANDING_BOTTOM",
+          "entity": 975,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21,
+            0.009999999776482582,
+            -11.5
+          ],
+          "max": [
+            -18,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3,
+            0.0020000003278255463,
+            2
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_TREADS",
+          "entity": 980,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 528,
+          "aabbFallbackCount": 0,
+          "min": [
+            -20.850000381469727,
+            -0.00800000037997961,
+            -17.8799991607666
+          ],
+          "max": [
+            -18.149999618530273,
+            3.6500000953674316,
+            -11.5
+          ],
+          "dimensions": [
+            2.700000762939453,
+            3.6580000957474113,
+            6.379999160766602
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_W_LANDING_TOP",
+          "entity": 977,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            -18,
+            3.6500000953674316,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            3,
+            0.3000001907348633,
+            4.520000457763672
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_CONNECTOR_W_FLOOR",
+          "entity": 933,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -18,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            -14,
+            3.6500000953674316,
+            -20
+          ],
+          "dimensions": [
+            4,
+            0.3000001907348633,
+            2.3999996185302734
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_PORTAL_W_THRESHOLD",
+          "entity": 949,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            -14.449999809265137,
+            0.012000000104308128,
+            -16.600000381469727
+          ],
+          "max": [
+            -13.899999618530273,
+            0.02800000086426735,
+            -13.800000190734863
+          ],
+          "dimensions": [
+            0.5500001907348633,
+            0.01600000075995922,
+            2.8000001907348633
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_GUARD_W",
+          "entity": 937,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            -21.200000762939453,
+            3.6500000953674316,
+            -22.4950008392334
+          ],
+          "max": [
+            -14,
+            4.670000076293945,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            7.200000762939453,
+            1.0199999809265137,
+            4.615001678466797
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_FLOOR",
+          "entity": 940,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            -0.012000000104308128,
+            -22.399999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.024000000208616257,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_WALLS",
+          "entity": 941,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 72,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            0,
+            -22.649999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            6.400000095367432,
+            -9.25
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            6.400000095367432,
+            13.399999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_POCKET_E_CEILING",
+          "entity": 939,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            17.850000381469727,
+            6.400000095367432,
+            -22.399999618530273
+          ],
+          "max": [
+            21.200000762939453,
+            6.619999885559082,
+            -9.5
+          ],
+          "dimensions": [
+            3.3500003814697266,
+            0.2199997901916504,
+            12.899999618530273
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_LANDING_BOTTOM",
+          "entity": 970,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            18,
+            0.009999999776482582,
+            -11.5
+          ],
+          "max": [
+            21,
+            0.012000000104308128,
+            -9.5
+          ],
+          "dimensions": [
+            3,
+            0.0020000003278255463,
+            2
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_TREADS",
+          "entity": 974,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 528,
+          "aabbFallbackCount": 0,
+          "min": [
+            18.149999618530273,
+            -0.00800000037997961,
+            -17.8799991607666
+          ],
+          "max": [
+            20.850000381469727,
+            3.6500000953674316,
+            -11.5
+          ],
+          "dimensions": [
+            2.700000762939453,
+            3.6580000957474113,
+            6.379999160766602
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_STAIR_E_LANDING_TOP",
+          "entity": 971,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            18,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            21,
+            3.6500000953674316,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            3,
+            0.3000001907348633,
+            4.520000457763672
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_CONNECTOR_E_FLOOR",
+          "entity": 988,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            14,
+            3.3499999046325684,
+            -22.399999618530273
+          ],
+          "max": [
+            18,
+            3.6500000953674316,
+            -20
+          ],
+          "dimensions": [
+            4,
+            0.3000001907348633,
+            2.3999996185302734
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_PORTAL_E_THRESHOLD",
+          "entity": 947,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 24,
+          "aabbFallbackCount": 0,
+          "min": [
+            13.899999618530273,
+            0.012000000104308128,
+            -16.600000381469727
+          ],
+          "max": [
+            14.449999809265137,
+            0.02800000086426735,
+            -13.800000190734863
+          ],
+          "dimensions": [
+            0.5500001907348633,
+            0.01600000075995922,
+            2.8000001907348633
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "name": "PDR/P2R_GUARD_E",
+          "entity": 936,
+          "status": "measured",
+          "basis": "Engine-native Y-up meters",
+          "method": "all actual CPU mesh POSITION vertices through GlobalTransform.world",
+          "meshCount": 1,
+          "vertexCount": 96,
+          "aabbFallbackCount": 0,
+          "min": [
+            14,
+            3.6500000953674316,
+            -22.4950008392334
+          ],
+          "max": [
+            21.200000762939453,
+            4.670000076293945,
+            -17.8799991607666
+          ],
+          "dimensions": [
+            7.200000762939453,
+            1.0199999809265137,
+            4.615001678466797
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "rootWorldMatrix": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ancestors": [
+            {
+              "entity": 989,
+              "name": null,
+              "localScale": [
+                1,
+                1,
+                1
+              ],
+              "worldMatrix": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "navigation": {
+      "mode": "first-person",
+      "camera": "FP_AISLE",
+      "freeMove": true,
+      "eyeHeightM": 1.64,
+      "position": [
+        -0.0000022031663320376538,
+        0.8894766569137573,
+        -1.100005865097046
+      ],
+      "grounded": true,
+      "backend": "ForgeaX native Rapier3D"
+    }
+  },
+  "poses": [
+    {
+      "name": "01_前段环廊东向分流",
+      "eye": [
+        -3,
+        1.72,
+        2.05
+      ],
+      "target": [
+        16.6,
+        1.5,
+        2.05
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -3,
+          1.72,
+          2.05
+        ],
+        "target": [
+          16.6,
+          1.5,
+          2.05
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/01_前段环廊东向分流.jpg",
+      "fps": "FPS 19.0"
+    },
+    {
+      "name": "02_前段环廊西向分流",
+      "eye": [
+        3,
+        1.72,
+        2.05
+      ],
+      "target": [
+        -16.6,
+        1.5,
+        2.05
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          3,
+          1.72,
+          2.05
+        ],
+        "target": [
+          -16.6,
+          1.5,
+          2.05
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/02_前段环廊西向分流.jpg",
+      "fps": "FPS 26.0"
+    },
+    {
+      "name": "03_西侧原梯口平层门洞",
+      "eye": [
+        -9.5,
+        1.7,
+        -15.2
+      ],
+      "target": [
+        -19.6,
+        1.8,
+        -13.2
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -9.5,
+          1.7,
+          -15.2
+        ],
+        "target": [
+          -19.6,
+          1.8,
+          -13.2
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/03_西侧原梯口平层门洞.jpg",
+      "fps": "FPS 24.0"
+    },
+    {
+      "name": "04_西侧外梯与落台",
+      "eye": [
+        -16.2,
+        1.7,
+        -9.6
+      ],
+      "target": [
+        -19.6,
+        4.1,
+        -15.6
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -16.2,
+          1.7,
+          -9.6
+        ],
+        "target": [
+          -19.6,
+          4.1,
+          -15.6
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/04_西侧外梯与落台.jpg",
+      "fps": "FPS 25.0"
+    },
+    {
+      "name": "05_东侧原梯口平层门洞",
+      "eye": [
+        9.5,
+        1.7,
+        -15.2
+      ],
+      "target": [
+        19.6,
+        1.8,
+        -13.2
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          9.5,
+          1.7,
+          -15.2
+        ],
+        "target": [
+          19.6,
+          1.8,
+          -13.2
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/05_东侧原梯口平层门洞.jpg",
+      "fps": "FPS 22.0"
+    },
+    {
+      "name": "06_横桥互通与看台",
+      "eye": [
+        0,
+        5.29,
+        -21.2
+      ],
+      "target": [
+        -12.8,
+        4.2,
+        -24
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          0,
+          5.29,
+          -21.2
+        ],
+        "target": [
+          -12.8,
+          4.2,
+          -24
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/06_横桥互通与看台.jpg",
+      "fps": "FPS 20.0"
+    },
+    {
+      "name": "07_舞台背后环廊",
+      "eye": [
+        0,
+        1.72,
+        -46
+      ],
+      "target": [
+        -16.5,
+        1.5,
+        -46
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          0,
+          1.72,
+          -46
+        ],
+        "target": [
+          -16.5,
+          1.5,
+          -46
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/07_舞台背后环廊.jpg",
+      "fps": "FPS 24.0"
+    },
+    {
+      "name": "08_独立外入口门框",
+      "eye": [
+        -5,
+        1.75,
+        1.4
+      ],
+      "target": [
+        1.2,
+        1.6,
+        3.55
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -5,
+          1.75,
+          1.4
+        ],
+        "target": [
+          1.2,
+          1.6,
+          3.55
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/08_独立外入口门框.jpg",
+      "fps": "FPS 27.0"
+    },
+    {
+      "name": "09_大厅深处直望敞开大门与环廊",
+      "eye": [
+        0,
+        1.7,
+        -6.2
+      ],
+      "target": [
+        0,
+        1.55,
+        3.4
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          0,
+          1.7,
+          -6.2
+        ],
+        "target": [
+          0,
+          1.55,
+          3.4
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/09_大厅深处直望敞开大门与环廊.jpg",
+      "fps": "FPS 24.0"
+    },
+    {
+      "name": "10_独立外入口门斗",
+      "eye": [
+        0,
+        1.72,
+        2
+      ],
+      "target": [
+        0,
+        1.62,
+        7.2
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          0,
+          1.72,
+          2
+        ],
+        "target": [
+          0,
+          1.62,
+          7.2
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/10_独立外入口门斗.jpg",
+      "fps": "FPS 27.0"
+    },
+    {
+      "name": "11_西侧楼梯俯瞰一楼",
+      "eye": [
+        -19.5,
+        3.36,
+        -14.5
+      ],
+      "target": [
+        -8,
+        1.2,
+        -14.5
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -19.5,
+          3.36,
+          -14.5
+        ],
+        "target": [
+          -8,
+          1.2,
+          -14.5
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/11_西侧楼梯俯瞰一楼.jpg",
+      "fps": "FPS 23.0"
+    },
+    {
+      "name": "12_东侧楼梯俯瞰一楼",
+      "eye": [
+        19.5,
+        3.36,
+        -14.5
+      ],
+      "target": [
+        8,
+        1.2,
+        -14.5
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          19.5,
+          3.36,
+          -14.5
+        ],
+        "target": [
+          8,
+          1.2,
+          -14.5
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/12_东侧楼梯俯瞰一楼.jpg",
+      "fps": "FPS 18.0"
+    },
+    {
+      "name": "13_西侧二楼接驳口",
+      "eye": [
+        -16,
+        5.29,
+        -21.2
+      ],
+      "target": [
+        0,
+        4,
+        -21.2
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -16,
+          5.29,
+          -21.2
+        ],
+        "target": [
+          0,
+          4,
+          -21.2
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/13_西侧二楼接驳口.jpg",
+      "fps": "FPS 18.0"
+    },
+    {
+      "name": "14_东侧二楼接驳口",
+      "eye": [
+        16,
+        5.29,
+        -21.2
+      ],
+      "target": [
+        0,
+        4,
+        -21.2
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          16,
+          5.29,
+          -21.2
+        ],
+        "target": [
+          0,
+          4,
+          -21.2
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/14_东侧二楼接驳口.jpg",
+      "fps": "FPS 20.0"
+    },
+    {
+      "name": "15_西梯斜看一楼大厅纵深",
+      "eye": [
+        -19.5,
+        3.36,
+        -14.5
+      ],
+      "target": [
+        0,
+        1,
+        -28
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -19.5,
+          3.36,
+          -14.5
+        ],
+        "target": [
+          0,
+          1,
+          -28
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/15_西梯斜看一楼大厅纵深.jpg",
+      "fps": "FPS 18.0"
+    },
+    {
+      "name": "16_东梯斜看一楼大厅纵深",
+      "eye": [
+        19.5,
+        3.36,
+        -14.5
+      ],
+      "target": [
+        0,
+        1,
+        -28
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          19.5,
+          3.36,
+          -14.5
+        ],
+        "target": [
+          0,
+          1,
+          -28
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/16_东梯斜看一楼大厅纵深.jpg",
+      "fps": "FPS 19.0"
+    },
+    {
+      "name": "17_大厅回看西侧楼梯长窗",
+      "eye": [
+        -9,
+        1.7,
+        -15
+      ],
+      "target": [
+        -19.5,
+        3,
+        -15
+      ],
+      "pose": {
+        "method": "Source-owned fixed inspection pose on the enabled CameraView; saved camera unchanged",
+        "eye": [
+          -9,
+          1.7,
+          -15
+        ],
+        "target": [
+          -19.5,
+          3,
+          -15
+        ],
+        "camera": "CAM01_ENTRANCE"
+      },
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/17_大厅回看西侧楼梯长窗.jpg",
+      "fps": "FPS 22.0"
+    }
+  ],
+  "walks": [
+    {
+      "name": "E_出生点穿敞开大门进入前段环廊",
+      "reset": [
+        0,
+        1.64,
+        -1.1
+      ],
+      "steps": [
+        {
+          "label": "后退穿过敞开的 AFTERIMAGE 内门",
+          "right": 0,
+          "forward": -1,
+          "ticks": 90,
+          "elapsedTicks": 111,
+          "position": [
+            -0.00008496109512634575,
+            0.9018608331680298,
+            3.0926668643951416
+          ],
+          "feetY": 0.011860833168029772,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 47,
+          "sample": [
+            {
+              "tick": 1953,
+              "p": [
+                -8.398610162885234e-8,
+                0.8892766833305359,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0007233166694641247,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1968,
+              "p": [
+                -3.766755014567025e-7,
+                0.8893766403198242,
+                -1.1000003814697266
+              ],
+              "feetY": -0.0006233596801757946,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1983,
+              "p": [
+                -4.697152746757638e-7,
+                0.8896034955978394,
+                -1.0066670179367065
+              ],
+              "feetY": -0.00039650440216065785,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1998,
+              "p": [
+                -0.00005525653614313342,
+                0.8905174136161804,
+                -0.3067147135734558
+              ],
+              "feetY": 0.0005174136161804066,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2013,
+              "p": [
+                -0.000037734680518042296,
+                0.9021000266075134,
+                0.3876442313194275
+              ],
+              "feetY": 0.012100026607513414,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2028,
+              "p": [
+                -0.00005426034840638749,
+                0.9018616080284119,
+                1.0876423120498657
+              ],
+              "feetY": 0.011861608028411852,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2043,
+              "p": [
+                -0.000002277796738781035,
+                0.9017576575279236,
+                1.787644624710083
+              ],
+              "feetY": 0.01175765752792357,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2058,
+              "p": [
+                -0.0000867180569912307,
+                0.9006749391555786,
+                2.4860010147094727
+              ],
+              "feetY": 0.0106749391555786,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2073,
+              "p": [
+                -0.00008532189531251788,
+                0.902100682258606,
+                3.0926673412323
+              ],
+              "feetY": 0.012100682258605944,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2088,
+              "p": [
+                -0.00008486041042488068,
+                0.9017608165740967,
+                3.0926671028137207
+              ],
+              "feetY": 0.011760816574096666,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "进入前段环廊后向西分流",
+          "right": -1,
+          "forward": 0,
+          "ticks": 120,
+          "elapsedTicks": 122,
+          "position": [
+            -5.599891662597656,
+            0.9020997285842896,
+            3.0926737785339355
+          ],
+          "feetY": 0.012099728584289537,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 88,
+          "sample": [
+            {
+              "tick": 1953,
+              "p": [
+                -8.398610162885234e-8,
+                0.8892766833305359,
+                -1.0999999046325684
+              ],
+              "feetY": -0.0007233166694641247,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 1986,
+              "p": [
+                -5.416228532340028e-7,
+                0.8899031281471252,
+                -0.8666669726371765
+              ],
+              "feetY": -0.00009687185287476918,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2019,
+              "p": [
+                -0.000003407702706681448,
+                0.9021283984184265,
+                0.6676440238952637
+              ],
+              "feetY": 0.0121283984184265,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2052,
+              "p": [
+                -0.0000784671792644076,
+                0.9020633697509766,
+                2.206000804901123
+              ],
+              "feetY": 0.01206336975097655,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2085,
+              "p": [
+                -0.00008481376426061615,
+                0.902027428150177,
+                3.0926668643951416
+              ],
+              "feetY": 0.012027428150176989,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2118,
+              "p": [
+                -1.2134308815002441,
+                0.9019804000854492,
+                3.092668056488037
+              ],
+              "feetY": 0.011980400085449205,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2151,
+              "p": [
+                -2.7534189224243164,
+                0.9016255736351013,
+                3.09266996383667
+              ],
+              "feetY": 0.011625573635101305,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2184,
+              "p": [
+                -4.293323516845703,
+                0.902025580406189,
+                3.0926661491394043
+              ],
+              "feetY": 0.012025580406188952,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 1981,
+        "position": [
+          -4.937219273415394e-7,
+          0.8894038796424866,
+          -1.100000262260437
+        ],
+        "feetY": -0.0005961203575134411,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 10,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 2214,
+        "position": [
+          -5.599891662597656,
+          0.9020997285842896,
+          3.0926737785339355
+        ],
+        "feetY": 0.012099728584289537,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 88,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "A_外入口西向分流",
+      "reset": [
+        0,
+        1.64,
+        2
+      ],
+      "steps": [
+        {
+          "label": "南段向西至西南角",
+          "right": -1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 363,
+          "position": [
+            -15.865625381469727,
+            0.9020504951477051,
+            1.9997931718826294
+          ],
+          "feetY": 0.012050495147705065,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 134,
+          "sample": [
+            {
+              "tick": 2217,
+              "p": [
+                -3.142277904544244e-8,
+                0.8903000354766846,
+                2
+              ],
+              "feetY": 0.000300035476684557,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2265,
+              "p": [
+                -0.4666175842285156,
+                0.8987597823143005,
+                2.0002951622009277
+              ],
+              "feetY": 0.008759782314300524,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2313,
+              "p": [
+                -2.706639051437378,
+                0.9018681645393372,
+                2.0000569820404053
+              ],
+              "feetY": 0.011868164539337145,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2361,
+              "p": [
+                -4.946368217468262,
+                0.9020057320594788,
+                2.000028133392334
+              ],
+              "feetY": 0.012005732059478746,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2409,
+              "p": [
+                -7.186349391937256,
+                0.9013988375663757,
+                2.0000252723693848
+              ],
+              "feetY": 0.011398837566375719,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2457,
+              "p": [
+                -9.426321983337402,
+                0.9019458293914795,
+                2.0000221729278564
+              ],
+              "feetY": 0.011945829391479479,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2505,
+              "p": [
+                -11.665684700012207,
+                0.9023862481117249,
+                1.9999914169311523
+              ],
+              "feetY": 0.01238624811172484,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2553,
+              "p": [
+                -13.90562915802002,
+                0.90191251039505,
+                1.9999754428863525
+              ],
+              "feetY": 0.011912510395050036,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2601,
+              "p": [
+                -15.865625381469727,
+                0.901950478553772,
+                1.9997931718826294
+              ],
+              "feetY": 0.01195047855377196,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 2255,
+        "position": [
+          -1.443137023215968e-7,
+          0.8941006660461426,
+          2.000000238418579
+        ],
+        "feetY": 0.004100666046142565,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 13,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 2618,
+        "position": [
+          -15.865625381469727,
+          0.9020504951477051,
+          1.9997931718826294
+        ],
+        "feetY": 0.012050495147705065,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 134,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "A_外入口东向分流",
+      "reset": [
+        0,
+        1.64,
+        2
+      ],
+      "steps": [
+        {
+          "label": "南段向东至东南角",
+          "right": 1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 359,
+          "position": [
+            15.863978385925293,
+            0.9020744562149048,
+            2.0000417232513428
+          ],
+          "feetY": 0.012074456214904772,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 134,
+          "sample": [
+            {
+              "tick": 2619,
+              "p": [
+                -3.142277904544244e-8,
+                0.8901000022888184,
+                2
+              ],
+              "feetY": 0.00010000228881834605,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2667,
+              "p": [
+                0.32666677236557007,
+                0.8948923349380493,
+                2.000000238418579
+              ],
+              "feetY": 0.004892334938049303,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2715,
+              "p": [
+                2.566664934158325,
+                0.8997330069541931,
+                2.0000033378601074
+              ],
+              "feetY": 0.009733006954193102,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2763,
+              "p": [
+                4.80644416809082,
+                0.9026057124137878,
+                2.000014066696167
+              ],
+              "feetY": 0.012605712413787828,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2811,
+              "p": [
+                7.046180725097656,
+                0.9015272855758667,
+                2.0000433921813965
+              ],
+              "feetY": 0.011527285575866686,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2859,
+              "p": [
+                9.286001205444336,
+                0.9017483592033386,
+                2.0000524520874023
+              ],
+              "feetY": 0.01174835920333861,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2907,
+              "p": [
+                11.525749206542969,
+                0.9020999670028687,
+                2.0000548362731934
+              ],
+              "feetY": 0.012099967002868639,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 2955,
+              "p": [
+                13.765215873718262,
+                0.9016081094741821,
+                2.000109910964966
+              ],
+              "feetY": 0.011608109474182116,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3003,
+              "p": [
+                15.863978385925293,
+                0.902095377445221,
+                2.0000407695770264
+              ],
+              "feetY": 0.012095377445220934,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 2660,
+        "position": [
+          -1.443137023215968e-7,
+          0.8942006826400757,
+          2.000000238418579
+        ],
+        "feetY": 0.00420068264007567,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 14,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 3019,
+        "position": [
+          15.863978385925293,
+          0.9020744562149048,
+          2.0000417232513428
+        ],
+        "feetY": 0.012074456214904772,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 134,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "B_四面环廊连续一整圈",
+      "reset": [
+        0,
+        1.64,
+        2
+      ],
+      "steps": [
+        {
+          "label": "南段向西",
+          "right": -1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 363,
+          "position": [
+            -15.85831069946289,
+            0.9020853042602539,
+            1.9997520446777344
+          ],
+          "feetY": 0.012085304260253893,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 135,
+          "sample": [
+            {
+              "tick": 3021,
+              "p": [
+                -3.142277904544244e-8,
+                0.8902000188827515,
+                2
+              ],
+              "feetY": 0.00020001888275145152,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3069,
+              "p": [
+                -0.32654571533203125,
+                0.9010246396064758,
+                2.0007803440093994
+              ],
+              "feetY": 0.011024639606475817,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3117,
+              "p": [
+                -2.560675859451294,
+                0.9017345905303955,
+                1.9998900890350342
+              ],
+              "feetY": 0.011734590530395494,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3165,
+              "p": [
+                -4.800599575042725,
+                0.9018768072128296,
+                1.9998939037322998
+              ],
+              "feetY": 0.011876807212829577,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3213,
+              "p": [
+                -7.0405778884887695,
+                0.9014797210693359,
+                1.9999010562896729
+              ],
+              "feetY": 0.011479721069335924,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3261,
+              "p": [
+                -9.28031063079834,
+                0.9018343091011047,
+                1.9998747110366821
+              ],
+              "feetY": 0.011834309101104723,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3309,
+              "p": [
+                -11.520301818847656,
+                0.9020139575004578,
+                1.999870777130127
+              ],
+              "feetY": 0.01201395750045775,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3357,
+              "p": [
+                -13.759727478027344,
+                0.9019314050674438,
+                1.999846339225769
+              ],
+              "feetY": 0.011931405067443834,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3405,
+              "p": [
+                -15.85831069946289,
+                0.9020324349403381,
+                1.9997520446777344
+              ],
+              "feetY": 0.012032434940338121,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "西段向北",
+          "right": 0,
+          "forward": 1,
+          "ticks": 1030,
+          "elapsedTicks": 1045,
+          "position": [
+            -15.860904693603516,
+            0.9019999504089355,
+            -46.05091857910156
+          ],
+          "feetY": 0.011999950408935534,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 484,
+          "sample": [
+            {
+              "tick": 3021,
+              "p": [
+                -3.142277904544244e-8,
+                0.8902000188827515,
+                2
+              ],
+              "feetY": 0.00020001888275145152,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3201,
+              "p": [
+                -6.480578422546387,
+                0.9017347097396851,
+                1.9999014139175415
+              ],
+              "feetY": 0.011734709739685045,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3381,
+              "p": [
+                -14.878325462341309,
+                0.9016434550285339,
+                1.9997868537902832
+              ],
+              "feetY": 0.011643455028533922,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3561,
+              "p": [
+                -15.858321189880371,
+                0.9011130928993225,
+                -4.346686363220215
+              ],
+              "feetY": 0.011113092899322496,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3741,
+              "p": [
+                -15.858269691467285,
+                0.901614248752594,
+                -12.746082305908203
+              ],
+              "feetY": 0.01161424875259398,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3921,
+              "p": [
+                -15.858318328857422,
+                0.9017223119735718,
+                -21.14542007446289
+              ],
+              "feetY": 0.011722311973571764,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4101,
+              "p": [
+                -15.860711097717285,
+                0.9016898274421692,
+                -29.53469467163086
+              ],
+              "feetY": 0.011689827442169176,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4281,
+              "p": [
+                -15.860809326171875,
+                0.9009784460067749,
+                -37.932884216308594
+              ],
+              "feetY": 0.010978446006774889,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4461,
+              "p": [
+                -15.860904693603516,
+                0.9019999504089355,
+                -46.05091857910156
+              ],
+              "feetY": 0.011999950408935534,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "北段向东",
+          "right": 1,
+          "forward": 0,
+          "ticks": 690,
+          "elapsedTicks": 703,
+          "position": [
+            16.332916259765625,
+            0.9020000100135803,
+            -46.0506706237793
+          ],
+          "feetY": 0.012000010013580309,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 718,
+          "sample": [
+            {
+              "tick": 3021,
+              "p": [
+                -3.142277904544244e-8,
+                0.8902000188827515,
+                2
+              ],
+              "feetY": 0.00020001888275145152,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3288,
+              "p": [
+                -10.540361404418945,
+                0.9020740985870361,
+                1.999876856803894
+              ],
+              "feetY": 0.01207409858703612,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3555,
+              "p": [
+                -15.858321189880371,
+                0.9005169868469238,
+                -4.066686630249023
+              ],
+              "feetY": 0.010516986846923815,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3822,
+              "p": [
+                -15.85831356048584,
+                0.9013137817382812,
+                -16.525463104248047
+              ],
+              "feetY": 0.011313781738281237,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4089,
+              "p": [
+                -15.860712051391602,
+                0.9018074870109558,
+                -28.974681854248047
+              ],
+              "feetY": 0.011807487010955797,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4356,
+              "p": [
+                -15.860790252685547,
+                0.9011726379394531,
+                -41.43269348144531
+              ],
+              "feetY": 0.011172637939453112,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4623,
+              "p": [
+                -8.721052169799805,
+                0.9016910195350647,
+                -46.05098342895508
+              ],
+              "feetY": 0.011691019535064684,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4890,
+              "p": [
+                3.734100103378296,
+                0.9006937742233276,
+                -46.05067825317383
+              ],
+              "feetY": 0.010693774223327623,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5157,
+              "p": [
+                16.19291877746582,
+                0.9024716019630432,
+                -46.0506706237793
+              ],
+              "feetY": 0.0124716019630432,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "东段向南",
+          "right": 0,
+          "forward": -1,
+          "ticks": 1030,
+          "elapsedTicks": 1036,
+          "position": [
+            16.333993911743164,
+            0.9020354747772217,
+            1.9988610744476318
+          ],
+          "feetY": 0.012035474777221666,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 1063,
+          "sample": [
+            {
+              "tick": 3021,
+              "p": [
+                -3.142277904544244e-8,
+                0.8902000188827515,
+                2
+              ],
+              "feetY": 0.00020001888275145152,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3417,
+              "p": [
+                -15.85831069946289,
+                0.9020853042602539,
+                1.9997520446777344
+              ],
+              "feetY": 0.012085304260253893,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3813,
+              "p": [
+                -15.85831356048584,
+                0.9004232287406921,
+                -16.105459213256836
+              ],
+              "feetY": 0.010423228740692125,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4209,
+              "p": [
+                -15.860760688781738,
+                0.9008021950721741,
+                -34.573673248291016
+              ],
+              "feetY": 0.010802195072174059,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4605,
+              "p": [
+                -9.561063766479492,
+                0.9017605185508728,
+                -46.05098342895508
+              ],
+              "feetY": 0.01176051855087279,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5001,
+              "p": [
+                8.913898468017578,
+                0.9018356204032898,
+                -46.050689697265625
+              ],
+              "feetY": 0.011835620403289782,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5397,
+              "p": [
+                16.332956314086914,
+                0.9016210436820984,
+                -35.597904205322266
+              ],
+              "feetY": 0.011621043682098375,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5793,
+              "p": [
+                16.333948135375977,
+                0.9016693234443665,
+                -17.132118225097656
+              ],
+              "feetY": 0.011669323444366442,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6189,
+              "p": [
+                16.333993911743164,
+                0.9016199111938477,
+                1.345522403717041
+              ],
+              "feetY": 0.011619911193847643,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "南段回中心",
+          "right": -1,
+          "forward": 0,
+          "ticks": 340,
+          "elapsedTicks": 364,
+          "position": [
+            0.4701317548751831,
+            0.900467038154602,
+            1.998434066772461
+          ],
+          "feetY": 0.010467038154602037,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 1185,
+          "sample": [
+            {
+              "tick": 3021,
+              "p": [
+                -3.142277904544244e-8,
+                0.8902000188827515,
+                2
+              ],
+              "feetY": 0.00020001888275145152,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3465,
+              "p": [
+                -15.858327865600586,
+                0.9018328785896301,
+                0.133137047290802
+              ],
+              "feetY": 0.011832878589630114,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 3909,
+              "p": [
+                -15.858318328857422,
+                0.9005364179611206,
+                -20.58541488647461
+              ],
+              "feetY": 0.010536417961120592,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4353,
+              "p": [
+                -15.860790252685547,
+                0.9008718729019165,
+                -41.29269790649414
+              ],
+              "feetY": 0.01087187290191649,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 4797,
+              "p": [
+                -0.6012011766433716,
+                0.9015609622001648,
+                -46.050987243652344
+              ],
+              "feetY": 0.011560962200164782,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5241,
+              "p": [
+                16.332944869995117,
+                0.9006375074386597,
+                -42.87746810913086
+              ],
+              "feetY": 0.010637507438659655,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 5685,
+              "p": [
+                16.33388900756836,
+                0.9007502794265747,
+                -22.170787811279297
+              ],
+              "feetY": 0.010750279426574694,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6129,
+              "p": [
+                16.33399200439453,
+                0.9017378091812134,
+                -1.4544003009796143
+              ],
+              "feetY": 0.011737809181213366,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6573,
+              "p": [
+                0.4701317548751831,
+                0.900467038154602,
+                1.998434066772461
+              ],
+              "feetY": 0.010467038154602037,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 3062,
+        "position": [
+          -4.74655266202717e-8,
+          0.8943006992340088,
+          2.000000238418579
+        ],
+        "feetY": 0.004300699234008776,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 14,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 6576,
+        "position": [
+          0.4701317548751831,
+          0.900467038154602,
+          1.998434066772461
+        ],
+        "feetY": 0.010467038154602037,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 1186,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "C_西侧原梯口进外梯上看台",
+      "reset": [
+        -10,
+        1.64,
+        -15.2
+      ],
+      "steps": [
+        {
+          "label": "穿西侧平层门洞进环廊",
+          "right": -1,
+          "forward": 0,
+          "ticks": 140,
+          "elapsedTicks": 149,
+          "position": [
+            -16.508108139038086,
+            0.901902437210083,
+            -15.199882507324219
+          ],
+          "feetY": 0.011902437210082994,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 63,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6600,
+              "p": [
+                -10,
+                0.8887473940849304,
+                -15.200003623962402
+              ],
+              "feetY": -0.0012526059150695934,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6621,
+              "p": [
+                -10.186666488647461,
+                0.8895517587661743,
+                -15.200003623962402
+              ],
+              "feetY": -0.0004482412338256969,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6642,
+              "p": [
+                -11.166633605957031,
+                0.8874359130859375,
+                -15.200066566467285
+              ],
+              "feetY": -0.0025640869140625133,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6663,
+              "p": [
+                -12.146027565002441,
+                0.8899773955345154,
+                -15.200037956237793
+              ],
+              "feetY": -0.000022604465484632463,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6684,
+              "p": [
+                -13.126014709472656,
+                0.890306293964386,
+                -15.200041770935059
+              ],
+              "feetY": 0.000306293964385973,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6705,
+              "p": [
+                -14.079845428466797,
+                1.0339395999908447,
+                -15.200002670288086
+              ],
+              "feetY": 0.1439395999908447,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 6726,
+              "p": [
+                -15.062300682067871,
+                0.9019299745559692,
+                -15.199995040893555
+              ],
+              "feetY": 0.011929974555969225,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6747,
+              "p": [
+                -16.04230499267578,
+                0.901978075504303,
+                -15.199931144714355
+              ],
+              "feetY": 0.011978075504302965,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "沿环廊向正门方向转弯",
+          "right": 0,
+          "forward": -1,
+          "ticks": 86,
+          "elapsedTicks": 96,
+          "position": [
+            -16.507850646972656,
+            0.9016112089157104,
+            -11.189393043518066
+          ],
+          "feetY": 0.011611208915710436,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 95,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6612,
+              "p": [
+                -10,
+                0.8886473774909973,
+                -15.200003623962402
+              ],
+              "feetY": -0.0013526225090026989,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6645,
+              "p": [
+                -11.306024551391602,
+                0.8899521827697754,
+                -15.2000150680542
+              ],
+              "feetY": -0.0000478172302246227,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6678,
+              "p": [
+                -12.84602165222168,
+                0.8903003334999084,
+                -15.199976921081543
+              ],
+              "feetY": 0.00030033349990843394,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6711,
+              "p": [
+                -14.362300872802734,
+                0.9181531071662903,
+                -15.200002670288086
+              ],
+              "feetY": 0.02815310716629027,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6744,
+              "p": [
+                -15.902304649353027,
+                0.9019447565078735,
+                -15.199925422668457
+              ],
+              "feetY": 0.011944756507873522,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6777,
+              "p": [
+                -16.508108139038086,
+                0.9011978507041931,
+                -14.686575889587402
+              ],
+              "feetY": 0.011197850704193102,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6810,
+              "p": [
+                -16.508235931396484,
+                0.9020987749099731,
+                -13.147308349609375
+              ],
+              "feetY": 0.012098774909973131,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6843,
+              "p": [
+                -16.507883071899414,
+                0.8998722434043884,
+                -11.609180450439453
+              ],
+              "feetY": 0.009872243404388414,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "转入外侧楼梯凹位",
+          "right": -1,
+          "forward": 0,
+          "ticks": 65,
+          "elapsedTicks": 73,
+          "position": [
+            -19.527658462524414,
+            0.9021000266075134,
+            -11.189691543579102
+          ],
+          "feetY": 0.012100026607513414,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 119,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6621,
+              "p": [
+                -10.186666488647461,
+                0.8895517587661743,
+                -15.200003623962402
+              ],
+              "feetY": -0.0004482412338256969,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6663,
+              "p": [
+                -12.146027565002441,
+                0.8899773955345154,
+                -15.200037956237793
+              ],
+              "feetY": -0.000022604465484632463,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6705,
+              "p": [
+                -14.079845428466797,
+                1.0339395999908447,
+                -15.200002670288086
+              ],
+              "feetY": 0.1439395999908447,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 6747,
+              "p": [
+                -16.04230499267578,
+                0.901978075504303,
+                -15.199931144714355
+              ],
+              "feetY": 0.011978075504302965,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6789,
+              "p": [
+                -16.508108139038086,
+                0.9009252190589905,
+                -14.126571655273438
+              ],
+              "feetY": 0.010925219058990465,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6831,
+              "p": [
+                -16.507896423339844,
+                0.9035573601722717,
+                -12.169168472290039
+              ],
+              "feetY": 0.013557360172271715,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6873,
+              "p": [
+                -17.0185489654541,
+                0.902015745639801,
+                -11.189556121826172
+              ],
+              "feetY": 0.012015745639801012,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6915,
+              "p": [
+                -18.967655181884766,
+                0.9022225737571716,
+                -11.189691543579102
+              ],
+              "feetY": 0.012222573757171618,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "沿22级踏步上行",
+          "right": 0,
+          "forward": 1,
+          "ticks": 160,
+          "elapsedTicks": 170,
+          "position": [
+            -19.52768325805664,
+            4.54010009765625,
+            -18.2384033203125
+          ],
+          "feetY": 3.65010009765625,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 176,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6645,
+              "p": [
+                -11.306024551391602,
+                0.8899521827697754,
+                -15.2000150680542
+              ],
+              "feetY": -0.0000478172302246227,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6711,
+              "p": [
+                -14.362300872802734,
+                0.9181531071662903,
+                -15.200002670288086
+              ],
+              "feetY": 0.02815310716629027,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6777,
+              "p": [
+                -16.508108139038086,
+                0.9011978507041931,
+                -14.686575889587402
+              ],
+              "feetY": 0.011197850704193102,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6843,
+              "p": [
+                -16.507883071899414,
+                0.8998722434043884,
+                -11.609180450439453
+              ],
+              "feetY": 0.009872243404388414,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6909,
+              "p": [
+                -18.687660217285156,
+                0.9019331932067871,
+                -11.189688682556152
+              ],
+              "feetY": 0.011933193206787096,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6975,
+              "p": [
+                -19.5277042388916,
+                1.886781096458435,
+                -12.948286056518555
+              ],
+              "feetY": 0.996781096458435,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7041,
+              "p": [
+                -19.52770233154297,
+                3.5466177463531494,
+                -15.84224796295166
+              ],
+              "feetY": 2.6566177463531493,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "经落台走向接驳门洞",
+          "right": 0,
+          "forward": 1,
+          "ticks": 90,
+          "elapsedTicks": 99,
+          "position": [
+            -19.527626037597656,
+            4.540088653564453,
+            -22.104900360107422
+          ],
+          "feetY": 3.650088653564453,
+          "grounded": true,
+          "blockedTicks": 7,
+          "traceLength": 209,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6657,
+              "p": [
+                -11.866043090820312,
+                0.8898712396621704,
+                -15.199982643127441
+              ],
+              "feetY": -0.00012876033782960317,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6735,
+              "p": [
+                -15.4822998046875,
+                0.9020510315895081,
+                -15.200003623962402
+              ],
+              "feetY": 0.012051031589508043,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6813,
+              "p": [
+                -16.508237838745117,
+                0.9006373286247253,
+                -13.007341384887695
+              ],
+              "feetY": 0.010637328624725328,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6891,
+              "p": [
+                -17.847658157348633,
+                0.9038865566253662,
+                -11.189488410949707
+              ],
+              "feetY": 0.013886556625366198,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6969,
+              "p": [
+                -19.52770233154297,
+                1.867684245109558,
+                -12.695045471191406
+              ],
+              "feetY": 0.9776842451095581,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 7047,
+              "p": [
+                -19.527700424194336,
+                3.710709571838379,
+                -16.097261428833008
+              ],
+              "feetY": 2.820709571838379,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7125,
+              "p": [
+                -19.52770233154297,
+                4.539902687072754,
+                -19.171741485595703
+              ],
+              "feetY": 3.649902687072754,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7203,
+              "p": [
+                -19.527626037597656,
+                4.5399885177612305,
+                -22.104900360107422
+              ],
+              "feetY": 3.6499885177612303,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "短接桥进入西侧看台",
+          "right": 1,
+          "forward": 0,
+          "ticks": 160,
+          "elapsedTicks": 169,
+          "position": [
+            -12.061355590820312,
+            4.539922714233398,
+            -22.103973388671875
+          ],
+          "feetY": 3.6499227142333983,
+          "grounded": true,
+          "blockedTicks": 7,
+          "traceLength": 265,
+          "sample": [
+            {
+              "tick": 6579,
+              "p": [
+                -10,
+                0.8900497555732727,
+                -15.200000762939453
+              ],
+              "feetY": 0.000049755573272691755,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6678,
+              "p": [
+                -12.84602165222168,
+                0.8903003334999084,
+                -15.199976921081543
+              ],
+              "feetY": 0.00030033349990843394,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6777,
+              "p": [
+                -16.508108139038086,
+                0.9011978507041931,
+                -14.686575889587402
+              ],
+              "feetY": 0.011197850704193102,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6876,
+              "p": [
+                -17.15854835510254,
+                0.9021885395050049,
+                -11.189573287963867
+              ],
+              "feetY": 0.01218853950500487,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 6975,
+              "p": [
+                -19.5277042388916,
+                1.886781096458435,
+                -12.948286056518555
+              ],
+              "feetY": 0.996781096458435,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7074,
+              "p": [
+                -19.527700424194336,
+                4.375850677490234,
+                -17.286230087280273
+              ],
+              "feetY": 3.4858506774902343,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7173,
+              "p": [
+                -19.52762222290039,
+                4.54010009765625,
+                -21.411611557006836
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7272,
+              "p": [
+                -16.35430335998535,
+                4.539783477783203,
+                -22.104948043823242
+              ],
+              "feetY": 3.649783477783203,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7371,
+              "p": [
+                -12.061355590820312,
+                4.539939880371094,
+                -22.103975296020508
+              ],
+              "feetY": 3.6499398803710936,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 6617,
+        "position": [
+          -10,
+          0.8891474604606628,
+          -15.200003623962402
+        ],
+        "feetY": -0.0008525395393371715,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 13,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 7373,
+        "position": [
+          -12.061355590820312,
+          4.539922714233398,
+          -22.103973388671875
+        ],
+        "feetY": 3.6499227142333983,
+        "grounded": true,
+        "blockedTicks": 7,
+        "traceLength": 265,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "C_东侧原梯口进外梯上看台",
+      "reset": [
+        10,
+        1.64,
+        -15.2
+      ],
+      "steps": [
+        {
+          "label": "穿东侧平层门洞进环廊",
+          "right": 1,
+          "forward": 0,
+          "ticks": 140,
+          "elapsedTicks": 145,
+          "position": [
+            16.504749298095703,
+            0.9018903374671936,
+            -15.199453353881836
+          ],
+          "feetY": 0.01189033746719359,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 63,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7395,
+              "p": [
+                10,
+                0.8883758783340454,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016241216659546032,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7416,
+              "p": [
+                10.046667098999023,
+                0.888576328754425,
+                -15.199999809265137
+              ],
+              "feetY": -0.0014236712455749645,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7437,
+              "p": [
+                11.026683807373047,
+                0.890216588973999,
+                -15.200058937072754
+              ],
+              "feetY": 0.00021658897399901011,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7458,
+              "p": [
+                12.006543159484863,
+                0.889878511428833,
+                -15.199604988098145
+              ],
+              "feetY": -0.00012148857116700551,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7479,
+              "p": [
+                12.986522674560547,
+                0.8899204134941101,
+                -15.199827194213867
+              ],
+              "feetY": -0.0000795865058899059,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7500,
+              "p": [
+                13.938986778259277,
+                1.0425769090652466,
+                -15.199845314025879
+              ],
+              "feetY": 0.15257690906524657,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 7521,
+              "p": [
+                14.918810844421387,
+                0.9025444388389587,
+                -15.199189186096191
+              ],
+              "feetY": 0.012544438838958727,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7542,
+              "p": [
+                15.898093223571777,
+                0.9019545316696167,
+                -15.199423789978027
+              ],
+              "feetY": 0.011954531669616686,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "沿环廊向正门方向转弯",
+          "right": 0,
+          "forward": -1,
+          "ticks": 86,
+          "elapsedTicks": 94,
+          "position": [
+            16.504770278930664,
+            0.9018291234970093,
+            -11.187729835510254
+          ],
+          "feetY": 0.011829123497009264,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 94,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7407,
+              "p": [
+                10,
+                0.8883758783340454,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016241216659546032,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7440,
+              "p": [
+                11.166635513305664,
+                0.8906252980232239,
+                -15.199812889099121
+              ],
+              "feetY": 0.0006252980232238636,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7473,
+              "p": [
+                12.706515312194824,
+                0.8896113038063049,
+                -15.199810028076172
+              ],
+              "feetY": -0.0003886961936950817,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7506,
+              "p": [
+                14.218875885009766,
+                0.9616661071777344,
+                -15.199846267700195
+              ],
+              "feetY": 0.07166610717773436,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7539,
+              "p": [
+                15.758089065551758,
+                0.9018344879150391,
+                -15.199390411376953
+              ],
+              "feetY": 0.01183448791503905,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7572,
+              "p": [
+                16.5047550201416,
+                0.9016035199165344,
+                -14.640073776245117
+              ],
+              "feetY": 0.01160351991653441,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7605,
+              "p": [
+                16.504751205444336,
+                0.9019659757614136,
+                -13.100584030151367
+              ],
+              "feetY": 0.011965975761413561,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7638,
+              "p": [
+                16.5047664642334,
+                0.9026622176170349,
+                -11.560906410217285
+              ],
+              "feetY": 0.012662217617034899,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "转入外侧楼梯凹位",
+          "right": 1,
+          "forward": 0,
+          "ticks": 65,
+          "elapsedTicks": 69,
+          "position": [
+            19.527708053588867,
+            0.9021000266075134,
+            -11.187758445739746
+          ],
+          "feetY": 0.012100026607513414,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 117,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7416,
+              "p": [
+                10.046667098999023,
+                0.888576328754425,
+                -15.199999809265137
+              ],
+              "feetY": -0.0014236712455749645,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7458,
+              "p": [
+                12.006543159484863,
+                0.889878511428833,
+                -15.199604988098145
+              ],
+              "feetY": -0.00012148857116700551,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7500,
+              "p": [
+                13.938986778259277,
+                1.0425769090652466,
+                -15.199845314025879
+              ],
+              "feetY": 0.15257690906524657,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 7542,
+              "p": [
+                15.898093223571777,
+                0.9019545316696167,
+                -15.199423789978027
+              ],
+              "feetY": 0.011954531669616686,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7584,
+              "p": [
+                16.5047550201416,
+                0.9010514616966248,
+                -14.08008861541748
+              ],
+              "feetY": 0.011051461696624743,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7626,
+              "p": [
+                16.5047550201416,
+                0.9027596116065979,
+                -12.120711326599121
+              ],
+              "feetY": 0.012759611606597887,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7668,
+              "p": [
+                17.11144256591797,
+                0.9019813537597656,
+                -11.187749862670898
+              ],
+              "feetY": 0.011981353759765612,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7710,
+              "p": [
+                19.061044692993164,
+                0.9023348689079285,
+                -11.187758445739746
+              ],
+              "feetY": 0.012334868907928453,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "沿22级踏步上行",
+          "right": 0,
+          "forward": 1,
+          "ticks": 160,
+          "elapsedTicks": 171,
+          "position": [
+            19.527679443359375,
+            4.54010009765625,
+            -18.275171279907227
+          ],
+          "feetY": 3.65010009765625,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 174,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7437,
+              "p": [
+                11.026683807373047,
+                0.890216588973999,
+                -15.200058937072754
+              ],
+              "feetY": 0.00021658897399901011,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7500,
+              "p": [
+                13.938986778259277,
+                1.0425769090652466,
+                -15.199845314025879
+              ],
+              "feetY": 0.15257690906524657,
+              "grounded": false,
+              "blocked": false
+            },
+            {
+              "tick": 7563,
+              "p": [
+                16.504749298095703,
+                0.9018890261650085,
+                -15.059525489807129
+              ],
+              "feetY": 0.011889026165008532,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7626,
+              "p": [
+                16.5047550201416,
+                0.9027596116065979,
+                -12.120711326599121
+              ],
+              "feetY": 0.012759611606597887,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7689,
+              "p": [
+                18.081035614013672,
+                0.9019999504089355,
+                -11.187726020812988
+              ],
+              "feetY": 0.011999950408935534,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7752,
+              "p": [
+                19.52770233154297,
+                1.5535125732421875,
+                -12.330498695373535
+              ],
+              "feetY": 0.6635125732421875,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7815,
+              "p": [
+                19.52770233154297,
+                3.1699345111846924,
+                -15.116974830627441
+              ],
+              "feetY": 2.2799345111846923,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7878,
+              "p": [
+                19.527679443359375,
+                4.540279865264893,
+                -17.901836395263672
+              ],
+              "feetY": 3.6502798652648925,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "经落台走向接驳门洞",
+          "right": 0,
+          "forward": 1,
+          "ticks": 90,
+          "elapsedTicks": 97,
+          "position": [
+            19.527711868286133,
+            4.5400896072387695,
+            -22.105098724365234
+          ],
+          "feetY": 3.6500896072387694,
+          "grounded": true,
+          "blockedTicks": 8,
+          "traceLength": 207,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7449,
+              "p": [
+                11.58653736114502,
+                0.8900522589683533,
+                -15.199586868286133
+              ],
+              "feetY": 0.00005225896835325816,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7524,
+              "p": [
+                15.05881404876709,
+                0.9018678069114685,
+                -15.199246406555176
+              ],
+              "feetY": 0.011867806911468493,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7599,
+              "p": [
+                16.50475311279297,
+                0.9022624492645264,
+                -13.380536079406738
+              ],
+              "feetY": 0.012262449264526354,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7674,
+              "p": [
+                17.39144515991211,
+                0.9016990065574646,
+                -11.187750816345215
+              ],
+              "feetY": 0.011699006557464586,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7749,
+              "p": [
+                19.5277042388916,
+                1.5089887380599976,
+                -12.213957786560059
+              ],
+              "feetY": 0.6189887380599975,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7824,
+              "p": [
+                19.52770233154297,
+                3.3746659755706787,
+                -15.49911880493164
+              ],
+              "feetY": 2.4846659755706786,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7899,
+              "p": [
+                19.527679443359375,
+                4.539798259735107,
+                -18.46183967590332
+              ],
+              "feetY": 3.6497982597351073,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7974,
+              "p": [
+                19.527698516845703,
+                4.5400710105896,
+                -21.961822509765625
+              ],
+              "feetY": 3.6500710105895995,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "短接桥进入东侧看台",
+          "right": -1,
+          "forward": 0,
+          "ticks": 160,
+          "elapsedTicks": 170,
+          "position": [
+            12.061225891113281,
+            4.539915084838867,
+            -22.10376739501953
+          ],
+          "feetY": 3.649915084838867,
+          "grounded": true,
+          "blockedTicks": 8,
+          "traceLength": 263,
+          "sample": [
+            {
+              "tick": 7374,
+              "p": [
+                10,
+                0.8883723020553589,
+                -15.199999809265137
+              ],
+              "feetY": -0.0016276979446411266,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7470,
+              "p": [
+                12.566510200500488,
+                0.8900325894355774,
+                -15.199810028076172
+              ],
+              "feetY": 0.000032589435577379255,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7566,
+              "p": [
+                16.5047550201416,
+                0.9027255177497864,
+                -14.91958999633789
+              ],
+              "feetY": 0.012725517749786364,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7662,
+              "p": [
+                16.831439971923828,
+                0.9020796418190002,
+                -11.187749862670898
+              ],
+              "feetY": 0.01207964181900023,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7758,
+              "p": [
+                19.52770233154297,
+                1.7146304845809937,
+                -12.593588829040527
+              ],
+              "feetY": 0.8246304845809936,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7854,
+              "p": [
+                19.527679443359375,
+                4.186626434326172,
+                -16.83449363708496
+              ],
+              "feetY": 3.2966264343261718,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 7950,
+              "p": [
+                19.5277156829834,
+                4.540024280548096,
+                -20.841825485229492
+              ],
+              "feetY": 3.6500242805480956,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8046,
+              "p": [
+                17.007801055908203,
+                4.540143013000488,
+                -22.10378646850586
+              ],
+              "feetY": 3.650143013000488,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8142,
+              "p": [
+                12.5278959274292,
+                4.539974212646484,
+                -22.103759765625
+              ],
+              "feetY": 3.6499742126464843,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 7415,
+        "position": [
+          10,
+          0.8884758949279785,
+          -15.199999809265137
+        ],
+        "feetY": -0.0015241050720214977,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 14,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 8162,
+        "position": [
+          12.061225891113281,
+          4.539915084838867,
+          -22.10376739501953
+        ],
+        "feetY": 3.649915084838867,
+        "grounded": true,
+        "blockedTicks": 8,
+        "traceLength": 263,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    },
+    {
+      "name": "D_横桥东西互通",
+      "reset": [
+        0,
+        5.29,
+        -21.2
+      ],
+      "steps": [
+        {
+          "label": "横桥向东看台",
+          "right": 1,
+          "forward": 0,
+          "ticks": 175,
+          "elapsedTicks": 196,
+          "position": [
+            8.165994644165039,
+            4.5400004386901855,
+            -21.199642181396484
+          ],
+          "feetY": 3.6500004386901854,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 79,
+          "sample": [
+            {
+              "tick": 8166,
+              "p": [
+                -4.43446630526978e-8,
+                4.54010009765625,
+                -21.200000762939453
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8193,
+              "p": [
+                0.0000019532624264684273,
+                4.54010009765625,
+                -21.200000762939453
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8220,
+              "p": [
+                0.55987149477005,
+                4.540100574493408,
+                -21.199739456176758
+              ],
+              "feetY": 3.650100574493408,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8247,
+              "p": [
+                1.8197959661483765,
+                4.539931297302246,
+                -21.199735641479492
+              ],
+              "feetY": 3.649931297302246,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8274,
+              "p": [
+                3.079799175262451,
+                4.539915561676025,
+                -21.199737548828125
+              ],
+              "feetY": 3.6499155616760253,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8301,
+              "p": [
+                4.339776515960693,
+                4.539999961853027,
+                -21.19972801208496
+              ],
+              "feetY": 3.649999961853027,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8328,
+              "p": [
+                5.599696159362793,
+                4.540100574493408,
+                -21.19971466064453
+              ],
+              "feetY": 3.650100574493408,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8355,
+              "p": [
+                6.859698295593262,
+                4.54010009765625,
+                -21.199695587158203
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8382,
+              "p": [
+                8.119319915771484,
+                4.5400800704956055,
+                -21.199642181396484
+              ],
+              "feetY": 3.6500800704956053,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "label": "横桥折返向西看台",
+          "right": -1,
+          "forward": 0,
+          "ticks": 350,
+          "elapsedTicks": 366,
+          "position": [
+            -8.166302680969238,
+            4.54010009765625,
+            -21.1997127532959
+          ],
+          "feetY": 3.65010009765625,
+          "grounded": true,
+          "blockedTicks": 0,
+          "traceLength": 201,
+          "sample": [
+            {
+              "tick": 8166,
+              "p": [
+                -4.43446630526978e-8,
+                4.54010009765625,
+                -21.200000762939453
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8241,
+              "p": [
+                1.5398163795471191,
+                4.539666652679443,
+                -21.199729919433594
+              ],
+              "feetY": 3.6496666526794432,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8316,
+              "p": [
+                5.039762496948242,
+                4.539999961853027,
+                -21.199726104736328
+              ],
+              "feetY": 3.649999961853027,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8391,
+              "p": [
+                8.165994644165039,
+                4.5400004386901855,
+                -21.199642181396484
+              ],
+              "feetY": 3.6500004386901854,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8466,
+              "p": [
+                5.132749557495117,
+                4.53981876373291,
+                -21.19965171813965
+              ],
+              "feetY": 3.64981876373291,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8541,
+              "p": [
+                1.6329413652420044,
+                4.5399675369262695,
+                -21.199676513671875
+              ],
+              "feetY": 3.6499675369262694,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8616,
+              "p": [
+                -1.866689682006836,
+                4.539364337921143,
+                -21.199676513671875
+              ],
+              "feetY": 3.6493643379211425,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8691,
+              "p": [
+                -5.366576194763184,
+                4.540561676025391,
+                -21.199682235717773
+              ],
+              "feetY": 3.6505616760253905,
+              "grounded": true,
+              "blocked": false
+            },
+            {
+              "tick": 8766,
+              "p": [
+                -8.166302680969238,
+                4.54010009765625,
+                -21.1997127532959
+              ],
+              "feetY": 3.65010009765625,
+              "grounded": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "start": {
+        "ticks": 8205,
+        "position": [
+          0.0000019532624264684273,
+          4.54010009765625,
+          -21.200000762939453
+        ],
+        "feetY": 3.65010009765625,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 14,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      },
+      "end": {
+        "ticks": 8767,
+        "position": [
+          -8.166302680969238,
+          4.54010009765625,
+          -21.1997127532959
+        ],
+        "feetY": 3.65010009765625,
+        "grounded": true,
+        "blockedTicks": 0,
+        "traceLength": 201,
+        "backend": "ForgeaX native Rapier3D",
+        "surface": "native triangle-mesh collision; no floor sampler",
+        "camera": "FP_AISLE",
+        "freeMove": true
+      }
+    }
+  ],
+  "errors": [],
+  "fpsAtReady": "FPS 17.0",
+  "entranceDoor": {
+    "ok": true,
+    "initial": {
+      "mounted": true,
+      "target": true,
+      "open": true,
+      "settled": true,
+      "angle": 1.4835298641951802,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": false
+    },
+    "closeRequest": {
+      "mounted": true,
+      "target": false,
+      "open": true,
+      "settled": false,
+      "angle": 1.4835298641951802,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": false,
+      "blocking": true
+    },
+    "closed": {
+      "mounted": true,
+      "target": false,
+      "open": false,
+      "settled": true,
+      "angle": 0,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": true
+    },
+    "openRequest": {
+      "mounted": true,
+      "target": true,
+      "open": false,
+      "settled": false,
+      "angle": 0,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": false,
+      "blocking": false
+    },
+    "reopened": {
+      "mounted": true,
+      "target": true,
+      "open": true,
+      "settled": true,
+      "angle": 1.4835298641951802,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": false
+    }
+  },
+  "keyboardF": {
+    "ok": true,
+    "camera": "FP_AISLE",
+    "keyboardAllowed": true,
+    "freeMoveBefore": true,
+    "before": {
+      "mounted": true,
+      "target": true,
+      "open": true,
+      "settled": true,
+      "angle": 1.4835298641951802,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": false
+    },
+    "afterFirstF": {
+      "mounted": true,
+      "target": false,
+      "open": false,
+      "settled": false,
+      "angle": 0.83147986419518,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": true
+    },
+    "afterSecondF": {
+      "mounted": true,
+      "target": true,
+      "open": false,
+      "settled": false,
+      "angle": 1.332749864232731,
+      "leaves": 2,
+      "skins": 3,
+      "swingEntities": 8,
+      "frameSections": 3,
+      "leafTriangles": {
+        "west": 220,
+        "east": 220
+      },
+      "nearby": true,
+      "blocking": false
+    },
+    "freeMoveAfterG": false,
+    "freeMoveAfterGRestore": true,
+    "hudDoorText": "大门：已开启 · 通道敞开 · 按 F 关门",
+    "fClosed": true,
+    "fReopened": true,
+    "gTogglesFreeMove": true,
+    "hudShowsF": true
+  },
+  "doorBarrier": {
+    "ok": true,
+    "closed": {
+      "label": "关门阻行",
+      "open": false,
+      "before": [
+        -0.0000012278026133571984,
+        0.8892766833305359,
+        -1.1000018119812012
+      ],
+      "after": [
+        -0.00001976122075575404,
+        0.8891776204109192,
+        -0.14999526739120483
+      ],
+      "feetY": -0.0008223795890808239,
+      "blockedTicks": 0,
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/D2_关门阻行第一人称.jpg"
+    },
+    "opened": {
+      "label": "开门放行",
+      "open": true,
+      "before": [
+        -0.0000012278026133571984,
+        0.8892766833305359,
+        -1.1000018119812012
+      ],
+      "after": [
+        0.00009947035141522065,
+        0.9020271301269531,
+        3.0958685874938965
+      ],
+      "feetY": 0.012027130126953112,
+      "blockedTicks": 0,
+      "file": "/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-ring/Cyberpunk-PDR-2026-11-02/Engine_Workspace/afterlife-engine/art-source/d189-phase2-ring/verify/captures-hybrid-final/D3_开门放行第一人称.jpg"
+    },
+    "closedStopped": true,
+    "openedPassed": true,
+    "separation": 3.25
+  },
+  "hudCollision": "碰撞：153/153 已就绪",
+  "navStatus": {
+    "collisionReady": true,
+    "admitted": 153,
+    "total": 153,
+    "firstPerson": true,
+    "freeMove": true,
+    "grounded": true,
+    "position": [
+      -8.166302680969238,
+      4.54010009765625,
+      -21.1997127532959
+    ]
+  },
+  "fps": "FPS 18.0",
+  "frames": 4112,
+  "fatal": null,
+  "renderReadout": "",
+  "finishedAt": "2026-11-23T11:15:24.085Z"
+}
