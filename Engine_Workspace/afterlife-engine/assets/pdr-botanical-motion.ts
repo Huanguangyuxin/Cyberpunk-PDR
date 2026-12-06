@@ -36,6 +36,7 @@ import {quat} from '@forgeax/engine/math';
 import {Layer, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
+import {hiddenByArchitecture} from './pdr-hall-occlusion';
 import {readableMesh} from './pdr-mesh-channels';
 
 export const STEP8_SAMPLER_GUID = '01a23fcb-730e-783e-95a7-ff5020fcdb9c';
@@ -106,6 +107,7 @@ export interface BotanicalMotionSummary {
   readonly retiredLegacyBotanicalEntities: number;
   readonly spawnedHighPolySpecimens: number;
   readonly activeDeformingVariants: number;
+  readonly lastActiveVariants?: number;
   readonly updates: number;
   readonly maxTipDisplacementM: number;
   readonly lastElapsed: number;
@@ -506,6 +508,7 @@ interface RuntimeDeformVariant {
   readonly outPos: Float32Array;
   readonly outNorm: Float32Array;
   readonly outTan?: Float32Array;
+  readonly placements: Array<readonly [number, number, number]>;
 }
 
 export async function installBotanicalMotion(
@@ -662,6 +665,7 @@ export async function installBotanicalMotion(
           outPos,
           outNorm,
           outTan,
+          placements: [],
         });
       }
     }
@@ -713,12 +717,18 @@ export async function installBotanicalMotion(
         const varKey = `palm2fCrown:${(idx % 2) as 0 | 1}`;
         const variantObj = variants.get(varKey)!;
         const rotOffset = rotateVecByQuat([0, 0.548 * row.scale[1], 0], row.quat);
+        const crownPos: [number, number, number] = [
+          row.pos[0] + rotOffset[0],
+          row.pos[1] + rotOffset[1],
+          row.pos[2] + rotOffset[2],
+        ];
+        variantObj.placements.push(crownPos);
         const crownEntity = world.spawn(
           {component: Name, data: {value: `PDR/STEP8_BOTANICAL/2F_VIP_${idx}`}},
           {
             component: Transform,
             data: {
-              pos: [row.pos[0] + rotOffset[0], row.pos[1] + rotOffset[1], row.pos[2] + rotOffset[2]],
+              pos: crownPos,
               quat: row.quat,
               scale: row.scale,
             },
@@ -801,6 +811,7 @@ export async function installBotanicalMotion(
     // 3. Spawn all 41 1F & Suite High-Poly Botanical Specimens
     for (const spec of BOTANICAL_1F_PLACEMENTS) {
       const varObj = variants.get(`${spec.archetype}:${spec.variant}`)!;
+      varObj.placements.push(spec.pos);
       const q = Array.from(quat.fromEuler(quat.create(), 0, spec.yawRad, 0, 'YXZ')) as [number, number, number, number];
       const ent = world.spawn(
         {component: Name, data: {value: `PDR/STEP8_BOTANICAL/${spec.id}`}},
@@ -813,15 +824,39 @@ export async function installBotanicalMotion(
     }
 
     const variantList = [...variants.values()];
+    const MAX_BREEZE_DIST_SQ = 16.5 * 16.5;
+    let lastActiveVariants = variantList.length;
+
+    const isVariantVisibleAndNear = (v: RuntimeDeformVariant, cam: ArrayLike<number>): boolean => {
+      const cx = cam[0];
+      const cy = cam[1];
+      const cz = cam[2];
+      if (!Number.isFinite(cx + cy + cz)) return true;
+      for (let i = 0; i < v.placements.length; i++) {
+        const [px, py, pz] = v.placements[i];
+        const dx = px - cx;
+        const dy = py - cy;
+        const dz = pz - cz;
+        if (dx * dx + dy * dy + dz * dz > MAX_BREEZE_DIST_SQ) continue;
+        if (py < 3.6 && hiddenByArchitecture(cx, cy, cz, [px - 0.95, px + 0.95, pz - 0.95, pz + 0.95])) continue;
+        return true;
+      }
+      return false;
+    };
 
     return {
-      tick(elapsed: number) {
+      tick(elapsed: number, cameraPos?: ArrayLike<number>) {
         if (lastError) return;
         // Smooth 30 Hz biomechanical mesh deformation update via `assets.writeRange` (zero RenderGraph rebuild!)
         if (lastElapsed >= 0 && elapsed - lastElapsed < 1 / 30) return;
         lastElapsed = elapsed;
         let peak = 0;
+        let activeCount = 0;
         for (const v of variantList) {
+          if (cameraPos !== undefined && v.placements.length > 0 && !isVariantVisibleAndNear(v, cameraPos)) {
+            continue;
+          }
+          activeCount++;
           const d = deformBotanicalMeshInPlace(
             v.pos0,
             v.norm0,
@@ -848,8 +883,11 @@ export async function installBotanicalMotion(
             return;
           }
         }
-        maxTipDisplacementM = peak;
-        updates++;
+        lastActiveVariants = activeCount;
+        if (activeCount > 0) {
+          maxTipDisplacementM = peak;
+          updates++;
+        }
       },
       read(): BotanicalMotionSummary {
         return {
@@ -859,6 +897,7 @@ export async function installBotanicalMotion(
           retiredLegacyBotanicalEntities,
           spawnedHighPolySpecimens: spawnedEntities.length,
           activeDeformingVariants: variantList.length,
+          lastActiveVariants,
           updates,
           maxTipDisplacementM,
           lastElapsed,

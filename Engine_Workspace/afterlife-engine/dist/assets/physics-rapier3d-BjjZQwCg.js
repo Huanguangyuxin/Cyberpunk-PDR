@@ -1,1 +1,0 @@
-export{Po as PhysicsCollisionSync,Fo as PhysicsStepSimulation,Io as PhysicsSyncBackend,Lo as RapierPhysicsWorld3D,Ro as createRapier3DPhysicsWorld,zo as default,Ho as loadRapier3D,Bo as registerPhysicsSystems,Vo as runRapierSolverWorker}from"./engine-4f53cda18c2baa0c-Dcth7Gyv.js";

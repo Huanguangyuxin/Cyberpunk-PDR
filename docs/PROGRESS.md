@@ -1,3 +1,21 @@
+## 2026-12-07 Windows 端性能优化、核显自适应分档与一键流式启动器 v49（待独立审查）
+
+按用户指令落地 Windows 端性能优化方案，覆盖冷启动防超时、双显卡核显自动识别与平滑降档、零画质损失双向隔墙遮挡与动态网格休眠，以及 Windows 免安装 HTTP 206 流式启动器：
+
+- **零画质损失 CPU / GPU 减负（`assets/pdr-hall-occlusion.ts`、`assets/pdr-botanical-motion.ts`）**：
+  - **双向保守隔墙遮挡（`hiddenByArchitecture`）**：在保留原主厅四面承重墙门洞投影守恒（新增 `Z = -44` 舞台实心后墙全遮挡）的基础上，新增一楼东西走廊跨实墙对侧翼遮挡与后横廊跨舞台实墙前向遮挡，并将高模包厢家具/门套（`S6_SUITE_*__WING_*`）、外环 1F/包厢高精植物（`PDR/STEP8_BOTANICAL/*`）及后翼墙顶（`S9/S10_RING_*__WING_REAR`）纳入零 `RenderGraph` 重建的 `scale: [0,0,0]` 剔除池（严格排除带 `Collider`/`RigidBody` 的碰撞实体，加入 `2 cm` 相机位移死区避免静止遍历）。实机测得主厅中央（`[0, 1.64, -22]`）实时遮挡剔除 **`94 / 211`** 个外环高模实体，东廊（`[15.95, 1.64, -19]`）实时遮挡剔除 **`31 / 211`** 个西翼隔墙实体。
+  - **植物生物力学微风视距与隔墙休眠**：为 10 组 `30 Hz` CPU 逐顶点微风变形网格记录全部实例坐标，仅当相机 `16.5 m` 内存在未隔墙遮挡的可见植株时才执行 `deformBotanicalMeshInPlace` 与 `assets.writeRange` 顶点上传；实机测得主厅中央漫游时活动变形变体由 `10` 降至 **`2`**（仅保留主厅可见的二楼棕榈冠，节省 **80%** 植物 CPU 变形与 PCIe 缓冲写入），走入东廊后自动唤醒至 **`8`**。
+- **Windows WebGPU 核显自动检测分档与 D3D12 冷编译防超时（`assets/pdr-windows-platform.ts`、`assets/pdr-native-resolution.ts`、`scripts/native-display-plugin.mjs`、`package.json`）**：
+  - 针对 Chromium 在 Windows 忽略 `powerPreference: 'high-performance'` 易落入核显的问题，新增 `resolveWindowsStartupProfile` 精确区分 NVIDIA / AMD RX / Intel Arc 独显与 Intel UHD/Iris、AMD Radeon APU（如 `780M` / `Vega`）、Qualcomm Adreno 核显及 `isFallbackAdapter` 软件回退。
+  - 在宿主启动前探测显卡：Windows 独显维持 `1920×1080` 高画质不变；检测到 Windows 核显/软件适配器时自动切换 `balanced` 像素预算（`1280×720`，省 **55.6%** 像素着色与 SSR 开销，UI 仍保持原生高分屏清晰度）、自动启用 `textureMipSkip: 1`（降约 **75%** 贴图显存与 BC7 转码耗时）与 `fogProfiles.low` / 中档 SSR & GTAO，并在右上角「灯光与画质」面板展示当前显卡型号与 Windows 图形设置切换高性能独显指引（同时支持 `?sampling=high|balanced` 与 `?mipSkip=0|1|2` 显式覆盖）。
+  - 将 `package.json` 中 `startupTimeoutMs` 提升至 `240000`（4 分钟）、`frameTimeoutMs` 提升至 `60000`（60 秒），并在 Windows 浏览器加载进度框增加首次 DirectX 12 着色器编译前台保持提示。
+- **Windows 免安装本地流式启动器（`play-windows.bat`、`scripts/serve-portable-windows.ps1`、仓库根 `双击启动-Windows高性能流式版.bat`）**：
+  - 调用 Windows 10/11 系统自带 PowerShell `.NET HttpListener` 对 `dist/` 提供完整 HTTP `206 Partial Content` 字节范围切片服务并自动拉起 Chrome / Edge，免去近 `1 GB` 单文件 HTML 的 Base64 DOM 内存峰值并完整启用多核并行 BasisU UASTC → BC7 纹理转码。
+- **门禁、实机与发布验证**：
+  - `tsc --noEmit` 0 错误；`vitest run assets` **48 文件 / 145 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - 正式发行包 `dist-r8-060-windows-opt-v49-20261207`（`375` 项产物 / `720,621,214` B，`forgeax-dist.json` SHA-256 `dd91754db871bc9a0085c5265e55c8c0578345ff534e54d4ab41bf6569f0703a`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；Chrome WebGPU 实机验证常规独显档与模拟 Windows 核显档（`live_v49_01..03_*.png`、`v49_windows_opt_verify.json`）报错 **0**，碰撞 `256/256`。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-Windows性能优化版.html`（`931,198,524` B，SHA-256 `80854dc30ec6ed429e2d4947e57eb66cfc11adac0bcf8adf7cb7bb8b05c0e5c8`）已完成构建并同步更新 GitHub 仓库。美术状态：待独立审查。
+
 ## 2026-12-07 外围回廊红光反射探针串色与顶面局部亮斑修复 v48（待独立审查）
 
 用户在东侧外围回廊（约 `[15.95, 1.64, -19.0]` 朝北 `-Z`）实拍反馈天花板人字拼顶、中轴光轨、两侧深色石墙及 VIP 门头出现大面积异常深红反光，同时头顶近景存在局部发白过曝亮斑。
@@ -13,7 +31,8 @@
 - **门禁与实机核验**：
   - 新增 `assets/__tests__/pdr-ring-wing-partition.test.ts` 直读正式 `Step9 / Step10 / Step6` GLB 二进制，校验三角面守恒与分翼 AABB 中心 100% 落入四翼回廊探针。`tsc --noEmit` 0 错误；`vitest run assets` **47 文件 / 140 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
   - 正式发行包 `dist-r8-060-ring-wall-schemeB-v48-20261207`（`374` 项产物 / `720,613,397` 字节，`forgeax-dist.json` SHA-256 `1237f2ab7703d2a4c9bc851c7ca929386b6cf9f55f75da9c92e020fe65cb56d4`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`（清理中间包 `v47`，保留 `v44` 为回退包，磁盘余量 `133 GiB`）。
-  - Chrome WebGPU 实机等待 **22 秒** PMREM 完全收敛后抓取原故障同机位与四翼回廊、主厅共 8 张 1080p 截图（`brain/9b2e7256…/live_v48_00_exact_user_pose_after_22s.png`、`live_v48_01..07_*.png`、`v48_corridor_red_fix_verify.json`）：深红串色与头顶发白亮斑 100% 消除，页面与控制台报错 **0**，碰撞体 `256/256` 就绪，东廊跨越原故障段实走（`[15.95, 0.889, -19.0] → [15.95, 0.899, -19.84]`）与页面重载正常，主厅零回归。美术状态：待独立审查。
+  - Chrome WebGPU 实机等待 **22 秒** PMREM 完全收敛后抓取原故障同机位与四翼回廊、主厅共 8 张 1080p 截图（`brain/9b2e7256…/live_v48_00_exact_user_pose_after_22s.png`、`live_v48_01..07_*.png`、`v48_corridor_red_fix_verify.json`）：深红串色与头顶发白亮斑 100% 消除，页面与控制台报错 **0**，碰撞体 `256/256` 就绪，东廊跨越原故障段实走（`[15.95, 0.889, -19.0] → [15.95, 0.899, -19.84]`）与页面重载正常，主厅零回归。
+  - **单文件离线 HTML 与 GitHub 发布**：已基于 `v48` 生成桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-回廊石墙方案B精修版.html`（`931,194,428` B，SHA-256 `81bd29fb1b73bf13f5e253aa10df98fb9117d2a1b7e29684130d04c05b5a11b5`），断网 `file://` 实测 49 s 冷启动进场（加载期 6 次采样全程静音，资源命中 `2037` / 缺失 `0` / 外部请求 `0`，碰撞 `256/256`，实走 3 步，错误 `0`）。全部 `161` 项源码、Blender 高模源、GLB、`dist` 及 `Deliverables/Cyberpunk-PDR.html`（共 `11` 个 LFS 大对象）已提交并推送至 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`（`6980919..bf3b347 main -> main`，远端 `origin/main` 已核对为 `bf3b347d0c60e3ca078e441639d0e64afafb390b`）。美术状态：待独立审查。
 
 ## 2026-12-06 外围回廊墙面方案 B 落地 v46→v47（待独立审查）
 

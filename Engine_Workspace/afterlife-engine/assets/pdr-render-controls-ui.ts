@@ -161,7 +161,7 @@ export function bindRenderControls(root: ShadowRoot, port: MessagePort) {
       input.value=String(state.camera[id]);output.value=input.value;
     }
     const ray = state.hardwareRayQuery?'GPU 支持硬件光线查询':'当前后端不支持硬件光线查询，世界空间光追使用引擎回退路径';
-    rayStatus.textContent=[ray,state.giState,state.notice].filter(Boolean).join(' · ');
+    rayStatus.textContent=[state.adapterSummary,ray,state.giState,state.windowsDualGpuHint,state.notice].filter(Boolean).join(' · ');
     prepareGi.disabled=!state.giTestLightsOn;
     options.disabled = lightActions.disabled = false;
   };

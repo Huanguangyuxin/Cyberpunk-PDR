@@ -570,3 +570,10 @@ ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固�
 2. **增量 `ReflectionProbe` PMREM 预过滤的收敛窗口**：引擎通过 `commitProbeFilterStep` 跨多帧渐进完成反射探针立方体贴图预过滤，在当前场景负载下全部探针从冷启动回退 `Skylight` 切换至真实立方体贴图约需 `12–16 s`；此前 `2 s` 快速自动化截图均抓在 `Skylight` 回退期而漏检了探针串色。后续涉及反射探针或金属/半镜面材质的实机视觉门禁，须在进场后额外等待 `>= 20 s` 再抓取稳态画面。
 3. **长条 `RectAreaLight` 的球形 `range` 截断注意**：`RectAreaLight.range` 在分簇与 LTC 着色中以光源中心球半径判定衰减边界；将 `44.5 m` 长的走廊洗顶灯条设为单中心 `range = 1.65 m` 会把能量截断在中心 `±1.65 m` 局部亮斑内。现已拆分为 28 段 `5.1–5.5 m` 短灯条（`range = piece * 0.5 + 0.95, intensity = 0.36`）。
 4. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 47 文件 / 140 项单测全绿；`dist-r8-060-ring-wall-schemeB-v48-20261207`（SHA-256 `1237f2ab…56d4`）经 Chrome WebGPU 静置 `22 s` 稳态八机位实拍、东廊实走与页面重载验证零红光串色、零过曝亮斑、零报错，碰撞体 `256/256` 就绪。美术状态：待独立审查。
+
+## 2026-12-07 · Windows WebGPU 核显自适应分档、双向隔墙遮挡与 HTTP 206 流式启动器（v49）
+
+1. **Windows 双显卡笔记本核显路由与自适应分档**：Chromium 在 Windows 上忽略 `requestAdapter({ powerPreference: 'high-performance' })`，常将 WebGPU 绑定到 Intel UHD/Iris 或 AMD APU 核显。项目新增 `assets/pdr-windows-platform.ts` 与 `scripts/native-display-plugin.mjs` 启动前探针：在 Windows 核显/软件适配器上自动启用 `balanced`（`1280×720`）采样、`qualityLimits.textureMipSkip = 1` 及 `fogProfiles.low` / 精简 SSR 步数，并在画质面板显示实际显卡型号与 Windows 图形设置切换独显说明；Windows 独显维持 `1920×1080` 高画质不变。同时将 `package.json` 的 `startupTimeoutMs` / `frameTimeoutMs` 放宽至 `240000 / 60000 ms` 以兼容首次冷编译 DirectX 12 PSO 与 48 面反射探针捕获。
+2. **双向隔墙遮挡与动态植物视距门控**：扩展 `assets/pdr-hall-occlusion.ts` 覆盖舞台后实墙与一楼东西走廊跨墙遮挡（主厅实测隐藏 `94/211` 外环高模，东廊隐藏 `31/211` 对侧高模，全部采用零 `RenderGraph` 重建的 `scale: [0,0,0]` 并排除物理碰撞体）；`assets/pdr-botanical-motion.ts` 增加 `16.5 m` 视距与隔墙门控（主厅活动变形网格由 `10` 降至 `2`）。
+3. **零安装 Windows PowerShell HTTP 206 流式启动器**：新增 `play-windows.bat` 与 `scripts/serve-portable-windows.ps1`，利用 Windows 内置 `.NET HttpListener` 支持 `.bin` 资源束 `206 Partial Content` 按需流式切片与多核并行 BC7 纹理转码。
+4. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 48 文件 / 145 项单测全绿；`dist-r8-060-windows-opt-v49-20261207`（SHA-256 `dd91754d…703a`）实机验证通过。美术状态：待独立审查。

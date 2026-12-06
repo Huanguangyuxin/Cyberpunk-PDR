@@ -16,8 +16,8 @@
     "typecheck": "pnpm exec tsc --noEmit"
   },
   "forgeax": {
-    "startupTimeoutMs": 120000,
-    "frameTimeoutMs": 20000,
+    "startupTimeoutMs": 240000,
+    "frameTimeoutMs": 60000,
     "metrics": {
       "bundle-size": {
         "enabled": false,

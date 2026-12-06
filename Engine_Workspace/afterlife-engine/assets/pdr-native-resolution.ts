@@ -1,10 +1,17 @@
 export interface ViewSize {width:number; height:number}
 
 // The browser canvas host and the controls panel must choose the same pixel budget.
-const displayMode = typeof window !== 'undefined'
-  && new URLSearchParams(window.location.search).get('sampling') === 'balanced' ? 'balanced' : 'high';
+export function currentDisplayMode(): 'high' | 'balanced' {
+  if (typeof window !== 'undefined') {
+    const explicit = new URLSearchParams(window.location.search).get('sampling');
+    if (explicit === 'balanced' || explicit === 'high') return explicit;
+  }
+  const auto = (globalThis as { __afterimageAutoSampling?: unknown }).__afterimageAutoSampling;
+  if (auto === 'balanced' || auto === 'high') return auto;
+  return 'high';
+}
 
-export function scenePixelRatio(width:number, height:number, deviceRatio:number, mode:'high'|'balanced'=displayMode):number {
+export function scenePixelRatio(width:number, height:number, deviceRatio:number, mode:'high'|'balanced'=currentDisplayMode()):number {
   const native = deviceRatio > 0 && Number.isFinite(deviceRatio) ? deviceRatio : 1;
   if (!(width > 0 && height > 0 && Number.isFinite(width * height))) return native;
   if (mode === 'high') {

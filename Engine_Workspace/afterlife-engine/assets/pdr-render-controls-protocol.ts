@@ -76,6 +76,8 @@ export interface RenderControlStatus {
   camera: Record<CameraControl, number>;
   fogQuality: 'low' | 'high';
   giState: string;
+  adapterSummary?: string;
+  windowsDualGpuHint?: string;
   notice?: string;
 }
 

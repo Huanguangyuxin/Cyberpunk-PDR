@@ -1,4 +1,5 @@
 import {allowsNativeSsr} from './pdr-native-resolution';
+import {resolveWindowsStartupProfile} from './pdr-windows-platform';
 import type {Component, ComponentSchema, EntityHandle, InputShapeOf, World} from '@forgeax/engine/ecs';
 import {Name} from '@forgeax/engine/scene';
 import {
@@ -233,7 +234,17 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     const giState=enabled.diffuseGi
       ? gi?.state==='ready'?'实时 GI 已就绪':'实时 GI 正在准备'
       : giFailure;
-    const snapshot=renderer?.inspect({fields:['views','limits','temporalTarget','temporal']});
+    const snapshot=renderer?.inspect({fields:['views','limits','temporalTarget','temporal','deviceInfo']});
+    const adapterInfo=snapshot?.deviceInfo?.adapterInfo??null;
+    const hwProfile=resolveWindowsStartupProfile({
+      userAgent:typeof navigator!=='undefined'?navigator.userAgent:'',
+      platform:typeof navigator!=='undefined'?navigator.platform:'',
+      adapterInfo,
+      maxBufferSize:snapshot?.limits?.maxBufferSize,
+    });
+    const tierLabel={discrete:'独显档',integrated:'核显档',software:'软件回退档'}[hwProfile.gpuTier];
+    const backendSuffix=adapterInfo?.nativeBackend?` / ${adapterInfo.nativeBackend}`:'';
+    const adapterSummary=`当前显卡：${hwProfile.adapterLabel}（${tierLabel}${backendSuffix}）`;
     const view=snapshot?.views?.find(v=>v.output==='screen' && v.renderedFrames>0 && v.width>0 && v.height>0);
     const extent=view?.dynamicResolution?.extent;
     // A single display camera can use the primary recorder; it need not appear in views[].
@@ -250,7 +261,9 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
     const temporal=history && (history.mode==='taa' || history.mode==='tsr')
       ? {mode:history.mode.toUpperCase(),valid:history.historyValid} : undefined;
     return {effects:{...enabled},antialias:aa,tonemap:tone,fogQuality,renderScale:1,pixels,temporal,
-      camera:{exposure,temperature,tint,bloomIntensity},unavailable:s.disabled,hardwareRayQuery:s.hardwareRayQuery,giState};
+      camera:{exposure,temperature,tint,bloomIntensity},unavailable:s.disabled,hardwareRayQuery:s.hardwareRayQuery,giState,
+      adapterSummary,
+      ...(hwProfile.windowsDualGpuHint?{windowsDualGpuHint:hwProfile.windowsDualGpuHint}:{})};
   };
   return {
     read,inspectGi,setEffect,setAA,setTone,setFogQuality,setCamera,setExposure,setFocusDistance,reset,dispose,ownsEffect:(id:string):id is Effect=>Object.hasOwn(enabled,id),

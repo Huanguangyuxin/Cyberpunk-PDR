@@ -2,15 +2,16 @@
 
 ![AFTERIMAGE 宣传封面](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png)
 
-## 2026-12-07 当前发行版（v48 · 回廊石墙方案 B 与天花方案 3 精修版）
+## 2026-12-07 当前发行版（v49 · Windows 性能优化 + 回廊石墙方案 B 精修版）
 
-[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-07/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
+[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [Windows 一键流式启动器](双击启动-Windows高性能流式版.bat) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-07/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
 
-使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 打开。文件为 `931,194,428` 字节（SHA-256 `81bd29fb1b73bf13f5e253aa10df98fb9117d2a1b7e29684130d04c05b5a11b5`），本机断网冷启动约 49 秒。加载界面显示期间全程保持静音，待首帧与物理碰撞体全部就绪后再平滑渐入音乐与空间声景。离线版沿用原贴图和 UASTC 压缩纹理格式，采用原生 SIMD Base64 解码、即时释放 DOM 内嵌节点并在渲染线程内联完成纹理转码。
+使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 或 Edge 打开。单文件为 `931,198,524` 字节（SHA-256 `80854dc30ec6ed429e2d4947e57eb66cfc11adac0bcf8adf7cb7bb8b05c0e5c8`），本机断网冷启动约 49 秒。**Windows 用户推荐优先双击仓库根目录的 `双击启动-Windows高性能流式版.bat`**（无需安装 Node.js 或 Python，直接通过 Windows 内置 PowerShell 提供本地 HTTP 206 流式加载与多核并行 BC7 纹理转码，内存占用减半、启动更快）。
 
-[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 374 项运行文件，清单 SHA-256 为 `1237f2ab7703d2a4c9bc851c7ca929386b6cf9f55f75da9c92e020fe65cb56d4`。
+[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 375 项运行文件，清单 SHA-256 为 `dd91754db871bc9a0085c5265e55c8c0578345ff534e54d4ab41bf6569f0703a`。
 
 项目使用 ForgeaX 0.6.0。本版在保留完整舞台、双零轮盘动态结算、吧台水幕与主厅灯光的基础上，已完成：
+- **Windows 专项性能优化（`v49`）**：新增双向保守隔墙遮挡（主厅自动隐藏 94 项实墙外高模）与植物微风视距休眠（主厅节省 80% 植物 CPU 顶点更新）、Windows 核显自动识别与平滑降档（核显自动启用 `1280×720` 均衡采样与 `mipSkip=1` 省显存档并在画质面板给出切换独显指引，独显维持 `1920×1080` 满血画质）、DirectX 12 首次着色器冷编译防超时保护及零依赖 `双击启动-Windows高性能流式版.bat`；
 - 外围四翼回廊墙面方案 B 高模落地（深炭灰暖脉哑光石材大板、3D 45° 斜接双层阶梯切角拉丝香槟金框线、环绕全部 28 幅既有玄武岩浮雕的博物馆级金框与深烟青铜双槽壁柱）；
 - 外围四翼回廊天花方案 3 高模落地（烟黑拉丝人字斜拼顶、立体香槟金折线镶嵌、中轴缎面烟熏玻璃光轨、多阶 2700K 暖光檐口及 28 段均匀洗顶面光）；
 - 回廊跨翼网格按四角 `45°` 斜接线分翼拆分与四翼反射探针包络校准，彻底消除主厅舞池反射探针向走廊串入的深红泛光及一楼回廊局部色偏；

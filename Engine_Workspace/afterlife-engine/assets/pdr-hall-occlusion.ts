@@ -1,11 +1,14 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle,World} from '@forgeax/engine/ecs';
+import {Collider,RigidBody} from '@forgeax/engine/physics';
 import {MeshFilter,MeshRenderer,Visibility,VisibilityStateValue} from '@forgeax/engine/render';
 import {GlobalTransform,Name,Transform} from '@forgeax/engine/scene';
 
-type Footprint = readonly [number,number,number,number]; // min/max X, min/max Z
+export type Footprint = readonly [number,number,number,number]; // min/max X, min/max Z
 const sideOpenings = [[-22.4,-20.0],[-16.6,-13.8]] as const;
+const sideOpeningsWithStairArch = [[-22.4,-20.0],[-16.6,-13.8],[-12.4,-9.0]] as const;
 const entrance = [[-1.12,1.12]] as const;
+const solidRearOpenings: readonly (readonly [number,number])[] = [];
 
 // Project the entire footprint onto the separating wall. Keep both storeys'
 // portals, all wall ends, and a guard band around every opening.
@@ -24,7 +27,50 @@ export function hiddenFromHall(x:number,y:number,z:number,b:Footprint) {
   if(Math.abs(x)>=13.3 || z>=-.7 || z<=-43 || y<.1 || y>7.2)return false;
   return behindSolidWall(x,z,b[0],b[1],b[2],b[3],14,-44,0,sideOpenings)
     || behindSolidWall(-x,z,-b[1],-b[0],b[2],b[3],14,-44,0,sideOpenings)
-    || behindSolidWall(z,x,b[2],b[3],b[0],b[1],0,-14,14,entrance);
+    || behindSolidWall(z,x,b[2],b[3],b[0],b[1],0,-14,14,entrance)
+    || behindSolidWall(-z,x,-b[3],-b[2],b[0],b[1],44,-14,14,solidRearOpenings);
+}
+
+/**
+ * Bidirectional conservative solid-wall occlusion:
+ * - Inside Main Hall: hides outer-ring & VIP suite assets blocked by all 4 hall walls.
+ * - Inside East / West 1F Ring Corridors: hides opposite-wing assets whose sightlines
+ *   miss every hall portal/stairwell opening on the near separating wall.
+ * - Inside Rear 1F Ring Corridor (behind solid windowless stage wall `Z = -44`):
+ *   hides Front-wing & inner bays blocked by `Z = -44, X ∈ [-14, +14]`.
+ */
+export function hiddenByArchitecture(x:number,y:number,z:number,b:Footprint) {
+  if (hiddenFromHall(x,y,z,b)) return true;
+  if (y < 0.1 || y > 3.55) return false;
+  // East Corridor (`X >= 14.55`) looking across toward West Wing (`maxX <= -14.25`)
+  if (x >= 14.55 && z <= -0.5 && z >= -43.5 && b[1] <= -14.25) {
+    if (behindSolidWall(-x,z,-b[1],-b[0],b[2],b[3],-14,-44,0,sideOpeningsWithStairArch)) return true;
+  }
+  // West Corridor (`X <= -14.55`) looking across toward East Wing (`minX >= 14.25`)
+  if (x <= -14.55 && z <= -0.5 && z >= -43.5 && b[0] >= 14.25) {
+    if (behindSolidWall(x,z,b[0],b[1],b[2],b[3],-14,-44,0,sideOpeningsWithStairArch)) return true;
+  }
+  // Rear Corridor (`Z <= -44.55`, behind solid stage backdrop `Z = -44`) toward Front/Mid assets (`minZ >= -43.0`)
+  if (z <= -44.55 && Math.abs(x) <= 13.4 && b[2] >= -43.0) {
+    if (behindSolidWall(z,x,b[2],b[3],b[0],b[1],-44,-14,14,solidRearOpenings)) return true;
+  }
+  return false;
+}
+
+function isOccludableOuterAssetName(name:string):boolean {
+  if (name.startsWith('PDR/P2R_VIP_')) {
+    return !/_LEAF_[01]|_CAT_|_PROJECTED_CHIP_/.test(name);
+  }
+  if (name.startsWith('PDR/STEP8_BOTANICAL/')) {
+    return !name.includes('2F_VIP_');
+  }
+  if (
+    /^S6_SUITE_(?:INTERIOR_FURNITURE|MEDIA_CONSOLES|PORTAL_ARCHITRAVES)__WING_/.test(name) ||
+    /^S(?:9|10)_RING_.*__WING_REAR$/.test(name)
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function footprint(bounds:ArrayLike<number>,m:ArrayLike<number>):Footprint {
@@ -42,15 +88,16 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
   let ready=false,lastX=Infinity,lastY=Infinity,lastZ=Infinity;
   function collect(){
     for(const r of world.query({read:[Name,GlobalTransform,Transform,MeshFilter,MeshRenderer]}).unwrap()){
-      // Only static fitout geometry. Moving leaves and rigs keep their native culling.
+      // Only static visual fitout geometry without physics colliders. Moving leaves and rigs keep their native culling.
       const name=r.get(Name).value;
-      if(!name.startsWith('PDR/P2R_VIP_') || /_LEAF_[01]|_CAT_|_PROJECTED_CHIP_/.test(name))continue;
+      if(!isOccludableOuterAssetName(name))continue;
+      if(world.hasComponent(r.entity,Collider) || world.hasComponent(r.entity,RigidBody))continue;
       const mesh=assets.read(r.get(MeshFilter).assetHandle);
       if(!mesh.ok || !mesh.value.aabb)continue;
       const old=world.get(r.entity,Visibility);
       if(old.ok && old.value.state===VisibilityStateValue.hidden)continue;
       const box=footprint(mesh.value.aabb,r.get(GlobalTransform).world);
-      if(box[0]<=14 && box[1]>=-14 && box[2]<=0)continue;
+      if(box[0]<=14 && box[1]>=-14 && box[2]<=0 && box[3]>=-44)continue;
       const s=r.get(Transform).scale;
       const baseScale:[number,number,number]=s&&s.length>=3?[s[0],s[1],s[2]]:[1,1,1];
       rows.push({entity:r.entity,box,scale:baseScale,hidden:false});
@@ -65,10 +112,11 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
     update(pos:ArrayLike<number>,cutaway:boolean){
       if(!ready)collect();
       const [x,y,z]=[pos[0],cutaway?100:pos[1],pos[2]];
-      if(x===lastX && y===lastY && z===lastZ)return;
+      const dx=x-lastX,dy=y-lastY,dz=z-lastZ;
+      if(dx*dx+dy*dy+dz*dz<4e-4)return;
       lastX=x;lastY=y;lastZ=z;
       for(const row of rows){
-        const hidden=hiddenFromHall(x,y,z,row.box);
+        const hidden=hiddenByArchitecture(x,y,z,row.box);
         if(hidden===row.hidden)continue;
         if(!hidden){show(row);continue;}
         // Collapse scale to zero instead of mutating Visibility so sceneDataAdmission

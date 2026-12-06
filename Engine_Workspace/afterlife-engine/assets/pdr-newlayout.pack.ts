@@ -23,6 +23,7 @@ import {installSuiteHqLights} from './pdr-suite-corridor-hq-lights';
 import {installHallOcclusion} from './pdr-hall-occlusion';
 import {installDynamicLod} from './pdr-dynamic-lod';
 import {nativeViewport} from './pdr-native-resolution';
+import {resolveWindowsStartupProfile} from './pdr-windows-platform';
 import {installFixedLighting, fixedShadowNumbers} from './pdr-local-light-budget';
 import {completeRetiredSlots} from './pdr-imported-material-slots';
 import {installWallResponse} from './pdr-wall-response';
@@ -633,25 +634,45 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield clubLighting.dispose;
       const galleryLight=installGalleryLight(world);
       yield galleryLight.dispose;
+      let windowsStartupProfile = resolveWindowsStartupProfile({
+        userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
+        platform: typeof navigator !== 'undefined' ? navigator.platform : '',
+      });
       if(renderer){
-        const {profile}=renderer.inspect({fields:['profile']});
+        const inspected=renderer.inspect({fields:['profile','deviceInfo','limits']});
+        const {profile}=inspected;
+        windowsStartupProfile = resolveWindowsStartupProfile({
+          userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
+          platform: typeof navigator !== 'undefined' ? navigator.platform : '',
+          adapterInfo: inspected.deviceInfo?.adapterInfo ?? null,
+          maxBufferSize: inspected.limits?.maxBufferSize,
+        });
+        const useLowTier = windowsStartupProfile.autoPerformancePreset;
+        if (useLowTier) {
+          wetFloor.setSSR(true);
+          for (const c of cameras) {
+            if (world.hasComponent(c.entity, AmbientOcclusion)) {
+              world.set(c.entity, AmbientOcclusion, { quality: 45 }).unwrap();
+            }
+          }
+        }
         // Native clustered lighting supports 256 simultaneous local lights (ForgeaX 0.5.1/0.6.0).
-        // Keep full 1080p SSR resolutionScale=1 while trimming redundant 1024 linear raymarch steps to 128.
+        // Keep full 1080p SSR resolutionScale=1 on discrete GPUs; trim raymarch & fog slices on Windows iGPUs.
         const result=renderer.setProfile({
           ...profile,
           renderPath:'auto',
           lightCount:256,
-          volumetricFog:fogProfiles.high,
+          volumetricFog:useLowTier ? fogProfiles.low : fogProfiles.high,
           ...(profile.quality ? {
             quality:{
               ...profile.quality,
               ssr:{
                 ...profile.quality.ssr,
-                quality:'high',
+                quality:useLowTier ? 'medium' : 'high',
                 resolutionScale:1,
-                hizIterations:48,
-                linearIterations:128,
-                refineSteps:4,
+                hizIterations:useLowTier ? 32 : 48,
+                linearIterations:useLowTier ? 64 : 128,
+                refineSteps:useLowTier ? 3 : 4,
               },
             },
           } : {}),
@@ -798,7 +819,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           rouletteSettlement.tick();
           const sceneElapsed=world.getResource(Time).elapsed;
           step5BaccaratTable.tick(sceneElapsed);
-          botanicalMotion.tick(sceneElapsed);
+          botanicalMotion.tick(sceneElapsed, selected === 7 ? undefined : eye);
           phase2.suites.advance(world.getResource(Time).delta,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
           phase2.tickEntranceDoor(dt, collisionReady && doorFirstPerson ? physical!.position() : undefined);
           const physSnapshot=doorFirstPerson&&physical?physical.motionSnapshot():null;
@@ -1106,6 +1127,11 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         readStep10RingWalls: () => step10RingWalls.read(),
         readClubAudio: () => clubAudio.read(),
         readBotanicals: () => botanicalMotion.read(),
+        readWindowsOptimization: () => ({
+          startupProfile: windowsStartupProfile,
+          occlusion: hallOcclusion.read(),
+          botanicals: botanicalMotion.read(),
+        }),
         setAudioMuted: (muted:boolean) => clubAudio.setMuted(muted),
         triggerFootstep: (surface:'stone'|'carpet'|'glass'|'metal'|'wood'='stone') => clubAudio.triggerDiagnosticStep(surface),
         triggerCasinoDeal: () => clubAudio.triggerDiagnosticCasinoDeal(),
