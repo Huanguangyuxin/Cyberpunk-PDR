@@ -150,7 +150,7 @@ export async function installWetFloor(world:World,assets:AssetRegistry,cameras:r
   saved.push({...row,wetMesh:mesh,original:variants[0],installed:variants[1]});
   world.set(row.entity,MeshFilter,{assetHandle:mesh}).unwrap();
  }
- const probe=world.spawn({component:Name,data:{value:'PDR/wet-floor-deep-hall-reflection-fallback'}},{component:Transform,data:{pos:[0,2.5,-32]}},{component:ReflectionProbe,data:{halfExtents:[9,3.5,11],resolution:64,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.75,boxProjection:true}}).unwrap();
+ const probe=world.spawn({component:Name,data:{value:'PDR/wet-floor-deep-hall-reflection-fallback'}},{component:Transform,data:{pos:[0,3.85,-32]}},{component:ReflectionProbe,data:{halfExtents:[14.2,4.45,12.2],resolution:128,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.85,boxProjection:true}}).unwrap();
  let ssrApplied:boolean|undefined;
  const syncSSR=()=>{
   const on=ssr&&allowsNativeSsr(drawingBuffer());

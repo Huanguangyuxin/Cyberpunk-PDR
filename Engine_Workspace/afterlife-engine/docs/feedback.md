@@ -530,3 +530,30 @@ ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固�
 2. **单声道 FLAC 转码 `WAVE_FORMAT_EXTENSIBLE` 兼容提醒**：macOS `afconvert -f WAVE -d LEI16` 解码单声道 `.flac` 时默认写入 `wFormatTag = 65534`，Python 标准库 `wave` 模块无法直读；离线声学质检脚本统一显式传 `-c 2` 解码为双声道 PCM16 临时文件读取，正式导入引擎的 `.flac` 资产与 GUID 不受影响。
 3. **离线单文件 HTML（`single-html`）资源束字节范围与同线程纹理转码**：工程启用 `bundle-window-plugin.mjs`（按 HTTP `Range: bytes=start-end` 读取 `.bin` 资源束切片）及 UASTC 压缩纹理；导出单文件离线 HTML 时保持 `206 Partial Content` 字节范围响应、原生 SIMD `Uint8Array.fromBase64` 即时释放 DOM 节点与引擎内置同线程 `textureDerivations`（`inline` 执行器），确保 `file://` 断网冷启动零外部请求与稳定内存占用。
 4. **验证状态**：`tsc --noEmit`（0 错误）、`vitest run assets`（44 文件 / 130 项单测全绿）、256/256 物理碰撞体与一至二楼楼梯实走、室内黑砖/地毯/玻璃舞池脚步声自然步频（`walk = 0.88 m` 约 95 BPM）及加载界面全程静音均已在 Chrome WebGPU 实机验证。
+
+
+## 2026-12-05 · 大厅深烟黑曜石微镜面天池 SSR 光学平面与反射探针包络校准（v36）
+
+1. **`forge.json#assetRoots` 显式根清单约束**：项目启用显式 `forge.json#assetRoots` 时，仅执行 `forgeax asset import --path assets/<name>.glb` 生成 `.meta.json` 尚不足以将派生产物写入 `pack-index.json`，若在 `.pack.ts` 的 `outputs` 中引用其场景或采样器 GUID，构建期将报 `pack-output-reference-missing`。新增外部 `.glb` 资产时须同步将其 `.meta.json` 加入 `forge.json#assetRoots`。
+2. **大尺度仰视镜面天花板的 SSR 法线平整度与探针盒投影上界**：在 `Y = 7.78 m` 的 `12 m × 15 m` 仰视深烟镜面上叠加周期性浮法玻璃微波纹法线贴图时，掠射角 SSR 步进穿过 `thickness = 0.10 m` 的二楼金属栏杆深度缓冲会产生波浪状伪折弯；同时若主厅 `ReflectionProbe` 的 `position.y + halfExtents.y < 7.78 m`，镜面回退采样将落入盒投影边界外。现已将 `MAT_OBSIDIAN_MIRROR` 校准为几何光学纯平面法线 `(0, -1, 0)`、深烟黑曜石线性反射率 `(0.108, 0.100, 0.106)` 与 `roughness = 0.092`，并将前厅与舞池两枚 `ReflectionProbe` 纵向覆盖扩展至 `Y ∈ [-0.60, +8.30] m`，彻底消除栏杆倒影折弯并获得沉稳真实的暗镜倒影。
+3. **验证状态**：`tsc --noEmit`（0 错误）、`vitest run assets`（45 文件 / 132 项单测全绿）、`dist-r8-060-obsidian-ceiling-v36-20261205` 构建及 Chrome WebGPU 5 机位 1080p 实机截图、256/256 碰撞体实走与页面重载均已验证通过。
+
+## 2026-12-06 · 全馆三区回廊与连桥天花板全贯通收口（v37）
+
+1. **三区天花板断缝成因与工程收口**：
+   - **主厅连桥上方**：原 R8 `ARCH_ROOF_SLAB` 在 `Z = -19.80 m` 存在横向分界灯槽且 `L07` 仅在西半侧发光，`v36` 亦在该区间留有 `6.00 m` 平顶间隔。现通过 `UNIFIED_HALL_MIRROR_CUTOUT`（`X ∈ [-6.10, +6.10], Z ∈ [-36.65, -2.35], Y ∈ [7.30, 7.62]`）与两侧沟槽裁剪将南北镜池合并为单座 `34.30 m` 连续黑曜石镜面天池，并将 `L07` 居中对称平衡为连桥上方暖金面光（`[0, 7.42, -20.50]`），保持 32 原生灯清单不变。
+   - **一二楼两侧看台与卡座回廊**：后置 `finalizeContinuity()` 在 `installUpperGalleryFitout` 之后隐藏分段的 `Gallery grazer valance`/`diffuser`、消隐 `WB018_ROOF_LIGHT_BANDS_COOL` 的四段断续发光槽，由 `S9_2F_GALLERY_CONTINUOUS_COVE`（`23.59 m`）与 `S9_1F_GALLERY_CONTINUOUS_SOFFIT`（`23.67 m`，贴合 `Y = 3.40 m` 横梁底面下沿 `1 mm`）实现无间断连续灯轨。
+   - **一楼外圈四面环廊**：精确剔除 `P2R_VIP_BATCH_[WEFR]_*` 中 `Y ∈ [2.920, 2.986] m` 的 8 条断头/越界旧灯槽（共 `39,600` 面，100% 保留竖向玄武岩浮雕洗墙槽），挂载闭合流形 `S9_RING_CORRIDOR_CONTINUOUS_COVES`（正门门头四道 `45°` 折角绕梁 + 四角 `45°` 斜接闭合 + 四角八角顶灯），并在 `pdr-dynamic-lod.ts` 排除 `S9_` 与 `P2R_VIP_BATCH_` 以防细长灯槽被网格聚类简化截断。
+2. **验证状态**：`tsc --noEmit`（0 错误）、`vitest run assets`（45 文件 / 133 项单测全绿）、`dist-r8-060-continuous-ceiling-v37-20261206`（SHA-256 `fd9ca733...`）Chrome WebGPU 8 机位 1080p 截图、256/256 碰撞体实走与页面重载均已核验通过，零报错。
+
+## 2026-12-06 · 一楼外圈环廊四角天花色块断层清除与 45° 贴墙切角收口（v38）
+
+1. **色块差异根因与一体顶板替换**：原 `D189-Phase2-Ring.glb` 的 `P2R_VIP_F_SOFFIT`、`W_SATIN_SOFFIT`、`E_SATIN_SOFFIT`、`R_SATIN_SOFFIT` 共用带单侧指数衰减光斑（`spill = exp(-u*2.7)*(...)`）的 `VIP smoked satin soffit` 自发光贴图，且前后廊与东西侧廊 UV 轴向相差 `90°`，导致在 `Z = +0.300 m` 与 `Z = -44.300 m` 转角接缝处出现明显黄褐与深灰跳变色块。现已在 `finalizeContinuity()` 中隐藏上述 4 块旧顶板（保留上方 `P2R_RING_CEILING` 实体碰撞层），由 `PDR-Step9-Obsidian-Ceiling.glb` 中的单张共享顶点一体顶板 `S9_RING_CONTINUOUS_SOFFIT`（`Y = 2.982 m`，各向同性微肌理，全顶点法线 `(0, -1, 0)`）无缝接管；同时将内圈灯槽四个阳角改为 `100 mm` 均匀退距的 `45°` 贴墙切角闭合环，移除突兀的横向压条与转角八角盘。
+2. **验证状态**：`tsc --noEmit`（0 错误）、`vitest` 单测通过、`dist-r8-060-seamless-ring-ceiling-v38-20261206`（SHA-256 `2dc85a1e...`）Chrome WebGPU 四角近景截图、256/256 碰撞实走与页面重载（`6/6` 连续高模恢复）全部通过，零报错。
+
+## 2026-12-06 · 外环回廊天花板方案 3（v39→v41）
+
+1. **范围**：`PDR-Step9-Obsidian-Ceiling.glb` 新增 `S9_RING_CONTINUOUS_SOFFIT`（人字拼板）、`S9_RING_CORRIDOR_CONTINUOUS_COVES`、`S9_RING_SPINE_MIRROR_DECK`、`S9_RING_OPTICAL_SPINE_AND_INLAYS`；运行时增加 4 条朝上 RectAreaLight。
+2. **实拍发现并修复**：转角金色折线跨翼交叉（改为按 45° 斜接线分翼裁切 + 单组三线斜接）；人字拼读成冷色平板（加深拼缝、调暖、降金属度）；中轴镜面映出反向标牌（改缎面烟熏玻璃）。
+3. **构建注意**：glTF 导出提示 "More than one shader node tex image used for a texture"，不影响导出，采样器沿用首个贴图设置。完整构建约 6.5 分钟，98% 时间在 `forgeax:pack buildStart`。
+4. **验证**：`tsc` 通过；`vitest run assets` 133/133；`dist-r8-060-ring-scheme3-ceiling-v41-20261206`（SHA-256 `cf31bf09…e806`）Chrome WebGPU 七机位 0 报错，碰撞 256/256，行走与重载正常。美术状态：待独立审查。

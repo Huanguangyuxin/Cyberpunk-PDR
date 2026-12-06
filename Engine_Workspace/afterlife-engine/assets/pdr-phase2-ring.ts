@@ -345,6 +345,16 @@ export async function installPhase2Ring(
       // Glass over the two touch surfaces retains the original UI and emissive maps.
       {guid:'b89c3ea0-0d41-5f5a-8fb5-4cb1cb5d3c79',values:{roughness:.24,metallic:.02}},
       {guid:'440d9767-cc4a-5f8a-9e5a-fbf9b1b2718e',values:{roughness:.24,metallic:.02}},
+      // 2026-12-06 corridor red-cast fix: the gallery cove diffusers glowed near-sodium orange
+      // (1,.47,.065 ≈ 1800K); mixed with the cool skylight fill the far walls read salmon/pink.
+      // Re-tint them to true 2700K warm white.
+      {guid:'a8f1c2fe-488d-5c10-8641-1ca9ae38cacc',values:{emissive:[1,.70,.42]}}, // VIP gallery amber diffuser
+      {guid:'01a24740-79a8-7200-b744-16116cf30262',values:{emissive:[1,.70,.42]}}, // S9 ring cove amber diffuser
+      // Baked cove-bounce emission maps on walnut/limestone/oak are strongly orange; a slightly cool
+      // emissive factor (same luminance as the former neutral grey) cancels the extra saturation.
+      {guid:'6c7a2d7a-230e-580d-9ceb-f6974b88cf97',values:{emissive:[.34,.47,.68]}}, // walnut dado (was .48 grey)
+      {guid:'f370f8fe-784d-5880-9898-e7a9ed4be48e',values:{emissive:[.31,.39,.52]}}, // honed limestone (was .39 grey)
+      {guid:'0ce80be4-404c-5052-ab50-1d41a887b2f4',values:{emissive:[.33,.45,.64]}}, // smoked oak floor (was .45 grey)
     ];
     for(const {guid,values} of lensProfiles){
       const lens=(await assets.load(assets.parseGuid(guid),'material')).unwrap();

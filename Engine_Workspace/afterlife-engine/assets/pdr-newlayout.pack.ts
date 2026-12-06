@@ -9,6 +9,7 @@ import {barOuterGlazingMaterial, barWaterfallCausticsMaterial, installStep4BarWa
 import {baccaratHoloBeamMaterial, baccaratHoloFieldMaterial, installStep5BaccaratTable, STEP5_BACCARAT_SCENE_GUID, STEP5_SAMPLER_GUID} from './pdr-step5-baccarat-table';
 import {installStep6ArchitecturalProps, STEP6_MIRROR_MOUNT_STAGE_GUID, STEP6_MIRROR_MOUNT_VIP_GUID, STEP6_SAMPLER_GUID, STEP6_SCENE_GUID} from './pdr-step6-architectural-props';
 import {installBotanicalMotion, STEP8_SAMPLER_GUID, step8BotanicalAssetRefs, type Step8BotanicalGuidConfig} from './pdr-botanical-motion';
+import {installStep9ObsidianCeiling, STEP9_OBSIDIAN_CEILING_SAMPLER_GUID, STEP9_OBSIDIAN_CEILING_SCENE_GUID} from './pdr-step9-obsidian-ceiling';
 import {clubAudioAssetRefs, type ClubAudioGuidConfig, installClubAudio} from './pdr-club-audio';
 import {innerFinishAssets,innerFinishRefs} from './pdr-inner-door-finishes';
 import {installStreetFinishes,streetFinishAssets,streetMaterialRefs} from './pdr-street-finishes';
@@ -120,6 +121,7 @@ export const scene: Plugin.Object<{ readonly scene: string; readonly carpetScene
   readonly step5HoloBeamCoral:string;
   readonly step6ArchitecturalScene:string;
   readonly step8Botanicals:Step8BotanicalGuidConfig;
+  readonly step9ObsidianCeilingScene:string;
   readonly clubAudioClips:ClubAudioGuidConfig;
   readonly catBodyMaterial:string; readonly catEyeMaterial:string; readonly catSkinMaterial:string;
   readonly innerDoorFinishes:Readonly<Record<string,string>>;
@@ -283,8 +285,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield () => { if (world.get(inspectionLight, Skylight).ok) world.despawn(inspectionLight).unwrap(); };
       const roomProbe=world.spawn(
         {component:Name,data:{value:'PDR/new-layout-front-hall-reflection-probe'}},
-        {component:Transform,data:{pos:[0,2.5,-10]}},
-        {component:ReflectionProbe,data:{halfExtents:[14,4.5,12],resolution:64,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.90,boxProjection:false}},
+        {component:Transform,data:{pos:[0,3.85,-10]}},
+        {component:ReflectionProbe,data:{halfExtents:[14.4,4.45,12.2],resolution:128,updateIntent:REFLECTION_PROBE_UPDATE_ONCE,intensity:.92,boxProjection:true}},
       ).unwrap();
       yield ()=>world.despawn(roomProbe).unwrap();
       // D059: capture actual nearby fixtures above the hero drinks. A small
@@ -353,6 +355,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       let mouseLookCaptured=false;
       let lastPointerLocked=false;
       const keys = new Map<string, boolean>();
+      let step9ObsidianCeiling: Awaited<ReturnType<typeof installStep9ObsidianCeiling>> | null = null;
       const select = (index: number, subjectDistance?:number) => {
         selected = index;
         mouseLookCaptured=false;
@@ -370,6 +373,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         for (const item of cutaway) world.set(item.entity, Visibility, {
           state: index === 7 ? VisibilityStateValue.hidden : item.state,
         }).unwrap();
+        step9ObsidianCeiling?.setCutawayHidden(index === 7);
         // Number keys restore the frozen authored viewpoint, including after free flight.
         world.set(camera.entity, Transform, camera.saved).unwrap();
         // WB017: cut only after a discrete camera jump, retain history during walking.
@@ -657,6 +661,14 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield sapphireFixes.dispose;
       sapphireFoyer.mountLights();
       step4BarWaterfall.mountLights();
+      step9ObsidianCeiling = await installStep9ObsidianCeiling(world, assets, {
+        sceneGuid: config.step9ObsidianCeilingScene,
+        hallCollisionSources,
+      });
+      yield () => {
+        step9ObsidianCeiling?.dispose();
+        step9ObsidianCeiling = null;
+      };
       const hallCeilingLighting = await installHallCeilingLighting(world,assets);
       yield hallCeilingLighting.dispose;
       const rouletteSettlement = await installRouletteSettlement(world,assets,config.rouletteSettlementMeshes);
@@ -746,6 +758,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       yield ()=>guards.dispose();
       const upperGallery = installUpperGalleryFitout(world, assets);
       yield upperGallery.dispose;
+      step9ObsidianCeiling?.finalizeContinuity();
       const botanicalMotion = await installBotanicalMotion(world, assets, config.step8Botanicals);
       yield botanicalMotion.dispose;
       // Register native collision after the final bridge, gallery and stair geometry is in place.
@@ -1014,7 +1027,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         readBarLighting: () => readBarLighting(),
         readHallCeiling: () => {
           const {exposure,exposureMode,rangeEv,tonemap,bloomIntensity,bloomThreshold} = world.get(cameras[selected].entity,Camera).unwrap();
-          return {...hallCeilingLighting.read(),camera:{exposure,exposureMode,rangeEv:Array.from(rangeEv),tonemap,bloomIntensity,bloomThreshold}};
+          return {...hallCeilingLighting.read(),step9ObsidianCeiling:step9ObsidianCeiling?.read()??null,camera:{exposure,exposureMode,rangeEv:Array.from(rangeEv),tonemap,bloomIntensity,bloomThreshold}};
         },
         readLightRefinement: () => readLightRefinement(),
         tuneLight: (name:string,data:any) => lighting.set(name,data),
@@ -1196,6 +1209,7 @@ export default definePack({
         step5HoloBeamCoral: {$asset:nativeFloorGuid('material/baccarat-holo-beam-coral')},
         step6ArchitecturalScene: {$asset:STEP6_SCENE_GUID},
         step8Botanicals: step8BotanicalAssetRefs(),
+        step9ObsidianCeilingScene: {$asset:STEP9_OBSIDIAN_CEILING_SCENE_GUID},
         clubAudioClips: clubAudioAssetRefs(),
         catBodyMaterial: {$asset:nativeFloorGuid('material/cat-body')},
         catEyeMaterial: {$asset:nativeFloorGuid('material/cat-eyes')},
@@ -1216,6 +1230,7 @@ export default definePack({
           {$asset:STEP5_SAMPLER_GUID}, // PDR-Step5-Baccarat-Table Punto Banco layout & OLED scoreboard
           {$asset:STEP6_SAMPLER_GUID}, // PDR-Step6-Architectural-Props brushed metal & vertical reeded glass
           {$asset:STEP8_SAMPLER_GUID}, // PDR-Step8-Botanicals 4-species PBR venation & volcanic moss substrate
+          {$asset:STEP9_OBSIDIAN_CEILING_SAMPLER_GUID}, // PDR-Step9-Obsidian-Ceiling brushed titanium/brass & obsidian mirror
         ],
         rouletteSettlementMeshes: [{$asset:'01a21e55-f2c5-7622-8f77-190458e4e1e6'}, {$asset:'01a21e55-f2c5-7622-8f77-19054ebd35e1'}, {$asset:'01a21e55-f2c5-7622-8f77-1906023ebf7a'}, {$asset:'01a21eb4-5a10-71e5-a065-54e7f39c7f67'}],
         barStoolMesh: {$asset:'01a21ddf-afab-7c88-8884-0e73696a28ea'},

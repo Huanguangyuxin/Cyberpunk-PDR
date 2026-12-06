@@ -1,0 +1,734 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "S9_1F_GALLERY_CONTINUOUS_SOFFIT",
+        "S9_2F_GALLERY_CONTINUOUS_COVE",
+        "S9_HALL_BRASS_LATTICE",
+        "S9_HALL_COFFER_AND_MIRROR",
+        "S9_RING_CONTINUOUS_SOFFIT",
+        "S9_RING_CORRIDOR_CONTINUOUS_COVES",
+        "S9_RING_OPTICAL_SPINE_AND_INLAYS",
+        "S9_RING_SPINE_MIRROR_DECK"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step9-Obsidian-Ceiling.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_1F_GALLERY_CONTINUOUS_SOFFIT"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_2F_GALLERY_CONTINUOUS_COVE"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_HALL_BRASS_LATTICE"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_HALL_COFFER_AND_MIRROR"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_RING_CONTINUOUS_SOFFIT"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_RING_CORRIDOR_CONTINUOUS_COVES"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_RING_OPTICAL_SPINE_AND_INLAYS"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S9_RING_SPINE_MIRROR_DECK"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:S9_1F_GALLERY_CONTINUOUS_SOFFIT": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-1609e1517c24",
+          "slotName": "S9_Smoked_Titanium_Soffit",
+          "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160bb3eb78cb",
+          "slotName": "S9_Warm_2700K_Cove_Opal",
+          "sourceKey": "material:S9_Warm_2700K_Cove_Opal"
+        }
+      ]
+    },
+    "mesh:S9_2F_GALLERY_CONTINUOUS_COVE": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-1609e1517c24",
+          "slotName": "S9_Smoked_Titanium_Soffit",
+          "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160bb3eb78cb",
+          "slotName": "S9_Warm_2700K_Cove_Opal",
+          "sourceKey": "material:S9_Warm_2700K_Cove_Opal"
+        }
+      ]
+    },
+    "mesh:S9_HALL_BRASS_LATTICE": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        }
+      ]
+    },
+    "mesh:S9_HALL_COFFER_AND_MIRROR": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-1609e1517c24",
+          "slotName": "S9_Smoked_Titanium_Soffit",
+          "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160bb3eb78cb",
+          "slotName": "S9_Warm_2700K_Cove_Opal",
+          "sourceKey": "material:S9_Warm_2700K_Cove_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160c666c2a04",
+          "slotName": "S9_Cove_Washed_Satin_Bronze",
+          "sourceKey": "material:S9_Cove_Washed_Satin_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160de4ea0729",
+          "slotName": "S9_Ice_Cyan_Optical_Fillet",
+          "sourceKey": "material:S9_Ice_Cyan_Optical_Fillet"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160e7a7ced0a",
+          "slotName": "S9_Smoked_Obsidian_Mirror_Glass",
+          "sourceKey": "material:S9_Smoked_Obsidian_Mirror_Glass"
+        }
+      ]
+    },
+    "mesh:S9_RING_CONTINUOUS_SOFFIT": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160fade75ea2",
+          "slotName": "S9_Ring_Uniform_Satin_Soffit",
+          "sourceKey": "material:S9_Ring_Uniform_Satin_Soffit"
+        }
+      ]
+    },
+    "mesh:S9_RING_CORRIDOR_CONTINUOUS_COVES": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-161095ba5564",
+          "slotName": "S9_Ring_Satin_Gunmetal",
+          "sourceKey": "material:S9_Ring_Satin_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-16116cf30262",
+          "slotName": "S9_Ring_Gallery_Amber_Diffuser",
+          "sourceKey": "material:S9_Ring_Gallery_Amber_Diffuser"
+        },
+        {
+          "slotName": "S9_Ring_Brushed_Copper_Trim",
+          "sourceKey": "material:S9_Ring_Brushed_Copper_Trim",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160c666c2a04",
+          "slotName": "S9_Cove_Washed_Satin_Bronze",
+          "sourceKey": "material:S9_Cove_Washed_Satin_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160bb3eb78cb",
+          "slotName": "S9_Warm_2700K_Cove_Opal",
+          "sourceKey": "material:S9_Warm_2700K_Cove_Opal"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-1609e1517c24",
+          "slotName": "S9_Smoked_Titanium_Soffit",
+          "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        }
+      ]
+    },
+    "mesh:S9_RING_OPTICAL_SPINE_AND_INLAYS": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160802ecb0ef",
+          "slotName": "S9_Dark_Bronze_Shadow_Gasket",
+          "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+          "slotName": "S9_Champagne_Brass_Inlay",
+          "sourceKey": "material:S9_Champagne_Brass_Inlay"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-161095ba5564",
+          "slotName": "S9_Ring_Satin_Gunmetal",
+          "sourceKey": "material:S9_Ring_Satin_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-16127c827769",
+          "slotName": "S9_Ring_Ice_Cyan_Spine_Fillet",
+          "sourceKey": "material:S9_Ring_Ice_Cyan_Spine_Fillet"
+        },
+        {
+          "defaultMaterialGuid": "01a24740-79a8-7200-b744-1609e1517c24",
+          "slotName": "S9_Smoked_Titanium_Soffit",
+          "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+        }
+      ]
+    },
+    "mesh:S9_RING_SPINE_MIRROR_DECK": {
+      "materialSlots": [
+        {
+          "slotName": "S9_Smoked_Obsidian_Mirror_Glass",
+          "sourceKey": "material:S9_Smoked_Obsidian_Mirror_Glass",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a247d3-7e83-7d93-a273-f21d604b9cd7",
+          "slotName": "S9_Ring_Spine_Smoked_Glass",
+          "sourceKey": "material:S9_Ring_Spine_Smoked_Glass"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a24740-79a7-7432-88bd-5d09857dc65f",
+      "kind": "mesh",
+      "name": "S9_1F_GALLERY_CONTINUOUS_SOFFIT",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:S9_1F_GALLERY_CONTINUOUS_SOFFIT"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160323b40571",
+      "kind": "mesh",
+      "name": "S9_2F_GALLERY_CONTINUOUS_COVE",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:S9_2F_GALLERY_CONTINUOUS_COVE"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1604ed6a6e8c",
+      "kind": "mesh",
+      "name": "S9_HALL_BRASS_LATTICE",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:S9_HALL_BRASS_LATTICE"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160539701818",
+      "kind": "mesh",
+      "name": "S9_HALL_COFFER_AND_MIRROR",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:S9_HALL_COFFER_AND_MIRROR"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1606e00b2249",
+      "kind": "mesh",
+      "name": "S9_RING_CONTINUOUS_SOFFIT",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:S9_RING_CONTINUOUS_SOFFIT"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160752c52a9e",
+      "kind": "mesh",
+      "name": "S9_RING_CORRIDOR_CONTINUOUS_COVES",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:S9_RING_CORRIDOR_CONTINUOUS_COVES"
+    },
+    {
+      "guid": "01a247b8-0bf1-7f89-879e-bdce4c1a4e5c",
+      "kind": "mesh",
+      "name": "S9_RING_OPTICAL_SPINE_AND_INLAYS",
+      "sourceIndex": 6,
+      "sourceKey": "mesh:S9_RING_OPTICAL_SPINE_AND_INLAYS"
+    },
+    {
+      "guid": "01a247b8-0bf2-793d-aaa8-cacf041ac3ee",
+      "kind": "mesh",
+      "name": "S9_RING_SPINE_MIRROR_DECK",
+      "sourceIndex": 7,
+      "sourceKey": "mesh:S9_RING_SPINE_MIRROR_DECK"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160802ecb0ef",
+      "kind": "material",
+      "name": "S9_Dark_Bronze_Shadow_Gasket",
+      "sourceIndex": 0,
+      "sourceKey": "material:S9_Dark_Bronze_Shadow_Gasket"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1609e1517c24",
+      "kind": "material",
+      "name": "S9_Smoked_Titanium_Soffit",
+      "sourceIndex": 1,
+      "sourceKey": "material:S9_Smoked_Titanium_Soffit"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160a8ac96e3a",
+      "kind": "material",
+      "name": "S9_Champagne_Brass_Inlay",
+      "sourceIndex": 2,
+      "sourceKey": "material:S9_Champagne_Brass_Inlay"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160bb3eb78cb",
+      "kind": "material",
+      "name": "S9_Warm_2700K_Cove_Opal",
+      "sourceIndex": 3,
+      "sourceKey": "material:S9_Warm_2700K_Cove_Opal"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160c666c2a04",
+      "kind": "material",
+      "name": "S9_Cove_Washed_Satin_Bronze",
+      "sourceIndex": 4,
+      "sourceKey": "material:S9_Cove_Washed_Satin_Bronze"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160de4ea0729",
+      "kind": "material",
+      "name": "S9_Ice_Cyan_Optical_Fillet",
+      "sourceIndex": 5,
+      "sourceKey": "material:S9_Ice_Cyan_Optical_Fillet"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160e7a7ced0a",
+      "kind": "material",
+      "name": "S9_Smoked_Obsidian_Mirror_Glass",
+      "sourceIndex": 6,
+      "sourceKey": "material:S9_Smoked_Obsidian_Mirror_Glass"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-160fade75ea2",
+      "kind": "material",
+      "name": "S9_Ring_Uniform_Satin_Soffit",
+      "sourceIndex": 7,
+      "sourceKey": "material:S9_Ring_Uniform_Satin_Soffit"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-161095ba5564",
+      "kind": "material",
+      "name": "S9_Ring_Satin_Gunmetal",
+      "sourceIndex": 8,
+      "sourceKey": "material:S9_Ring_Satin_Gunmetal"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-16116cf30262",
+      "kind": "material",
+      "name": "S9_Ring_Gallery_Amber_Diffuser",
+      "sourceIndex": 9,
+      "sourceKey": "material:S9_Ring_Gallery_Amber_Diffuser"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-16127c827769",
+      "kind": "material",
+      "name": "S9_Ring_Ice_Cyan_Spine_Fillet",
+      "sourceIndex": 10,
+      "sourceKey": "material:S9_Ring_Ice_Cyan_Spine_Fillet"
+    },
+    {
+      "guid": "01a247d3-7e83-7d93-a273-f21d604b9cd7",
+      "kind": "material",
+      "name": "S9_Ring_Spine_Smoked_Glass",
+      "sourceIndex": 11,
+      "sourceKey": "material:S9_Ring_Spine_Smoked_Glass"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1613901b67db",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1614daa50f90",
+      "kind": "texture",
+      "name": "S9_Brushed_Architectural_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:S9_Brushed_Architectural_Normal"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-16156bb16a25",
+      "kind": "texture",
+      "name": "S9_Brushed_Architectural_ORM",
+      "sourceIndex": 1,
+      "sourceKey": "texture:S9_Brushed_Architectural_ORM"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1616309ebbf5",
+      "kind": "texture",
+      "name": "S9_Ring_Uniform_Soffit_Normal",
+      "sourceIndex": 2,
+      "sourceKey": "texture:S9_Ring_Uniform_Soffit_Normal"
+    },
+    {
+      "guid": "01a247b8-0bf2-793d-aaa8-cad042d94945",
+      "kind": "texture",
+      "name": "S9_Ring_Chevron_Plank_BaseColor",
+      "sourceIndex": 3,
+      "sourceKey": "texture:S9_Ring_Chevron_Plank_BaseColor"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-161750695d88",
+      "kind": "texture",
+      "name": "S9_Ring_Uniform_Soffit_ORM",
+      "sourceIndex": 4,
+      "sourceKey": "texture:S9_Ring_Uniform_Soffit_ORM"
+    },
+    {
+      "guid": "01a24740-79a8-7200-b744-1618816dd86a",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
+    }
+  ]
+}

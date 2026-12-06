@@ -20,7 +20,9 @@ const recessed = ringFittings.slice(0, 34).map((fitting, index) => {
     inner: 22,
     outer: 48,
     range: 5.4,
-    color: (warmRelief ? [1, .68, .38] : [.56, .78, 1]) as OpticalPoint,
+    // 2026-12-06 red-cast fix: saturated amber (1,.68,.38) on orange walnut/oak/limestone plus the
+    // global blue skylight summed to salmon-pink walls. Softer warm-white and pale-ice pools mix neutral.
+    color: (warmRelief ? [1, .82, .62] : [.76, .86, 1]) as OpticalPoint,
   };
 });
 

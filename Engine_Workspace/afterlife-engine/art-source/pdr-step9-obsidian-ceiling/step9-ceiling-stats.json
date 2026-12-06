@@ -1,0 +1,163 @@
+{
+  "glb": "assets/PDR-Step9-Obsidian-Ceiling.glb",
+  "bytes": 8098472,
+  "sha256": "0a439ed1bb4ba84b2a24a34fd3f5e4ee819ad2ca45f9ea336a0641c22398c57d",
+  "primitives": 31,
+  "totalTriangles": 30442,
+  "maxAbsNormalDotTangent": 9e-08,
+  "hallUnifiedCutoutM": {
+    "x": [
+      -6.1,
+      6.1
+    ],
+    "z": [
+      -36.65,
+      -2.35
+    ]
+  },
+  "flankingBridgeGrooveCutoutsM": [
+    {
+      "x": [
+        -13.62,
+        -6.1
+      ],
+      "z": [
+        -20.5,
+        -19.1
+      ]
+    },
+    {
+      "x": [
+        6.1,
+        13.62
+      ],
+      "z": [
+        -20.5,
+        -19.1
+      ]
+    }
+  ],
+  "meshes": {
+    "S9_1F_GALLERY_CONTINUOUS_SOFFIT": {
+      "triangles": 144,
+      "engineBoundsMinM": [
+        -13.76,
+        3.356,
+        -43.55
+      ],
+      "engineBoundsMaxM": [
+        13.76,
+        3.686,
+        -19.88
+      ],
+      "mirrorNormalYRange": null
+    },
+    "S9_2F_GALLERY_CONTINUOUS_COVE": {
+      "triangles": 96,
+      "engineBoundsMinM": [
+        -10.418,
+        7.384,
+        -43.45
+      ],
+      "engineBoundsMaxM": [
+        10.418,
+        7.534,
+        -19.86
+      ],
+      "mirrorNormalYRange": null
+    },
+    "S9_HALL_BRASS_LATTICE": {
+      "triangles": 4760,
+      "engineBoundsMinM": [
+        -5.6578,
+        7.756,
+        -36.2836
+      ],
+      "engineBoundsMaxM": [
+        5.6578,
+        7.783,
+        -2.7164
+      ],
+      "mirrorNormalYRange": null
+    },
+    "S9_HALL_COFFER_AND_MIRROR": {
+      "triangles": 2400,
+      "engineBoundsMinM": [
+        -13.64,
+        7.452,
+        -41.45
+      ],
+      "engineBoundsMaxM": [
+        13.64,
+        7.84,
+        -1.85
+      ],
+      "mirrorNormalYRange": [
+        -1.0,
+        -1.0
+      ]
+    },
+    "S9_RING_CONTINUOUS_SOFFIT": {
+      "triangles": 1824,
+      "engineBoundsMinM": [
+        -17.6,
+        2.985,
+        -47.6
+      ],
+      "engineBoundsMaxM": [
+        17.6,
+        2.985,
+        3.6
+      ],
+      "mirrorNormalYRange": [
+        -1.0,
+        -1.0
+      ]
+    },
+    "S9_RING_CORRIDOR_CONTINUOUS_COVES": {
+      "triangles": 576,
+      "engineBoundsMinM": [
+        -17.318,
+        2.922,
+        -47.338
+      ],
+      "engineBoundsMaxM": [
+        17.318,
+        2.986,
+        3.375
+      ],
+      "mirrorNormalYRange": null
+    },
+    "S9_RING_OPTICAL_SPINE_AND_INLAYS": {
+      "triangles": 20384,
+      "engineBoundsMinM": [
+        -17.0351,
+        2.943,
+        -47.0351
+      ],
+      "engineBoundsMaxM": [
+        17.0351,
+        2.986,
+        3.0351
+      ],
+      "mirrorNormalYRange": null
+    },
+    "S9_RING_SPINE_MIRROR_DECK": {
+      "triangles": 258,
+      "engineBoundsMinM": [
+        -16.2,
+        2.954,
+        -46.26
+      ],
+      "engineBoundsMaxM": [
+        16.2,
+        2.954,
+        2.25
+      ],
+      "mirrorNormalYRange": [
+        -1.0,
+        -1.0
+      ]
+    }
+  }
+}

@@ -1,6 +1,22 @@
 import {halfFloat} from '@forgeax/engine/math';
 import {expect,it} from 'vitest';
-import {hallGradeVolume,hallGradeTexture} from '../pdr-sapphire-hall-grade';
+import {hallGradeVolume,hallGradeTexture,ringGradeVolume,ringGradeTexture} from '../pdr-sapphire-hall-grade';
+
+it('confines the corridor white balance to the 1F ring and keeps it disjoint from the hall grade',()=>{
+  expect(ringGradeVolume([-15.93,1.58,-20])).toBe(1);
+  expect(ringGradeVolume([0,1.58,1.98])).toBe(1);
+  expect(ringGradeVolume([0,1.72,-30.4])).toBe(0);
+  expect(ringGradeVolume([-15.93,5.2,-20])).toBe(0);
+  for (const p of [[-13.6,1.6,-20],[-14.3,1.6,-20],[13.5,1.6,-30],[0,1.6,0.3]]) {
+    expect(hallGradeVolume(p) > 0 && ringGradeVolume(p) > 0).toBe(false);
+  }
+  const lut=new Uint16Array(ringGradeTexture().data.buffer);
+  const read=(r:number,g:number,b:number)=>Array.from(lut.slice(4*(r+32*(g+32*b)),4*(r+32*(g+32*b))+4),bits=>Math.round(255*halfFloat.f16ToF32(bits)));
+  const white=read(31,31,31);
+  expect(white[1]).toBe(255);
+  expect(white[0]).toBeLessThan(white[2]);
+  expect(white[2]).toBeLessThan(white[1]);
+});
 
 it('confines the display grade to the main hall with a feathered boundary',()=>{
   expect(hallGradeVolume([0,1.72,-30.4])).toBe(1);
