@@ -1,0 +1,360 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "S10_RING_ARTDECO_BRASS_FRAMES",
+        "S10_RING_BASE_SKIRTING_AND_PIERS",
+        "S10_RING_RELIEF_GALLERY_FRAMES",
+        "S10_RING_STONE_WALL_SLABS"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Step10-Ring-Walls.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S10_RING_ARTDECO_BRASS_FRAMES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S10_RING_BASE_SKIRTING_AND_PIERS_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S10_RING_RELIEF_GALLERY_FRAMES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S10_RING_STONE_WALL_SLABS_mesh"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:S10_RING_ARTDECO_BRASS_FRAMES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126cabdd270c",
+          "slotName": "S10_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S10_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126df93d4727",
+          "slotName": "S10_Champagne_Brass_Inlay",
+          "sourceKey": "material:S10_Champagne_Brass_Inlay"
+        }
+      ]
+    },
+    "mesh:S10_RING_BASE_SKIRTING_AND_PIERS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126cabdd270c",
+          "slotName": "S10_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S10_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126df93d4727",
+          "slotName": "S10_Champagne_Brass_Inlay",
+          "sourceKey": "material:S10_Champagne_Brass_Inlay"
+        }
+      ]
+    },
+    "mesh:S10_RING_RELIEF_GALLERY_FRAMES_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126cabdd270c",
+          "slotName": "S10_Patinated_Smoked_Bronze",
+          "sourceKey": "material:S10_Patinated_Smoked_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126df93d4727",
+          "slotName": "S10_Champagne_Brass_Inlay",
+          "sourceKey": "material:S10_Champagne_Brass_Inlay"
+        }
+      ]
+    },
+    "mesh:S10_RING_STONE_WALL_SLABS_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126e6d8addb5",
+          "slotName": "S10_Dark_Honed_Pietra_Return",
+          "sourceKey": "material:S10_Dark_Honed_Pietra_Return"
+        },
+        {
+          "defaultMaterialGuid": "01a24bae-793b-7ce5-91ba-126f5ce2751d",
+          "slotName": "S10_Dark_Honed_Pietra_Stone",
+          "sourceKey": "material:S10_Dark_Honed_Pietra_Stone"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1268c7f0b685",
+      "kind": "mesh",
+      "name": "S10_RING_ARTDECO_BRASS_FRAMES_mesh",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:S10_RING_ARTDECO_BRASS_FRAMES_mesh"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-12699a5fc18f",
+      "kind": "mesh",
+      "name": "S10_RING_BASE_SKIRTING_AND_PIERS_mesh",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:S10_RING_BASE_SKIRTING_AND_PIERS_mesh"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126a73e1e8e0",
+      "kind": "mesh",
+      "name": "S10_RING_RELIEF_GALLERY_FRAMES_mesh",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:S10_RING_RELIEF_GALLERY_FRAMES_mesh"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126b4ccd40e8",
+      "kind": "mesh",
+      "name": "S10_RING_STONE_WALL_SLABS_mesh",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:S10_RING_STONE_WALL_SLABS_mesh"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126cabdd270c",
+      "kind": "material",
+      "name": "S10_Patinated_Smoked_Bronze",
+      "sourceIndex": 0,
+      "sourceKey": "material:S10_Patinated_Smoked_Bronze"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126df93d4727",
+      "kind": "material",
+      "name": "S10_Champagne_Brass_Inlay",
+      "sourceIndex": 1,
+      "sourceKey": "material:S10_Champagne_Brass_Inlay"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126e6d8addb5",
+      "kind": "material",
+      "name": "S10_Dark_Honed_Pietra_Return",
+      "sourceIndex": 2,
+      "sourceKey": "material:S10_Dark_Honed_Pietra_Return"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-126f5ce2751d",
+      "kind": "material",
+      "name": "S10_Dark_Honed_Pietra_Stone",
+      "sourceIndex": 3,
+      "sourceKey": "material:S10_Dark_Honed_Pietra_Stone"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1270af022141",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1271e421e974",
+      "kind": "texture",
+      "name": "S10_Brushed_Metal_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:S10_Brushed_Metal_Normal"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1272314add10",
+      "kind": "texture",
+      "name": "S10_Brushed_Metal_ORM",
+      "sourceIndex": 1,
+      "sourceKey": "texture:S10_Brushed_Metal_ORM"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1273eec73704",
+      "kind": "texture",
+      "name": "S10_Dark_Pietra_Stone_Normal",
+      "sourceIndex": 2,
+      "sourceKey": "texture:S10_Dark_Pietra_Stone_Normal"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1274939fa724",
+      "kind": "texture",
+      "name": "S10_Dark_Pietra_Stone_BaseColor",
+      "sourceIndex": 3,
+      "sourceKey": "texture:S10_Dark_Pietra_Stone_BaseColor"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1275c966d4d9",
+      "kind": "texture",
+      "name": "S10_Dark_Pietra_Stone_ORM",
+      "sourceIndex": 4,
+      "sourceKey": "texture:S10_Dark_Pietra_Stone_ORM"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-127635bb1765",
+      "kind": "texture",
+      "name": "S10_Wall_Cove_Wash_Indirect",
+      "sourceIndex": 5,
+      "sourceKey": "texture:S10_Wall_Cove_Wash_Indirect"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1277ad971cb8",
+      "kind": "sampler",
+      "name": "S10_Tile_Sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler:S10_Tile_Sampler"
+    },
+    {
+      "guid": "01a24bae-793b-7ce5-91ba-1278f2b30733",
+      "kind": "sampler",
+      "name": "S10_Clamp_Sampler",
+      "sourceIndex": 1,
+      "sourceKey": "sampler:S10_Clamp_Sampler"
+    }
+  ]
+}

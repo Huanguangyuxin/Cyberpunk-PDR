@@ -1,4 +1,106 @@
-## 2026-12-04 真实人体常速漫步与快走脚步触发节律校准 v34（待独立审查）
+## 2026-12-07 外围回廊红光反射探针串色与顶面局部亮斑修复 v48（待独立审查）
+
+用户在东侧外围回廊（约 `[15.95, 1.64, -19.0]` 朝北 `-Z`）实拍反馈天花板人字拼顶、中轴光轨、两侧深色石墙及 VIP 门头出现大面积异常深红反光，同时头顶近景存在局部发白过曝亮斑。
+
+- **实机复现与逐探针消融定位**：
+  - 在 Chrome WebGPU 同机位复现确认：页面进场后前 `~8–12 s` 反射探针处于增量 PMREM 预过滤阶段（`commitProbeFilterStep`），回退至 `Skylight` 故短时自动截图未显现红光；待 `~16 s` 全部探针过滤收敛后，复现与用户截图完全一致的深红镜面泛光（留证 `brain/9b2e7256…/before_v47_east_corridor_red_bug.png` 及 `scratch/probe_ablate_0..4_*.png`）。
+  - 逐探针开关消融证实唯一红光源为主厅 `舞池反射探针`（`PDR/wet-floor-deep-hall-reflection-fallback`，`pos = [0, 3.85, -32]`，`halfExtents = [14.2, 4.45, 12.2]`，其 `-Z` 面收录舞台高强红色 `天工引擎` LED 牌与红色舞台灯）：`@forgeax/engine-render` 的 `selectReflectionProbe` 按 `MeshRenderer` 实体的世界 AABB 中心单点匹配探针，而跨四翼合并导出的 `S9_RING_*`、`S10_RING_*`、`S6_SUITE_PORTAL_ARCHITRAVES` 等环状网格 AABB 中心均落在主厅内部 `[0, ~1.2..2.98, -22.0]`，错过了四翼回廊探针并被绑定到舞池探针。
+  - 同时定位头顶局部发白亮斑成因：`PDR_S9_RING_CEIL_GRAZE_W/E/F/R` 原用单条中心点、`height = 44.5 m / 31.2 m` 但 `range = 1.65 m, intensity = 3.6` 的 `RectAreaLight`，着色器按球半径 `range` 截断导致光线集中轰击走廊中段 `Z = -22 / X = 0` 附近 `3.3 m` 顶面。
+- **修复实现**：
+  - 新增 `assets/pdr-ring-wing-partition.ts`：沿四角 `45°` 斜接线（`(±14.3, +0.3)` 与 `(±14.3, -44.3)`，主厅内圈 `|wx| <= 14.12 && wz ∈ [-44.12, +0.12]` 独立归入 `HALL` 桶）将跨翼回廊视觉网格无损拆分为 `WEST / EAST / FRONT / REAR` 四翼紧凑子网格并挂载独立 `MeshRenderer`（原实体隐藏但完整保留 `Transform + MeshFilter` 供 `256/256` 物理碰撞与包围盒查询）；已接入 `pdr-step9-obsidian-ceiling.ts`、`pdr-step10-ring-walls.ts`、`pdr-step6-architectural-props.ts`、`pdr-step3-highpoly.ts`，并在 `pdr-dynamic-lod.ts` 保护 `S10_|HP3/` 免受远距聚类简化。
+  - 在 `assets/pdr-newlayout.pack.ts` 将四翼 `PDR/ring-reflection/{front,rear,east,west}` 包络校准为前后 `[17.85, 1.65, 1.88]`、东西 `[2.12, 1.65, 22.60]`（`priority: 8`），使分翼后全部天花、石墙、金框、浮雕画框与 VIP 包厢门套（`X ≈ ±17.948`）AABB 中心 100% 落入对应走廊探针内。
+  - 在 `assets/pdr-step9-obsidian-ceiling.ts` 将 4 条超长单中心洗顶面光重构为 28 段短距 `RectAreaLight`（东西各 8 段、前后各 6 段，单段 `5.1–5.5 m`，`intensity = 0.36`，`range = piece * 0.5 + 0.95`），消除中段过曝亮斑并实现全长均匀洗顶。
+- **门禁与实机核验**：
+  - 新增 `assets/__tests__/pdr-ring-wing-partition.test.ts` 直读正式 `Step9 / Step10 / Step6` GLB 二进制，校验三角面守恒与分翼 AABB 中心 100% 落入四翼回廊探针。`tsc --noEmit` 0 错误；`vitest run assets` **47 文件 / 140 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - 正式发行包 `dist-r8-060-ring-wall-schemeB-v48-20261207`（`374` 项产物 / `720,613,397` 字节，`forgeax-dist.json` SHA-256 `1237f2ab7703d2a4c9bc851c7ca929386b6cf9f55f75da9c92e020fe65cb56d4`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`（清理中间包 `v47`，保留 `v44` 为回退包，磁盘余量 `133 GiB`）。
+  - Chrome WebGPU 实机等待 **22 秒** PMREM 完全收敛后抓取原故障同机位与四翼回廊、主厅共 8 张 1080p 截图（`brain/9b2e7256…/live_v48_00_exact_user_pose_after_22s.png`、`live_v48_01..07_*.png`、`v48_corridor_red_fix_verify.json`）：深红串色与头顶发白亮斑 100% 消除，页面与控制台报错 **0**，碰撞体 `256/256` 就绪，东廊跨越原故障段实走（`[15.95, 0.889, -19.0] → [15.95, 0.899, -19.84]`）与页面重载正常，主厅零回归。美术状态：待独立审查。
+
+## 2026-12-06 外围回廊墙面方案 B 落地 v46→v47（待独立审查）
+
+用户在 4 套外围回廊墙面重设计参考图中选定方案 B（深色哑光微纹石材 + 金色装饰艺术框线），要求替换四翼外围回廊（西廊、东廊、前廊、后廊内外墙）原有的浅米灰分缝石灰石上墙、红棕竖楞胡桃木下护墙板与棕色横向腰线，并 100% 保留全部 28 幅鹭鸟荷花游鱼玄武岩高浮雕及侧洗光槽、方案 3 回廊天花、地面拼花与红黑地毯、VIP 包厢门与五金、导视标牌及植物景窗。概念图仅为设计依据，不是引擎截图。
+
+- **Blender 5.2.3 高模与分层 PBR 材质（`art-source/pdr-step10-ring-walls/build_ring_walls.py` → `PDR-Step10-Ring-Walls.blend` SHA-256 `50f6dd65f8c374ef4109f0bea6dc7c71fd3cec948442405dc999c6330d89b507` → `assets/PDR-Step10-Ring-Walls.glb`，`18,870,304` 字节，SHA-256 `31150a8cf4d95b5515cc8d8b9a25e88ab99c9feff37b3de6ef3b2f276806b63e`，`4` 部件网格 / `8` 图元 / `23,480` 三角面，`max |n·t| = 5.96e-8`）**：
+  - `S10_RING_STONE_WALL_SLABS`：四翼内外整高深炭灰暖金斜脉哑光石材大板与门窗过梁封板，配套 2K 基础色/法线/ORM 与 `InstalledCoveWash` 二通道顶檐暖洗贴图；
+  - `S10_RING_ARTDECO_BRASS_FRAMES`：各实墙开间与东西走廊端景中轴（`X = ±15.92 m`，对称框住 `RING / W` 与 `RING / E`）真实 3D 45° 斜接双层阶梯切角拉丝香槟金框线（外框宽 `28 mm`、内框宽 `14 mm`、突出石面 `10 mm`）；
+  - `S10_RING_RELIEF_GALLERY_FRAMES`：环绕全部 28 幅既有玄武岩浮雕的真实 3D 博物馆级斜切香槟金画框与深烟青铜内衬边，零侵入浮雕本体与侧洗光槽；
+  - `S10_RING_BASE_SKIRTING_AND_PIERS`：`146 mm` 深烟青铜拉丝踢脚与香槟金顶收边条（严格避让地面洗墙灯槽），以及包覆 28 根浮雕立柱侧翼的双竖槽深烟青铜壁柱与上下金箍。
+- **运行时无损集成与 `v46 → v47` 实机纠偏（`assets/pdr-step10-ring-walls.ts`、`assets/pdr-newlayout.pack.ts`、`assets/__tests__/pdr-step10-ring-walls.test.ts`）**：
+  - 隐藏 19 个旧浅色石灰石/竖楞木墙批次实体（碰撞体完整保留），将 41 处植物景窗石材内侧框重映射为深色哑光石材、29 处浮雕立柱重映射为深烟青铜，并从 `P2R_VIP_BATCH_[WEFR]_(?:FRONT|REAR)_COPPER` 精确剥离腰线高度棕色横条（运行时剔除 `8,000` 三角面，VIP 门禁读卡器、门牌、花池包边与浮雕洗墙槽零误伤）。
+  - `v46` 首版实拍（证据保留于 `brain/9b2e7256…/live_v46_01..09_*.png`）检出两项问题：（a）`bmesh.faces.new` 未先执行 `f.normal_update()` 导致竖墙法线读取为 `(0,0,0)`、石材 UV 纵向一维拉伸；（b）glTF 默认材质槽实体的 `MeshRenderer.materials` 为空数组 `[]`，原 `map` 覆写未生效使景窗边框仍呈浅米色。`v47` 修复法线更新后重投影石材 UV（实测 `|dV/dY| = 0.404`）、按 `Math.max(r.materials.length, slotCount, 1)` 填充材质槽并微调石材暖脉对比度，同机位复拍全部消除。
+- **门禁与实机核验**：
+  - 正式发行包 `dist-r8-060-ring-wall-schemeB-v47-20261206`（`374` 项产物 / `720,608,307` 字节，`forgeax-dist.json` SHA-256 `e15fee0a7ebceae58bf6ab8753c2da873676f2e2acee66c89857dbc57ebddd65`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；保留 `v44` 为回退包。
+  - `tsc --noEmit` 0 错误；`vitest run assets` **46 文件 / 137 项单测全部通过**（含 28 幅浮雕完整性回归与空 `materials: []` 槽位覆写单测）；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - Chrome WebGPU 10 机位 1080p 实拍（`brain/9b2e7256…/live_v47_01..09_*.png`、`v47_ring_wall_schemeB_verify.json`）：页面与控制台报错 **0**，Step 10 四大部件 `4/4` 挂载，碰撞体 `256/256` 就绪，西廊第一人称实走（`[-15.95, 1.64, -3.50] → [-15.95, 0.897, -4.783]`）与页面重载正常，主厅零回归。桌面独立单文件 HTML 与 GitHub 远端仍保持 `v44` 快照，待用户确认 `v47` 墙面效果后决定是否重包推送。美术状态：待独立审查。
+
+## 2026-12-06 回廊泛红修正、单文件 HTML 与 UGit 提交 v44（推送待用户认证）
+
+用户反馈走廊部分地方泛红。同机位对比 v38（天花改造前）测得泛红已存在，与新天花无关。A/B 关闭环境光后远墙由粉（色相 6°）变橙（19°），确认成因是：回廊暖光和胡桃木、烟熏橡木、石灰石的烘焙反光都偏橙，再叠加全场蓝色环境光，混合成鲑粉色。v42 只改灯带自发光、v43 调射灯颜色和烘焙反光系数，均只移动不到 4°，无效。
+
+v44 在 `assets/pdr-sapphire-hall-grade.ts` 增加仅作用于一楼回廊的白平衡 LUT（增益 R .86 / G 1.0 / B .90，0.6 m 羽化），与主厅调色区不重叠，新增单测。复测：东廊远墙色相 6°→15°，后廊护墙板 19°→29°，主厅全景不变。v45 试过较弱增益（.90/1/.95），护墙板仍偏粉，故发行回到 v44。v42/v43 的灯光与材质微调保留在源码中。
+
+- 发行包 `dist-r8-060-ring-scheme3-ceiling-v44-20261206`，`forgeax-dist.json` SHA-256 `4b45f79e996ad032b4171c30c7299845744ab316a2fb4e40807c80f59a2cf59c`，已同步 `dist/` 并挂在 http://localhost:64888/ 。tsc 通过，assets 45 文件 / 134 项通过；Chrome WebGPU 七机位 0 错误，碰撞 256/256，行走与重载正常。
+- 单文件 HTML：`~/Desktop/AFTERIMAGE-20261206-回廊天花方案3版.html`，913,174,496 B，SHA-256 `01c36e972f8e364af1fc92e2d7bae4cbcd5439ff2531d8631295e078e86a3056`。file:// 实测 65 s 进场，资源命中 2033 / 缺失 0，外部请求 0，碰撞 256/256，行走 3 步，错误 0。打包脚本原参考文件已不在桌面，改用 20261204 版作参考并让脚本跳过已应用的补丁。
+- UGit：仅暂存 `Cyberpunk-PDR-2026-11-02/` 下本轮相关路径（158 文件，含 dist 与 Deliverables/Cyberpunk-PDR.html），本地提交 `395043ae`。`git push origin main` 停在 git.woa.com 用户名输入，系统钥匙串无该站凭据，未代填，**推送未完成**。本地 main 领先 origin 3 个提交（含此前未推送的 v35 与 0.6.0 升级）。
+
+
+- GitHub：同一批 158 个文件已提交到 `Huanguangyuxin/Cyberpunk-PDR`（本地克隆 `UGit_Upload/Cyberpunk-PDR-GitHub`），提交 `6980919`。首次推送在大 HTML 的 LFS 校验环节报 "server gave HTTP response to HTTPS client"，重试后 12 个 LFS 对象全部上传，`ccae490..6980919 main -> main`，远端 main 已核对为 `6980919`。
+
+美术状态仍为待独立审查。
+
+## 2026-12-06 外环回廊天花板方案 3 落地 v39→v41（待独立审查）
+
+用户在 4 套回廊天花概念图中选定方案 3：烟黑拉丝人字斜拼顶、立体细香槟金折线镶嵌、中轴烟熏玻璃光轨（两侧极细冰青光边）、多阶 2700K 暖光檐口。墙面、浮雕、VIP 门、植物、地面及 34 盏原三联顶灯保持不变。概念图仅为设计依据，不是引擎截图。
+
+Blender 5.2.3 源 `art-source/pdr-step9-obsidian-ceiling/build_obsidian_ceiling.py` 新增四个回廊网格（人字拼板、内外多阶檐口、中轴玻璃面板、中轴双轨与金色折线），并配套分层底色、法线、ORM 贴图。运行时 `assets/pdr-step9-obsidian-ceiling.ts` 增加 4 条只朝上照天花的 RectAreaLight（不计入 32 原生灯花名册的独立核对仍待做）。
+
+- v39 首版实拍发现三项问题：R39-01 转角金色折线交叉凌乱；R39-02 人字拼纹路看不清、色调偏冷；R39-03 中轴镜面映出反向 "RING / W"。
+- v40 加宽加深拼缝、调暖底色、降低金属度；金色折线按 45° 斜接线分翼裁切，每个转角改为一组三线斜接。
+- v41 去掉会伸进转角区的菱格和端部斜线，中轴改为缎面烟熏玻璃。同机位复拍：转角只剩一组干净的斜接线，反向字样消失，拼板纹路可见。
+
+当前包 `dist-r8-060-ring-scheme3-ceiling-v41-20261206`（同步至 `dist/`），`forgeax-dist.json` SHA-256 `cf31bf09612af257ceb3ed3bd01524be727755b54bcf046ddceddf6c7853e806`；GLB SHA-256 `0a439ed1bb4ba84b2a24a34fd3f5e4ee819ad2ca45f9ea336a0641c22398c57d`，30,442 三角面，max |n·t| = 9e-8。v38～v40 保留为回退包。`tsc` 通过，assets 测试 45 文件 / 133 项通过。Chrome WebGPU 七机位浏览器错误 0，碰撞 256/256，行走与重载正常。截图与记录：`brain/9b2e7256…/live_v41_01…07_*.png`、`v41_ring_scheme3_ceiling_verify.json`。
+
+进度已写入 Cursor 交接文件 `evidence/cursor/ring-ceiling-scheme3-v39-progress-handoff.md`，由用户在 Cursor 桌面手动新开会话发送；Cursor CLI 仍未认证（about 显示 Not logged in）。技术通过不等于美术通过，状态为待独立审查。
+
+## 2026-12-06 环廊四角天花板零色差一体顶板与 45° 贴墙切角灯槽精修 v38（待独立审查）
+
+按用户上传的环廊转角实拍图及反馈“这个链接处没做好，断点明显，而且天花板色块有差异”，定位并彻底根除两项问题：（1）原环廊四段独立顶板（`F_SOFFIT / W_SATIN_SOFFIT / E_SATIN_SOFFIT / R_SATIN_SOFFIT`）使用单侧非对称烘焙光斑贴图且相邻走廊 UV 旋转 `90°`，在四角 `Z = +0.300 m` 与 `Z = -44.300 m` 形成明显深浅色块断层；（2）内墙阳角 `90°` 尖角悬挑过长（且用户原已打开标签页未刷新仍停留在旧版断头画面）。最新验证包 `dist-r8-060-seamless-ring-ceiling-v38-20261206`（同步至 `dist/`，372 项产物 / `705,784,216` 字节，`forgeax-dist.json` SHA-256 `2dc85a1e8c2039eb5e67f2a21a4e6a42324b1c62a6141aaaca0160d66ee2e5d8`）已挂载于 `http://localhost:64888/`（保留 `v37` 与 `v35` 为回退包）：
+
+- **一体无色差环廊顶板与切角灯槽（`PDR-Step9-Obsidian-Ceiling.glb`，`3,622,116` 字节，SHA-256 `c5935a0e318bb5834283592aaa17d9f85fd1118f0b96ea62c7a6e29a36c4e135`，`6` 网格 / `21` 图元 / `8,584` 三角面，`max |n·t| = 9e-8`）**：
+  - 新增 `S9_RING_CONTINUOUS_SOFFIT`（`864` 面，全顶点纯平法线 `(0, -1, 0)`，世界平面各向同性微肌理），在 `finalizeContinuity()` 中隐藏全部 4 块带烘焙色差的旧分块顶板（保留 `P2R_RING_CEILING` 碰撞体），使 `51.2 m × 35.2 m` 四面环廊顶棚成为零接缝、零色块跳变的单张连续哑光顶面；
+  - 重构 `S9_RING_CORRIDOR_CONTINUOUS_COVES` 内圈路径为贴合四个石灰岩阳角的 `45°` 建筑切角闭合环（距墙角均匀退距 `100 mm`），去除横向分隔压条与八角顶盘，完整保留走廊原有 34 组三联吸顶灯具与主厅 `34.30 m` 贯通黑曜石镜面天池。
+- **实机核验**：`tsc --noEmit` 0 错，单测与 `asset verify` 通过；Chrome WebGPU 四角同机位近景（西南、东南、东北、西北）、前廊纵深与主厅全景共 6 机位 1080p 截图、第一人称实走（`z: -1.10 → -2.146 m`）及页面重载（`6/6` 顶棚高模与 `256/256` 碰撞恢复）确认零色差、零断点、零报错。
+
+## 2026-12-06 全馆三区回廊与连桥天花板全贯通高模升级 v37（历史版本）
+
+按用户“回廊天花板不要断掉，需要连贯起来”及确认选项“全部一并连贯接通（外圈四面回廊 + 大厅二楼连桥上方天池 + 一二楼两侧看台回廊）”，完成实机 12 机位接缝排查、Blender 5.2.3 闭合流形连续高模重建与 ForgeaX 0.6.0 运行时无损收口。最新候选包 `dist-r8-060-continuous-ceiling-v37-20261206`（同步至 `dist/`，372 项产物 / `705,298,899` 字节，`forgeax-dist.json` SHA-256 `fd9ca733508613cce58996e343a885d48b61db099f6fb190854607da9a89ff77`）已挂载于 `http://localhost:64888/`（保留 `v36` 与 `v35` 为最近回退包，既有 32 原生灯编号/4 阴影槽及前厅 4 盏水晶吊灯、6 处回风口、舞台口 10 支格栅灯 100% 原位保留）：
+
+- **三区天花板连贯高模与精确收口（`art-source/pdr-step9-obsidian-ceiling/build_obsidian_ceiling.py` → `PDR-Step9-Obsidian-Ceiling.blend` → `assets/PDR-Step9-Obsidian-Ceiling.glb`，`2,803,796` 字节，SHA-256 `f74d5bba3e1ecb3aba47aa3711ce531854a827ee61253d6c726c586842101f37`，`5` 网格 / `20` 图元 / `8,552` 三角面，`max |n·t| = 9e-8`，镜面法线 `(0, -1, 0)`）**：
+  1. **一楼外圈四面环绕回廊闭合贯通（`S9_RING_CORRIDOR_CONTINUOUS_COVES`）**：精确剥离 `P2R_VIP_BATCH_[WEFR]_*` 顶面 8 条断头/越界旧灯槽（`39,600` 面，严格保留全部竖向浮雕洗墙槽与走廊吸顶灯盒），挂载内外双圈 `45°` 斜接闭合灯槽——外圈于正门门头梁（`Near-soffit`）前以四道 `45°` 建筑折角平顺绕梁贯通，内圈跨越前厅双开玻璃门上方直线拉通，四个 `90°` 转角严密斜接闭合，并补齐四角八角古铜暖珀顶灯与顶板接缝收边条。
+  2. **大厅主天花板跨越二楼连桥 34.30 m 全贯通（`S9_HALL_COFFER_AND_MIRROR` + `S9_HALL_BRASS_LATTICE`）**：将前厅与舞池双镜池合并为单座 `12.20 m × 34.30 m`（`Z ∈ [-36.65, -2.35] m`）连续深烟黑曜石微镜面天池，增设二楼连桥正上方菱形章纹与全长纵向香槟金压线；同步裁除 `ARCH_ROOF_SLAB` 在 `Z = -19.80 m` 的旧横向分界沟槽并补平两侧烟钛顶板（`66,432 → 66,684` 面），将 `L07` 居中对称平衡为连桥上方柔和暖光（消除原左亮右暗半截白青亮线），外圈 `15.84 m × 39.60 m` 跌级暖光边框自入口至舞台全厅贯通。
+  3. **大厅一二楼两侧看台与卡座回廊连续灯轨（`S9_2F_GALLERY_CONTINUOUS_COVE` + `S9_1F_GALLERY_CONTINUOUS_SOFFIT`）**：二楼看台回廊以 `23.59 m` 连续拉丝烟钛挡板与 2700K 洗墙灯带替代原两段断开构件（闭合包厢间 `3.88 m` 与连桥前 `5.39 m` 缺口）；一楼两侧卡座回廊顶面消隐原四段切碎发光带，沿 `Y = 3.40 m` 横梁底面下沿 `1 mm` 贯通铺设内外双路 `23.67 m` 连续暖光灯轨及连桥底板过渡封板，同时在 `pdr-dynamic-lod.ts` 保护细长连续灯轨不被远距聚类简化截断。
+- **门禁与实机核验**：扩展 `pdr-step9-obsidian-ceiling.test.ts` 贯通孔洞、横槽剥离与环廊灯槽选择性过滤单测，`tsc --noEmit` 0 错，45 套共 133 项 Vitest 单测与 `forgeax asset verify` 全部通过。`http://localhost:64888/` Chrome WebGPU 8 机位 1080p 前后同机位对比截图、第一人称实走（`z: -1.10 → -2.123 m`）及重载验证确认：`256/256` 碰撞体就绪、重载后 `5/5` 连续顶棚高模完整恢复，三区天花板与灯槽全部无缝连贯，页面与控制台报错 **0**。
+
+## 2026-12-05 大厅天花板深烟黑曜石微镜面反射天池与细香槟金几何镶嵌高模落地 v36（历史版本）
+
+按用户选定“用方案3（深烟黑曜石微镜面反射天池 + 细香槟金菱形放射镶嵌 + 原位保留前厅全部现有吊灯）”，完成 Blender 5.2.3 可编辑高模与分层 PBR 贴图制作、原顶板精确孔洞多边形裁切、全厅反射探针高度扩展及 ForgeaX 0.6.0 实机多机位反射校准。最新候选包 `dist-r8-060-obsidian-ceiling-v36-20261205`（同步至 `dist/`，374 项产物 / `705,243,495` 字节，`forgeax-dist.json` SHA-256 `979d0ffa609fc7b7cdbcc0aa54037f3ffc52e1c4551fb770344d20167c27ca85`）已挂载于 `http://localhost:64888/`（保留 `v35` 为最近回退包，默认 `64875` 及既有 32 原生局部灯/4 阴影槽保持未动）：
+
+- **Blender 5.2.3 高模吊顶与光学纯平黑曜石镜面校准（`art-source/pdr-step9-obsidian-ceiling/build_obsidian_ceiling.py` → `PDR-Step9-Obsidian-Ceiling.blend` → `assets/PDR-Step9-Obsidian-Ceiling.glb`，`2,414,652` 字节，SHA-256 `88794abce2a10102f7066af15fdf8cd501410e0bc92a395abba2fb3c67b82270`，`4` 网格 / `17` 图元 / `5,158` 三角面，`max |n·t| = 9e-8`）**：
+  1. **100% 保护既有吊灯与舞台灯阵**：原封不动保留前厅西翼赌桌区 2 盏（`(-9.45, -4.45)`、`(-9.45, -9.15)`）与东翼吧台区 2 盏（`(+9.45, -6.45)`、`(+9.45, -11.15)`）三层黄铜水晶吊灯及旋压圆盆，外加定制浅跌级拉丝烟钛与香槟金压线画框归拢；完整保留舞台前缘 10 支圆角香槟铜琥珀格栅灯（`Z = -37.56..-40.84 m`）与全厅 6 处真实开洞百叶回风口。
+  2. **Sutherland-Hodgman 精确孔洞多边形裁切（`assets/pdr-step9-obsidian-ceiling.ts`）**：针对 `ARCH_ROOF_SLAB` 宽幅顶板与消光背板（`Y ∈ [7.52, 7.62] m`），按前厅（`X ∈ [-6.10, +6.10], Z ∈ [-17.45, -2.35]`）与舞池挑空（`X ∈ [-6.10, +6.10], Z ∈ [-36.65, -23.45]`）精确切开内退洞口（`66,432 → 66,486` 三角面，线性插值法线/切线/双 UV，面积守恒），并将 6 枚 `CEIL_L_01..06` 下照灯杯对称移入外围拉丝烟钛平顶区，消除洞口下方浮空灯杯与旧前厅中心孤立光斑。
+  3. **实机 SSR 反射光学精修**：首轮实机采样发现镜面微起伏法线贴图与 `0.30` 高反射率在远距斜视下产生轻微二楼栏板波纹畸变与薄构件像素台阶；第二轮校准为光学纯平法线 `(0, -1, 0)`、深烟黑曜石线性反射色调 `(0.108, 0.100, 0.106)` 与 `roughness = 0.092`（配 `36–42 mm` 实尺 3D 七面微倒角香槟金菱形/八角放射压线及舞池内圈 `14 mm` 冰青光学细线），同时将前厅与深厅两座 `128px` 盒投影 `ReflectionProbe` 垂直包络扩展至 `Y = 8.30 m` 覆盖 `7.78 m` 镜面顶，并辅以 2 盏低强度 `RectAreaLight` 暖金洗光勾勒铜条倒角高光。
+- **门禁与实机核验**：新增 `pdr-step9-obsidian-ceiling.test.ts` 孔洞面积守恒与舞台灯零误裁单测，`tsc --noEmit` 0 错，45 套共 132 项 Vitest 单测全部通过。`http://localhost:64888/` 实机 5 机位 1080p 截图（前厅西翼、前厅吧台翼、舞池至舞台、入口中轴、二楼连桥）、第一人称行走（`z: -1.10 → -2.146 m`）及重载验证确认：`256/256` 碰撞体就绪、重载后 `4/4` 顶棚高模完整挂载，黑曜石微镜面自然无畸变地实时映出太阳纹浮雕、吧台酒架、二楼青色蜂窝连桥/看台及「天工引擎」主字牌，页面与控制台报错 **0**（桌面独立单文件 HTML 仍为 `v35` 快照未重包，远端 Git 未重推）。
+
+## 2026-12-04 加载界面静音门控、桌面单文件离线 HTML 交付与 GitHub / 内部 Git 同步 v35（历史版本）
+
+按用户“这版上传至github和git，并且打包一版放桌面”与“正在加载界面的时候不要放音乐”指令，完成加载界面全程静音门控修复、桌面独立单文件 HTML 导出与断网冷启动验收，以及 GitHub 远端推送和内部 Git（UGit）干净提交：
+
+- **加载界面全程静音门控（`assets/pdr-club-audio.ts` + `assets/pdr-navigation-hud.ts` + `assets/pdr-newlayout.pack.ts`）**：定位此前场景插件 `apply()` 在首帧反射探针与着色器预热（`80% · Waiting for the first frame`）前即以 `playing: true` 启动循环音源，导致海报加载界面提前播放约 30 秒音乐。现默认锁死 `master` 总线静音（`setBusMute('master', true)`）并将全部 9 路循环音源置为 `playing: false, volume: 0`，由前端 `MutationObserver` 实时监测 `#forgeax-loading[aria-hidden="true"]` 且 `collisionReady === true` 后再从 `0` 平滑渐入音乐与空间声景，同时在加载期静默同步门/赌场/胶囊体状态基准以杜绝进场瞬间音效突跳。`tsc --noEmit` 0 错，44 套共 130 项 Vitest 单测全绿；正式发行包 `dist-r8-060-silent-loading-v35-20261204`（同步发布至 `dist/`，370 项产物 / `703,776,750` 字节，`forgeax-dist.json` SHA-256 `2e733e280c674ee3901d55640a3ae8727add9eb5fda626563d54ae721e10ac4d`）已挂载于 `http://localhost:64888/`（保留 `v34` 为最近回退包，默认 `64875` 保持未动）。
+- **桌面单文件离线 HTML 打包与断网 Chrome 实测（`~/Desktop/AFTERIMAGE-20261204-全高模声景精修版.html`）**：保留桌面既有历史 HTML 未改动，新导出独立单文件 `~/Desktop/AFTERIMAGE-20261204-全高模声景精修版.html`（**`908,768,459` 字节**，SHA-256 **`eded4352cfced5d7550c61f5a04ceecca162a719d706b8fdd78cd247f555b810`**，配套同名 `.sha256`），内嵌经核验的全部 370 项产物，支持 `.bin` 资源束 `206 Partial Content` 字节范围读取、原生 SIMD `Uint8Array.fromBase64` 解码后即时释放 DOM 节点，以及 ForgeaX `0.6.0` Worker 同线程纹理转码（`inline` 执行器）。在真实桌面 Chrome WebGPU（`context.setOffline(true)`，`file://` 协议）断网冷启动实测约 `61 s` 进场：加载界面显示期间全部 8 次采样均为 `loadingMuted = true, stageGain = 0`（`loadingAllSilent = true`），加载界面消失后自动切换 `sceneEntered = true`（`stageSpatialGain = 0.769, stageStereoGain = 0.293, audioContextState = "running"`），`256/256` 碰撞体就绪，常速实走 `2.6 s` 触发自然步频 `walkStepsDelta = 3`，内嵌资源命中 `2,026` 次，缺失资源、外部网络请求与页面报错均为 **`0`**。
+- **GitHub 与内部 Git（UGit）同步状态**：
+  1. **GitHub（`https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`）**：已同步全部作者源码、高模资产、370 项 `dist/` 构建产物、离线 HTML（`Deliverables/Cyberpunk-PDR.html` 同字节 SHA-256 `eded4352...`）及 `Deliverables/R8-AFTERIMAGE/2026-12-04/` 实拍回执，推送至 `origin/main` 并经 `git ls-remote` 回读确认为 **`ccae490b5df2ee1c8f79e5c4710b2752604065cf`**（386 个 LFS 对象 100% 上传完成）。
+  2. **内部 Git / UGit（`https://git.woa.com/arkliang/forgeax-cedar-forest.git`）**：已在本地 `main` 分支快进合并 `5972ac8e` 后，仅针对 `Cyberpunk-PDR-2026-11-02/` 目录完成干净提交 **`6941b928a7b49a34e72fa86f3045c8f4320ee221`**（保留仓库内 `引擎相关`、`游戏文件` 等其它项目改动与历史 `dist-*` 目录完全未动，无任何 >40 MB 非 LFS 文件）。非交互执行 `GIT_TERMINAL_PROMPT=0 git push origin main` 返回 `fatal: could not read Username for 'https://git.woa.com': terminal prompts disabled`（当前环境未缓存 `git.woa.com` 账号口令，按规范不扫描其它应用凭据、不冒称内部 Git 远端已推送完成，待用户在交互终端执行一键 `git push origin main` 完成远端上传）。
+
+## 2026-12-04 真实人体常速漫步与快走脚步触发节律校准 v34（历史版本）
 
 按用户“走路声响太快了，没人这么快走路”反馈，完成第一人称移动速度（常速 `1.40 m/s`、`Shift` 快走 `2.80 m/s`）与脚步触发步幅/冷却时间的生物力学节律校准。最新候选包 `dist-r8-060-natural-walk-cadence-v34-20261204`（370 文件 / 703.78 MB）已挂载于 `http://localhost:64888/`（保留 `v33` 为最近回退包，默认 `64875` 及全馆几何/灯光/碰撞/音频母带保持未动，清理更早的 `v32` 构建目录释放空间，未推送远端）：
 

@@ -2,15 +2,18 @@
 
 ![AFTERIMAGE 宣传封面](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png)
 
-## 2026-12-04 当前发行版（v35 · 全高模与室内声景精修版）
+## 2026-12-07 当前发行版（v48 · 回廊石墙方案 B 与天花方案 3 精修版）
 
-[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-04/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
+[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-07/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
 
-使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 打开。文件为 `908,768,459` 字节（SHA-256 `eded4352cfced5d7550c61f5a04ceecca162a719d706b8fdd78cd247f555b810`），本机断网冷启动约一分钟。加载界面显示期间全程保持静音，待首帧与物理碰撞体全部就绪后再平滑渐入音乐与空间声景。离线版沿用原贴图和 UASTC 压缩纹理格式，采用原生 SIMD Base64 解码、即时释放 DOM 内嵌节点并在渲染线程内联完成纹理转码。
+使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 打开。文件为 `931,194,428` 字节（SHA-256 `81bd29fb1b73bf13f5e253aa10df98fb9117d2a1b7e29684130d04c05b5a11b5`），本机断网冷启动约 49 秒。加载界面显示期间全程保持静音，待首帧与物理碰撞体全部就绪后再平滑渐入音乐与空间声景。离线版沿用原贴图和 UASTC 压缩纹理格式，采用原生 SIMD Base64 解码、即时释放 DOM 内嵌节点并在渲染线程内联完成纹理转码。
 
-[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 370 项运行文件，清单 SHA-256 为 `2e733e280c674ee3901d55640a3ae8727add9eb5fda626563d54ae721e10ac4d`。
+[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 374 项运行文件，清单 SHA-256 为 `1237f2ab7703d2a4c9bc851c7ca929386b6cf9f55f75da9c92e020fe65cb56d4`。
 
 项目使用 ForgeaX 0.6.0。本版在保留完整舞台、双零轮盘动态结算、吧台水幕与主厅灯光的基础上，已完成：
+- 外围四翼回廊墙面方案 B 高模落地（深炭灰暖脉哑光石材大板、3D 45° 斜接双层阶梯切角拉丝香槟金框线、环绕全部 28 幅既有玄武岩浮雕的博物馆级金框与深烟青铜双槽壁柱）；
+- 外围四翼回廊天花方案 3 高模落地（烟黑拉丝人字斜拼顶、立体香槟金折线镶嵌、中轴缎面烟熏玻璃光轨、多阶 2700K 暖光檐口及 28 段均匀洗顶面光）；
+- 回廊跨翼网格按四角 `45°` 斜接线分翼拆分与四翼反射探针包络校准，彻底消除主厅舞池反射探针向走廊串入的深红泛光及一楼回廊局部色偏；
 - 四间 VIP 包厢双开感应滑门及包厢全套高模家具（沙发、茶几、控制台、吧柜、玻璃展柜）重建；
 - 环廊与包厢 8 类高精植物盆栽与玻璃生态缸（独立根系微风摆动相位、零玻璃穿模），并静默走廊高频干扰音；
 - 东西两侧上二楼楼梯间扶手、竖向水晶壁灯、壁柱及二楼门洞收口重构，消除悬空与门框穿模；

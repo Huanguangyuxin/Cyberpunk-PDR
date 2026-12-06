@@ -34,6 +34,7 @@ import {Layer, MeshFilter, MeshRenderer} from '@forgeax/engine/render';
 import {Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {readableMesh} from './pdr-mesh-channels';
+import {partitionEntityIntoRingWings} from './pdr-ring-wing-partition';
 import type {mountSuiteDoors} from './pdr-suite-doors';
 
 export const STEP6_SCENE_GUID = '01a23b7c-5d89-7a59-bb06-699004b21ece';
@@ -387,12 +388,29 @@ export async function installStep6ArchitecturalProps(
     //    despawn the 53 unreferenced low-poly bar/suite entities, and surgically strip replaced
     //    sub-parts from shared batched suite/corridor meshes!
     const worldSet = new Set<string>(STEP6_WORLD_PLACED_NODES);
+    const ringPartitionNodes = new Set<string>([
+      'S6_SIDE_PORTAL_FRAMES',
+      'S6_SUITE_PORTAL_ARCHITRAVES',
+      'S6_SUITE_MEDIA_CONSOLES',
+      'S6_SUITE_INTERIOR_FURNITURE',
+      'S6_PERIMETER_WALL_CLOSURES',
+    ]);
     for (const r of rows) {
       if (worldSet.has(r.name)) {
         if (world.hasComponent(r.entity, Layer)) {
           world.set(r.entity, Layer, {value: 0}).unwrap();
         } else {
           world.addComponent(r.entity, {component: Layer, data: {value: 0}}).unwrap();
+        }
+        if (ringPartitionNodes.has(r.name)) {
+          const needsStoreySplit =
+            r.name === 'S6_SIDE_PORTAL_FRAMES' || r.name === 'S6_PERIMETER_WALL_CLOSURES';
+          const partitioned = partitionEntityIntoRingWings(world, assets, r.entity, {
+            ...(needsStoreySplit ? {splitStoreyAboveY: 3.30} : {}),
+          });
+          if (partitioned) {
+            restoreCallbacks.push(partitioned.restore);
+          }
         }
         worldPlacedFound.push(r.name);
         continue;

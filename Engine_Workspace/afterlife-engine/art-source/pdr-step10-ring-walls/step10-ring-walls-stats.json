@@ -1,0 +1,21 @@
+{
+  "glb": "assets/PDR-Step10-Ring-Walls.glb",
+  "blend": "art-source/pdr-step10-ring-walls/PDR-Step10-Ring-Walls.blend",
+  "bytes": 18870304,
+  "sha256": "31150a8cf4d95b5515cc8d8b9a25e88ab99c9feff37b3de6ef3b2f276806b63e",
+  "primitives": 8,
+  "triangles": 23480,
+  "maxNormalTangentDot": 5.960464477539063e-08,
+  "meshes": {
+    "S10_RING_ARTDECO_BRASS_FRAMES_mesh": 15856,
+    "S10_RING_BASE_SKIRTING_AND_PIERS_mesh": 5180,
+    "S10_RING_RELIEF_GALLERY_FRAMES_mesh": 1344,
+    "S10_RING_STONE_WALL_SLABS_mesh": 1100
+  },
+  "materials": [
+    "S10_Patinated_Smoked_Bronze",
+    "S10_Champagne_Brass_Inlay",
+    "S10_Dark_Honed_Pietra_Return",
+    "S10_Dark_Honed_Pietra_Stone"
+  ]
+}

@@ -28,6 +28,7 @@ import {Layer, MeshFilter, MeshRenderer, RectAreaLight, Visibility, VisibilitySt
 import {GlobalTransform, Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {readableMesh} from './pdr-mesh-channels';
+import {partitionEntityIntoRingWings} from './pdr-ring-wing-partition';
 
 export const STEP9_OBSIDIAN_CEILING_SCENE_GUID = '01a24740-79a8-7200-b744-1613901b67db';
 export const STEP9_OBSIDIAN_CEILING_SAMPLER_GUID = '01a24740-79a8-7200-b744-1618816dd86a';
@@ -526,6 +527,7 @@ export async function installStep9ObsidianCeiling(
     // 3. Instantiate `PDR-Step9-Obsidian-Ceiling.glb` (`5` continuous assemblies) on Layer 0
     loadedScene = (await assets.load(assets.parseGuid(options.sceneGuid), 'scene')).unwrap();
     sceneRoot = assets.instantiate(loadedScene, world).unwrap();
+    const ringAssemblySet = new Set<string>(STEP9_RING_SCHEME3_ASSEMBLIES);
     for (const row of Array.from(world.query({read: [Name, MeshRenderer]}).unwrap(), r => ({
       entity: r.entity,
       name: r.get(Name).value,
@@ -543,11 +545,22 @@ export async function installStep9ObsidianCeiling(
       if (!world.hasComponent(row.entity, Visibility)) {
         world.addComponent(row.entity, {component: Visibility, data: {state: VisibilityStateValue.inherited}}).unwrap();
       }
+      // Partition 4-wing Ring Corridor ceiling assemblies into per-wing entities so each wing's
+      // AABB center selects its own `PDR/ring-reflection/{west,east,front,rear}` probe instead
+      // of the Main Hall's red-stage `PDR/wet-floor-deep-hall-reflection-fallback` probe!
+      if (ringAssemblySet.has(row.name)) {
+        const partitioned = partitionEntityIntoRingWings(world, assets, row.entity);
+        if (partitioned) {
+          ceilingEntities.push(...partitioned.wingEntities);
+          undo.push(partitioned.restore);
+        }
+      }
     }
 
     // 4. Subtle non-shadow 2700K RectAreaLight grazing across all 3 bays of the unified 34.3 m vault
-    //    PLUS 4 strictly upward-facing (`+Y`) LTC ceiling-graze strips in the 1F Ring Corridor (`Y = 2.84 m`)
-    //    illuminating ONLY the Scheme 3 brushed chevron planks, 3D Champagne-Brass inlays & stepped cornices!
+    //    PLUS evenly segmented strictly upward-facing (`+Y`) LTC ceiling-graze strips along all 4 wings
+    //    (matching `pdr-club-lighting.ts` ~5.5 m segmentation so `range` covers the full corridor evenly
+    //    without a localized bright-white sphere hotspot at `Z = -22` or `X = 0`!).
     const downQuat: [number, number, number, number] = [Math.sin(Math.PI / 4), 0, 0, Math.cos(Math.PI / 4)];
     const upQuat: [number, number, number, number] = [...RING_CEILING_UPWARD_QUAT];
     const spawnCoveArea = (
@@ -573,10 +586,31 @@ export async function installStep9ObsidianCeiling(
     spawnCoveArea('PDR_S9_BRIDGE_COVE_WASH', [0.0, 7.48, -20.50], 10.5, 7.6, 3.6, [1.0, 0.72, 0.42], 6.5);
     spawnCoveArea('PDR_S9_ATRIUM_COVE_WASH', [0.0, 7.48, -30.30], 10.5, 11.2, 4.2, [1.0, 0.72, 0.42], 7.0);
 
-    spawnCoveArea('PDR_S9_RING_CEIL_GRAZE_W', [-15.93, 2.84, -22.00], 2.15, 44.5, 3.6, [1.0, 0.82, 0.60], 1.65, upQuat);
-    spawnCoveArea('PDR_S9_RING_CEIL_GRAZE_E', [+15.93, 2.84, -22.00], 2.15, 44.5, 3.6, [1.0, 0.82, 0.60], 1.65, upQuat);
-    spawnCoveArea('PDR_S9_RING_CEIL_GRAZE_F', [0.00, 2.84, +1.98], 31.2, 2.15, 3.6, [1.0, 0.82, 0.60], 1.65, upQuat);
-    spawnCoveArea('PDR_S9_RING_CEIL_GRAZE_R', [0.00, 2.84, -45.99], 31.2, 2.15, 3.6, [1.0, 0.82, 0.60], 1.65, upQuat);
+    const ringGrazeRuns: ReadonlyArray<readonly [string, number, number, number, number]> = [
+      ['W', -15.93, -44.20, -15.93, +0.20],
+      ['E', +15.93, -44.20, +15.93, +0.20],
+      ['F', -15.20, +1.98, +15.20, +1.98],
+      ['R', -15.20, -45.99, +15.20, -45.99],
+    ];
+    for (const [tag, x0, z0, x1, z1] of ringGrazeRuns) {
+      const runLen = Math.hypot(x1 - x0, z1 - z0);
+      const count = Math.ceil(runLen / 5.6);
+      const piece = runLen / count;
+      const alongZ = x0 === x1;
+      for (let i = 0; i < count; i++) {
+        const t = (i + 0.5) / count;
+        spawnCoveArea(
+          `PDR_S9_RING_CEIL_GRAZE_${tag}_${i + 1}`,
+          [x0 + (x1 - x0) * t, 2.84, z0 + (z1 - z0) * t],
+          alongZ ? 2.15 : piece,
+          alongZ ? piece : 2.15,
+          0.36,
+          [1.0, 0.82, 0.60],
+          piece * 0.5 + 0.95,
+          upQuat,
+        );
+      }
+    }
   } catch (error) {
     for (const e of lightEntities) world.despawn(e).unwrap();
     if (sceneRoot !== null) worldDespawnScene(world, sceneRoot).unwrap();

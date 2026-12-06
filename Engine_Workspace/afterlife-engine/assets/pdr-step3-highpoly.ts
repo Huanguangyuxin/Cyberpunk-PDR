@@ -25,6 +25,7 @@ import {Materials, MeshFilter, MeshRenderer, ShadowParticipation, SpotLight, Vis
 import {Name, Transform} from '@forgeax/engine/scene';
 import type {AssetHandle} from '@forgeax/engine/types';
 import {loadFixtureMeshes} from './pdr-fixtures-d051';
+import {partitionEntityIntoRingWings} from './pdr-ring-wing-partition';
 
 export const STEP3_SAMPLER_GUID = '01a23748-9e63-7c40-9a1e-b5370f7adc3a';
 
@@ -254,13 +255,18 @@ export async function installStep3HighPolyAndHolo(
 
     // 3. Mount High-Poly Stairwell Luminaires, Handrails, Coffers & Waypoint Plaques
     const stairRow = loadedStep3.rows[0];
-    spawned.push(world.spawn(
+    const stairEntity = world.spawn(
       {component: Name, data: {value: 'PDR/HP3/STAIRWELL_ARCH'}},
       {component: Transform, data: {pos: [0, 0, 0], quat: [0, 0, 0, 1], scale: [1, 1, 1]}},
       {component: MeshFilter, data: {assetHandle: stairRow.handle}},
       {component: MeshRenderer, data: {materials: stairRow.materials}},
       {component: ShadowParticipation, data: {cast: false, receive: true}},
-    ).unwrap());
+    ).unwrap();
+    spawned.push(stairEntity);
+    const stairPartitioned = partitionEntityIntoRingWings(world, assets, stairEntity, {splitStoreyAboveY: 3.30});
+    if (stairPartitioned) {
+      undo.push(stairPartitioned.restore);
+    }
 
     // 4. Replace all 28 low-poly scene props at their exact live Transforms
     const byName = new Map<string, EntityHandle>();

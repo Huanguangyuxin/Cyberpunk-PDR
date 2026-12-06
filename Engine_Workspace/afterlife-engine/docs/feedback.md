@@ -557,3 +557,16 @@ ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固�
 2. **实拍发现并修复**：转角金色折线跨翼交叉（改为按 45° 斜接线分翼裁切 + 单组三线斜接）；人字拼读成冷色平板（加深拼缝、调暖、降金属度）；中轴镜面映出反向标牌（改缎面烟熏玻璃）。
 3. **构建注意**：glTF 导出提示 "More than one shader node tex image used for a texture"，不影响导出，采样器沿用首个贴图设置。完整构建约 6.5 分钟，98% 时间在 `forgeax:pack buildStart`。
 4. **验证**：`tsc` 通过；`vitest run assets` 133/133；`dist-r8-060-ring-scheme3-ceiling-v41-20261206`（SHA-256 `cf31bf09…e806`）Chrome WebGPU 七机位 0 报错，碰撞 256/256，行走与重载正常。美术状态：待独立审查。
+
+## 2026-12-06 · 外围回廊墙面方案 B 高模 UV 法线时机与 glTF 默认材质槽覆写（v46→v47）
+
+1. **Blender `bmesh.faces.new` 法线初始值与三平面 UV 投影**：在 `art-source/pdr-step10-ring-walls/build_ring_walls.py` 中，`f = bm.faces.new(verts)` 创建面后其 `f.normal` 在调用 `f.normal_update()` 前恒为 `(0, 0, 0)`；若直接用 `abs(n.z) >= abs(n.x)` 判定主投影轴，竖直墙面会被误判为水平面并投影至 `(X, Z)`，导致 `v46` 石材贴图沿高度方向一维拉伸。在 `faces.new` 后立即调用 `f.normal_update()` 并重导出后，实测竖墙 `|dV/dY| = 0.404`（对应 `2.40 m` 贴图跨度），斜向暖金石脉恢复自然比例。
+2. **glTF 实例化实体的空 `MeshRenderer.materials` 覆写约定**：在 `@forgeax/engine@0.6.0` 中，glTF 场景实例化出的标准网格实体若未在场景侧声明实例级材质覆盖，其 `MeshRenderer.materials` 为长度 `0` 的空数组 `[]`（渲染器回退读取 `mesh.materialSlots[*].defaultMaterialGuid`）。运行时插件替换此类实体材质时不能仅对 `r.materials` 做 `.map()`，须按 `Math.max(r.materials.length, mesh?.materialSlots?.length ?? 1, 1)` 构造槽位数组写入 `MeshRenderer.materials`；已在 `assets/pdr-step10-ring-walls.ts` 修复并补充回归单测。
+3. **验证状态**：`PDR-Step10-Ring-Walls.glb`（`23,480` 三角面，`max |n·t| = 5.96e-8`，两个 glTF 采样器显式命名避免 `ambiguous-source-key`）通过 `forgeax asset import` 与 `asset verify`；`tsc --noEmit` 0 错误；`vitest run assets` 46 文件 / 137 项单测全绿；`dist-r8-060-ring-wall-schemeB-v47-20261206`（SHA-256 `e15fee0a…dd65`）Chrome WebGPU 十机位 0 报错，碰撞 256/256，西廊实走与页面重载正常。美术状态：待独立审查。
+
+## 2026-12-07 · 跨四翼环状网格 AABB 中心误绑主厅反射探针及增量 PMREM 延迟显现（v48）
+
+1. **环状合并网格在 `selectReflectionProbe` 下的探针串色机制**：`@forgeax/engine-render@0.6.0` 为每个 `MeshRenderer` 实体分配单一 `ReflectionProbe` 时，采用实体世界包围盒中心 `centerOf(entity)` 对各活动探针包络盒做包含测试。当外圈四翼回廊天花（`S9_RING_*`）、石墙与金框（`S10_RING_*`）及 VIP 门套（`S6_SUITE_PORTAL_ARCHITRAVES`）合并为横跨 `X ∈ [-18.4, +18.4], Z ∈ [-47.7, +3.7]` 的整环单网格时，其 3D AABB 中心落在环心主厅 `[0, ~1.2..2.98, -22.0]`，完全脱离四翼走廊探针并命中主厅 `PDR/wet-floor-deep-hall-reflection-fallback`，导致朝向 `-Z` 的走廊反射向量采样到舞台深红色 `天工引擎` LED 牌与红色舞台灯。项目层已通过 `assets/pdr-ring-wing-partition.ts` 在运行期沿四角 `45°` 斜接线按翼拆分紧凑视觉子实体、扩展四翼 `galleryProbes` 半轴至东西 `[2.12, 1.65, 22.60]` / 前后 `[17.85, 1.65, 1.88]`，并用 `pdr-ring-wing-partition.test.ts` 对正式 GLB 做 100% 探针命中回归门禁。
+2. **增量 `ReflectionProbe` PMREM 预过滤的收敛窗口**：引擎通过 `commitProbeFilterStep` 跨多帧渐进完成反射探针立方体贴图预过滤，在当前场景负载下全部探针从冷启动回退 `Skylight` 切换至真实立方体贴图约需 `12–16 s`；此前 `2 s` 快速自动化截图均抓在 `Skylight` 回退期而漏检了探针串色。后续涉及反射探针或金属/半镜面材质的实机视觉门禁，须在进场后额外等待 `>= 20 s` 再抓取稳态画面。
+3. **长条 `RectAreaLight` 的球形 `range` 截断注意**：`RectAreaLight.range` 在分簇与 LTC 着色中以光源中心球半径判定衰减边界；将 `44.5 m` 长的走廊洗顶灯条设为单中心 `range = 1.65 m` 会把能量截断在中心 `±1.65 m` 局部亮斑内。现已拆分为 28 段 `5.1–5.5 m` 短灯条（`range = piece * 0.5 + 0.95, intensity = 0.36`）。
+4. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 47 文件 / 140 项单测全绿；`dist-r8-060-ring-wall-schemeB-v48-20261207`（SHA-256 `1237f2ab…56d4`）经 Chrome WebGPU 静置 `22 s` 稳态八机位实拍、东廊实走与页面重载验证零红光串色、零过曝亮斑、零报错，碰撞体 `256/256` 就绪。美术状态：待独立审查。
