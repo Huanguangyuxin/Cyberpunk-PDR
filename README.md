@@ -2,15 +2,16 @@
 
 ![AFTERIMAGE 宣传封面](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png)
 
-## 2026-12-07 当前发行版（v49 · Windows 性能优化 + 回廊石墙方案 B 精修版）
+## 2026-12-07 当前发行版（v51 · 全屏双页新手指引 + Windows 性能优化 + 回廊石墙方案 B 版）
 
 [下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [Windows 一键流式启动器](双击启动-Windows高性能流式版.bat) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-07/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
 
-使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 或 Edge 打开。单文件为 `931,198,524` 字节（SHA-256 `80854dc30ec6ed429e2d4947e57eb66cfc11adac0bcf8adf7cb7bb8b05c0e5c8`），本机断网冷启动约 49 秒。**Windows 用户推荐优先双击仓库根目录的 `双击启动-Windows高性能流式版.bat`**（无需安装 Node.js 或 Python，直接通过 Windows 内置 PowerShell 提供本地 HTTP 206 流式加载与多核并行 BC7 纹理转码，内存占用减半、启动更快）。
+使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 或 Edge 打开。单文件为 `931,203,841` 字节（SHA-256 `c7dcf551143be575bb1a6115df35467bfc97427d56acc0ea03eef813069f20ab`），本机断网冷启动约 48 秒。**Windows 用户推荐优先双击仓库根目录的 `双击启动-Windows高性能流式版.bat`**（无需安装 Node.js 或 Python，直接通过 Windows 内置 PowerShell 提供本地 HTTP 206 流式加载与多核并行 BC7 纹理转码，内存占用减半、启动更快）。
 
-[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 375 项运行文件，清单 SHA-256 为 `dd91754db871bc9a0085c5265e55c8c0578345ff534e54d4ab41bf6569f0703a`。
+[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 375 项运行文件，清单 SHA-256 为 `c4180df49a3302bdc76344c4f3e187f5c5b88781a4d51548753c13c4c0620231`。
 
 项目使用 ForgeaX 0.6.0。本版在保留完整舞台、双零轮盘动态结算、吧台水幕与主厅灯光的基础上，已完成：
+- **全屏半透明双页欢迎与按键指南（`v51`）**：进场自动呈现全屏半透明「欢迎来到『残影 AFTERIMAGE』酒吧」欢迎致辞，向右翻页可查看完整漫游与场景功能快捷键，右上角常驻「操作指南 · ?」按钮（按 `?` 随时呼出或收起）；
 - **Windows 专项性能优化（`v49`）**：新增双向保守隔墙遮挡（主厅自动隐藏 94 项实墙外高模）与植物微风视距休眠（主厅节省 80% 植物 CPU 顶点更新）、Windows 核显自动识别与平滑降档（核显自动启用 `1280×720` 均衡采样与 `mipSkip=1` 省显存档并在画质面板给出切换独显指引，独显维持 `1920×1080` 满血画质）、DirectX 12 首次着色器冷编译防超时保护及零依赖 `双击启动-Windows高性能流式版.bat`；
 - 外围四翼回廊墙面方案 B 高模落地（深炭灰暖脉哑光石材大板、3D 45° 斜接双层阶梯切角拉丝香槟金框线、环绕全部 28 幅既有玄武岩浮雕的博物馆级金框与深烟青铜双槽壁柱）；
 - 外围四翼回廊天花方案 3 高模落地（烟黑拉丝人字斜拼顶、立体香槟金折线镶嵌、中轴缎面烟熏玻璃光轨、多阶 2700K 暖光檐口及 28 段均匀洗顶面光）；

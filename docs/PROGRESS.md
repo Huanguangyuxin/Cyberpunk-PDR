@@ -1,3 +1,16 @@
+## 2026-12-07 全屏半透明双页酒吧欢迎致辞与按键操作指南 v51（待独立审查）
+
+按用户要求新增进场全屏半透明覆盖的双页左右翻页引导界面，并将界面文案全部统一定位为「酒吧」（零“夜总会”字样）：
+
+- **UI 与交互实现（`assets/pdr-navigation.ui.html`、`assets/pdr-navigation.ui.css`、`assets/pdr-welcome-guide.ts`、`assets/pdr-navigation-hud.ts`）**：
+  - **全屏半透明覆盖**：`#pdr-welcome-backdrop` 采用 `100vw × 100vh` 半透明黑曜渐变底与细香槟金内框线，透出背后实时渲染的前厅与舞台霓虹；未使用 `backdrop-filter` 全屏高斯模糊，保持 Windows 端零额外 GPU 后处理开销。
+  - **双页左右翻页**：加载海报消退后默认开启第 `1 / 2` 页「欢迎来到『残影 AFTERIMAGE』酒吧」欢迎致辞；支持点击右侧 `›`、右下角「下一页：查看操作按键 →」、底部页码条或按 `ArrowRight / Enter / Space` 向右翻至第 `2 / 2` 页「酒吧漫游与功能按键指南」（双栏展示 `WASD + Shift`、鼠标视角、`Space` 跳跃、`Esc`、`R/P` 复位、`F` 前厅玻璃门交互、`K` 音乐静音、`1–9 / G / Q / E` 机位、`J/H/L` 辅助功能及 `?` 快捷键），第 2 页支持 `←` 翻回第 1 页或按 `Enter` 开始漫游。
+  - **无感起步与常驻重开**：保持 `canvas#app` 键盘焦点，任意页直接按 `WASD` 即刻自动收起引导并同步行走；右上角新增常驻「操作指南 · ?」按钮（快捷键 `?` / `Slash`），重开时直达第 2 页按键表；`?view=` 等书签/调试 URL 自动静默不弹窗。
+- **门禁、实机与发布验证**：
+  - 新增 `assets/__tests__/pdr-welcome-guide.test.ts`；`tsc --noEmit` 0 错误；`vitest run assets` **49 文件 / 149 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - 正式发行包 `dist-r8-060-welcome-guide-v51-20261207`（`375` 项产物 / `720,628,313` B，`forgeax-dist.json` SHA-256 `c4180df49a3302bdc76344c4f3e187f5c5b88781a4d51548753c13c4c0620231`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`（清理中间包 `v49/v50`）。Chrome WebGPU 实拍验证（`live_v51_01..03_*.png`、`v51_welcome_pages_verify.json`）双页切换、快捷键与行走收起全部通过，报错 **0**。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`931,203,841` B，SHA-256 `c7dcf551143be575bb1a6115df35467bfc97427d56acc0ea03eef813069f20ab`）经断网 `file://` 实测通过并同步推送 GitHub。美术状态：待独立审查。
+
 ## 2026-12-07 Windows 端性能优化、核显自适应分档与一键流式启动器 v49（待独立审查）
 
 按用户指令落地 Windows 端性能优化方案，覆盖冷启动防超时、双显卡核显自动识别与平滑降档、零画质损失双向隔墙遮挡与动态网格休眠，以及 Windows 免安装 HTTP 206 流式启动器：
@@ -14,7 +27,7 @@
 - **门禁、实机与发布验证**：
   - `tsc --noEmit` 0 错误；`vitest run assets` **48 文件 / 145 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
   - 正式发行包 `dist-r8-060-windows-opt-v49-20261207`（`375` 项产物 / `720,621,214` B，`forgeax-dist.json` SHA-256 `dd91754db871bc9a0085c5265e55c8c0578345ff534e54d4ab41bf6569f0703a`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；Chrome WebGPU 实机验证常规独显档与模拟 Windows 核显档（`live_v49_01..03_*.png`、`v49_windows_opt_verify.json`）报错 **0**，碰撞 `256/256`。
-  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-Windows性能优化版.html`（`931,198,524` B，SHA-256 `80854dc30ec6ed429e2d4947e57eb66cfc11adac0bcf8adf7cb7bb8b05c0e5c8`）已完成构建并同步更新 GitHub 仓库。美术状态：待独立审查。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-Windows性能优化版.html`（`931,198,524` B，SHA-256 `80854dc30ec6ed429e2d4947e57eb66cfc11adac0bcf8adf7cb7bb8b05c0e5c8`）经断网 `file://` 48 s 冷启动实测通过（`2040` 资源命中 / `0` 缺失 / `0` 外部请求，碰撞 `256/256`，实走 4 步，错误 `0`），全部 `156` 项变更已推送至 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`（`bf3b347..a982458 main -> main`，远端 `origin/main` 已核对为 `a982458f41f92158f24a2d52ed7550f148dcef16`）。美术状态：待独立审查。
 
 ## 2026-12-07 外围回廊红光反射探针串色与顶面局部亮斑修复 v48（待独立审查）
 

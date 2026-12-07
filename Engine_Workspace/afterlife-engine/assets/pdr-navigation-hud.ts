@@ -1,5 +1,6 @@
 import {OBSERVATION_BOOKMARKS} from './pdr-observation-bookmarks';
 import {bindRenderControls} from './pdr-render-controls-ui';
+import {bindWelcomeGuide} from './pdr-welcome-guide';
 import type {Plugin} from '@forgeax/engine/plugin';
 import {mountUi,uiAssetContribution} from '@forgeax/engine/ui';
 import {NAV_CHANNEL,type NavigationStatus} from './pdr-navigation-status';
@@ -23,6 +24,8 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
       if(!canvas||typeof canvas.focus!=='function')throw new Error('Navigation HUD requires the presentation canvas');
       const previousTabIndex=canvas.getAttribute('tabindex');canvas.tabIndex=0;
       yield ()=>{if(previousTabIndex===null)canvas.removeAttribute('tabindex');else canvas.setAttribute('tabindex',previousTabIndex);};
+      const welcomeGuide=bindWelcomeGuide({root:ui.host.shadowRoot!,canvas,search:window.location.search});
+      yield ()=>welcomeGuide.dispose();
       let status:NavigationStatus|null=null,lastSeen=0,lastFocus:boolean|undefined;
       // Closed native scene bookmarks; ordinary entry remains the first-person door.
       const renderDebug=new URLSearchParams(window.location.search).get('renderDebug');
@@ -53,6 +56,7 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
         if(lastLoadingVisible!==loadingVisible){
           lastLoadingVisible=loadingVisible;
           port.postMessage({channel:NAV_CHANNEL,kind:'loading-screen',visible:loadingVisible});
+          welcomeGuide.notifyLoadingScreen(loadingVisible);
         }
         if(renderReadout)renderReadout.textContent='Render: '+JSON.stringify(status?.renderDiagnostics??null);
         const active=focused();
@@ -74,7 +78,9 @@ const hud:Plugin.Object<{hud:string}>={name:'cyberpunk/navigation-hud',inject:['
         if(bookmark&&!bookmarkSent){bookmarkSent=true;port.postMessage({channel:NAV_CHANNEL,kind:'bookmark',view:bookmark});}
       };
       port.addEventListener('message',receive);port.start();yield ()=>port.removeEventListener('message',receive);
-      const click=(event:PointerEvent)=>{if(event.button!==0)return;canvas.focus({preventScroll:true});
+      const click=(event:PointerEvent)=>{if(event.button!==0)return;
+        if(welcomeGuide.isOpen())welcomeGuide.setOpen(false);
+        canvas.focus({preventScroll:true});
         lastFocus=undefined;render();port.postMessage({channel:NAV_CHANNEL,kind:'capture',focused:focused()});};
       canvas.addEventListener('pointerdown',click);yield ()=>canvas.removeEventListener('pointerdown',click);
       const focusChange=()=>render();

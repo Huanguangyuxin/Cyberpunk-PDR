@@ -577,3 +577,8 @@ ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固�
 2. **双向隔墙遮挡与动态植物视距门控**：扩展 `assets/pdr-hall-occlusion.ts` 覆盖舞台后实墙与一楼东西走廊跨墙遮挡（主厅实测隐藏 `94/211` 外环高模，东廊隐藏 `31/211` 对侧高模，全部采用零 `RenderGraph` 重建的 `scale: [0,0,0]` 并排除物理碰撞体）；`assets/pdr-botanical-motion.ts` 增加 `16.5 m` 视距与隔墙门控（主厅活动变形网格由 `10` 降至 `2`）。
 3. **零安装 Windows PowerShell HTTP 206 流式启动器**：新增 `play-windows.bat` 与 `scripts/serve-portable-windows.ps1`，利用 Windows 内置 `.NET HttpListener` 支持 `.bin` 资源束 `206 Partial Content` 按需流式切片与多核并行 BC7 纹理转码。
 4. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 48 文件 / 145 项单测全绿；`dist-r8-060-windows-opt-v49-20261207`（SHA-256 `dd91754d…703a`）实机验证通过。美术状态：待独立审查。
+
+## 2026-12-07 · 全屏半透明双页酒吧欢迎与操作指南 UI（v51）
+
+1. **范围与性能约束**：在既有 `pdr-navigation.ui.html` / `pdr-navigation.ui.css`（保持稳定 GUID `01cf39db-5c41-4350-ba15-165fa6f1705e`）新增全屏半透明双页引导（第 1 页「欢迎来到『残影 AFTERIMAGE』酒吧」、向右翻页至第 2 页「酒吧漫游与功能按键指南」）与右上角「操作指南 · ?」常驻按钮，不引入 `backdrop-filter` 以免增加 Windows 端全屏模糊通道负担；保持 `canvas#app` 焦点使 `WASD` 按下时即刻自动收起并同步移动。
+2. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 49 文件 / 149 项单测全绿；`dist-r8-060-welcome-guide-v51-20261207`（SHA-256 `c4180df4…0231`）与单文件离线 HTML（SHA-256 `c7dcf551…20ab`）Chrome WebGPU 实机验证 0 报错。美术状态：待独立审查。
