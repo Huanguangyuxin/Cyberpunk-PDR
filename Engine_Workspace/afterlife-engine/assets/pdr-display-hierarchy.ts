@@ -1024,10 +1024,15 @@ export function installDisplayHierarchy(world: World, assets: AssetRegistry) {
                 continue;
               }
 
-              // For ARCH_SKIRTING, remove outer wall-facing back faces & bottom faces
-              if (name === 'ARCH_SKIRTING' && (vny < -0.5 || !isRoomFacingNormal(cx, cy, cz, vnx, vny, vnz))) {
-                removedCount++;
-                continue;
+              // For ARCH_SKIRTING (44m-long monolithic bevel-box strips replaced by S6_PERIMETER_WALL_CLOSURES),
+              // keep only the 1cm buried NW corner cap (`cx < -13.98 && cz < -43.98`) so the 256-collider
+              // MeshFilter contract stays satisfied while ZERO black curb crosses Side Portals W/E or Main Entrance!
+              if (name === 'ARCH_SKIRTING') {
+                const isBuriedNwCap = cx < -13.98 && cz < -43.98;
+                if (!isBuriedNwCap) {
+                  removedCount++;
+                  continue;
+                }
               }
 
               // For ARCH_DECK_BEAMS_FASCIA prim 1 (WB015_M_STEEL_BLACK), remove back faces & top faces

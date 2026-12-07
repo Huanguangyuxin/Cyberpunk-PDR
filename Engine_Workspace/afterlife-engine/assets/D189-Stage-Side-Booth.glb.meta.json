@@ -257,6 +257,47 @@
       "name": "Scene",
       "sourceIndex": 0,
       "sourceKey": "scene:Scene"
+    },
+    {
+      "guid": "01a24e92-3f0d-7bcc-9371-ad38b15e5323",
+      "kind": "texture",
+      "name": "S6_Brushed_Metal_Normal",
+      "sourceIndex": 0,
+      "sourceKey": "texture:S6_Brushed_Metal_Normal"
+    },
+    {
+      "guid": "01a24e92-3f0e-78ef-9e50-fbcd142d5aeb",
+      "kind": "texture",
+      "name": "S6_Aniline_BullHide_Normal",
+      "sourceIndex": 1,
+      "sourceKey": "texture:S6_Aniline_BullHide_Normal"
+    },
+    {
+      "guid": "01a24e92-3f0e-78ef-9e50-fbce059b1136",
+      "kind": "texture",
+      "name": "HTB_Oxblood_Hide_BaseColor",
+      "sourceIndex": 2,
+      "sourceKey": "texture:HTB_Oxblood_Hide_BaseColor"
+    },
+    {
+      "guid": "01a24e92-3f0e-78ef-9e50-fbcfa55354c5",
+      "kind": "texture",
+      "name": "S6_Aniline_BullHide_ORM",
+      "sourceIndex": 3,
+      "sourceKey": "texture:S6_Aniline_BullHide_ORM"
+    },
+    {
+      "guid": "01a24e92-3f0e-78ef-9e50-fbd09dc1e58e",
+      "kind": "texture",
+      "name": "HTB_Charcoal_Hide_BaseColor",
+      "sourceIndex": 4,
+      "sourceKey": "texture:HTB_Charcoal_Hide_BaseColor"
+    },
+    {
+      "guid": "01a24e92-3f0e-78ef-9e50-fbd1ff360545",
+      "kind": "sampler",
+      "sourceIndex": 0,
+      "sourceKey": "sampler"
     }
   ]
 }

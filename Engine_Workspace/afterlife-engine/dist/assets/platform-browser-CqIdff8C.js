@@ -1,0 +1,1 @@
+export{dr as createBrowserFileStore,fr as createBrowserPlatform,pr as createBrowserRecordStore,mr as createBrowserRuntimePackCache,hr as createBrowserRuntimePackRecords,gr as createBrowserSaveRecords,_r as createTauriFileStore,vr as createTauriRecordStore,yr as createTauriRuntimePackCache,br as serveTauriStorage}from"./engine-4f53cda18c2baa0c-zCWUNbHj.js";

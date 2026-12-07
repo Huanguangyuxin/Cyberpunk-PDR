@@ -1,7 +1,11 @@
 {
   "htmlPath": "/Users/arkliang/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html",
   "fileUrl": "file:///Users/arkliang/Desktop/AFTERIMAGE-20261207-%E6%96%B0%E6%89%8B%E6%8C%87%E5%BC%95%E4%B8%8EWindows%E4%BC%98%E5%8C%96%E7%89%88.html",
-  "loadingSilentSamplesCount": 6,
+  "version": "v53",
+  "htmlBytes": 947640443,
+  "htmlSha256": "ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f",
+  "distManifestSha256": "4c36f690f3edc4f63b6e9e4cdabf464b2c50d401763e5846f8e0af4270d803ec",
+  "loadingSilentSamplesCount": 5,
   "loadingAllSilent": true,
   "postLoadSceneEntered": true,
   "postLoadStageSpatialGain": 0.781,
@@ -15,7 +19,7 @@
   "audioContextState": "running",
   "singleHtmlWitness": {
     "ready": true,
-    "resourceHits": 2040,
+    "resourceHits": 2058,
     "resourceMisses": [],
     "externalRequests": []
   },

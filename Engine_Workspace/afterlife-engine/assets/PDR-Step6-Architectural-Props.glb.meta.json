@@ -1064,9 +1064,9 @@
     "mesh:S6_ENTRANCE_THRESHOLD_mesh": {
       "materialSlots": [
         {
-          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
           "slotName": "S6_Anodized_Gunmetal",
-          "sourceKey": "material:S6_Anodized_Gunmetal"
+          "sourceKey": "material:S6_Anodized_Gunmetal",
+          "tombstone": true
         },
         {
           "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
@@ -1074,9 +1074,14 @@
           "sourceKey": "material:S6_Brushed_Champagne_Bronze"
         },
         {
-          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6982ba89b319",
           "slotName": "S6_Patinated_Smoked_Bronze",
-          "sourceKey": "material:S6_Patinated_Smoked_Bronze"
+          "sourceKey": "material:S6_Patinated_Smoked_Bronze",
+          "tombstone": true
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698c9dd82e17",
+          "slotName": "S6_Split_Dark_Basalt",
+          "sourceKey": "material:S6_Split_Dark_Basalt"
         }
       ]
     },
@@ -1471,9 +1476,9 @@
           "sourceKey": "material:S6_Claret_Velvet_Cushion"
         },
         {
-          "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c019dddfb31",
           "slotName": "S6_Petrol_Teal_Velvet_Cushion",
-          "sourceKey": "material:S6_Petrol_Teal_Velvet_Cushion"
+          "sourceKey": "material:S6_Petrol_Teal_Velvet_Cushion",
+          "tombstone": true
         },
         {
           "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
@@ -1524,6 +1529,16 @@
           "defaultMaterialGuid": "01a23f5f-99d7-72b3-9040-9c040d2dce72",
           "slotName": "S6_Spun_Copper_Driver_Cone",
           "sourceKey": "material:S6_Spun_Copper_Driver_Cone"
+        },
+        {
+          "defaultMaterialGuid": "01a24e89-5ad0-79fc-8b41-64f49b94e4e3",
+          "slotName": "S6_Burnished_Saddle_Welt",
+          "sourceKey": "material:S6_Burnished_Saddle_Welt"
+        },
+        {
+          "defaultMaterialGuid": "01a24e89-5ad1-78aa-9889-9afef4a2964e",
+          "slotName": "S6_Teal_Velvet_Cushion",
+          "sourceKey": "material:S6_Teal_Velvet_Cushion"
         }
       ]
     },
@@ -1875,18 +1890,18 @@
       "sourceKey": "material:S6_Cut_Crystal_Flask"
     },
     {
-      "guid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
-      "kind": "material",
-      "name": "S6_Holo_Digit_Amber_Core",
-      "sourceIndex": 13,
-      "sourceKey": "material:S6_Holo_Digit_Amber_Core"
-    },
-    {
       "guid": "01a23b7c-5d89-7a59-bb06-698c9dd82e17",
       "kind": "material",
       "name": "S6_Split_Dark_Basalt",
-      "sourceIndex": 14,
+      "sourceIndex": 13,
       "sourceKey": "material:S6_Split_Dark_Basalt"
+    },
+    {
+      "guid": "01a23b7c-5d89-7a59-bb06-698b5fe752ed",
+      "kind": "material",
+      "name": "S6_Holo_Digit_Amber_Core",
+      "sourceIndex": 14,
+      "sourceKey": "material:S6_Holo_Digit_Amber_Core"
     },
     {
       "guid": "01a23b7c-5d89-7a59-bb06-698d8b1225a8",
@@ -1917,38 +1932,45 @@
       "sourceKey": "material:S6_Tufted_Espresso_Bull_Hide"
     },
     {
+      "guid": "01a24e89-5ad0-79fc-8b41-64f49b94e4e3",
+      "kind": "material",
+      "name": "S6_Burnished_Saddle_Welt",
+      "sourceIndex": 19,
+      "sourceKey": "material:S6_Burnished_Saddle_Welt"
+    },
+    {
       "guid": "01a23f5f-99d7-72b3-9040-9c004dafa377",
       "kind": "material",
       "name": "S6_Claret_Velvet_Cushion",
-      "sourceIndex": 19,
+      "sourceIndex": 20,
       "sourceKey": "material:S6_Claret_Velvet_Cushion"
     },
     {
-      "guid": "01a23f5f-99d7-72b3-9040-9c019dddfb31",
+      "guid": "01a24e89-5ad1-78aa-9889-9afef4a2964e",
       "kind": "material",
-      "name": "S6_Petrol_Teal_Velvet_Cushion",
-      "sourceIndex": 20,
-      "sourceKey": "material:S6_Petrol_Teal_Velvet_Cushion"
+      "name": "S6_Teal_Velvet_Cushion",
+      "sourceIndex": 21,
+      "sourceKey": "material:S6_Teal_Velvet_Cushion"
     },
     {
       "guid": "01a23f5f-99d7-72b3-9040-9c0201eaaaa0",
       "kind": "material",
       "name": "S6_Single_Malt_Amber_Spirit",
-      "sourceIndex": 21,
+      "sourceIndex": 22,
       "sourceKey": "material:S6_Single_Malt_Amber_Spirit"
     },
     {
       "guid": "01a23f5f-99d7-72b3-9040-9c03ab3e6d77",
       "kind": "material",
       "name": "S6_Celadon_Ivory_Porcelain",
-      "sourceIndex": 22,
+      "sourceIndex": 23,
       "sourceKey": "material:S6_Celadon_Ivory_Porcelain"
     },
     {
       "guid": "01a23f5f-99d7-72b3-9040-9c040d2dce72",
       "kind": "material",
       "name": "S6_Spun_Copper_Driver_Cone",
-      "sourceIndex": 23,
+      "sourceIndex": 24,
       "sourceKey": "material:S6_Spun_Copper_Driver_Cone"
     },
     {
@@ -1971,6 +1993,62 @@
       "name": "S6_Reeded_Glass_Normal",
       "sourceIndex": 1,
       "sourceKey": "texture:S6_Reeded_Glass_Normal"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9aff880a7f5d",
+      "kind": "texture",
+      "name": "S6_Aniline_BullHide_Normal",
+      "sourceIndex": 2,
+      "sourceKey": "texture:S6_Aniline_BullHide_Normal"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b0044e82481",
+      "kind": "texture",
+      "name": "S6_Aniline_BullHide_BaseColor",
+      "sourceIndex": 3,
+      "sourceKey": "texture:S6_Aniline_BullHide_BaseColor"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b015545b279",
+      "kind": "texture",
+      "name": "S6_Aniline_BullHide_ORM",
+      "sourceIndex": 4,
+      "sourceKey": "texture:S6_Aniline_BullHide_ORM"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b02dab8b3f2",
+      "kind": "texture",
+      "name": "S6_Burnished_Welt_BaseColor",
+      "sourceIndex": 5,
+      "sourceKey": "texture:S6_Burnished_Welt_BaseColor"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b03475226fa",
+      "kind": "texture",
+      "name": "S6_Silk_Velvet_Normal",
+      "sourceIndex": 6,
+      "sourceKey": "texture:S6_Silk_Velvet_Normal"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b04f0b27940",
+      "kind": "texture",
+      "name": "S6_Claret_Velvet_BaseColor",
+      "sourceIndex": 7,
+      "sourceKey": "texture:S6_Claret_Velvet_BaseColor"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b05051bae90",
+      "kind": "texture",
+      "name": "S6_Silk_Velvet_ORM",
+      "sourceIndex": 8,
+      "sourceKey": "texture:S6_Silk_Velvet_ORM"
+    },
+    {
+      "guid": "01a24e89-5ad1-78aa-9889-9b0655fa2f21",
+      "kind": "texture",
+      "name": "S6_Teal_Velvet_BaseColor",
+      "sourceIndex": 9,
+      "sourceKey": "texture:S6_Teal_Velvet_BaseColor"
     },
     {
       "guid": "01a23b7c-5d89-7a59-bb06-69932aa0eac4",

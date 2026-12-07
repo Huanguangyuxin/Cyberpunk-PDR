@@ -42,6 +42,8 @@ describe('2-page full-screen welcome -> controls guide policy', () => {
     expect(html).not.toContain('夜总会');
     expect(html).not.toContain('NIGHTCLUB');
     expect(html).not.toContain('俱乐部');
+    expect(html).not.toContain('<kbd>G</kbd>');
+    expect(html).not.toContain('自由飞行');
     expect(html).toContain('id="pdr-page-welcome"');
     expect(html).toContain('id="pdr-page-controls"');
     expect(html).toContain('id="pdr-page-next"');

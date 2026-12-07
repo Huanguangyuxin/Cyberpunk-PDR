@@ -10,6 +10,7 @@ import {ok, type AssetHandle} from '@forgeax/engine/types';
 import {
   installStep10RingWalls,
   isLegacyDadoChairRailTriangle,
+  isLegacyVitrineOrCornerTrimTriangle,
   STEP10_PIETRA_RETURN_MATERIAL_GUID,
   STEP10_RING_WALLS_ASSEMBLIES,
   STEP10_RING_WALLS_SAMPLER_GUIDS,
@@ -107,7 +108,7 @@ describe('Step 10 Ring Corridor Wall Redesign (Scheme B)', () => {
       }
     }
     expect(totalPrims).toBe(8);
-    expect(totalTris).toBe(23480);
+    expect(totalTris).toBe(24960);
   });
 
   it('surgically identifies all 33 waist-height dado chair-rail boxes (9,900 tris) in D189-Phase2-Ring.glb without touching VIP plaques or readers', () => {
@@ -145,6 +146,12 @@ describe('Step 10 Ring Corridor Wall Redesign (Scheme B)', () => {
     expect(isLegacyDadoChairRailTriangle('W', -17.530, 1.690, -7.475)).toBe(false);
     expect(isLegacyDadoChairRailTriangle('E', +17.530, 1.275, -42.793)).toBe(false);
     expect(isLegacyDadoChairRailTriangle('E', +17.530, 1.690, -42.793)).toBe(false);
+
+    // v53: Verify vitrine brown jambs & raised EBONY sills are stripped in submesh 0 while EPDM mullions (submesh 1) & mullion shoes stay intact
+    expect(isLegacyVitrineOrCornerTrimTriangle('F', 'COPPER', 0, -6.60, 1.50, 3.44)).toBe(true);
+    expect(isLegacyVitrineOrCornerTrimTriangle('F', 'COPPER', 0, -7.77, 0.89, 3.31)).toBe(false); // glass mullion shoe preserved!
+    expect(isLegacyVitrineOrCornerTrimTriangle('F', 'COPPER', 1, -6.60, 1.50, 3.44)).toBe(false); // submesh 1 EPDM preserved!
+    expect(isLegacyVitrineOrCornerTrimTriangle('W', 'EBONY', 0, -18.10, 0.020, -6.00)).toBe(true);
   });
 
   it('mounts Scheme B assemblies, hides legacy walls, re-skins returns/piers, strips dado rails, and cleanly rolls back on dispose()', async () => {
@@ -201,8 +208,22 @@ describe('Step 10 Ring Corridor Wall Redesign (Scheme B)', () => {
       {component: MeshRenderer, data: {materials: [matLegacyWall]}},
     ).unwrap();
 
-    const stoneReturn = world.spawn(
+    const protrudingReturn = world.spawn(
       {component: Name, data: {value: 'PDR/P2R_VIP_W_PLANTER_0_STONE_LEFT_RETURN'}},
+      {component: Transform, data: {pos: [0, 0, 0], quat: [0, 0, 0, 1], scale: [1, 1, 1]}},
+      {component: MeshFilter, data: {assetHandle: dummyMeshHandle}},
+      {component: MeshRenderer, data: {materials: []}},
+    ).unwrap();
+
+    const portalThreshold = world.spawn(
+      {component: Name, data: {value: 'PDR/P2R_PORTAL_W_THRESHOLD'}},
+      {component: Transform, data: {pos: [0, 0, 0], quat: [0, 0, 0, 1], scale: [1, 1, 1]}},
+      {component: MeshFilter, data: {assetHandle: dummyMeshHandle}},
+      {component: MeshRenderer, data: {materials: [matLegacyWall]}},
+    ).unwrap();
+
+    const stoneWell = world.spawn(
+      {component: Name, data: {value: 'PDR/P2R_VIP_W_PLANT_WELLS'}},
       {component: Transform, data: {pos: [0, 0, 0], quat: [0, 0, 0, 1], scale: [1, 1, 1]}},
       {component: MeshFilter, data: {assetHandle: dummyMeshHandle}},
       {component: MeshRenderer, data: {materials: []}}, // glTF default-slot case (`materials: []`)!
@@ -230,13 +251,15 @@ describe('Step 10 Ring Corridor Wall Redesign (Scheme B)', () => {
 
     const report = handle.read();
     expect(report.mountedAssemblies).toHaveLength(4);
-    expect(report.hiddenLegacyWalls).toBe(1);
+    expect(report.hiddenLegacyWalls).toBe(3);
     expect(report.reskinnedStoneReturns).toBe(1);
     expect(report.reskinnedBronzePiers).toBe(1);
     expect(report.strippedDadoRailTris).toBe(12);
 
     expect(world.get(legacyWall, Visibility).unwrap().state).toBe(VisibilityStateValue.hidden);
-    expect(Array.from(world.get(stoneReturn, MeshRenderer).unwrap().materials)).toEqual([pietraHandle]);
+    expect(world.get(protrudingReturn, Visibility).unwrap().state).toBe(VisibilityStateValue.hidden);
+    expect(world.get(portalThreshold, Visibility).unwrap().state).toBe(VisibilityStateValue.hidden);
+    expect(Array.from(world.get(stoneWell, MeshRenderer).unwrap().materials)).toEqual([pietraHandle]);
     expect(Array.from(world.get(galleryPier, MeshRenderer).unwrap().materials)).toEqual([bronzeHandle]);
     expect(world.get(copperBatch, MeshFilter).unwrap().assetHandle).not.toBe(copperMeshHandle);
 
@@ -249,7 +272,9 @@ describe('Step 10 Ring Corridor Wall Redesign (Scheme B)', () => {
 
     handle.dispose();
     expect(world.hasComponent(legacyWall, Visibility)).toBe(false);
-    expect(Array.from(world.get(stoneReturn, MeshRenderer).unwrap().materials)).toEqual([]);
+    expect(world.hasComponent(protrudingReturn, Visibility)).toBe(false);
+    expect(world.hasComponent(portalThreshold, Visibility)).toBe(false);
+    expect(Array.from(world.get(stoneWell, MeshRenderer).unwrap().materials)).toEqual([]);
     expect(Array.from(world.get(galleryPier, MeshRenderer).unwrap().materials)).toEqual([matLegacyPier]);
     expect(world.get(copperBatch, MeshFilter).unwrap().assetHandle).toBe(copperMeshHandle);
   });

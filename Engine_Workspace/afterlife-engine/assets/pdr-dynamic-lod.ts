@@ -57,7 +57,7 @@ const DEFAULT_CONFIG: Required<DynamicLodConfig> = {
 };
 
 const SKIP_NAME_RE =
-  /^(?:PDR\/)?(SF_BRIDGE_|BW_|BC_|S6_|S9_|S10_|HP3\/|P2R_VIP_BATCH_|BOTANICAL_SWAY_|ARCH_ROOF_SLAB|DRINK_|Y-layer flowing water|ARCH_DANCE_FLOOR|ARCH_FLOOR_PATCHES|CALIB|P2R_VIP_.*_CAT_|PDR_HERO_|BAR_BOTTLE|FORGEAX_)/i;
+  /^(?:PDR\/)?(SF_BRIDGE_|BW_|BC_|S6_|S9_|S10_|HP3\/|BOOTH_|SSB_TABLE_|P2R_VIP_BATCH_|BOTANICAL_SWAY_|ARCH_ROOF_SLAB|DRINK_|Y-layer flowing water|ARCH_DANCE_FLOOR|ARCH_FLOOR_PATCHES|CALIB|P2R_VIP_.*_CAT_|PDR_HERO_|BAR_BOTTLE|FORGEAX_)/i;
 
 function meshTriangleCount(mesh: MeshAsset): number {
   if (mesh.indices) return Math.floor(mesh.indices.length / 3);

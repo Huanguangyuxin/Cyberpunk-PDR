@@ -126,12 +126,24 @@ describe('Step 6 full-club Blender high-poly replacements, v30 sensor doors, sui
     expect(suitePortals[2]).toBeGreaterThan(-42.69);
     expect(suitePortals[4]).toBeGreaterThan(2.44);
 
-    // v30 Suite Interior Furniture covers W04 (-29.88), W01, E01 (+26.98) & E04 (-44.96) up to Y = 3.30m ceiling pendants
+    // v53: Suite Interior Furniture holds high-poly sculpted sofas, L-returns & 8 swivel tub armchairs (>300k tris)
+    // and S6_ENTRANCE_THRESHOLD holds zero-curb stone doorway feather transitions across all 1F portals (max Y <= 0.035m)
     const suiteFurn = meshBounds.get('S6_SUITE_INTERIOR_FURNITURE_mesh')!;
     expect(suiteFurn[0]).toBeLessThan(-29.80);
     expect(suiteFurn[3]).toBeGreaterThan(26.90);
     expect(suiteFurn[2]).toBeLessThan(-44.90);
     expect(suiteFurn[4]).toBeCloseTo(3.304, 2);
+    const suiteFurnMesh = gltf.meshes.find((m: {name: string}) => m.name === 'S6_SUITE_INTERIOR_FURNITURE_mesh');
+    const suiteFurnTris = suiteFurnMesh.primitives.reduce(
+      (sum: number, p: {indices: number}) => sum + gltf.accessors[p.indices].count / 3,
+      0,
+    );
+    expect(suiteFurnTris).toBeGreaterThan(300_000);
+
+    const zeroCurbTransitions = meshBounds.get('S6_ENTRANCE_THRESHOLD_mesh')!;
+    expect(zeroCurbTransitions[0]).toBeLessThan(-18.2);
+    expect(zeroCurbTransitions[3]).toBeGreaterThan(18.2);
+    expect(zeroCurbTransitions[4]).toBeLessThanOrEqual(0.035);
   });
 
   it('pins botanical roots (s=0) while flexing individual fronds out-of-phase with orthogonal tangents', () => {

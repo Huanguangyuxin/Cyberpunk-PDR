@@ -36,8 +36,8 @@ export const EXTRA_FINISH_SAMPLERS = [
   '01a1be65-d15a-708c-94c4-47a83856648d',
   // D189-Afterimage-Booths.glb (15 textures)
   '01a1f2ee-20e8-77a4-9858-950baae797f1',
-  // D189-Stage-Side-Booth.glb (17 textures)
-  '01a20441-ef88-765d-95f6-758f06d44824',
+  // D189-Stage-Side-Booth.glb (high-poly Voronoi hide & brushed metal textures)
+  '01a24e92-3f0e-78ef-9e50-fbd1ff360545',
   // D189-Inner-Door.glb (18 textures)
   '01a21108-aa95-7b0b-97eb-9f1af162d7de',
   // PDR_Fixtures_D051.glb (9 textures)

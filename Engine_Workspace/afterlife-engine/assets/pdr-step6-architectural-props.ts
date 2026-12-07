@@ -30,7 +30,7 @@
 import type {AssetRegistry} from '@forgeax/engine/assets-runtime';
 import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
-import {Layer, MeshFilter, MeshRenderer} from '@forgeax/engine/render';
+import {Layer, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
 import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
 import {readableMesh} from './pdr-mesh-channels';
@@ -202,7 +202,18 @@ const DESPAWN_LEGACY_NAMES = new Set<string>([
   'PDR/P2R_VIP_E04_PENDANT_TIP',
   'PDR/P2R_VIP_BATCH_W01_INTERIOR_GUN',
   'PDR/P2R_VIP_BATCH_E04_INTERIOR_GUN',
+  // Legacy jagged-hem VIP tub armchair shells & hides (replaced by 8x high-poly swivel club tub armchairs in S6_SUITE_INTERIOR_FURNITURE)
+  'PDR/P2R_VIP_W04_CHAIR_ARMS',
+  'PDR/P2R_VIP_W01_CHAIR_ARMS',
+  'PDR/P2R_VIP_E01_CHAIR_ARMS',
+  'PDR/P2R_VIP_E04_CHAIR_ARMS',
+  'PDR/P2R_VIP_BATCH_W04_INTERIOR_LOUNGE CLARET HIDE',
+  'PDR/P2R_VIP_BATCH_E01_INTERIOR_LOUNGE CLARET HIDE',
+  'PDR/P2R_VIP_BATCH_W01_INTERIOR_LOUNGE TEAL HIDE',
+  'PDR/P2R_VIP_BATCH_E04_INTERIOR_LOUNGE TEAL HIDE',
 ]);
+
+const HIDE_LEGACY_COLLIDER_SEATS_RE = /^PDR\/P2R_VIP_(?:W04|W01|E01|E04)_CHAIR_SEAT_[01]$/;
 
 function computeAabb(pos: Float32Array): [number, number, number, number, number, number] {
   let minX = Infinity, minY = Infinity, minZ = Infinity;
@@ -389,6 +400,7 @@ export async function installStep6ArchitecturalProps(
     //    sub-parts from shared batched suite/corridor meshes!
     const worldSet = new Set<string>(STEP6_WORLD_PLACED_NODES);
     const ringPartitionNodes = new Set<string>([
+      'S6_ENTRANCE_THRESHOLD',
       'S6_SIDE_PORTAL_FRAMES',
       'S6_SUITE_PORTAL_ARCHITRAVES',
       'S6_SUITE_MEDIA_CONSOLES',
@@ -425,6 +437,24 @@ export async function installStep6ArchitecturalProps(
         despawnedLegacy.push(r.name);
         continue;
       }
+      if (HIDE_LEGACY_COLLIDER_SEATS_RE.test(r.name)) {
+        const prevVis = world.get(r.entity, Visibility);
+        const savedState = prevVis.ok ? prevVis.value.state : undefined;
+        if (prevVis.ok) {
+          world.set(r.entity, Visibility, {state: VisibilityStateValue.hidden}).unwrap();
+        } else {
+          world.addComponent(r.entity, {component: Visibility, data: {state: VisibilityStateValue.hidden}}).unwrap();
+        }
+        restoreCallbacks.push(() => {
+          if (!world.hasComponent(r.entity, Name)) return;
+          if (savedState !== undefined) {
+            world.set(r.entity, Visibility, {state: savedState}).unwrap();
+          } else if (world.hasComponent(r.entity, Visibility)) {
+            world.removeComponent(r.entity, Visibility).unwrap();
+          }
+        });
+        continue;
+      }
 
       // Surgical sub-cluster retirement on shared Phase-2 batched meshes:
       let dropFn: ((si: number, cx: number, cy: number, cz: number) => boolean) | null = null;
@@ -441,8 +471,8 @@ export async function installStep6ArchitecturalProps(
         const isW04 = r.name.includes('_W04_');
         dropFn = (_si, cx, cy) => cy >= 0.44 && cy <= 0.88 && Math.abs(cx) >= 22.8 && Math.abs(cx) <= (isW04 ? 28.6 : 25.4);
       } else if (/^PDR\/P2R_VIP_BATCH_(?:W04|W01|E01|E04)_INTERIOR_MACHINED CHAMPAGNE BRASS$/.test(r.name)) {
-        // Drop old sofa plinth brass strips, W01/E04 desk lamp & W01/E04 pendant collar;
-        // keep W04/E01 8,376-tri ceiling chandeliers, room columns & armchair brass frames!
+        // Drop old sofa plinth brass strips, old armchair brass rings/pedestals, W01/E04 desk lamp & W01/E04 pendant collar;
+        // keep W04/E01 8,376-tri ceiling chandeliers & room perimeter columns!
         const isW04 = r.name.includes('_W04_');
         const isE01 = r.name.includes('_E01_');
         dropFn = (_si, cx, cy) => {
@@ -452,9 +482,16 @@ export async function installStep6ArchitecturalProps(
             ((isW04 && ax >= 28.80 && ax <= 29.95) ||
              (isE01 && ax >= 25.90 && ax <= 27.05) ||
              (!isW04 && !isE01 && ax >= 24.15 && ax <= 25.25));
+          const onOldArmchairBrass =
+            cy <= 0.96 &&
+            (isW04
+              ? ax >= 26.40 && ax <= 27.45
+              : isE01
+                ? ax >= 23.50 && ax <= 24.55
+                : ax >= 21.70 && ax <= 23.90);
           const onOldDeskLamp = !isW04 && !isE01 && cy >= 0.80 && cy <= 1.22 && ax >= 24.55 && ax <= 24.85;
           const onOldPendantCollar = !isW04 && !isE01 && cy >= 2.62 && cy <= 3.12 && ax >= 23.55 && ax <= 23.85;
-          return onOldSofaTrim || onOldDeskLamp || onOldPendantCollar;
+          return onOldSofaTrim || onOldArmchairBrass || onOldDeskLamp || onOldPendantCollar;
         };
       } else if (/^PDR\/P2R_VIP_BATCH_(?:W01|E04)_INTERIOR_COPPER$/.test(r.name)) {
         // Drop rotated old desk trim/cup in W01/E04 (`|cx| ∈ [24.0, 25.05], cy ∈ [0.70, 1.25]`), keeping corridor plaques!

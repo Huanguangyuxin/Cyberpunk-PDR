@@ -290,11 +290,54 @@ def make_pbr_mat(name, base_color, roughness=0.4, metallic=0.0, textures=None,
     return mat
 
 
+def make_oxblood_leather_textures():
+    """Full-grain Italian Oxblood Aniline Hide with Voronoi pebble grain & burnished crown roughness."""
+    n = 512
+    rng = np.random.default_rng(202612075)
+    cells = 64
+    jitter = rng.uniform(0.14, 0.86, (cells, cells, 2)).astype(np.float32)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) * (cells / n)
+    ix0 = np.floor(xx).astype(np.int32)
+    iy0 = np.floor(yy).astype(np.int32)
+    fx, fy = xx - ix0, yy - iy0
+    d1 = np.full((n, n), 1e9, dtype=np.float32)
+    d2 = np.full((n, n), 1e9, dtype=np.float32)
+    for dy in (-1, 0, 1):
+        cy = (iy0 + dy) % cells
+        for dx in (-1, 0, 1):
+            cx = (ix0 + dx) % cells
+            px = dx + jitter[cy, cx, 0] - fx
+            py = dy + jitter[cy, cx, 1] - fy
+            dist = np.sqrt(px * px + py * py)
+            sw = dist < d1
+            d2 = np.where(sw, d1, np.minimum(d2, dist))
+            d1 = np.where(sw, dist, d1)
+    groove = np.clip((d2 - d1) / 0.24, 0.0, 1.0)
+    pebble = (groove ** 0.55) * np.clip(1.0 - 0.35 * d1 * d1, 0.0, 1.0)
+    cloud = np.sin(xx * (2.0 * math.pi / cells) * 3.0) * np.cos(yy * (2.0 * math.pi / cells) * 3.0)
+    rgb = (
+        np.array([88.0, 19.0, 28.0], dtype=np.float32)
+        + (pebble - 0.5)[..., None] * np.array([26.0, 7.0, 9.0], dtype=np.float32)
+        + cloud[..., None] * np.array([7.0, 2.0, 2.5], dtype=np.float32)
+    )
+    albedo = np.clip(rgb, 12, 220).astype(np.uint8)
+    nrm = height_to_normal_u8(pebble, strength=2.1)
+    ao = np.clip((0.82 + 0.18 * groove) * 255.0, 160, 255).astype(np.uint8)
+    rough = np.clip((0.46 - 0.14 * (pebble - 0.45) + 0.04 * cloud) * 255.0, 72, 165).astype(np.uint8)
+    orm = np.dstack([ao, rough, np.zeros_like(rough)])
+    return (
+        make_image('S3_OxbloodHide_Base', albedo),
+        make_image('S3_OxbloodHide_Normal', nrm, non_color=True),
+        make_image('S3_OxbloodHide_ORM', orm, non_color=True),
+    )
+
+
 hex_tex = make_hex_grille_textures()
 crystal_base, crystal_emis = make_fluted_crystal_textures()
 waypoint_emis = make_waypoint_plaque_texture()
 polyurea_tex = make_polyurea_cabinet_textures()
 leaf_tex = make_botanical_leaf_textures()
+oxblood_tex = make_oxblood_leather_textures()
 
 MATS = {
     'dark_gunmetal': make_pbr_mat('S3_Dark_Gunmetal', (0.048, 0.054, 0.066), roughness=0.36, metallic=0.88),
@@ -313,7 +356,7 @@ MATS = {
     'polyurea': make_pbr_mat('S3_Touring_Polyurea', (0.05, 0.052, 0.058), roughness=0.56, metallic=0.08, textures=polyurea_tex),
     'hex_grille': make_pbr_mat('S3_Perforated_Hex_Grille', (0.12, 0.13, 0.15), roughness=0.42, metallic=0.82, textures=hex_tex),
     'driver_cone': make_pbr_mat('S3_Carbon_Kevlar_Cone', (0.032, 0.034, 0.038), roughness=0.48, metallic=0.12, coat=0.20),
-    'oxblood_leather': make_pbr_mat('S3_Fluted_Oxblood_Leather', (0.19, 0.036, 0.052), roughness=0.44, metallic=0.03, coat=0.24),
+    'oxblood_leather': make_pbr_mat('S3_Fluted_Oxblood_Leather', (0.19, 0.036, 0.052), roughness=0.40, metallic=0.0, textures=oxblood_tex, coat=0.24),
     'obsidian_stone': make_pbr_mat('S3_Honed_Obsidian_Stone', (0.038, 0.042, 0.050), roughness=0.24, metallic=0.06, coat=0.50),
     'botanical_leaf': make_pbr_mat('S3_Botanical_Frond', (0.12, 0.34, 0.18), roughness=0.34, metallic=0.0,
                                    textures=leaf_tex, emission=(0.06, 0.18, 0.09), emission_strength=0.14,
@@ -990,93 +1033,139 @@ def build_vip_lounge_chair():
 
     # Lathe-turned heavy brushed champagne-bronze swivel trumpet base (y = 0.00..0.34)
     base_prof = [
-        (0.245, 0.000), (0.245, 0.014), (0.215, 0.028), (0.095, 0.055),
-        (0.046, 0.110), (0.042, 0.295), (0.145, 0.335), (0.000, 0.338),
+        (0.248, 0.000), (0.252, 0.014), (0.222, 0.032), (0.102, 0.068),
+        (0.048, 0.125), (0.044, 0.288), (0.155, 0.334), (0.238, 0.352), (0.000, 0.354),
     ]
-    b.add_lathe_e(base_prof, (0.0, 0.0, 0.0), axis='Y', segs=32, mat='champagne_bronze')
-    b.add_cyl_e(0.050, 0.050, 0.036, (0.0, 0.18, 0.0), axis='Y', segs=24, mat='dark_gunmetal')
+    b.add_lathe_e(base_prof, (0.0, 0.0, 0.0), axis='Y', segs=40, mat='champagne_bronze')
+    b.add_cyl_e(0.052, 0.052, 0.036, (0.0, 0.185, 0.0), axis='Y', segs=28, mat='dark_gunmetal')
 
-    # Molded dark-gunmetal & bronze under-seat pan + plump oxblood-leather seat cushion (y = 0.34..0.445)
-    b.add_cyl_e(0.265, 0.235, 0.048, (0.0, 0.355, 0.01), axis='Y', segs=32, mat='dark_gunmetal')
-    b.add_cyl_e(0.274, 0.274, 0.014, (0.0, 0.378, 0.01), axis='Y', segs=32, mat='champagne_bronze')
+    # Molded dark-gunmetal & champagne-bronze under-seat cradle + plump cloth-crowned oxblood seat cushion (y = 0.345..0.456)
+    b.add_lathe_e([
+        (0.232, 0.345), (0.268, 0.362), (0.278, 0.382), (0.262, 0.392),
+    ], (0.0, 0.0, 0.012), axis='Y', segs=40, mat='dark_gunmetal', cap_start=False, cap_end=False)
+    b.add_lathe_e([
+        (0.274, 0.372), (0.281, 0.377), (0.281, 0.385), (0.274, 0.389),
+    ], (0.0, 0.0, 0.012), axis='Y', segs=40, mat='champagne_bronze', cap_start=False, cap_end=False)
+
+    # High-poly sculpted seat cushion with sit-compression dimple + 3D perimeter leather welt ring
     seat_prof = [
-        (0.000, 0.375), (0.245, 0.375), (0.268, 0.395), (0.272, 0.422), (0.246, 0.444), (0.140, 0.452), (0.000, 0.454),
+        (0.000, 0.374), (0.238, 0.374), (0.268, 0.388), (0.278, 0.412),
+        (0.272, 0.432), (0.252, 0.444), (0.195, 0.452), (0.105, 0.450), (0.000, 0.446),
     ]
-    b.add_lathe_e(seat_prof, (0.0, 0.0, 0.015), axis='Y', segs=32, mat='oxblood_leather')
+    b.add_lathe_e(seat_prof, (0.0, 0.0, 0.016), axis='Y', segs=44, mat='oxblood_leather')
+    welt_seat = [(math.cos(2.0 * math.pi * k / 40) * 0.264, 0.438, 0.016 + math.sin(2.0 * math.pi * k / 40) * 0.264) for k in range(41)]
+    b.add_swept_tube_e(welt_seat, radius=0.0042, ring_segs=8, mat='antique_bronze', cap_ends=False)
 
-    # Curved wrap-around 13-channel vertically fluted oxblood-leather barrel backrest
-    # Sweeps around the back (-Z) and sides (±X), open toward +Z front!
-    # In Engine coords: angle theta measured from -Z (theta=0 is (0, -r), theta=±112 deg wraps past ±X to z=+0.10!)
+    # Curved wrap-around 13-channel vertically fluted oxblood-leather barrel backrest with 180° rolled crest!
     n_flutes = 13
-    arc_deg = 224.0
+    arc_deg = 228.0
     half_rad = math.radians(arc_deg * 0.5)
-    segs_flute = 4
-    total_s = n_flutes * segs_flute
-    n_y = 7
+    segs_flute = 8
+    total_s = n_flutes * segs_flute  # 104 circumferential segments!
+    n_v_in = 12
+    n_v_out = 9
     idx_l = b.slot('oxblood_leather')
     idx_g = b.slot('dark_gunmetal')
 
-    # Build closed curved shell with real thickness (inner fluted cushion + outer tailored leather/gunmetal shell)
-    grid_in, grid_out = [], []
-    for iy in range(n_y + 1):
-        ty = iy / n_y
-        # Armrest tapers down slightly toward the front tips!
-        row_in, row_out = [], []
+    def chair_crest_y(th_val):
+        front_taper = 1.0 - 0.27 * ((abs(th_val) / half_rad) ** 2.0)
+        return 0.38 + (0.832 - 0.38) * front_taper
+
+    prof_rows = []
+    crest_welt_pts = []
+    tot_rows = n_v_in + n_v_out
+    for ir in range(tot_rows + 1):
+        row_v = []
+        row_uv = []
         for iseg in range(total_s + 1):
             u = iseg / total_s
-            th = -half_rad + u * (2.0 * half_rad)  # 0 at back (-Z)
-            front_taper = 1.0 - 0.28 * ((abs(th) / half_rad) ** 2.2)
-            y_top_here = 0.38 + (0.825 - 0.38) * front_taper
-            yy = 0.375 + ty * (y_top_here - 0.375)
-            # Plump vertical flute pillows on inner surface
-            flute = math.sin(u * n_flutes * math.pi)
-            flute_bulge = 0.018 * (flute ** 0.65 if flute > 0 else 0.0) * math.sin(ty * math.pi)
-            r_in = 0.228 - flute_bulge + 0.016 * (ty ** 1.6)
-            r_out = 0.286 + 0.018 * (ty ** 1.4)
-            sx = math.sin(th)
-            cz = -math.cos(th)
-            row_in.append(b.bm.verts.new(e2b(sx * r_in, yy, cz * r_in)))
-            row_out.append(b.bm.verts.new(e2b(sx * r_out, yy, cz * r_out)))
-        grid_in.append(row_in)
-        grid_out.append(row_out)
+            th = -half_rad + u * (2.0 * half_rad)
+            end_soft = math.sin(math.pi * min(0.999, max(0.001, 0.03 + 0.94 * u))) ** 0.20
+            y_top_here = chair_crest_y(th)
+            flute_raw = abs(math.sin(u * n_flutes * math.pi))
+            flute_arch = (flute_raw ** 0.66) * end_soft
 
-    for iy in range(n_y):
+            if ir <= n_v_in:
+                tf = ir / n_v_in
+                if tf < 0.80:
+                    st = tf / 0.80
+                    yy = 0.372 + st * ((y_top_here - 0.030) - 0.372)
+                    lumbar = -0.012 * math.sin(math.pi * (st ** 0.8))
+                    rr = 0.232 + lumbar + 0.020 * (st ** 1.4) - 0.022 * flute_arch * math.sin(math.pi * min(1.0, st * 0.92 + 0.06))
+                else:
+                    rc = (tf - 0.80) / 0.20
+                    ang_c = rc * (math.pi * 0.5)
+                    yy = (y_top_here - 0.030) + 0.030 * math.sin(ang_c)
+                    rr = 0.252 + 0.034 * (1.0 - math.cos(ang_c)) - 0.010 * flute_arch * (1.0 - rc)
+                v_uv = tf * 1.1
+            else:
+                tf_o = (ir - n_v_in) / n_v_out
+                if tf_o < 0.22:
+                    rc2 = tf_o / 0.22
+                    ang_c2 = rc2 * (math.pi * 0.5)
+                    yy = y_top_here - 0.026 * (1.0 - math.cos(ang_c2))
+                    rr = 0.286 + 0.016 * math.sin(ang_c2) * end_soft
+                else:
+                    so = (tf_o - 0.22) / 0.78
+                    yy = (y_top_here - 0.026) * (1.0 - so) + 0.358 * so
+                    belly = math.sin(math.pi * min(1.0, so * 0.85 + 0.12))
+                    rr = 0.298 + 0.014 * belly * end_soft - 0.030 * (so ** 1.8)
+                v_uv = 1.1 + tf_o * 1.0
+
+            px, pz = math.sin(th) * rr, -math.cos(th) * rr
+            row_v.append(b.bm.verts.new(e2b(px, yy, pz)))
+            row_uv.append((u * 3.2, v_uv))
+            if ir == n_v_in and iseg % 2 == 0:
+                crest_welt_pts.append((math.sin(th) * (rr + 0.002), yy + 0.003, -math.cos(th) * (rr + 0.002)))
+        prof_rows.append((row_v, row_uv))
+
+    for ir in range(tot_rows):
+        rv0, ruv0 = prof_rows[ir]
+        rv1, ruv1 = prof_rows[ir + 1]
         for iseg in range(total_s):
-            f1 = b.bm.faces.new([grid_in[iy][iseg], grid_in[iy + 1][iseg], grid_in[iy + 1][iseg + 1], grid_in[iy][iseg + 1]])
-            f1.material_index = idx_l
-            f1.smooth = True
-            f2 = b.bm.faces.new([grid_out[iy][iseg], grid_out[iy][iseg + 1], grid_out[iy + 1][iseg + 1], grid_out[iy + 1][iseg]])
-            f2.material_index = idx_l
-            f2.smooth = True
-    # Top roll cap & front end-caps
-    for iseg in range(total_s):
-        ft = b.bm.faces.new([grid_in[-1][iseg], grid_out[-1][iseg], grid_out[-1][iseg + 1], grid_in[-1][iseg + 1]])
-        ft.material_index = idx_l
-        ft.smooth = True
-        fb = b.bm.faces.new([grid_in[0][iseg], grid_in[0][iseg + 1], grid_out[0][iseg + 1], grid_out[0][iseg]])
-        fb.material_index = idx_g
-    for iy in range(n_y):
-        fl = b.bm.faces.new([grid_in[iy][0], grid_out[iy][0], grid_out[iy + 1][0], grid_in[iy + 1][0]])
-        fl.material_index = idx_l
-        fl.smooth = True
-        fr = b.bm.faces.new([grid_in[iy][-1], grid_in[iy + 1][-1], grid_out[iy + 1][-1], grid_out[iy][-1]])
-        fr.material_index = idx_l
-        fr.smooth = True
+            f = b.bm.faces.new([rv0[iseg], rv1[iseg], rv1[iseg + 1], rv0[iseg + 1]])
+            f.material_index = idx_l
+            f.smooth = True
+            b.explicit_uvs.append((f, (ruv0[iseg], ruv1[iseg], ruv1[iseg + 1], ruv0[iseg + 1])))
 
-    # Exterior bent brushed champagne-bronze architectural cradle hoop & 3 vertical back ribs
+    rv_in0 = prof_rows[0][0]
+    rv_out_end = prof_rows[-1][0]
+    for iseg in range(total_s):
+        fb = b.bm.faces.new([rv_in0[iseg], rv_in0[iseg + 1], rv_out_end[iseg + 1], rv_out_end[iseg]])
+        fb.material_index = idx_g
+    for end_s, flip_c in ((0, False), (total_s, True)):
+        for k_c in range(n_v_out):
+            in_i0 = max(0, n_v_in - int(round(k_c * n_v_in / n_v_out)))
+            in_i1 = max(0, n_v_in - int(round((k_c + 1) * n_v_in / n_v_out)))
+            vo0 = prof_rows[n_v_in + k_c][0][end_s]
+            vo1 = prof_rows[n_v_in + k_c + 1][0][end_s]
+            vi0 = prof_rows[in_i0][0][end_s]
+            vi1 = prof_rows[in_i1][0][end_s]
+            verts_c = [vi0, vo0, vo1, vi1] if not flip_c else [vi0, vi1, vo1, vo0]
+            uniq = []
+            for vv in verts_c:
+                if vv not in uniq:
+                    uniq.append(vv)
+            if len(uniq) >= 3:
+                fc = b.bm.faces.new(uniq)
+                fc.material_index = idx_l
+                fc.smooth = True
+
+    b.add_swept_tube_e(crest_welt_pts, radius=0.0038, ring_segs=8, mat='antique_bronze', cap_ends=True)
+
     hoop_pts = []
-    for k in range(25):
-        th = -half_rad * 0.94 + (k / 24.0) * (2.0 * half_rad * 0.94)
-        hoop_pts.append((math.sin(th) * 0.302, 0.58 - 0.06 * ((abs(th) / half_rad) ** 2.0), -math.cos(th) * 0.302))
-    b.add_swept_tube_e(hoop_pts, radius=0.013, ring_segs=14, mat='champagne_bronze')
+    for k in range(33):
+        th = -half_rad * 0.94 + (k / 32.0) * (2.0 * half_rad * 0.94)
+        hoop_pts.append((math.sin(th) * 0.312, 0.585 - 0.06 * ((abs(th) / half_rad) ** 2.0), -math.cos(th) * 0.312))
+    b.add_swept_tube_e(hoop_pts, radius=0.012, ring_segs=14, mat='champagne_bronze')
     for th_deg in (-58.0, 0.0, 58.0):
         th = math.radians(th_deg)
         rib_pts = [
-            (math.sin(th) * 0.250, 0.355, -math.cos(th) * 0.250),
-            (math.sin(th) * 0.298, 0.440, -math.cos(th) * 0.298),
-            (math.sin(th) * 0.304, 0.580, -math.cos(th) * 0.304),
+            (math.sin(th) * 0.258, 0.362, -math.cos(th) * 0.258),
+            (math.sin(th) * 0.306, 0.445, -math.cos(th) * 0.306),
+            (math.sin(th) * 0.312, 0.585, -math.cos(th) * 0.312),
         ]
-        b.add_swept_tube_e(rib_pts, radius=0.011, ring_segs=12, mat='champagne_bronze')
+        b.add_swept_tube_e(rib_pts, radius=0.010, ring_segs=12, mat='champagne_bronze')
 
     return b.build(uv_scale=2.2)
 

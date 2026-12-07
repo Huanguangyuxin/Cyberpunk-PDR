@@ -369,6 +369,11 @@
           "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b527f9d8e8e0",
           "slotName": "S3_Fluted_Oxblood_Leather",
           "sourceKey": "material:S3_Fluted_Oxblood_Leather"
+        },
+        {
+          "defaultMaterialGuid": "01a23748-9e63-7c40-9a1e-b5205fb44ed1",
+          "slotName": "S3_Antique_Bronze",
+          "sourceKey": "material:S3_Antique_Bronze"
         }
       ]
     },
@@ -663,24 +668,45 @@
       "sourceKey": "texture:S3_HexGrille_ORM"
     },
     {
+      "guid": "01a24e92-aa04-7a6a-ba81-f5e5c67dd1ee",
+      "kind": "texture",
+      "name": "S3_OxbloodHide_Normal",
+      "sourceIndex": 9,
+      "sourceKey": "texture:S3_OxbloodHide_Normal"
+    },
+    {
+      "guid": "01a24e92-aa04-7a6a-ba81-f5e676dc7439",
+      "kind": "texture",
+      "name": "S3_OxbloodHide_Base",
+      "sourceIndex": 10,
+      "sourceKey": "texture:S3_OxbloodHide_Base"
+    },
+    {
+      "guid": "01a24e92-aa04-7a6a-ba81-f5e72149eff7",
+      "kind": "texture",
+      "name": "S3_OxbloodHide_ORM",
+      "sourceIndex": 11,
+      "sourceKey": "texture:S3_OxbloodHide_ORM"
+    },
+    {
       "guid": "01a23748-9e63-7c40-9a1e-b5341aab9e91",
       "kind": "texture",
       "name": "S3_FlutedCrystal_Emis",
-      "sourceIndex": 9,
+      "sourceIndex": 12,
       "sourceKey": "texture:S3_FlutedCrystal_Emis"
     },
     {
       "guid": "01a23748-9e63-7c40-9a1e-b535bea25329",
       "kind": "texture",
       "name": "S3_FlutedCrystal_Base",
-      "sourceIndex": 10,
+      "sourceIndex": 13,
       "sourceKey": "texture:S3_FlutedCrystal_Base"
     },
     {
       "guid": "01a23748-9e63-7c40-9a1e-b536b31b8161",
       "kind": "texture",
       "name": "S3_WaypointSign_Emis",
-      "sourceIndex": 11,
+      "sourceIndex": 14,
       "sourceKey": "texture:S3_WaypointSign_Emis"
     },
     {

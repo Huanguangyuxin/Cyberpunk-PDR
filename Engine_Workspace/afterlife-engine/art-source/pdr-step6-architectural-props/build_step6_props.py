@@ -29,6 +29,14 @@ from mathutils import Euler, Matrix, Vector
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from highpoly_vip_sofas import (
+    add_highpoly_suite_sofa,
+    add_swivel_club_tub_armchair,
+    build_layered_upholstery_materials,
+    build_zero_curb_doorway_transitions,
+)
 PROJECT_ROOT = ROOT.parent.parent
 OUT_BLEND = ROOT / 'PDR-Step6-Architectural-Props.blend'
 OUT_GLB = PROJECT_ROOT / 'assets' / 'PDR-Step6-Architectural-Props.glb'
@@ -115,13 +123,11 @@ MATS = {
     'soft_opal': make_mat('S6_Coffer_Warm_Opal', (1.0, 0.74, 0.44), roughness=0.32, emission_color=(1.0, 0.70, 0.38), emission_strength=1.55),
     'cyan_led': make_mat('S6_Cyber_Telemetry_Cyan', (0.12, 0.84, 1.0), roughness=0.20, emission_color=(0.14, 0.86, 1.0), emission_strength=2.4),
     'digit_amber': make_mat('S6_Holo_Digit_Amber_Core', (1.0, 0.62, 0.22), roughness=0.22, emission_color=(1.0, 0.56, 0.18), emission_strength=2.4),
-    'bull_hide': make_mat('S6_Tufted_Espresso_Bull_Hide', (0.040, 0.035, 0.038), metallic=0.02, roughness=0.35, coat=0.24, normal_img=IMG_METAL_NRM, normal_strength=0.12),
-    'claret_velvet': make_mat('S6_Claret_Velvet_Cushion', (0.215, 0.026, 0.048), metallic=0.0, roughness=0.56, coat=0.10),
-    'teal_velvet': make_mat('S6_Petrol_Teal_Velvet_Cushion', (0.022, 0.135, 0.158), metallic=0.0, roughness=0.54, coat=0.10),
     'porcelain': make_mat('S6_Celadon_Ivory_Porcelain', (0.76, 0.73, 0.67), metallic=0.0, roughness=0.14, coat=0.72),
     'amber_whiskey': make_mat('S6_Single_Malt_Amber_Spirit', (0.76, 0.33, 0.06), metallic=0.02, roughness=0.08, coat=0.88, emission_color=(0.85, 0.36, 0.06), emission_strength=0.16),
     'copper_cone': make_mat('S6_Spun_Copper_Driver_Cone', (0.72, 0.38, 0.19), metallic=0.92, roughness=0.24, normal_img=IMG_METAL_NRM, normal_strength=0.20),
 }
+MATS.update(build_layered_upholstery_materials(TEX_DIR))
 
 
 # ===========================================================================
@@ -132,6 +138,7 @@ class Builder:
         self.name = name
         self.bm = bmesh.new()
         self.uv_layer = self.bm.loops.layers.uv.new('UVMap')
+        self.custom_uv_tag = self.bm.faces.layers.int.new('custom_uv')
         self.mats: list[bpy.types.Material] = []
 
     def mat_idx(self, key: str) -> int:
@@ -255,14 +262,18 @@ class Builder:
 
     def build_object(self) -> bpy.types.Object:
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=0.00005)
-        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        box_faces = [f for f in self.bm.faces if f[self.custom_uv_tag] == 0]
+        if box_faces:
+            bmesh.ops.recalc_face_normals(self.bm, faces=box_faces)
         ngons = [f for f in self.bm.faces if len(f.verts) > 4]
         if ngons:
             bmesh.ops.triangulate(self.bm, faces=ngons)
-        # Assign uniform metric-scale UVs (2.0 repeats/m) per face dominant axis so brushed metal
-        # and reeded glass normal maps have zero aspect-ratio stretching on tall stiles/pilasters!
+        # Assign uniform metric-scale UVs (2.0 repeats/m) per face dominant axis for parametric boxes,
+        # while preserving continuous surface UVs on sculpted organic meshes (`custom_uv_tag == 1`)!
         reed_idx = self.mats.index(MATS['reeded_glass']) if MATS['reeded_glass'] in self.mats else -1
         for f in self.bm.faces:
+            if f[self.custom_uv_tag] != 0:
+                continue
             n = f.normal  # Blender Z-up: x=ex, y=-ez, z=ey
             ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
             if f.material_index == reed_idx:
@@ -472,16 +483,7 @@ def build_side_portal_frames():
 # ===========================================================================
 def build_entrance_threshold():
     b = Builder('S6_ENTRANCE_THRESHOLD')
-    # Sloped beveled gunmetal & brushed-bronze threshold plate at `[0, 0..0.0085, -0.40]` (`2.72 x 0.18 m`)
-    b.add_bevel_box_e(2.72, 0.0065, 0.182, center=(0.0, 0.0033, -0.40), cr=0.014, by=0.0028, mat_key='gunmetal', segs_corner=3)
-    b.add_bevel_box_e(2.68, 0.0030, 0.046, center=(0.0, 0.0072, -0.40), cr=0.008, by=0.0012, mat_key='bronze', segs_corner=2)
-    # 6 Machined anti-slip bronze/gunmetal traction ribs (`3` North, `3` South of central brass bar)
-    for dz in (-0.068, -0.052, -0.036, 0.036, 0.052, 0.068):
-        b.add_bevel_box_e(2.64, 0.0022, 0.007, center=(0.0, 0.0070, -0.40 + dz), cr=0.002, by=0.0008, mat_key='dark_bronze', segs_corner=1)
-    # 12 Countersunk bronze hex-socket screws along the threshold
-    for sx in np.linspace(-1.24, 1.24, 12):
-        b.add_lathe_y([(0.0005, 0.0), (0.0065, 0.0), (0.0055, 0.0022), (0.0005, 0.0022)],
-                      center=(float(sx), 0.0078, -0.40), segs=8, mat_key='bronze', smooth=False)
+    build_zero_curb_doorway_transitions(b)
     return b.build_object()
 
 
@@ -1511,11 +1513,21 @@ def add_suite_crystal_pendant(b: Builder, cx: float, cz: float, y_ceil: float, y
 def build_suite_interior_furniture():
     b = Builder('S6_SUITE_INTERIOR_FURNITURE')
 
-    # 1. 4x High-Poly Channel-Tufted Bull-Hide Luxury Sofas + Velvet Cushions
-    add_tufted_suite_sofa(b, x_back=-29.88, dir_front_x=+1.0, z0=-6.62,  z1=-2.42,  pillow_mat='claret_velvet', l_return=None)
-    add_tufted_suite_sofa(b, x_back=+26.98, dir_front_x=-1.0, z0=-30.84, z1=-26.64, pillow_mat='claret_velvet', l_return=None)
-    add_tufted_suite_sofa(b, x_back=-25.21, dir_front_x=+1.0, z0=-29.68, z1=-25.50, pillow_mat='teal_velvet',   l_return=(-26.22, -25.48, -23.12))
-    add_tufted_suite_sofa(b, x_back=+25.21, dir_front_x=-1.0, z0=-44.94, z1=-40.76, pillow_mat='teal_velvet',   l_return=(-44.96, -44.22, +23.12))
+    # 1. 4x Reference-Led High-Poly Channel-Tufted Aniline Bull-Hide Luxury Sofas + Pinched Feather Velvet Pillows
+    add_highpoly_suite_sofa(b, x_back=-29.88, dir_front_x=+1.0, z0=-6.62,  z1=-2.42,  pillow_mat='claret_velvet', l_return=None, seed_base=10)
+    add_highpoly_suite_sofa(b, x_back=+26.98, dir_front_x=-1.0, z0=-30.84, z1=-26.64, pillow_mat='claret_velvet', l_return=None, seed_base=40)
+    add_highpoly_suite_sofa(b, x_back=-25.21, dir_front_x=+1.0, z0=-29.68, z1=-25.50, pillow_mat='teal_velvet',   l_return=(-26.22, -25.48, -23.12), seed_base=70)
+    add_highpoly_suite_sofa(b, x_back=+25.21, dir_front_x=-1.0, z0=-44.94, z1=-40.76, pillow_mat='teal_velvet',   l_return=(-44.96, -44.22, +23.12), seed_base=100)
+
+    # 1B. 8x High-Poly Italian Swivel Barrel/Tub Club Armchairs (replacing jagged legacy `P2R_VIP_*_CHAIR_*`!)
+    add_swivel_club_tub_armchair(b, -26.92, -3.095, (-28.10, -4.525), 'claret_velvet', seed=1)
+    add_swivel_club_tub_armchair(b, -26.92, -5.955, (-28.10, -4.525), 'claret_velvet', seed=2)
+    add_swivel_club_tub_armchair(b, +24.02, -30.165, (+25.20, -28.735), 'claret_velvet', seed=3)
+    add_swivel_club_tub_armchair(b, +24.02, -27.305, (+25.20, -28.735), 'claret_velvet', seed=4)
+    add_swivel_club_tub_armchair(b, -22.25, -26.170, (-23.43, -27.600), 'teal_velvet', seed=5)
+    add_swivel_club_tub_armchair(b, -23.33, -29.560, (-23.43, -27.600), 'teal_velvet', seed=6)
+    add_swivel_club_tub_armchair(b, +22.25, -44.270, (+23.43, -42.840), 'teal_velvet', seed=7)
+    add_swivel_club_tub_armchair(b, +23.33, -40.880, (+23.43, -42.840), 'teal_velvet', seed=8)
 
     # 2. 4x Tiered Beveled-Obsidian & Fluted-Brass Coffee Tables + Crystal Decanter & Celadon Tea Sets
     for (tcx, tcz) in ((-28.10, -4.525), (+25.20, -28.735), (-23.43, -27.600), (+23.43, -42.840)):

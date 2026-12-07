@@ -803,68 +803,115 @@ W_SUITE_CUTS_Z = [(-7.266, -4.734), (-29.466, -26.934)]
 E_SUITE_CUTS_Z = [(-27.666, -25.134), (-42.666, -40.134)]
 STAIR_CUT_Z = (-12.490, -9.910)
 SIDE_PORTAL_CUT_Z = (-16.840, -13.560)
+SIDE_PORTAL_FRAME_CUT_Z = (-17.140, -13.260)
 
 
 # ===========================================================================
-# 5. Build Assembly 1: Full-Height Dark Honed Pietra Stone Wall Slabs & Spandrels
+# 5. Build Assembly 1: Full-Height Dark Honed Pietra Stone Wall Slabs,
+#    Airtight 4-Corner Inner Closures & Flush 15-Vitrine Surrounds
 # ===========================================================================
 stone_builder = WallBuilder('S10_RING_STONE_WALL_SLABS', with_cove_uv=True)
 slab_seed = 0
+WALL_TOP_Y = 2.988  # Seals flush against S9_RING_CONTINUOUS_SOFFIT (Y = 2.985 m) with 0.0 mm crack!
 
 
-def add_stone(axis_n: str, w_face: float, thick: float, u0: float, u1: float, y0: float = 0.145, y1: float = 2.968, mat_key: str = 'stone'):
+def add_stone(axis_n: str, w_face: float, thick: float, u0: float, u1: float, y0: float = 0.145, y1: float = WALL_TOP_Y, mat_key: str = 'stone'):
     global slab_seed
     slab_seed += 1
     stone_builder.add_wall_slab(axis_n, w_face, thick, u0, u1, y0, y1, bevel=0.0025, mat_key=mat_key, seed_idx=slab_seed)
 
 
-# Note: Include 1 tiny subterranean anchor quad using `stone_return` so `S10_Dark_Honed_Pietra_Return`
-# is exported in `PDR-Step10-Ring-Walls.glb` with full textures/samplers for runtime binding onto
-# the 30 `PLANTER_*_STONE_*_RETURN` & 8 `P2R_VIP_BATCH_*_STONE` entities!
-add_stone('+Y' if False else '+Z', -47.56, 0.02, -0.10, +0.10, -0.45, -0.35, mat_key='stone_return')
+# Subterranean anchor quad so `S10_Dark_Honed_Pietra_Return` exports with full textures/samplers
+add_stone('+Z', -47.56, 0.02, -0.10, +0.10, -0.45, -0.35, mat_key='stone_return')
 
-# 1A. West & East Outer Walls (`|X|_face = 17.546 m`)
-for side, axis_n, suite_cuts, plants_d in (
-    (-1.0, '+X', W_SUITE_CUTS_Z, W_PLANTS_D),
-    (+1.0, '-X', E_SUITE_CUTS_Z, E_PLANTS_D),
+# 1A. West & East Outer Walls (`|X|_face = 17.546 m`) — tight flush cuts to exact vitrine openings!
+W_BENCHED_IDX = {1, 4}
+E_BENCHED_IDX = {0, 5}
+for side, axis_n, suite_cuts, plants_d, benched_set in (
+    (-1.0, '+X', W_SUITE_CUTS_Z, W_PLANTS_D, W_BENCHED_IDX),
+    (+1.0, '-X', E_SUITE_CUTS_Z, E_PLANTS_D, E_BENCHED_IDX),
 ):
     w_f = side * 17.546
-    vitrine_cuts_z = [(-(hi + 0.150), -(lo - 0.178)) for (lo, hi) in plants_d]
+    vitrine_cuts_z = [(-(hi - 0.008), -(lo + 0.008)) for (lo, hi) in plants_d]
     all_cuts = suite_cuts + [STAIR_CUT_Z] + vitrine_cuts_z
-    for za, zb in stretches(-47.52, +3.52, all_cuts, min_len=0.03):
-        add_stone(axis_n, w_f, 0.046, za, zb, 0.145, 2.968)
-    # Spandrel headers above VIP suite portals (`Y = 2.470 .. 2.968`)
+    for za, zb in stretches(-47.54, +3.48, all_cuts, min_len=0.03):
+        add_stone(axis_n, w_f, 0.056, za, zb, 0.145, WALL_TOP_Y)
+    # Spandrel headers above VIP suite portals (`Y = 2.470 .. 2.988`)
     for za, zb in suite_cuts:
-        add_stone(axis_n, w_f, 0.046, za - 0.02, zb + 0.02, 2.470, 2.968)
-    # Spandrel header above Stairwell foot portal (`Y = 2.918 .. 2.968`)
-    add_stone(axis_n, w_f, 0.046, STAIR_CUT_Z[0] - 0.02, STAIR_CUT_Z[1] + 0.02, 2.918, 2.968)
-    # Spandrel headers above Plant Vitrines (`Y = 2.464 .. 2.968`, flush at `|X| = 17.454` matching `_STONE_SOFFIT`)
-    for lo, hi in plants_d:
-        add_stone(axis_n, side * 17.454, 0.145, -(hi + 0.035), -(lo - 0.035), 2.464, 2.968)
+        add_stone(axis_n, w_f, 0.056, za - 0.02, zb + 0.02, 2.470, WALL_TOP_Y)
+    # Spandrel header above Stairwell foot portal (`Y = 2.918 .. 2.988`)
+    add_stone(axis_n, w_f, 0.056, STAIR_CUT_Z[0] - 0.02, STAIR_CUT_Z[1] + 0.02, 2.918, WALL_TOP_Y)
+    # Flush spandrel headers (`Y = 2.362 .. 2.988`), non-benched lower aprons (`Y = 0.145 .. 0.348`),
+    # and recessed inward Pietra-stone jamb returns (`|X| = 17.546 .. 17.630`) on all 11 W/E vitrines!
+    for idx_v, (lo, hi) in enumerate(plants_d):
+        z_v0, z_v1 = -(hi - 0.008), -(lo + 0.008)
+        add_stone(axis_n, w_f, 0.088, z_v0 - 0.02, z_v1 + 0.02, 2.362, WALL_TOP_Y)
+        if idx_v not in benched_set:
+            add_stone(axis_n, w_f, 0.088, z_v0 - 0.02, z_v1 + 0.02, 0.145, 0.348)
+        # Inward jamb returns sealing wall (`17.546`) to glass (`17.616`) with zero corridor protrusion!
+        y_ret_lo = 0.965 if idx_v in benched_set else 0.345
+        if side < 0:
+            add_stone('+Z', z_v0, 0.030, -17.635, -17.546, y_ret_lo, 2.366)
+            add_stone('-Z', z_v1, 0.030, -17.635, -17.546, y_ret_lo, 2.366)
+        else:
+            add_stone('+Z', z_v0, 0.030, +17.546, +17.635, y_ret_lo, 2.366)
+            add_stone('-Z', z_v1, 0.030, +17.546, +17.635, y_ret_lo, 2.366)
+        # On benched vitrines, fill wall behind bench ends (`Y = 0.145 .. 0.985`) so zero gap shows at bench corners
+        if idx_v in benched_set:
+            add_stone(axis_n, w_f, 0.056, z_v0 - 0.02, z_v0 + 0.05, 0.145, 0.985)
+            add_stone(axis_n, w_f, 0.056, z_v1 - 0.05, z_v1 + 0.02, 0.145, 0.985)
 
-# 1B. West & East Inner Walls (`|X|_face = 14.409 m`)
+# 1B. West & East Inner Walls (`|X|_face = 14.409 m`) — extended full length `[-44.415, +0.478]` to close all 4 inner 90° corners!
 for side, axis_n in ((-1.0, '-X'), (+1.0, '+X')):
     w_f = side * 14.409
-    for za, zb in ((-44.24, -16.82), (-13.58, -0.06)):
-        add_stone(axis_n, w_f, 0.056, za, zb, 0.145, 2.968)
+    for za, zb in ((-44.415, -16.82), (-13.58, +0.478)):
+        add_stone(axis_n, w_f, 0.058, za, zb, 0.145, WALL_TOP_Y)
 
 # 1C. Front Outer Wall (`Z_face = +3.468 m`, facing `-Z`) & Front Inner Wall (`Z_face = +0.468 m`, facing `+Z`)
-f_outer_cuts = [(-10.281, -6.446), (-1.745, +1.745), (+6.419, +10.254)]
-for xa, xb in stretches(-17.50, +17.50, f_outer_cuts, min_len=0.03):
-    add_stone('-Z', +3.468, 0.110, xa, xb, 0.145, 2.968)
+# Note: Below Y = 0.902 m, Front Outer stone wall runs right behind the tufted benches (`X = ±6.60 .. ±10.10`),
+# while above Y = 0.902 m, closed Pietra-stone side cheeks wrap forward to `Z = +3.292 m` to meet the front glass (`Z = +3.302 m`)
+# with ZERO pillar cutting down into the tufted bench!
+f_outer_cuts = [(-10.092, -6.608), (-1.745, +1.745), (+6.608, +10.092)]
+for xa, xb in stretches(-17.54, +17.54, f_outer_cuts, min_len=0.03):
+    add_stone('-Z', +3.468, 0.115, xa, xb, 0.145, WALL_TOP_Y)
 for sx in (-1.0, +1.0):
-    xa, xb = sorted((sx * F_PLANT_X[0], sx * F_PLANT_X[1]))
-    add_stone('-Z', +3.145, 0.260, xa - 0.035, xb + 0.035, 2.728, 2.968)
-for xa, xb in ((-14.28, -2.58), (+2.58, +14.28)):
-    add_stone('+Z', +0.468, 0.045, xa, xb, 0.145, 2.968)
+    xa, xb = sorted((sx * F_PLANT_X[0], sx * F_PLANT_X[1]))  # [-10.10, -6.60] & [+6.60, +10.10]
+    # Lower wall continuity behind bench ends (`Y = 0.145 .. 0.915`)
+    add_stone('-Z', +3.468, 0.115, xa - 0.03, xa + 0.08, 0.145, 0.915)
+    add_stone('-Z', +3.468, 0.115, xb - 0.08, xb + 0.03, 0.145, 0.915)
+    # Closed Upper Vitrine Box Side Cheeks (`Y = 0.902 .. 2.988`, `Z = 3.292 .. 3.495`, penetrating 27mm into wall!)
+    # Left cheek (`X ∈ [xa - 0.068, xa + 0.016]`): front `-Z` face + outer `-X` face + inner `+X` reveal
+    add_stone('-Z', +3.292, 0.205, xa - 0.068, xa + 0.016, 0.902, WALL_TOP_Y)
+    add_stone('-X', xa - 0.068, 0.084, 3.292, 3.495, 0.902, WALL_TOP_Y)
+    add_stone('+X', xa + 0.016, 0.084, 3.292, 3.495, 0.902, 2.625)
+    # Right cheek (`X ∈ [xb - 0.016, xb + 0.068]`): front `-Z` face + outer `+X` face + inner `-X` reveal
+    add_stone('-Z', +3.292, 0.205, xb - 0.016, xb + 0.068, 0.902, WALL_TOP_Y)
+    add_stone('+X', xb + 0.068, 0.084, 3.292, 3.495, 0.902, WALL_TOP_Y)
+    add_stone('-X', xb - 0.016, 0.084, 3.292, 3.495, 0.902, 2.625)
+    # Flush Upper Spandrel Header (`Y = 2.620 .. 2.988`, `Z = 3.292 .. 3.495`)
+    add_stone('-Z', +3.292, 0.205, xa - 0.068, xb + 0.068, 2.620, WALL_TOP_Y)
+
+# Front Inner Wall extended full width `[-14.418, -2.445]` & `[+2.445, +14.418]` to seal inner corners & main entrance jambs!
+for xa, xb in ((-14.418, -2.445), (+2.445, +14.418)):
+    add_stone('+Z', +0.468, 0.055, xa, xb, 0.145, WALL_TOP_Y)
 
 # 1D. Rear Outer Wall (`Z_face = -47.530 m`, facing `+Z`) & Rear Inner Wall (`Z_face = -44.405 m`, facing `-Z`)
-r_outer_cuts = [(-11.095, -7.632), (+5.005, +8.868)]
-for xa, xb in stretches(-17.52, +17.52, r_outer_cuts, min_len=0.03):
-    add_stone('+Z', -47.530, 0.062, xa, xb, 0.145, 2.968)
+r_outer_cuts = [(-10.880, -7.820), (+5.220, +8.680)]
+for xa, xb in stretches(-17.54, +17.54, r_outer_cuts, min_len=0.03):
+    add_stone('+Z', -47.530, 0.068, xa, xb, 0.145, WALL_TOP_Y)
 for xa, xb in R_PLANTS_X:
-    add_stone('+Z', -47.432, 0.165, xa - 0.048, xb + 0.048, 2.402, 2.968)
-add_stone('-Z', -44.405, 0.062, -14.28, +14.28, 0.145, 2.968)
+    rx0, rx1 = xa + 0.020, xb - 0.020
+    # Flush spandrel header at `Z = -47.530` (`Y = 2.242 .. 2.988`)
+    add_stone('+Z', -47.530, 0.088, rx0 - 0.02, rx1 + 0.02, 2.242, WALL_TOP_Y)
+    # Lower wall continuity behind bench ends (`Y = 0.145 .. 0.985`)
+    add_stone('+Z', -47.530, 0.068, rx0 - 0.03, rx0 + 0.06, 0.145, 0.985)
+    add_stone('+Z', -47.530, 0.068, rx1 - 0.06, rx1 + 0.03, 0.145, 0.985)
+    # Inward jamb returns sealing `Z = -47.530` to glass `Z = -47.590` (`Y = 0.965 .. 2.246`)
+    add_stone('+X', rx0, 0.030, -47.608, -47.530, 0.965, 2.246)
+    add_stone('-X', rx1, 0.030, -47.608, -47.530, 0.965, 2.246)
+
+# Rear Inner Wall extended full width `[-14.418, +14.418]` to seal inner NW & NE corners!
+add_stone('-Z', -44.405, 0.068, -14.418, +14.418, 0.145, WALL_TOP_Y)
 
 
 # ===========================================================================
@@ -922,70 +969,68 @@ def add_subdivided_bay_run(axis_n: str, w_face: float, u_lo: float, u_hi: float,
 
 
 # --- 2A. West Outer Wall (`X = -17.546`, `+X` normal) ---
-# Exact clear bays respecting corners (`±3.31`, `-47.31`), vitrines, VIP doors/plaques, & `02 / UP` stair sign (`[-9.81, -9.03]`):
+# Exact clear bays respecting S6 corner pilasters (`±3.24`, `-47.24`), vitrines, VIP doors/plaques, & `02 / UP` stair sign (`[-9.81, -9.03]`):
 for za, zb in [
-    (-47.30, -42.76),  # 4.54 m -> 2 bays
-    (-40.81, -36.56),  # 4.25 m -> 2 bays
-    (-34.81, -31.56),  # 3.25 m -> 1 bay
-    (-26.92, -25.76),  # 1.16 m -> 1 bay
-    (-23.31, -12.50),  # 10.81 m -> 3 bays
+    (-47.24, -42.66),  # 4.58 m -> 2 bays
+    (-40.92, -36.46),  # 4.46 m -> 2 bays
+    (-34.92, -31.46),  # 3.46 m -> 1 bay
+    (-26.92, -25.66),  # 1.26 m -> 1 bay
+    (-23.42, -12.50),  # 10.92 m -> 3 bays
     ( -8.96,  -7.66),  # 1.30 m -> cleanly between `02 / UP` (-9.03) and `W04` reader/plaque (-7.586)!
-    ( -4.72,  -2.66),  # 2.06 m -> 1 bay
-    ( -0.81,  +3.30),  # 4.11 m -> 2 bays
+    ( -4.72,  -2.56),  # 2.16 m -> 1 bay
+    ( -0.92,  +3.24),  # 4.16 m -> 2 bays
 ]:
     add_subdivided_bay_run('+X', -17.546, za, zb, max_bay_w=3.65)
 
 # --- 2B. East Outer Wall (`X = +17.546`, `-X` normal) ---
 for za, zb in [
-    (-47.30, -44.96),  # 2.34 m -> 1 bay
-    (-38.01, -34.86),  # 3.15 m -> 1 bay
-    (-33.01, -29.86),  # 3.15 m -> 1 bay
-    (-22.91, -12.50),  # 10.41 m -> 3 bays
-    ( -8.96,  -7.40),  # 1.56 m -> cleanly between `02 / UP` (-9.03) and `E_PLANTER_0` (-7.35)!
-    ( -5.31,  +3.30),  # 8.61 m -> 3 bays
+    (-47.24, -44.86),  # 2.38 m -> 1 bay
+    (-38.12, -34.76),  # 3.36 m -> 1 bay
+    (-33.12, -29.76),  # 3.36 m -> 1 bay
+    (-23.02, -12.50),  # 10.52 m -> 3 bays
+    ( -8.96,  -7.30),  # 1.66 m -> cleanly between `02 / UP` (-9.03) and `E_PLANTER_0` (-7.20)!
+    ( -5.42,  +3.24),  # 8.66 m -> 3 bays
 ]:
     add_subdivided_bay_run('-X', +17.546, za, zb, max_bay_w=3.65)
 
-# --- 2C. West & East Inner Quiet Bays (`|X| = 14.409`) ---
-w_inner_relief_cuts = [SIDE_PORTAL_CUT_Z] + [(-(d + 1.530), -(d - 1.490)) for d in SIDE_STONES_D]
-for za, zb in stretches(-44.18, -0.10, w_inner_relief_cuts, min_len=0.68):
+# --- 2C. West & East Inner Quiet Bays (`|X| = 14.409`, clearing `S6_SIDE_PORTAL_FRAMES` `[-17.14, -13.26]` & inner corners!) ---
+w_inner_relief_cuts = [SIDE_PORTAL_FRAME_CUT_Z] + [(-(d + 1.530), -(d - 1.490)) for d in SIDE_STONES_D]
+for za, zb in stretches(-44.30, +0.34, w_inner_relief_cuts, min_len=0.68):
     add_subdivided_bay_run('-X', -14.409, za, zb, max_bay_w=3.60)
 
-e_inner_relief_cuts = [SIDE_PORTAL_CUT_Z] + [(-(d + 1.490), -(d - 1.530)) for d in SIDE_STONES_D]
-for za, zb in stretches(-44.18, -0.10, e_inner_relief_cuts, min_len=0.68):
+e_inner_relief_cuts = [SIDE_PORTAL_FRAME_CUT_Z] + [(-(d + 1.490), -(d - 1.530)) for d in SIDE_STONES_D]
+for za, zb in stretches(-44.30, +0.34, e_inner_relief_cuts, min_len=0.68):
     add_subdivided_bay_run('+X', +14.409, za, zb, max_bay_w=3.60)
 
 # --- 2D. Front Outer (`Z = +3.468`, `-Z` normal) & Front Inner (`Z = +0.468`, `+Z` normal) ---
-# Align outer end-bays `[-17.28, -14.56]` & `[+14.56, +17.28]` directly on the West/East corridor vista centerlines (`±15.92`)!
-add_bay_artdeco_frame('-Z', +3.468, -17.28, -14.56)
+add_bay_artdeco_frame('-Z', +3.468, -17.24, -14.56)
 add_pilaster_divider('-Z', +3.468, -14.54)
-add_subdivided_bay_run('-Z', +3.468, -14.52, -10.30, max_bay_w=2.40)
+add_subdivided_bay_run('-Z', +3.468, -14.52, -10.22, max_bay_w=2.40)
 
-add_subdivided_bay_run('-Z', +3.468, -6.43, -1.77, max_bay_w=2.60)
-add_subdivided_bay_run('-Z', +3.468, +1.77, +6.40, max_bay_w=2.60)
+add_subdivided_bay_run('-Z', +3.468, -6.50, -1.77, max_bay_w=2.60)
+add_subdivided_bay_run('-Z', +3.468, +1.77, +6.50, max_bay_w=2.60)
 
-add_subdivided_bay_run('-Z', +3.468, +10.28, +14.52, max_bay_w=2.40)
+add_subdivided_bay_run('-Z', +3.468, +10.22, +14.52, max_bay_w=2.40)
 add_pilaster_divider('-Z', +3.468, +14.54)
-add_bay_artdeco_frame('-Z', +3.468, +14.56, +17.28)
+add_bay_artdeco_frame('-Z', +3.468, +14.56, +17.24)
 
-f_inner_cuts = [(-2.60, +2.60)] + [(x - 1.530, x + 1.490) for x in FRONT_STONES_X]
-for xa, xb in stretches(-14.24, +14.24, f_inner_cuts, min_len=0.68):
+f_inner_cuts = [(-2.54, +2.54)] + [(x - 1.530, x + 1.490) for x in FRONT_STONES_X]
+for xa, xb in stretches(-14.30, +14.30, f_inner_cuts, min_len=0.68):
     add_bay_artdeco_frame('+Z', +0.468, xa, xb)
 
 # --- 2E. Rear Outer (`Z = -47.530`, `+Z` normal) & Rear Inner (`Z = -44.405`, `-Z` normal) ---
-# Align outer end-bays `[-17.28, -14.56]` & `[+14.56, +17.28]` directly on West/East corridor axes around `RING / W` & `RING / E`!
-add_bay_artdeco_frame('+Z', -47.530, -17.28, -14.56)
+add_bay_artdeco_frame('+Z', -47.530, -17.24, -14.56)
 add_pilaster_divider('+Z', -47.530, -14.54)
-add_bay_artdeco_frame('+Z', -47.530, -14.52, -11.12)
+add_bay_artdeco_frame('+Z', -47.530, -14.52, -10.96)
 
-add_subdivided_bay_run('+Z', -47.530, -7.61, +4.98, max_bay_w=3.30)
+add_subdivided_bay_run('+Z', -47.530, -7.76, +5.14, max_bay_w=3.30)
 
-add_subdivided_bay_run('+Z', -47.530, +8.89, +14.52, max_bay_w=3.00)
+add_subdivided_bay_run('+Z', -47.530, +8.76, +14.52, max_bay_w=3.00)
 add_pilaster_divider('+Z', -47.530, +14.54)
-add_bay_artdeco_frame('+Z', -47.530, +14.56, +17.28)
+add_bay_artdeco_frame('+Z', -47.530, +14.56, +17.24)
 
 r_inner_cuts = [(x - 1.490, x + 1.530) for x in REAR_STONES_X] + [(-12.44, -11.05), (+10.94, +12.33)]
-for xa, xb in stretches(-14.24, +14.24, r_inner_cuts, min_len=0.68):
+for xa, xb in stretches(-14.30, +14.30, r_inner_cuts, min_len=0.68):
     add_subdivided_bay_run('-Z', -44.405, xa, xb, max_bay_w=2.40)
 
 
@@ -1055,32 +1100,56 @@ def add_skirting_run(axis_n: str, w_face: float, u0: float, u1: float, y_bot: fl
 
 
 # 4A. Outer W & E Base Skirtings (`y_bot = 0.052 m` so `P2R_AMBER_W/E` floor-graze slot `0.021..0.046 m` stays 100% open!)
-for side, axis_n, suite_cuts, plants_d in (
-    (-1.0, '+X', W_SUITE_CUTS_Z, W_PLANTS_D),
-    (+1.0, '-X', E_SUITE_CUTS_Z, E_PLANTS_D),
+for side, axis_n, suite_cuts, plants_d, benched_set in (
+    (-1.0, '+X', W_SUITE_CUTS_Z, W_PLANTS_D, W_BENCHED_IDX),
+    (+1.0, '-X', E_SUITE_CUTS_Z, E_PLANTS_D, E_BENCHED_IDX),
 ):
     w_f = side * 17.546
-    cuts = suite_cuts + [STAIR_CUT_Z] + [(-(hi + 0.150), -(lo - 0.178)) for lo, hi in plants_d]
+    # On non-benched vitrines, skirting runs continuously under the vitrine apron (`Y = 0.052 .. 0.147`)!
+    benched_cuts = [(-(plants_d[idx][1] + 0.01), -(plants_d[idx][0] - 0.01)) for idx in benched_set]
+    cuts = suite_cuts + [STAIR_CUT_Z] + benched_cuts
     for za, zb in stretches(-47.31, +3.31, cuts, min_len=0.06):
         add_skirting_run(axis_n, w_f, za, zb, y_bot=0.052)
 
-# 4B. Inner W & E Base Skirtings (clearing reliefs, piers, side portals & 6 floor-palm planters!)
+# 4B. Inner W & E Base Skirtings (extended full length `[-44.42, +0.48]` to miter cleanly at all 4 inner 90° corners!)
 palm_cuts_z = [(-4.38, -3.72), (-27.47, -26.81), (-38.78, -38.12)]
-for za, zb in stretches(-44.20, -0.08, w_inner_relief_cuts + palm_cuts_z, min_len=0.06):
+w_skirt_cuts = [SIDE_PORTAL_CUT_Z] + [(-(d + 1.530), -(d - 1.490)) for d in SIDE_STONES_D] + palm_cuts_z
+e_skirt_cuts = [SIDE_PORTAL_CUT_Z] + [(-(d + 1.490), -(d - 1.530)) for d in SIDE_STONES_D] + palm_cuts_z
+for za, zb in stretches(-44.42, +0.48, w_skirt_cuts, min_len=0.05):
     add_skirting_run('-X', -14.409, za, zb, y_bot=0.016)
-for za, zb in stretches(-44.20, -0.08, e_inner_relief_cuts + palm_cuts_z, min_len=0.06):
+for za, zb in stretches(-44.42, +0.48, e_skirt_cuts, min_len=0.05):
     add_skirting_run('+X', +14.409, za, zb, y_bot=0.016)
 
-# 4C. Front & Rear Base Skirtings (clearing benches, vitrines, portals, reliefs & rear floor-palm planters!)
-for xa, xb in stretches(-17.31, +17.31, f_outer_cuts, min_len=0.06):
+# 4C. Front & Rear Base Skirtings (extended to `±14.42` on inner corners & tight to benches/entrance!)
+for xa, xb in stretches(-17.31, +17.31, f_outer_cuts, min_len=0.05):
     add_skirting_run('-Z', +3.468, xa, xb, y_bot=0.016)
-for xa, xb in stretches(-14.26, +14.26, f_inner_cuts, min_len=0.06):
+f_inner_skirt_cuts = [(-2.46, +2.46)] + [(x - 1.530, x + 1.490) for x in FRONT_STONES_X]
+for xa, xb in stretches(-14.42, +14.42, f_inner_skirt_cuts, min_len=0.05):
     add_skirting_run('+Z', +0.468, xa, xb, y_bot=0.016)
-for xa, xb in stretches(-17.31, +17.31, r_outer_cuts, min_len=0.06):
+for xa, xb in stretches(-17.31, +17.31, r_outer_cuts, min_len=0.05):
     add_skirting_run('+Z', -47.530, xa, xb, y_bot=0.016)
 r_palm_cuts_x = [(-9.04, -8.36), (+5.94, +6.84)]  # includes shifted R_FLOOR_PALM_1!
-for xa, xb in stretches(-14.26, +14.26, r_inner_cuts + r_palm_cuts_x, min_len=0.06):
+for xa, xb in stretches(-14.42, +14.42, r_inner_cuts + r_palm_cuts_x, min_len=0.05):
     add_skirting_run('-Z', -44.405, xa, xb, y_bot=0.016)
+
+# 4C-bis. 4 Airtight 90° Convex Inner-Corner Smoked-Bronze & Hairline Champagne-Brass Pilasters (`Inner_SW/SE/NW/NE`)
+for sx_c, axis_x in ((-1.0, '-X'), (+1.0, '+X')):
+    x_c = sx_c * 14.409
+    for sz_c, z_c, axis_z in ((+1.0, +0.468, '+Z'), (-1.0, -44.405, '-Z')):
+        # X-facing wing (`Z` span `0.11 m` inward from corner)
+        z_a, z_b = sorted((z_c + sz_c * 0.016, z_c - sz_c * 0.095))
+        skirt_builder.add_wall_slab(axis_x, x_c + sx_c * 0.014, 0.022, z_a, z_b, 0.016, WALL_TOP_Y, bevel=0.003, mat_key='bronze', u_scale=1.2)
+        skirt_builder.add_wall_slab(axis_x, x_c + sx_c * 0.018, 0.008, z_c - sz_c * 0.068, z_c - sz_c * 0.058 if sz_c < 0 else z_c - sz_c * 0.058, 0.148, 2.935, bevel=0.0015, mat_key='brass', u_scale=1.8) if False else None
+        za_f, zb_f = sorted((z_c - sz_c * 0.068, z_c - sz_c * 0.058))
+        skirt_builder.add_wall_slab(axis_x, x_c + sx_c * 0.018, 0.008, za_f, zb_f, 0.148, 2.935, bevel=0.0015, mat_key='brass', u_scale=1.8)
+        # Z-facing wing (`X` span `0.11 m` inward from corner)
+        x_a, x_b = sorted((x_c + sx_c * 0.016, x_c - sx_c * 0.095))
+        skirt_builder.add_wall_slab(axis_z, z_c + sz_c * 0.014, 0.022, x_a, x_b, 0.016, WALL_TOP_Y, bevel=0.003, mat_key='bronze', u_scale=1.2)
+        xa_f, xb_f = sorted((x_c - sx_c * 0.068, x_c - sx_c * 0.058))
+        skirt_builder.add_wall_slab(axis_z, z_c + sz_c * 0.018, 0.008, xa_f, xb_f, 0.148, 2.935, bevel=0.0015, mat_key='brass', u_scale=1.8)
+        # Vertical Champagne-Brass corner arris bead right on the 90° apex
+        za_ap, zb_ap = sorted((z_c + sz_c * 0.002, z_c + sz_c * 0.018))
+        skirt_builder.add_wall_slab(axis_x, x_c + sx_c * 0.018, 0.016, za_ap, zb_ap, 0.018, 2.960, bevel=0.002, mat_key='brass', u_scale=1.8)
 
 # 4D. Refined Champagne-Brass Vertical Flutes, Base Plinth Collars & Crown Capitals on All 28 `GALLERY_*_PIER` Pilasters
 for pier_name, wing, lo_pt, hi_pt in PIERS_28:
@@ -1111,19 +1180,32 @@ for pier_name, wing, lo_pt, hi_pt in PIERS_28:
         2.916, 2.932, bevel=0.002, mat_key='brass', u_scale=1.8
     )
 
-# 4E. Champagne-Brass Header Trim Beads Under All 15 Botanical Vitrine Stone Spandrels
-for side, axis_n, plants_d in ((-1.0, '+X', W_PLANTS_D), (+1.0, '-X', E_PLANTS_D)):
-    sgn = 1.0 if axis_n == '+X' else -1.0
-    for lo, hi in plants_d:
-        skirt_builder.add_wall_slab(
-            axis_n, side * 17.454 + sgn * 0.006, 0.025, -(hi + 0.032), -(lo - 0.032),
-            2.456, 2.468, bevel=0.002, mat_key='brass', u_scale=1.8
-        )
+# 4E. Precision-Mitered 3D Smoked-Bronze & Hairline Champagne-Brass Vitrine Bezels on All 15 Botanical Vitrines!
+for side, axis_n, plants_d, benched_set in (
+    (-1.0, '+X', W_PLANTS_D, W_BENCHED_IDX),
+    (+1.0, '-X', E_PLANTS_D, E_BENCHED_IDX),
+):
+    w_f = side * 17.546
+    for idx_v, (lo, hi) in enumerate(plants_d):
+        z_v0, z_v1 = -(hi - 0.008), -(lo + 0.008)
+        y_v0 = 0.980 if idx_v in benched_set else 0.348
+        y_v1 = 2.362
+        v_loop = [(z_v0, y_v0), (z_v1, y_v0), (z_v1, y_v1), (z_v0, y_v1)]
+        skirt_builder.sweep_wall_loop_2d(axis_n, w_f, v_loop, width=0.032, d_base=-0.018, d_peak=0.008, chamfer=0.003, mat_key='bronze', u_scale=1.5)
+        skirt_builder.sweep_wall_loop_2d(axis_n, w_f, v_loop, width=0.012, d_base=0.007, d_peak=0.013, chamfer=0.0025, mat_key='brass', u_scale=1.8)
+
 for sx in (-1.0, +1.0):
     xa, xb = sorted((sx * F_PLANT_X[0], sx * F_PLANT_X[1]))
-    skirt_builder.add_wall_slab('-Z', +3.139, 0.025, xa - 0.032, xb + 0.032, 2.720, 2.732, bevel=0.002, mat_key='brass', u_scale=1.8)
+    fx0, fx1 = xa + 0.016, xb - 0.016
+    f_loop = [(fx0, 0.908), (fx1, 0.908), (fx1, 2.620), (fx0, 2.620)]
+    skirt_builder.sweep_wall_loop_2d('-Z', +3.292, f_loop, width=0.032, d_base=-0.016, d_peak=0.008, chamfer=0.003, mat_key='bronze', u_scale=1.5)
+    skirt_builder.sweep_wall_loop_2d('-Z', +3.292, f_loop, width=0.012, d_base=0.007, d_peak=0.013, chamfer=0.0025, mat_key='brass', u_scale=1.8)
+
 for xa, xb in R_PLANTS_X:
-    skirt_builder.add_wall_slab('+Z', -47.426, 0.025, xa - 0.044, xb + 0.044, 2.394, 2.406, bevel=0.002, mat_key='brass', u_scale=1.8)
+    rx0, rx1 = xa + 0.020, xb - 0.020
+    r_loop = [(rx0, 0.980), (rx1, 0.980), (rx1, 2.242), (rx0, 2.242)]
+    skirt_builder.sweep_wall_loop_2d('+Z', -47.530, r_loop, width=0.032, d_base=-0.018, d_peak=0.008, chamfer=0.003, mat_key='bronze', u_scale=1.5)
+    skirt_builder.sweep_wall_loop_2d('+Z', -47.530, r_loop, width=0.012, d_base=0.007, d_peak=0.013, chamfer=0.0025, mat_key='brass', u_scale=1.8)
 
 
 # ===========================================================================

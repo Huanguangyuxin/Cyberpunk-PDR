@@ -48,19 +48,19 @@ export const STEP10_RING_WALLS_ASSEMBLIES = [
   'S10_RING_BASE_SKIRTING_AND_PIERS',
 ] as const;
 
-/** Non-collider legacy two-tone corridor wall & dado entities replaced by `S10_RING_STONE_WALL_SLABS` + skirtings. */
+/** Non-collider legacy two-tone corridor wall, dado, protruding vitrine return & white threshold entities replaced by Step 10/Step 6. */
 const RETIRED_RING_WALL_RE =
-  /^PDR\/(?:P2R_VIP_BATCH_[WEFR]_(?:FRONT|REAR)_(?:HONED GALLERY LIMESTONE|FLUTED GALLERY WALNUT)|P2R_SKIRT_[WE]|P2R_INNER_SKIRT)$/;
+  /^PDR\/(?:P2R_VIP_BATCH_[WEFR]_(?:FRONT|REAR)_(?:HONED GALLERY LIMESTONE|FLUTED GALLERY WALNUT)|P2R_VIP_[WEFR]_(?:PLANTER|PLANT)_[A-Z0-9]+_STONE_(?:LEFT|RIGHT)_RETURN|P2R_PORTAL_[WE]_THRESHOLD|P2R_AFTERIMAGE_THRESHOLD|P2R_SKIRT_[WE]|P2R_INNER_SKIRT)$/;
 
-/** Existing solid vitrine stone returns & relief stone reveals re-bound to `S10_Dark_Honed_Pietra_Return`. */
+/** Existing solid relief stone reveals & plant well backs re-bound to `S10_Dark_Honed_Pietra_Return`. */
 const RESKIN_PIETRA_STONE_RE =
-  /^PDR\/P2R_VIP_(?:[WEFR]_(?:PLANTER|PLANT)_[A-Z0-9]+_STONE_(?:LEFT|RIGHT)_RETURN|BATCH_[WEFR]_(?:FRONT|REAR)_STONE|[WE]_PLANT_WELLS|R_PLANT_BACKS)$/;
+  /^PDR\/P2R_VIP_(?:BATCH_[WEFR]_(?:FRONT|REAR)_STONE|[WE]_PLANT_WELLS|R_PLANT_BACKS)$/;
 
 /** Existing 28 relief pilasters (`GALLERY_*_PIER`) & vitrine aprons re-bound to `S10_Patinated_Smoked_Bronze`. */
 const RESKIN_SMOKED_BRONZE_RE =
   /^PDR\/P2R_VIP_(?:[WEFR]_GALLERY_[0-7]_PIER|[WE]_PLANTER_[0-5]_FRONT)$/;
 
-const RING_COPPER_BATCH_RE = /^PDR\/P2R_VIP_BATCH_([WEFR])_(?:FRONT|REAR)_COPPER$/;
+const RING_TRIM_BATCH_RE = /^PDR\/P2R_VIP_BATCH_([WEFR])_(?:FRONT|REAR)_(COPPER|GUN|EBONY)$/;
 
 /**
  * Surgical predicate matching ONLY the 33 horizontal waist-height brown dado chair-rail boxes
@@ -91,9 +91,75 @@ export function isLegacyDadoChairRailTriangle(
   return false;
 }
 
-function stripDadoRailsFromCopperBatch(
+/**
+ * Additional surgical cleanup of exposed legacy brown vitrine jamb/sill boxes, 90° corner stubs,
+ * and raised `EBONY` pocket-door threshold sills (`submeshIndex === 0` only, keeping 100% of
+ * `submeshIndex === 1` EPDM glass mullions, mullion shoes, VIP plaques, readers, and relief channels).
+ */
+export function isLegacyVitrineOrCornerTrimTriangle(
+  wing: 'W' | 'E' | 'F' | 'R',
+  kind: 'COPPER' | 'GUN' | 'EBONY',
+  submeshIndex: number,
+  cx: number,
+  cy: number,
+  cz: number,
+): boolean {
+  if (submeshIndex !== 0) return false;
+  const ax = Math.abs(cx);
+
+  if (kind === 'EBONY') {
+    // Strip raised 20mm black pocket-door threshold sill across the 4 VIP Suite doorways (`|X| ∈ [17.90, 18.30]`)
+    return (wing === 'W' || wing === 'E') && ax >= 17.90 && ax <= 18.30 && cy <= 0.035;
+  }
+
+  if (kind === 'GUN') {
+    // Strip stray legacy inner/outer 90° corner gunmetal stubs (`Inner_SW/SE/NW/NE` & `Outer_SW/SE/NW/NE`)
+    if (ax >= 17.44 && (cz >= 3.24 || cz <= -47.20)) return true;
+    if (ax >= 14.22 && ax <= 14.68 && (cz >= 0.24 || cz <= -44.20)) return true;
+    return false;
+  }
+
+  // kind === 'COPPER' (submesh 0):
+  if (isLegacyDadoChairRailTriangle(wing, cx, cy, cz)) return true;
+
+  // Inner & outer 90° corner stubs
+  if (ax >= 17.45 && (cz >= 3.24 || cz <= -47.20)) return true;
+  if (ax >= 14.22 && ax <= 14.68 && (cz >= 0.24 || cz <= -44.20) && cy >= 0.85) return true;
+
+  if (wing === 'F') {
+    // Strip legacy brown vitrine side-jamb boxes (`X ≈ ±6.60 / ±10.10, Y ∈ [0.80, 2.68], Z ∈ [3.28, 3.56]`),
+    // strictly preserving the 4 central glass mullion shoes (`|X| ∈ [7.73, 7.81] ∪ [8.89, 8.97]`)!
+    const onFrontGlassMullionShoe = (ax >= 7.73 && ax <= 7.81) || (ax >= 8.89 && ax <= 8.97);
+    if (!onFrontGlassMullionShoe && cz >= 3.28 && cz <= 3.57 && cy >= 0.78 && cy <= 2.70 && ax >= 6.45 && ax <= 10.30) {
+      return true;
+    }
+    return false;
+  }
+
+  if (wing === 'R') {
+    // Strip legacy brown vitrine frame boxes (`Z ∈ [-47.63, -47.48], Y ∈ [0.74, 2.30]`),
+    // strictly preserving the 4 central glass mullion shoes!
+    const onRearGlassMullionShoe =
+      (cx >= -9.89 && cx <= -9.82) ||
+      (cx >= -8.88 && cx <= -8.80) ||
+      (cx >= 6.34 && cx <= 6.42) ||
+      (cx >= 7.48 && cx <= 7.56);
+    if (!onRearGlassMullionShoe && cz <= -47.48 && cy >= 0.74 && cy <= 2.32) {
+      return true;
+    }
+    return false;
+  }
+
+  // wing === 'W' || wing === 'E':
+  // Strip legacy brown vitrine bottom sill boxes (`cy ∈ [0.320, 0.355]`, strictly below the `cy >= 0.356` mullion shoes!)
+  if (ax >= 17.53 && ax <= 17.73 && cy >= 0.320 && cy <= 0.355) return true;
+  return false;
+}
+
+function stripLegacyTrimFromRingBatch(
   rawSource: MeshAsset,
   wing: 'W' | 'E' | 'F' | 'R',
+  kind: 'COPPER' | 'GUN' | 'EBONY',
   posOffset: readonly [number, number, number],
   rotQuat: readonly [number, number, number, number],
   scaleVec: readonly [number, number, number],
@@ -109,7 +175,8 @@ function stripDadoRailsFromCopperBatch(
   const nextSubmeshes: MeshAsset['submeshes'][number][] = [];
   let dropped = 0;
 
-  for (const sm of readable.submeshes) {
+  for (let si = 0; si < readable.submeshes.length; si++) {
+    const sm = readable.submeshes[si];
     const start = sm.indexOffset;
     const end = start + sm.indexCount;
     const outStart = nextIndices.length;
@@ -119,7 +186,7 @@ function stripDadoRailsFromCopperBatch(
       const ly = ((pos0[i0 + 1] + pos0[i1 + 1] + pos0[i2 + 1]) / 3) * sy;
       const lz = ((pos0[i0 + 2] + pos0[i1 + 2] + pos0[i2 + 2]) / 3) * sz;
       const [rx, ry, rz] = rotateByQuat(lx, ly, lz, rotQuat);
-      if (isLegacyDadoChairRailTriangle(wing, rx + ox, ry + oy, rz + oz)) {
+      if (isLegacyVitrineOrCornerTrimTriangle(wing, kind, si, rx + ox, ry + oy, rz + oz)) {
         dropped++;
         continue;
       }
@@ -291,13 +358,15 @@ export async function installStep10RingWalls(
         continue;
       }
 
-      // 5. Surgically strip the 33 horizontal waist-height brown dado chair-rail boxes from `BATCH_*_COPPER`
-      const copperMatch = RING_COPPER_BATCH_RE.exec(r.name);
-      if (copperMatch) {
-        const wing = copperMatch[1] as 'W' | 'E' | 'F' | 'R';
+      // 5. Surgically strip waist-height dado chair rails, legacy vitrine brown jamb/sill boxes,
+      //    90° corner stubs, and raised pocket-door ebony threshold sills from `BATCH_*_(COPPER|GUN|EBONY)`
+      const trimMatch = RING_TRIM_BATCH_RE.exec(r.name);
+      if (trimMatch) {
+        const wing = trimMatch[1] as 'W' | 'E' | 'F' | 'R';
+        const kind = trimMatch[2] as 'COPPER' | 'GUN' | 'EBONY';
         const mRead = assets.read(r.mesh);
         if (mRead.ok && mRead.value.kind === 'mesh') {
-          const stripped = stripDadoRailsFromCopperBatch(mRead.value, wing, r.pos, r.quat, r.scale);
+          const stripped = stripLegacyTrimFromRingBatch(mRead.value, wing, kind, r.pos, r.quat, r.scale);
           if (stripped) {
             const nextMesh = assets.create(stripped.mesh).unwrap();
             createdMeshes.push(nextMesh);

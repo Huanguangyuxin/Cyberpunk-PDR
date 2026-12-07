@@ -1,3 +1,24 @@
+## 2026-12-07 包厢高模软体沙发重制、全场零门槛过渡、接缝/穿模根治与移除 G 键 v52→v53（待独立审查）
+
+按用户连续三项指令（「没有G键，把G删掉」「包厢的沙发怎么还是低模啊，需要修改」「门槛的地方需要优化，最好取消门槛；严查现在有没有穿模，接缝的情况」及两张实拍附图），完成全馆几何接缝/门槛/低模软体资产普查、Blender `5.2.3` 高模与多通道 PBR 贴图重制、实机同机位对比与单文件离线交付：
+
+- **移除 `G` 键绑定与第 2 页键位说明（`v52` 已并入 `v53`，`assets/pdr-newlayout.pack.ts`、`assets/pdr-navigation.ui.html`、`assets/__tests__/pdr-welcome-guide.test.ts`）**：
+  - 删除 `KeyG` 第三人称观察机位循环按键逻辑与新手引导第 2/2 页 `<kbd>G</kbd>` 标签，单测显式锁定防回归。
+- **全场取消凸起门槛，改为零凸起玄武岩平滑羽化过渡（对应用户附图 2）**：
+  - 在 `assets/pdr-display-hierarchy.ts` 定位并剥离 `ARCH_SKIRTING` 跨主厅全长的 `44 m` 单张对角长三角面（高 `15 cm`，原直接横穿 1F 东西侧门洞与正门，仅保留西北角柱内 `1 cm` 暗埋封口以维持 `256/256` 碰撞契约）；
+  - 在 `assets/pdr-step10-ring-walls.ts` 隐藏白色水磨石凸起门槛 `P2R_PORTAL_W/E_THRESHOLD`、`P2R_AFTERIMAGE_THRESHOLD` 并剥离 4 间 VIP 包厢门底凸起 `EBONY` 门槛；在 `art-source/pdr-step6-architectural-props/highpoly_vip_sofas.py`（`S6_ENTRANCE_THRESHOLD`）为 1F 东西侧门洞、前厅正门、4 间 VIP 包厢感应门与 2 处楼梯间入口建立 Hermite 三次平滑羽化深色玄武岩过渡板 + 两道 `0.3 mm` 齐平镶嵌香槟金细缝（最高处 `<= 0.0322 m` 与走廊木地板完全齐平，垂向台阶 `0.0 mm`）。
+- **15 扇植物景窗与回廊四角 `90°` 阴阳角穿模/漏缝根治（对应用户附图 1，`art-source/pdr-step10-ring-walls/build_ring_walls.py` → `PDR-Step10-Ring-Walls.blend` → `assets/PDR-Step10-Ring-Walls.glb`，`19,037,516` B，SHA-256 `ea1ba88f35b8fb42f8ace66f917b61573c77055af1374c77763b9463946489ea`，`8` 图元 / `24,960` 三角面，`max |n·t| = 5.96e-8`）**：
+  - 隐藏全部 30 根突入走廊 `34 cm` 并向下切入拉扣皮质长椅的旧 `STONE_LEFT/RIGHT_RETURN`，剥离 `COPPER` 图元 0 裸露棕色景窗侧框/底槛及四角残桩（100% 保留图元 1 玻璃竖梃、压脚、VIP 门牌与门禁读卡器）；为前廊景窗建立严格止于靠背上方（`Y = 0.902..2.988 m`）的闭合深色石材侧腮，并为全部 15 扇景窗增配 45° 斜接烟青铜 + 细香槟金立体画框；
+  - 延伸四翼内圈深色微纹石墙与踢脚交汇闭合回廊四个内圈 `90°` 阳角原有的 `53 cm` 开裂缺口，新增 4 根烟青铜双嵌金线阳角壁柱，抬升墙顶至 `Y = 2.988 m` 贴合一体连续吊顶，并裁剪外圈角柱与侧门洞门套处金色框线重叠。
+- **全馆包厢与主厅高模软体沙发、贵妃榻及桶形单人椅重制（遵循 `reference-led-3d-art` 与 `SCALE_STANDARD.md`）**：
+  - **1F 四间私密 VIP 包厢（`W04 / W01 / E01 / E04`）**：`art-source/pdr-step6-architectural-props/build_step6_props.py` + `highpoly_vip_sofas.py` → `assets/PDR-Step6-Architectural-Props.glb`（`458,784` 三角面 / `113` 图元，`S6_SUITE_INTERIOR_FURNITURE` 达 `328,776` 面，`max |n·t| = 1e-7`），将原倒角方盒坐垫、方砖抱枕、平板贵妃榻与对面 8 把下摆锯齿穿模旧单人椅升级为闭合细分充气弧顶坐垫、真实 3D 滚边皮绳、16 道 S 型腰托 + 180° 翻顶拉槽靠背、捏角羽绒丝绒抱枕及 8 把高模意大利旋转桶形扶手椅（配套 1K Voronoi 荔枝纹全粒面苯胺牛皮与丝绒 BaseColor/Normal/ORM）；
+  - **2F 四间上层 VIP 包厢（`VIP_E1 / E2 / W1 / W2`）**：在 `assets/pdr-dynamic-lod.ts` 豁免 `BOOTH_` 远距聚类减面（保持 `81,626` 面卡座满精度），并将 12 把 `S3_VIP_LOUNGE_CHAIR`（`assets/PDR-Step3-Props-Stairs.glb`，总 `66,600` 面）升级为 `9,188` 面荔枝纹酒红牛皮翻顶拉槽桶椅；
+  - **1F 主厅舞台侧 U 形卡座（`art-source/stage-b-cyber/build_hightech_booth.py` → `assets/D189-Stage-Side-Booth.glb`）**：升级为 `23,276` 面（`max |n·t| = 1e-7`）连续 U 形 Hermite 弧坡翻顶拉槽靠背与滚边充气炭黑 Nappa 坐垫。
+- **门禁、实机与单文件离线验证**：
+  - `tsc --noEmit` 0 错误；`vitest run assets` **49 文件 / 149 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - 正式发行包 `dist-r8-060-vip-sofas-seamless-v53-20261207`（`376` 项产物 / `732,959,037` B，`forgeax-dist.json` SHA-256 `4c36f690f3edc4f63b6e9e4cdabf464b2c50d401763e5846f8e0af4270d803ec`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；Chrome WebGPU 18 张同机位对比实拍（`after_v53_00..17_*.png`、`v53_live_verify.json`、`v53_portal_walk_verify.json`）确认零报错、碰撞体 `256/256`、东侧门洞（`+15.35 → +13.68 m`）与 `W04` 感应门（`-16.85 → -18.95 m`）零门槛平顺直行通过，页面重载与二次行走正常。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`947,640,443` B，SHA-256 `ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f`）经断网 `file://` 48 s 冷启动实测通过（加载期 5 次采样全程静音，资源命中 `2058` / 缺失 `0` / 外部请求 `0`，碰撞 `256/256`，实走 4 步，错误 `0`），并同步提交推送至 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`（`main`）。美术状态：待独立审查。
+
 ## 2026-12-07 全屏半透明双页酒吧欢迎致辞与按键操作指南 v51（待独立审查）
 
 按用户要求新增进场全屏半透明覆盖的双页左右翻页引导界面，并将界面文案全部统一定位为「酒吧」（零“夜总会”字样）：
@@ -9,7 +30,7 @@
 - **门禁、实机与发布验证**：
   - 新增 `assets/__tests__/pdr-welcome-guide.test.ts`；`tsc --noEmit` 0 错误；`vitest run assets` **49 文件 / 149 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
   - 正式发行包 `dist-r8-060-welcome-guide-v51-20261207`（`375` 项产物 / `720,628,313` B，`forgeax-dist.json` SHA-256 `c4180df49a3302bdc76344c4f3e187f5c5b88781a4d51548753c13c4c0620231`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`（清理中间包 `v49/v50`）。Chrome WebGPU 实拍验证（`live_v51_01..03_*.png`、`v51_welcome_pages_verify.json`）双页切换、快捷键与行走收起全部通过，报错 **0**。
-  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`931,203,841` B，SHA-256 `c7dcf551143be575bb1a6115df35467bfc97427d56acc0ea03eef813069f20ab`）经断网 `file://` 实测通过并同步推送 GitHub。美术状态：待独立审查。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`931,203,841` B，SHA-256 `c7dcf551143be575bb1a6115df35467bfc97427d56acc0ea03eef813069f20ab`）经断网 `file://` 49 s 冷启动实测通过（`2040` 资源命中 / `0` 缺失 / `0` 外部请求，碰撞 `256/256`，实走 4 步，错误 `0`），全部 `87` 项变更已提交并推送至 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`（`a982458..7f8edc4 main -> main`，远端 `origin/main` 已核对为 `7f8edc4e3521c780fdf9fee13afc6b695d603427`）。美术状态：待独立审查。
 
 ## 2026-12-07 Windows 端性能优化、核显自适应分档与一键流式启动器 v49（待独立审查）
 

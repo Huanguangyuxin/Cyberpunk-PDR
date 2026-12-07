@@ -892,21 +892,15 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           lastPointerLocked=input.mouse.pointerLocked;
           if(keyboardAllowed&&input.mouse.justPressed(0))mouseLookCaptured=true;
           if(hotKey('Escape'))mouseLookCaptured=false;
-          // F is reserved for the D189 phase-2 door interaction, so the debug
-          // free-move toggle lives on G. KeyE / KeyQ keep driving the vertical
-          // free-camera flight in the non-first-person branch below.
-          for (const code of ['KeyH', 'KeyG']) {
-            const down = hotKey(code);
-            if (down && !keys.get(code)) {
-              if (code === 'KeyG') {
-                freeMove = !freeMove;
-                if (freeMove) quality.setFocusDistance(cameras[selected].entity,3);
-              }
-              else { humansVisible = !humansVisible;
-                for (const e of calibrationMeshes) world.set(e, Visibility, { state: humansVisible ? VisibilityStateValue.inherited : VisibilityStateValue.hidden }).unwrap();
+          {
+            const down = hotKey('KeyH');
+            if (down && !keys.get('KeyH')) {
+              humansVisible = !humansVisible;
+              for (const e of calibrationMeshes) {
+                world.set(e, Visibility, { state: humansVisible ? VisibilityStateValue.inherited : VisibilityStateValue.hidden }).unwrap();
               }
             }
-            keys.set(code, down);
+            keys.set('KeyH', down);
           }
           for (const code of ['KeyP', 'KeyR']) {
             const down = hotKey(code);
@@ -1180,7 +1174,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
       });
       if (ctx.gameHost?.gameProjection) yield ctx.gameHost.gameProjection.registerRead({
         id: 'cyberpunk.scale-calibration.observer', title: 'Underground v3 candidate observer',
-        description: 'Default first-person WASD/Space jump; P/R reset, RMB look, Shift sprint; 1–9 original cameras; F1–F8 calibration views; VIP suite doors open on approach; F operates the AFTERIMAGE entrance; G toggles free-move; H reference humans; WASD walk or third-person QE fly; L diagnostic fill. Native capsule / triangle-mesh collision, stair autostep and ground snap; click to lock mouse, Esc releases.',
+        description: 'Default first-person WASD/Space jump; P/R reset, RMB look, Shift sprint; 1–9 original cameras; F1–F8 calibration views; VIP suite doors open on approach; F operates the AFTERIMAGE entrance; H reference humans; L diagnostic fill. Native capsule / triangle-mesh collision, stair autostep and ground snap; click to lock mouse, Esc releases.',
         read: () => ({ selected: selected + 1, camera: cameras[selected].name, cameraCount: cameras.length, freeMove, humansVisible, units: 'metres', calibrationEyeHeightM: eyeHeight(), viewportAspect: 16 / 9,
           horizontalFovDeg: cameras[selected].horizontalFov * 180 / Math.PI, verticalFovDeg: world.get(cameras[selected].entity, Camera).unwrap().fov * 180 / Math.PI,
           cameras: cameras.map(c => ({ name: c.name, enabled: world.get(c.entity, CameraView).unwrap().enabled })),
