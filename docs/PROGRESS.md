@@ -1,3 +1,20 @@
+## 2026-12-07 第一人称移动提速与跳跃重力全帧率对齐 v54（待独立审查）
+
+按用户指令（「把移动速度增加，然后提交到github上，对了，跳跃时的重力要对齐」），完成第一人称与自由漫游移动提速、跳跃重力四层对齐、全量门禁与实机 WebGPU 验证并推送至 GitHub：
+
+- **移动速度提升（`assets/pdr-physical-navigation.ts`、`assets/pdr-navigation.ts`、`assets/pdr-newlayout.pack.ts`、`assets/pdr-club-audio.ts`）**：
+  - 第一人称常规 `WASD` 行走速度由 `1.4 m/s` 提升至 **`3.2 m/s`**（提速 **+128.6%**，与 ForgeaX 第一人称基准 `WALK_SPEED = 3.2` 对齐），`Shift` 冲刺速度由 `2.8 m/s` 提升至 **`5.6 m/s`**（提速 **2.0×**）；自由观察相机速度同步提升至 `4.5 / 11.0 m/s`。
+  - 同步调整 `pdr-club-audio.ts` 步幅（`WALK_STRIDE_METRES = 1.98 m`、`SPRINT_STRIDE_METRES = 2.64 m`、`IDLE_PRELOAD_METRES = 1.25 m`），保持提速后脚步声仍处于自然人体步频（常规约 `97 BPM`、冲刺约 `127 BPM`），避免高频连发。
+- **跳跃重力四层对齐（`assets/pdr-physical-navigation.ts`、`assets/pdr-navigation.ts`）**：
+  - **起跳初速与重力加速度对齐**：将原先偏飘浮的低重力感参数（`gravity: 9.81 m/s², jumpSpeed: 4.2 m/s`，峰值达 `0.90 m`、滞空 `0.87~1.4 s`）对齐为标准第一人称手感 **`gravity: 18.0 m/s²`、`jumpSpeed: 5.0 m/s`**（最高下落速度限幅 `20.0 m/s`），理论峰值 $h = v_0^2/(2g) \approx 0.694\text{ m}$（既能跃上沙发/舞台台阶，又使 `1.75 m` 胶囊头顶 `2.444 m < 2.45 m` 门楣净高不撞头），总滞空约 `0.556 s`，与 `3.2 / 5.6 m/s` 移动节奏紧凑匹配；
+  - **Rapier3D 原生物理世界重力同步**：`installPhysicalNavigation` 初始化时调用 `PhysicsWorld.setGravity([0, -18.0, 0])`（卸载时恢复 `-9.81`），使物理求解器重力与角色控制器重力完全一致；
+  - **起跳与滞空期关闭地面吸附防拽回**：滞空阶段（`jumpTriggered || !wasGrounded || velocityY > 0`）动态将 `CharacterController` 的 `snapToGroundDist` 与 `autoStepMaxHeight` 设为 `0`，消除起跳初段与距地 `25 cm` 下落末段被地面吸附强行瞬移拍地的台阶感；触地稳态立即恢复 `snap = 0.25 m / step = 0.20 m` 并保持 `-0.8 m/s` 贴地探测，确保 `5.6 m/s` 高速下楼梯持续贴合踏步；
+  - **低帧率真实时间补步对齐**：新增 `Update` 阶段 `after: [FixedUpdate]` 补步系统消费 `FixedTime.droppedSeconds`，消除 `< 15 FPS` 重负载帧因 `maxStepsPerUpdate = 4` 丢弃子步导致的跳跃慢动作飘浮与移速衰减。
+- **门禁、实机与 GitHub 发布验证**：
+  - `tsc --noEmit` 0 错误；`vitest run assets` **49 文件 / 150 项单测全部通过**（含新增 60 Hz 与 10 Hz 跨帧率 Rapier3D 跳跃抛物线峰值/落地时间与移速一致性单测）；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
+  - 正式发行包 `dist-r8-060-movement-gravity-v54-20261207`（`376` 项产物 / `732,959,823` B，`forgeax-dist.json` SHA-256 `b9118eda26afd7bd644280772b5ab99aeb8a8d2cd25318b31dd834ff16108b22`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`947,640,723` B，SHA-256 `f71c04f66ffe36c7f506cf9d452fbb97dce1ee78dfdcfc8861beb81236f01cc3`）同步更新。
+  - Chrome WebGPU 实机测量（`after_v54_01_hall_ready.png`、`v54_movement_jump_verify.json`）：页面与控制台错误 `0`，碰撞体 `256/256`，实测 `1.0 s` 常规行走位移 **`3.307 m`**、`Shift` 冲刺位移 **`5.475 m`**，实测跳跃峰值 **`0.6934 m`**（约 `269 ms` 达峰，`608 ms` 采样触地归零 `feetY = 0.0001 m`、`landings = 1`），重载后二次行走与跳跃全部通过；已同步推送至 GitHub `main`。美术状态：待独立审查。
+
 ## 2026-12-07 包厢高模软体沙发重制、全场零门槛过渡、接缝/穿模根治与移除 G 键 v52→v53（待独立审查）
 
 按用户连续三项指令（「没有G键，把G删掉」「包厢的沙发怎么还是低模啊，需要修改」「门槛的地方需要优化，最好取消门槛；严查现在有没有穿模，接缝的情况」及两张实拍附图），完成全馆几何接缝/门槛/低模软体资产普查、Blender `5.2.3` 高模与多通道 PBR 贴图重制、实机同机位对比与单文件离线交付：
@@ -17,7 +34,7 @@
 - **门禁、实机与单文件离线验证**：
   - `tsc --noEmit` 0 错误；`vitest run assets` **49 文件 / 149 项单测全部通过**；`forgeax asset verify` 通过（`unknownAssetCount: 0`）。
   - 正式发行包 `dist-r8-060-vip-sofas-seamless-v53-20261207`（`376` 项产物 / `732,959,037` B，`forgeax-dist.json` SHA-256 `4c36f690f3edc4f63b6e9e4cdabf464b2c50d401763e5846f8e0af4270d803ec`）已同步至 `dist/` 并挂载于 `http://localhost:64888/`；Chrome WebGPU 18 张同机位对比实拍（`after_v53_00..17_*.png`、`v53_live_verify.json`、`v53_portal_walk_verify.json`）确认零报错、碰撞体 `256/256`、东侧门洞（`+15.35 → +13.68 m`）与 `W04` 感应门（`-16.85 → -18.95 m`）零门槛平顺直行通过，页面重载与二次行走正常。
-  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`947,640,443` B，SHA-256 `ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f`）经断网 `file://` 48 s 冷启动实测通过（加载期 5 次采样全程静音，资源命中 `2058` / 缺失 `0` / 外部请求 `0`，碰撞 `256/256`，实走 4 步，错误 `0`），并同步提交推送至 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git`（`main`）。美术状态：待独立审查。
+  - 桌面离线单文件 `~/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html`（`947,640,443` B，SHA-256 `ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f`）经断网 `file://` 48 s 冷启动实测通过（加载期 5 次采样全程静音，资源命中 `2058` / 缺失 `0` / 外部请求 `0`，碰撞 `256/256`，实走 4 步，错误 `0`）；GitHub 远端 `https://github.com/Huanguangyuxin/Cyberpunk-PDR.git` 已推送并核对 `origin/main = 576115f51a0ba6307bc7e6ded7e4af92acb30c41`；UGit 本地仓库 `UGit_Upload/forgeax-cedar-forest`（`Cyberpunk-PDR-2026-11-02/`）已仅暂存并提交全部 `263` 项 `v53` 产物（本地 `main = d48e62427c46a29e9133cdb293cde45304706ec6`，保留仓库内其它子项目未暂存改动与历史 `dist-*` 目录不变；因本机未缓存 `git.woa.com` 凭据，远端 `git push origin main` 待用户在终端输入凭据完成推送）。美术状态：待独立审查。
 
 ## 2026-12-07 全屏半透明双页酒吧欢迎致辞与按键操作指南 v51（待独立审查）
 

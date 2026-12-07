@@ -1,27 +1,238 @@
 {
-  "htmlPath": "/Users/arkliang/Desktop/AFTERIMAGE-20261207-新手指引与Windows优化版.html",
-  "fileUrl": "file:///Users/arkliang/Desktop/AFTERIMAGE-20261207-%E6%96%B0%E6%89%8B%E6%8C%87%E5%BC%95%E4%B8%8EWindows%E4%BC%98%E5%8C%96%E7%89%88.html",
-  "version": "v53",
-  "htmlBytes": 947640443,
-  "htmlSha256": "ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f",
-  "distManifestSha256": "4c36f690f3edc4f63b6e9e4cdabf464b2c50d401763e5846f8e0af4270d803ec",
-  "loadingSilentSamplesCount": 5,
-  "loadingAllSilent": true,
-  "postLoadSceneEntered": true,
-  "postLoadStageSpatialGain": 0.781,
-  "postLoadStageStereoGain": 0.299,
-  "collisionAdmitted": 256,
-  "collisionExpected": 256,
-  "collisionPending": 0,
-  "walkStepsBefore": 0,
-  "walkStepsAfter": 4,
-  "walkStepsDelta": 4,
-  "audioContextState": "running",
-  "singleHtmlWitness": {
-    "ready": true,
-    "resourceHits": 2058,
-    "resourceMisses": [],
-    "externalRequests": []
+  "timestamp": "2026-12-07T10:42:01.289Z",
+  "errors": [],
+  "body": {
+    "height": 1.75,
+    "radius": 0.28,
+    "halfHeight": 0.595,
+    "skin": 0.015,
+    "eyeHeight": 1.64,
+    "step": 0.2,
+    "snap": 0.25,
+    "speed": 3.2,
+    "runSpeed": 5.6,
+    "jumpSpeed": 5,
+    "gravity": 18,
+    "maxFallSpeed": 20
   },
-  "errors": []
+  "walk1sMetres": 3.307,
+  "sprint1sMetres": 5.475,
+  "jumpPeakM": 0.6934,
+  "firstLandedSample": {
+    "ms": 608,
+    "feetY": 0.0001,
+    "vy": 0,
+    "grounded": true,
+    "jumps": 1,
+    "landings": 1
+  },
+  "jumpSamples": [
+    {
+      "ms": 67,
+      "feetY": 0.2276,
+      "vy": 4.1,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 132,
+      "feetY": 0.5067,
+      "vy": 2.6,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 202,
+      "feetY": 0.6142,
+      "vy": 1.7,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 269,
+      "feetY": 0.6934,
+      "vy": 0.2,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 338,
+      "feetY": 0.6667,
+      "vy": -1,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 399,
+      "feetY": 0.5601,
+      "vy": -2.2,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 470,
+      "feetY": 0.3734,
+      "vy": -3.4,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 539,
+      "feetY": 0.1067,
+      "vy": -4.6,
+      "grounded": false,
+      "jumps": 1,
+      "landings": 0
+    },
+    {
+      "ms": 608,
+      "feetY": 0.0001,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 673,
+      "feetY": -0.0002,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 730,
+      "feetY": -0.0005,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 790,
+      "feetY": -0.0002,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 846,
+      "feetY": 0.0001,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 906,
+      "feetY": -0.0002,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 965,
+      "feetY": 0,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1023,
+      "feetY": -0.0004,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1084,
+      "feetY": 0,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1144,
+      "feetY": -0.0001,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1235,
+      "feetY": 0,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1289,
+      "feetY": 0.0001,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1351,
+      "feetY": -0.0004,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1410,
+      "feetY": 0,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1467,
+      "feetY": -0.0004,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    },
+    {
+      "ms": 1545,
+      "feetY": 0,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 1,
+      "landings": 1
+    }
+  ],
+  "reload": {
+    "collision": {
+      "ready": true,
+      "expected": 256,
+      "admitted": 256
+    },
+    "position": [
+      -0.000011739715773728676,
+      0.8899517059326172,
+      -17.453231811523438
+    ],
+    "jumps": 1,
+    "landings": 1,
+    "grounded": true
+  }
 }

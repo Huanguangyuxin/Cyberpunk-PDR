@@ -209,14 +209,14 @@ const BACCARAT_CUES = [
   {phase: 0.80, kind: 'chip-settle' as const},
 ] as const;
 
-// Natural human indoor walking & brisk-stride cadence constants (`v34`):
-//   - Normal stroll (`1.40 m/s`): 0.88 m stride -> ~0.63 s/step (~95 BPM calm indoor walk; min interval 0.58 s)
-//   - Shift brisk walk (`2.80 m/s`): 1.32 m stride -> ~0.47 s/step (~127 BPM brisk stride; min interval 0.45 s)
-export const WALK_STRIDE_METRES = 0.88;
-export const SPRINT_STRIDE_METRES = 1.32;
-export const WALK_MIN_INTERVAL_SEC = 0.58;
-export const SPRINT_MIN_INTERVAL_SEC = 0.45;
-export const IDLE_PRELOAD_METRES = 0.50;
+// Natural human indoor walking & brisk-stride cadence constants (`v54`, aligned to BODY.speed=3.2 / runSpeed=5.6):
+//   - Normal walk (`3.20 m/s`): 1.98 m stride -> ~0.619 s/step (~97 BPM calm indoor walk; min interval 0.55 s)
+//   - Shift sprint (`5.60 m/s`): 2.64 m stride -> ~0.471 s/step (~127 BPM brisk stride; min interval 0.44 s)
+export const WALK_STRIDE_METRES = 1.98;
+export const SPRINT_STRIDE_METRES = 2.64;
+export const WALK_MIN_INTERVAL_SEC = 0.55;
+export const SPRINT_MIN_INTERVAL_SEC = 0.44;
+export const IDLE_PRELOAD_METRES = 1.25;
 
 function clamp01(x: number): number {
   return x <= 0 ? 0 : x >= 1 ? 1 : x;

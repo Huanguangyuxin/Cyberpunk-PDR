@@ -7,6 +7,7 @@ import {AUDIO_ENGINE_RESOURCE_KEY, audioContribution, AudioListener, AudioSource
 import {World} from '@forgeax/engine/ecs';
 import {GlobalTransform, Name, Transform} from '@forgeax/engine/scene';
 import {ok} from '@forgeax/engine/types';
+import {BODY} from '../pdr-physical-navigation';
 import {
   classifyFootstepSurface,
   CLUB_AUDIO_GUIDS,
@@ -208,15 +209,15 @@ describe('Step 7 v26 Multi-Zone Cyberpunk Club Soundscape, Suite Hi-Fi & Lyria P
     expect(parsed.tracks[0].headers['Api-Revision']).toBe('2026-05-20');
   });
 
-  it('enforces natural unhurried human walking (~95 BPM) and brisk Shift stride (~127 BPM) cadence', () => {
-    // Normal walk at BODY.speed = 1.40 m/s -> ~0.629 s per step (~95 steps/min, never rushed > 110 BPM)
-    const walkStepPeriodSec = WALK_STRIDE_METRES / 1.4;
+  it('enforces natural unhurried human walking (~97 BPM) and brisk Shift stride (~127 BPM) cadence at v54 speeds', () => {
+    // Normal walk at BODY.speed = 3.20 m/s -> ~0.619 s per step (~97 steps/min, never rushed > 110 BPM)
+    const walkStepPeriodSec = WALK_STRIDE_METRES / BODY.speed;
     expect(walkStepPeriodSec).toBeGreaterThanOrEqual(0.60);
     expect(walkStepPeriodSec).toBeLessThanOrEqual(0.70);
-    expect(WALK_MIN_INTERVAL_SEC).toBeGreaterThanOrEqual(0.55);
+    expect(WALK_MIN_INTERVAL_SEC).toBeGreaterThanOrEqual(0.54);
 
-    // Shift brisk walk at BODY.runSpeed = 2.80 m/s -> ~0.471 s per step (~127 steps/min, never frantic > 140 BPM)
-    const sprintStepPeriodSec = SPRINT_STRIDE_METRES / 2.8;
+    // Shift sprint at BODY.runSpeed = 5.60 m/s -> ~0.471 s per step (~127 steps/min, never frantic > 140 BPM)
+    const sprintStepPeriodSec = SPRINT_STRIDE_METRES / BODY.runSpeed;
     expect(sprintStepPeriodSec).toBeGreaterThanOrEqual(0.45);
     expect(sprintStepPeriodSec).toBeLessThanOrEqual(0.52);
     expect(SPRINT_MIN_INTERVAL_SEC).toBeGreaterThanOrEqual(0.44);

@@ -1,6 +1,6 @@
 /** Metre/Y-up inspection walking and jumping; no rigid-body collision claim. */
-export const WALK = Object.freeze({eyeHeight: 1.64, speed: 1.4, sprintSpeed: 2.8,
-  gravity: 9.81, jumpSpeed: 4.2, stepDown: 0.30});
+export const WALK = Object.freeze({eyeHeight: 1.64, speed: 3.2, sprintSpeed: 5.6,
+  gravity: 18.0, jumpSpeed: 5.0, stepDown: 0.30});
 
 export interface WalkState {
   x: number; feetY: number; z: number; supportY: number;

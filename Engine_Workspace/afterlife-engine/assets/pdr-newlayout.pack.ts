@@ -971,7 +971,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           const length = Math.hypot(right, forward, up);
           if (length) {
             const accelerated = input.keyboard.downCode('ShiftLeft') || input.keyboard.downCode('ShiftRight');
-            const speed = firstPerson ? (accelerated ? 2.8 : 1.4) : (accelerated ? 8 : 3);
+            const speed = firstPerson ? (accelerated ? BODY.runSpeed : BODY.speed) : (accelerated ? 11 : 4.5);
             const step = speed * dt / Math.max(1, length);
             const p = world.get(camera.entity, Transform).unwrap().pos;
             const next = [
