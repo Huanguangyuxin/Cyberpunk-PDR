@@ -1,3 +1,9 @@
+## v56 · GLB 更新后复核纹理编码（2026-12-14）
+
+ForgeaX 0.6.0，WebGPU storage。v55 的 D189-Hall-Fittings 和 PDR-R8-Bar-Stool 侧文件有显式 UASTC 及 mip 设置，吧凳当时不含贴图。D189-Stage-Side-Booth 和 PDR-Step2-Sapphire-Foyer 未配置这两项。v55 四包实际交付 24 张 UASTC 和 38 张 RGBA8。更新四个 GLB 并导入后，v56c 四份侧文件均缺少 `importSettings.compressionMode` 与 `mipmap`。网格 GUID 仍有效，类型检查也不报错。此时增加了 29 张贴图，发行中 91 张全部为 RGBA8 并在运行时生成 mip。此样本不能断定所有导入路径都会复现。
+
+建议引擎在重导入时保留已有的显式项目选项，或在改变时列出差异。v56 系列已停用，v56d 构建已中止。v57 从 v55 的原始包出发，只替换六个网格的几何数据。导入后用 [四资产检查](../art-source/pdr-v57/check_import.py) 恢复 UASTC 和预生成 mip，运行 [Vitest 回归测试](../assets/__tests__/pdr-detail-budgets.test.ts)。[发行检查](../art-source/pdr-v57/verify_dist.mjs) 解包复核了 200 个子资产标识和 62 张纹理，实际均为 UASTC 和预生成 mip。引擎核心未改动。图像数量、纹理编码和几何在实验中同时改变，不足以推算任一项对 GC 的单独贡献。
+
 ## R8 · 后轮盘的 SMAA、阴影与水面逐帧分配（2026-11-30）
 
 在同机位约 12.6 秒的独立内存采样中，以正式 JS 文件摘要和堆栈位置核对了三个函数。图重建重复解码 SMAA 固定表，阴影绘制逐次计算相同的变体，水面泡沫流程对没有水面接收者的视图也展开绘制清单。项目适配器复用私有解码数据，按实际有效裁切掩码及变体区分阴影结果，将标准绘制清单的复制推迟到确有水面行需要匹配时。按三处路径合计的估计分配速率由 12.76 降至 1.41 MB/s。检查具体引擎路径和 GPU 结果后再上游合并，验证自定义迭代器、水面即时出现、设备重建时的纹理上传和动态裁切。[原始分配及正式包对照](../../../../../../Cyberpunk/evidence/D189-phase2-ring/2026-11-30-R8逐帧分配修复/实机验收.md)
@@ -582,3 +588,7 @@ ForgeaX 0.5.1、Chrome WebGPU、Apple M5 Pro，1440×810 窗口。在前厅固�
 
 1. **范围与性能约束**：在既有 `pdr-navigation.ui.html` / `pdr-navigation.ui.css`（保持稳定 GUID `01cf39db-5c41-4350-ba15-165fa6f1705e`）新增全屏半透明双页引导（第 1 页「欢迎来到『残影 AFTERIMAGE』酒吧」、向右翻页至第 2 页「酒吧漫游与功能按键指南」）与右上角「操作指南 · ?」常驻按钮，不引入 `backdrop-filter` 以免增加 Windows 端全屏模糊通道负担；保持 `canvas#app` 焦点使 `WASD` 按下时即刻自动收起并同步移动。
 2. **验证状态**：`tsc --noEmit` 0 错误；`vitest run assets` 49 文件 / 149 项单测全绿；`dist-r8-060-welcome-guide-v51-20261207`（SHA-256 `c4180df4…0231`）与单文件离线 HTML（SHA-256 `c7dcf551…20ab`）Chrome WebGPU 实机验证 0 报错。美术状态：待独立审查。
+
+### 2026-12-14 · v61 方向 C · DevKit 全馆验证
+
+ForgeaX 0.6.0、Node 22.17.0、pnpm 12.15.0。在隔离的 afterlife-v61-final 以 node scripts/forgeax-native.mjs dev verify --json 期望获得运行修订。沙盒首次启动发现服务报 EPERM。本机重试进入启动阶段，在 assets/pdr-newlayout.pack.ts 的 produce 阶段报告 Invalid string length，尚未提供可验证的实时修订。类似限制曾在 0.5.1 记录。证据见 Cyberpunk/evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/dev-failure.log。开发会话问题仍开放。施工令指定的 project build、project preview 和实机 Worker 路径单独记录，不将其结果写成 dev verify 通过。

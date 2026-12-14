@@ -1,3 +1,70 @@
+## 2026-12-14 · v63 包体瘦身、帧率优化与 1F VIP 茶几精修（已验收、打包并同步）
+
+在唯一作者工程 `afterlife-engine`（含 `v58` 连桥脚灯与 Direction A/B 酒水/舞台R2 集成）上完成 `v63` 三项升级：清理 `D189-Phase2-Ring.glb` 内 `128` 个退役隐藏网格并更新 `RING_MESH_COUNT`（`1122 → 994`）、合并 `Club_Upper_WB015_bcf6514f.glb` `62` 张重复内嵌贴图、辅助 2K 平铺贴图降至 1K、为 8 份未压缩 `.glb.meta.json` 补齐 `uastc + mipmap`、`PDR_Carpets_D113.glb` 地毯从 `421,284` 面减至 `18,948` 面；关闭 6 项默认隐性重型后处理（保留画质面板开关及湿润地板反射 `updateIntervalFrames=3`）、修复 `/wing-` 遮挡正则并增加 `pdr-outer-shadow-cull.ts` 剔除平铺地毯与主厅实墙外静态物体的聚光灯阴影投射；升级 1F VIP 包厢茶几水晶醒酒器/威士忌杯为 `KHR_materials_transmission` 透射玻璃并调校深烟青釉瓷茶具。
+
+`tsc --noEmit` 0 错、`vitest run assets` 50 文件 155 项通过、`forgeax asset verify` 0 未知资产。主 `dist/` 体积从 `728 MB`（`762,678,789` 字节）降至 **`476 MB`**（`497,909,627` 字节，`-34.6%`，清单 SHA-256 `d43f2ed39f92f0b33d316fc985756b2d1ad035985a6cc610c09618143ddbf158`）；同负载（电池供电 + 后台并发 Chrome 预览）四机位均值升至 `13.00 / 15.98 / 14.50 / 15.67 FPS`（`+6.8% ~ +32.5%`），每帧聚光灯阴影绘制降 `34.5%`，Worker `backingStorage` 峰值降 `0.803 GB`（`4.6457 → 3.8427 GB`），`256/256` 碰撞体与四路行走（`3.733–4.053 m`、`blocked=0`）全通。已构建单文件 `AFTERIMAGE-20261214-v63瘦身提帧与VIP精修版.html`（`633,945,021` 字节 / `605 MB`，SHA-256 `4e0ea47b65d3139554dae2686acbc472040e01d0e56bb9c3cee40fa28f95c758`，`file://` 启动复验 `256/256` 碰撞就绪、`0` 报错），同步至 GitHub `main` 与本地 UGit 工作副本。
+
+## 2026-12-14 · A/B R2 单次隔离复核（FPS 未通过，保留 v58）
+
+用户已验收美术、内存、GC、碰撞和行走。后台活动 WebGPU 预览临时暂停后已恢复。R2 7c216183 本轮电池供电下四机位 14.5 / 17.0 / 14.0 / 14.9 FPS，低于 v58 存档下限 15.0 / 17.5 / 14.9 / 15.4。只跑一次，未同步。主 dist 保持 7d0ea017，清理后启动快检无报错。原 v58 独立目录改名为 dist-pre-ab-v58-20261214，作为唯一回滚备份。保留 R2，清理 22 个旧目录，可用空间增加约 18.25 GB。未打包或推送。[收官记录](../evidence/D189-phase2-ring/2026-12-14-AB-R2-收官复核/收官记录.md)
+
+## 2026-12-14 · 酒水与舞台集成（阻塞于 FPS 存档门槛）
+
+v58 已获验收。A/B 在唯一作者工程 afterlife-engine 内完成原生导入和返修，独立包 dist-r8-060-ab-service-stage-r2-20261214 清单 7c216183。两项独立复审通过，留存 38 组实机对照与 3 个补拍机位。W04 光斑、2F 桌面、上吊座已处理，脚灯点纹减轻，动态扫光下仍有变化。155 项测试通过，0 新贴图、0 新原生灯、256/256、四门开合正常、四路 3.876–4.145 m、Worker 峰值 4.6536 GB、GC 3.378%，实机 0 报错。
+
+四机位相对 v58 验收存档低 2.10–2.40 FPS。另一工程存在并发 WebGPU 预览，原版同负载对照也低于历史成绩，A/B 较本次原版低 0.20–0.40 FPS。保留存档门槛，暂不同步，主 dist 仍是 7d0ea017，未打包或推送。待无并发窗口复核四机位。见[实机对照](../evidence/D189-phase2-ring/2026-12-14-AB-酒水舞台集成/实机对照.html)和[验收记录](../evidence/D189-phase2-ring/2026-12-14-AB-酒水舞台集成/验收记录.md)。
+
+## 2026-12-14 · 方向 A、B 作者稿（引擎待验证）
+
+v58 同步后，在唯一作者工程 art-source/pdr-service-stage 先完成 A-service 酒瓶、量杯与六套茶几冰桶托盘，再完成 B-stage 四路控台、双盘细节和两侧阵列吊框。保留 Blender、GLB 和脚本。独立复核发现 A02 铜标悬空和 B01 按键挤盘，返修后均已关闭。B02 棚拍参照物转角已改正。18 张棚拍、三组首轮对照、网格校验见[作者稿审查](../evidence/D189-phase2-ring/2026-12-14-方向AB-酒水与舞台/作者稿审查.html)。两组为新作者稿，尚未接入引擎。v58 的主 dist 和四个运行时源文件未再修改，验收端口已关闭。
+
+## 2026-12-14 · v58 连桥脚灯与门侧精修（已验收并同步主 dist）
+
+以 v61 为基线，仅合入 v62 的 Step 6 两个美术文件，四个运行时文件与阴影配置保留 v61。唯一作者工程 afterlife-engine，临时工程已清理。34 组双弧抱箍和 6 套三叶脚灯完成。四道门禁与独立双审通过，清单 7d0ea017，主 dist 回读 371 项一致。旧主目录 dist-pre-v58-v61-20261214。18 对 WebGPU 画面、24 张 Blender 棚拍已归档。未制作单文件或推送。
+
+[实机对照](../evidence/D189-phase2-ring/2026-12-14-v58-桥夹脚灯与门饰/实机对照.html) · [验收与清理](../evidence/D189-phase2-ring/2026-12-14-v58-桥夹脚灯与门饰/验收记录.md) · [独立复审](../evidence/D189-phase2-ring/2026-12-14-v58-桥夹脚灯与门饰/独立复审.md)
+
+## 2026-12-14 · v62 绿植、绘制与门侧复审（性能未放行）
+
+独立候选 afterlife-v62-release，清单 00cc205e…。37 对实机图及空间、美术独立复审未见新增阻断。首轮同机均值 12.825 → 13.100 FPS，未达到 v61 上次 14.725 FPS，P95 与 P99 变差。东廊和吧台未达 3.7 m。测试时电池持续放电，接电状态多次切换。保留主 dist 和作者资产 v61。用户后续已终止该路线，取消复测，旧候选工程已清理。
+
+[实机对照](../evidence/D189-phase2-ring/2026-12-14-v62-绿植与渲染优化/实机对照.html) · [验收](../evidence/D189-phase2-ring/2026-12-14-v62-绿植与渲染优化/验收记录.md) · [独立复审](../evidence/D189-phase2-ring/2026-12-14-v62-绿植与渲染优化/独立复审.md)
+
+## 2026-12-14 · v61 门侧与回廊（本机技术已验收，待人工终审）
+
+用户确认 v57 作为施工和性能基线。已在 UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine 下保存独立发行目录 dist-r8-060-v61-corridor-architectural-finish-20261214，清单 f69d4790…，原返修副本 afterlife-v61-final 已按后续指令清理。8 个作者文件与本机主 dist 已同步，旧 dist 另存为 dist-pre-v61-v55-20261214。暂不制作单文件 HTML，不推送。八套门侧、23 段风口、四翼检修框和收口完成。9 道过渡、4 扇滑门、256/256 碰撞、材质及四机位隐藏 12 组已核验。独立空间复验关闭三项阻断，独立美术检查保留四项非阻断意见。
+
+[十组 Chrome 对照及十三张补拍](../evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/实机对照.html) · [高低模与剖面](../evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/Blender检查.html) · [验收记录](../evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/验收记录.md) · [门禁](../evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/gates.json) · [主目录校验](../evidence/D189-phase2-ring/2026-12-14-v61-门头导视与回廊收口/sync/main/build.json)。首次及供电变化时出现 GC 8.07%、降帧和短走。稳定接电后按原画质复测 13.9 / 16.6 / 14.0 / 14.4 FPS，较最近 v57 高 0.1–0.2 FPS。四路 3.840–4.036 m，GC 短窗 2.42%、长窗 3.24%，存储全部采样最高 4.604 GB。最大行走帧间隔 138 ms，低电量性能仍需优化。开发模式 Invalid string length 及 4 项 v57 已有脚本失败另见验收记录。
+
+## 2026-12-14 主厅 v57 四处原母版精修（预热复测通过，重负载下仍有掉帧，未发布）
+
+用户终止 v56、v56c 和 v56d。对 [四个源包、四个侧文件和吧凳材质脚本](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/rollback.json) 做 v55 回滚核对后，回到四个资产各自的 Blender 母版。只导入桁架、脚灯三件、卡座模块及高脚凳的几何。原 62 张纹理摘要各不相同，200 个子资产 GUID 不变。旧装配脚本已阻止执行。工程 `dist/` 的发行清单仍与 v55 一致。旧 `play-engine.command` 跳转的入口仍单独指定 `perf5`，未改动。
+
+- [原母版与复现方法](../../UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine/art-source/pdr-v57/README.md) · [三轮 Blender 检查](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/Blender检查.html) · [几何数据](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/native/audit.json) · [发行包检查](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/cook.json)。
+- [18 组 Chrome 实拍](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/steady/实机对照.html) · [实测与失败记录](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/验收记录.md) · [第三轮原始数据](../evidence/D189-phase2-ring/2026-12-14-v57-原母版四处精修/steady/gates.json)。桁架 22,508 面，六组脚灯和支座 2,268 面，卡座模块 22,670 面，整凳 8,192 面。三片扇叶取样亮度均未降低。独立视觉复核已查照片，贴近仍能看到压圈分段和管口硬边。
+- 最初两轮有其他构建并发。首轮 v57 吧台 1.25 秒仅 2.83 m，第二轮主厅出现 9 FPS，均未通过。未调画质或移动速度。第三轮各机位预热并在开始前等待 Node 负载回落，按主厅、桥夹、卡座、吧凳顺序测得 13.6、16、13.7、14.2 FPS，与同轮 v55 最多差 0.2 FPS。Worker 八次存储采样最高 4.608 GB，GC 时间占 2.61%。四条实走 3.77–4.11 m，碰撞 256/256。独立复核了 63 个前进采样，受阻步数为零。主厅最大帧间隔仍达 145 ms，未判定重负载下全程无掉帧。
+
+## 2026-12-14 主厅 v56 四处 Blender 母版和 ForgeaX 复核（已终止，未放行）
+
+用户在 v55 巡检后同意按图改造。改动限于桥下桁架接头、舞台扇叶底座与脚灯、两侧卡座软包和六把吧凳。保留青白全息栏杆、天工引擎、扇叶、桌子、碰撞和原布局。作者工程 `UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine/art-source/pdr-v56/`。实际卡座源为 `stage-b-cyber/PDR-HighTech-Booth.blend`，纠正上一条巡检中的旧索引。
+
+- [测量与参考](../evidence/D189-phase2-ring/2026-12-13-v56-主厅四处高模/基线.md) · [母版](../../UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine/art-source/pdr-v56/v5/PDR-v56.blend) · [五轮六视图](../../UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine/art-source/pdr-v56/构造检查.html) · [历史步骤，禁止执行](../../UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine/art-source/pdr-v56/README.md)。
+- 后台重开、图形界面加载、四组单件与包围盒检查通过。首次沙箱启动崩溃，改用本机图形会话。第二轮脚踏端盖切线错误已修。第四轮独立审查查出靠背未贴原壳，第五轮重做背衬和侧垫。初次侧垫超差已校正。[84 个接点实测](../evidence/D189-phase2-ring/2026-12-13-v56-主厅四处高模/review5/support.json)。独立审查另测 536 点，间距最大 0.0371 mm，不能推导为全场无穿插。
+- 四个 GLB 导入后复核了原 scene / mesh GUID，71 个网格只更新 6 个。吧凳实例改为读取自身的金属与皮革贴图。第三轮实测存在明显性能回退，不用作默认发行。第四轮因卡座支承缺陷停止构建。v56c 在 Worker 上出现严重 GC，v56d 构建已中止。以上仅作失败记录，未切换启动器。
+
+## 2026-12-13 主厅 v55 低模巡检与改进参考（选点，未改模）
+
+核对 v55 清单后从 Chrome WebGPU 拍摄 20 张，排除两张立柱遮挡画面。图册（[网页](../evidence/D189-phase2-ring/2026-12-13-v55-低模实拍与改进提案/实拍与改进提案.html) · [PDF](../evidence/D189-phase2-ring/2026-12-13-v55-低模实拍与改进提案/PDR-v55-实拍与改进提案.pdf)）收录 18 张实拍和 4 张 AI 改进参考。[机位、包围盒及源码索引](../evidence/D189-phase2-ring/2026-12-13-v55-低模实拍与改进提案/README.md) 已归档。桥底桁架接头、扇叶脚灯有简化几何依据，卡座和吧凳列为软包与材质候选。未改作者资产与发行包，v55 独立审查状态不变。
+
+## 2026-12-13 二楼连桥与回廊青白全息栏杆 v55（待独立审查）
+
+基于 v54 作者工程，首批处理横桥与两侧回廊。用户更正后停用暖金编织试样，恢复 v54 的青白蜂窝、扫描与动效。按 [SVG & 3D Design](https://chatgpt.com/plugins/Plugin_13c5903473e081919917a1070fad1dd1) 的参考、建模、复查流程完成自检。试样参考图仅用于五金构造，材质以 v54 实拍为准。
+
+- 在 `art-source/pdr-step2-sapphire-foyer/` 新增 `gallery_rail.py` 和 `verify_gallery_rail.py`，由原生成器构建弧面压顶、立柱、双面夹具、紧固件和 30 块厚 18 mm 的封闭玻璃。Blender 5.2.3 重开文件核验逐片 UV、尺寸、朝向和内存内 2 mm 顶点试改。玻璃前后表面均独立铺满 UV，运行时剔除背面，实际高度 0.872 m。GLB 只含静态预览，动态来自 ForgeaX 的 `assets/pdr-holo-barrier.wgsl`。
+- 栏杆 46,004 → 58,296 三角面，8 → 6 个材质槽。原 17 个网格中只有栏杆的三角形位置发生变化，原有赌桌网格切线导出警告仍在。[几何核对](../evidence/D189-phase2-ring/2026-12-13-v55-青白全息栏杆/geometry.json)
+- 49 组 150 项测试、TypeScript、资产校验通过。工程锁定 pnpm 12.10.1，低于 ForgeaX 检查要求，本次用本机 12.15.0 临时运行 project check 通过，未改版本锁。整场构建用 Node 12 GiB 堆上限。ForgeaX 0.6.0 webgpu-storage 构建 `dist-r8-060-holo-v55-20261213`，372 项产物逐项校验并同步本地 `dist/`，保留具名 v54 包。未推送、未重包桌面 HTML，旧 .command 启动器未改。[构建记录](../evidence/D189-phase2-ring/2026-12-13-v55-青白全息栏杆/build.json)
+- Chrome WebGPU 六机位、横移抽帧、首次行走和重载，页面及控制台错误 0，碰撞均 256/256。在桥面 x=1.38 m 处向前行走，z 从 −21.15 m 停在 −22.194 m。四组 1920×1080 新旧截图在对照页加载正常。未做全馆逐点穿模、性能基准、dev verify 或独立视觉终验。[同机位对照](../evidence/D189-phase2-ring/2026-12-13-v55-青白全息栏杆/同机位对照.html) · [实机记录](../evidence/D189-phase2-ring/2026-12-13-v55-青白全息栏杆/v55.json)
+
 ## 2026-12-07 第一人称移动提速与跳跃重力全帧率对齐 v54（待独立审查）
 
 按用户指令（「把移动速度增加，然后提交到github上，对了，跳跃时的重力要对齐」），完成第一人称与自由漫游移动提速、跳跃重力四层对齐、全量门禁与实机 WebGPU 验证并推送至 GitHub：

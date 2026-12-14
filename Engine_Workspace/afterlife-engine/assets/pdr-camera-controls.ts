@@ -32,8 +32,8 @@ const optionalEffects = {
 };
 type Effect = keyof typeof optionalEffects;
 
-const presentationEffects: readonly Effect[] = ['planar','contactShadows','lensFlare','depthOfField','motionBlur',
-  'autoExposure','weightedTransparency','vignette','chromaticAberration','filmGrain','barrelDistortion'];
+const presentationEffects: readonly Effect[] = ['planar','contactShadows',
+  'autoExposure','weightedTransparency','vignette'];
 
 // The engine converts the metered target with 2^EV. Keep each graded camera within ±0.16 stop.
 export function gradedAutoExposure(exposure:number) {
@@ -169,7 +169,7 @@ export function installCameraControls(world: World, cameras: readonly EntityHand
       case 'dynamicResolution': companion(DynamicResolution,{minScale:0.72,maxScale:1.0,targetGpuMs:22},on);patchCamera({},true);break;
       case 'stereo': companion(StereoCamera,{eyeSeparation:.064,convergence:4,layout:StereoLayoutValue['side-by-side']},on);break;
       case 'planar':
-        companion(PlanarReflection,{normal:[0,1,0],distance:.30,clipBias:.002,distortion:.15,resolutionScale:.5,updateIntervalFrames:2,generateMipmaps:true},on);
+        companion(PlanarReflection,{normal:[0,1,0],distance:.30,clipBias:.002,distortion:.15,resolutionScale:.5,updateIntervalFrames:3,generateMipmaps:true},on);
         bindPlanarFloor(on);
         break;
       case 'contactShadows':

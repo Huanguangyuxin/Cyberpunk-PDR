@@ -11,7 +11,7 @@ import {BOTANICAL_WIND_PROFILES, deformBotanicalMeshInPlace} from '../pdr-botani
 import {constrainHingedEntranceDoors} from '../pdr-physical-navigation';
 
 describe('Step 6 full-club Blender high-poly replacements, v30 sensor doors, suite furniture & botanical sway', () => {
-  it('ships all 23 high-poly meshes in PDR-Step6-Architectural-Props.glb with finite UVs, unit normals, and orthogonal tangents', () => {
+  it('ships all 35 high-poly meshes in PDR-Step6-Architectural-Props.glb with finite UVs, unit normals, and orthogonal tangents', () => {
     const glbPath = resolve(__dirname, '../PDR-Step6-Architectural-Props.glb');
     const bytes = readFileSync(glbPath);
     const jsonLen = bytes.readUInt32LE(12);
@@ -33,9 +33,16 @@ describe('Step 6 full-club Blender high-poly replacements, v30 sensor doors, sui
       return out;
     };
 
-    expect(gltf.meshes).toHaveLength(23);
+    expect(gltf.meshes).toHaveLength(35);
+    const finishes=STEP6_WORLD_PLACED_NODES.filter(n=>n.startsWith('S6_V61_'));
+    expect(finishes).toHaveLength(12);
+    for(const name of finishes){
+      expect(name).toMatch(/__WING_(EAST|WEST|FRONT|REAR)$/);
+      expect(STEP6_SOLID_COLLIDER_NAMES).not.toContain(name);
+      expect(gltf.nodes.some((n:{name:string})=>n.name===name)).toBe(true);
+    }
     expect(STEP6_HOLO_DIGIT_GUIDS).toHaveLength(10);
-    expect(STEP6_WORLD_PLACED_NODES).toHaveLength(10);
+    expect(STEP6_WORLD_PLACED_NODES).toHaveLength(22);
     expect(STEP6_SOLID_COLLIDER_NAMES).toHaveLength(7);
     expect(STEP6_RETIRED_COLLIDER_NAMES).toHaveLength(18);
 

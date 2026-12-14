@@ -21,12 +21,14 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 import numpy as np
 
-PROJECT_ROOT = Path("/Users/arkliang/Documents/ChatGPT/chatGPT工作文件夹/UGit_Upload/forgeax-cedar-forest/.local-workdata/d189-phase2-acceptance/afterlife-engine")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUT_BLEND = PROJECT_ROOT / "art-source/stage-b-cyber/PDR-HighTech-Booth.blend"
 OUT_GLB = PROJECT_ROOT / "assets/D189-Stage-Side-Booth.glb"
 TEX_DIR = PROJECT_ROOT / "art-source/stage-b-cyber/textures"
 S6_TEX_DIR = PROJECT_ROOT / "art-source/pdr-step6-architectural-props/textures"
-TEX_DIR.mkdir(parents=True, exist_ok=True)
+if os.getenv('PDR_STAGE'):
+    OUT_BLEND=Path(os.environ['PDR_STAGE'])/OUT_BLEND.name
+    OUT_GLB=OUT_BLEND.parent/OUT_GLB.name
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version = 0
@@ -37,20 +39,6 @@ scene.unit_settings.scale_length = 1.0
 
 def eng_to_bl(ex, ey, ez):
     return Vector((ex, -ez, ey))
-
-
-def _save_png(path: Path, name: str, rgb_01: np.ndarray, colorspace: str) -> bpy.types.Image:
-    h, w, c = rgb_01.shape
-    img = bpy.data.images.new(name, width=w, height=h, alpha=(c == 4))
-    img.colorspace_settings.name = colorspace
-    rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, :c] = np.clip(rgb_01, 0.0, 1.0)
-    img.pixels.foreach_set(rgba.ravel())
-    img.filepath_raw = str(path)
-    img.file_format = 'PNG'
-    img.save()
-    img.pack()
-    return img
 
 
 # Reuse high-resolution 1K Voronoi Full-Grain Hide Normal & ORM + Brushed Metal Normal from Step 6
@@ -66,28 +54,15 @@ IMG_METAL_NRM = bpy.data.images.load(str(S6_TEX_DIR / "S6_Brushed_Metal_Normal.p
 IMG_METAL_NRM.colorspace_settings.name = 'Non-Color'
 IMG_METAL_NRM.pack()
 
-# Author dedicated Oxblood & Charcoal Nappa dye-cloud + pebble BaseColor maps
-def _make_leather_albedos():
-    n = 512
-    rng = np.random.default_rng(202612078)
-    yy, xx = np.mgrid[:n, :n].astype(np.float32) / n
-    cloud = 0.6 * np.sin(math.tau * 3 * xx) * np.cos(math.tau * 3 * yy) + 0.4 * rng.normal(0.0, 0.25, (n, n)).astype(np.float32)
-    oxb = (np.array([104.0, 18.0, 26.0], dtype=np.float32) + cloud[..., None] * np.array([18.0, 4.5, 6.0], dtype=np.float32)) / 255.0
-    chr_c = (np.array([34.0, 36.0, 42.0], dtype=np.float32) + cloud[..., None] * np.array([7.0, 7.5, 8.5], dtype=np.float32)) / 255.0
-    return (
-        _save_png(TEX_DIR / "HTB_Oxblood_Hide_BaseColor.png", "HTB_Oxblood_Hide_BaseColor", oxb, 'sRGB'),
-        _save_png(TEX_DIR / "HTB_Charcoal_Hide_BaseColor.png", "HTB_Charcoal_Hide_BaseColor", chr_c, 'sRGB'),
-    )
-
-
-IMG_OXB_BC, IMG_CHR_BC = _make_leather_albedos()
-
+# Use the accepted dye and hide maps without regenerating any images.
+IMG_OXB_BC, IMG_CHR_BC = [bpy.data.images.load(str(TEX_DIR / ('HTB_'+name+'_Hide_BaseColor.png'))) for name in ('Oxblood','Charcoal')]
+for img in (IMG_OXB_BC,IMG_CHR_BC):img.pack()
 
 def make_mat(name, base_color, metallic=0.0, roughness=0.4, coat=0.0,
              bc_img=None, nrm_img=None, nrm_str=0.4, orm_img=None,
              emission=None, emission_strength=0.0):
     mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
+    if bpy.app.version < (5,0,0):mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = (*base_color, 1.0)
@@ -287,17 +262,46 @@ def add_tube_to_bmesh(bm_target, pts_e, radius, segs, mat_idx, closed=False):
                 pass
 
 
+def closed_grid(bm,pts,uv,idx,around=False):
+    # Cylindrical perimeter, end lands and a continuous return. Weld only the
+    # parameter seam. Use per-loop UV at the wrap, planar UV on the caps.
+    rows=[[bm.verts.new(eng_to_bl(*p)) for p in row[:-1]] for row in pts]
+    layer=bm.loops.layers.uv.verify()
+    made=[]
+    for j,(a,b) in enumerate(zip(rows,rows[1:])):
+        arc=0.
+        for i in range(len(a)):
+            k=(i+1)%len(a)
+            f=bm.faces.new([a[i],a[k],b[k],b[i]])
+            f.smooth=True
+            if around and 4<=j<=6:
+                nxt=arc+(a[k].co-a[i].co).length
+                for l,u in zip(f.loops,[arc,nxt,nxt,arc]):l[layer].uv=(u*2.1,l.vert.co.z*2.1)
+                arc=nxt
+            else:
+                for l,v in zip(f.loops,[uv[j][i],uv[j][i+1],uv[j+1][i+1],uv[j+1][i]]):l[layer].uv=v
+            made.append(f)
+    for row in (rows[0],rows[-1]):
+        end=bm.faces.new(row)
+        end.normal_update()
+        axis=max(range(3),key=lambda k:abs(end.normal[k]))
+        for l in end.loops:l[layer].uv=tuple(2.1*l.vert.co[k] for k in range(3) if k!=axis)
+        made.append(end)
+    for f in made:f.material_index=idx
+    bmesh.ops.recalc_face_normals(bm,faces=made)
+
+
 def add_sculpted_booth_cushion(bm_target, center, sx, sy, sz, mat_idx, welt_idx, seed=0):
     """High-poly cloth-inflated polar-radial leather booth cushion with sit saddle & 3D piped seam."""
     cx, cy, cz = center
     hx, hy, hz = sx * 0.5, sy * 0.5, sz * 0.5
-    cr = min(0.058, hx * 0.30, hz * 0.30)
+    cr = min(0.054, hx * 0.30, hz * 0.30)
     n_side = 8
     perim_xz = []
     ix, iz = hx - cr, hz - cr
     for ccx, ccz, a0 in ((+ix, -iz, -math.pi * 0.5), (+ix, +iz, 0.0), (-ix, +iz, +math.pi * 0.5), (-ix, -iz, math.pi)):
         for s in range(n_side):
-            ang = a0 + (math.pi * 0.5) * (s / n_side)
+            ang = a0 + (math.pi * 0.5) * (s / (n_side-1))
             perim_xz.append((ccx + cr * math.cos(ang), ccz + cr * math.sin(ang)))
     n_ring = len(perim_xz)
     steps = [
@@ -306,8 +310,8 @@ def add_sculpted_booth_cushion(bm_target, center, sx, sy, sz, mat_idx, welt_idx,
         (0.68, +0.95, 0.0),
         (0.88, +0.85, 0.0),
         (0.96, +0.70, -0.005),
-        (1.015, +0.25, 0.0),
-        (1.015, -0.25, 0.0),
+        (1.002, +0.25, 0.0),
+        (1.002, -0.25, 0.0),
         (0.95, -0.72, -0.004),
         (0.60, -0.95, 0.0),
         (0.02, -1.00, 0.0),
@@ -322,22 +326,27 @@ def add_sculpted_booth_cushion(bm_target, center, sx, sy, sz, mat_idx, welt_idx,
             crown = 0.0
             if yn > 0.45:
                 tw = (yn - 0.45) / 0.55
-                dome = 0.026 * (1.0 - min(1.0, abs(ux) ** 2.3)) * (1.0 - min(1.0, abs(uz) ** 2.3))
+                dome = 0.023 * (1.0 - min(1.0, abs(ux) ** 2.3)) * (1.0 - min(1.0, abs(uz) ** 2.3))
                 dimple = -0.006 * math.exp(-((ux / 0.55) ** 2 + (uz / 0.55) ** 2))
                 crown = tw * (dome + dimple)
             plen = max(1e-5, math.hypot(px0, pz0))
             nx_r, nz_r = px0 / plen, pz0 / plen
             wx = cx + lx + nx_r * tuck
-            wy = cy + yn * (hy - 0.012) + crown
+            corner = abs(ux*uz)**3
+            wy = cy + yn * (hy - 0.012) + crown - .004*corner*max(0,yn)
+            if yn<0: wy=.31002 if rho<=.60 else cy+yn*.058
+            if yn>.6: wy-=.0015*corner*math.cos(32*math.atan2(uz,ux))
             wz = cz + lz + nz_r * tuck
             rp.append((wx, wy, wz))
             ruv.append(((cx + lx) * 2.1 + 0.13 * seed, (cz + lz) * 2.1 + wy * 1.5))
             if si == 4 and i < n_ring:
-                welt_loop.append((wx + nx_r * 0.0032, wy + 0.002, wz + nz_r * 0.0032))
+                welt_loop.append((wx + nx_r * 0.0039, wy + 0.003, wz + nz_r * 0.0039))
         g_pts.append(rp)
         g_uvs.append(ruv)
-    emit_grid_to_bmesh(bm_target, g_pts, g_uvs, mat_idx, outward_from=center)
-    add_tube_to_bmesh(bm_target, welt_loop, radius=0.0038, segs=8, mat_idx=welt_idx, closed=True)
+    for j in (0,-1):
+        g_pts[j][-1]=g_pts[j][0]
+    closed_grid(bm_target,g_pts,g_uvs,mat_idx,around=True)
+    add_tube_to_bmesh(bm_target, welt_loop, radius=0.00465, segs=8, mat_idx=welt_idx, closed=True)
 
 
 def add_continuous_u_backrest(bm_target, zc: float, mat_idx: int, welt_idx: int):
@@ -392,9 +401,9 @@ def add_continuous_u_backrest(bm_target, zc: float, mat_idx: int, welt_idx: int)
     total_len = cum_s[-1]
 
     n_channels = 34
-    n_u_per_ch = 8
+    n_u_per_ch = 7
     total_u = n_channels * n_u_per_ch  # 272 samples along U!
-    n_v = 18
+    n_v = 16
 
     def sample_u(s_target: float):
         # Linear interpolation along raw_pts
@@ -427,7 +436,7 @@ def add_continuous_u_backrest(bm_target, zc: float, mat_idx: int, welt_idx: int)
             uf_tot = iu / total_u
             end_round = math.sin(math.pi * min(0.999, max(0.001, 0.02 + 0.96 * uf_tot))) ** 0.20
             y_crest = crest_height_at_x(bx)
-            y_bot = 0.420
+            y_bot = 0.452
 
             flute_phase = uf_tot * n_channels
             flute_arch = (abs(math.sin(math.pi * flute_phase)) ** 0.70) * end_round
@@ -437,11 +446,11 @@ def add_continuous_u_backrest(bm_target, zc: float, mat_idx: int, welt_idx: int)
                 wy = y_bot + t * ((y_crest - 0.038) - y_bot)
                 lumbar = 0.028 * math.sin(math.pi * (t ** 0.78))
                 recline = -0.046 * (t ** 1.25)
-                d_in = 0.145 + lumbar + recline + 0.032 * flute_arch * math.sin(math.pi * min(1.0, t * 0.92 + 0.06))
+                d_in = 0.145 + lumbar + recline + 0.026 * flute_arch * math.sin(math.pi * min(1.0, t * 0.92 + 0.06))
             else:
                 tc = (vf - 0.76) / 0.24
                 ang = tc * math.pi  # 0 (front shoulder) -> pi/2 (rolled crest) -> pi (tucked into obsidian shell)
-                d_in = 0.068 + 0.045 * math.cos(ang) + 0.028 * flute_arch * (1.0 - 0.75 * tc)
+                d_in = 0.068 + 0.045 * math.cos(ang) + 0.018 * flute_arch * (1.0 - 0.75 * tc)
                 wy = (y_crest - 0.038) + 0.038 * math.sin(ang)
 
             wx = bx + nx_in * d_in
@@ -451,25 +460,29 @@ def add_continuous_u_backrest(bm_target, zc: float, mat_idx: int, welt_idx: int)
         grid_pts.append(row_p)
         grid_uvs.append(row_uvs[-1] if False else row_uv)
 
-    def u_core_ref(_r, c, fc):
-        bx, bz, nx_in, nz_in = u_samples[c]
-        yc = min(fc[1] - 0.008, crest_height_at_x(bx) - 0.040)
-        cx_s = bx + nx_in * 0.066
-        cz_s = bz + nz_in * 0.066
-        return (fc[0] - cx_s, fc[1] - yc, fc[2] - cz_s)
-
-    emit_grid_to_bmesh(bm_target, grid_pts, grid_uvs, mat_idx, normal_ref_fn=u_core_ref)
-
-    # Seal the two front arm tips (`iu = 0` and `iu = total_u`) smoothly
-    for iu_end in (0, total_u):
-        bx, bz, nx_in, nz_in = u_samples[iu_end]
-        cap_p, cap_uv = [], []
-        for iv in range(n_v + 1):
-            p_surf = grid_pts[iv][iu_end]
-            p_spine = (bx + nx_in * 0.030, p_surf[1], bz + nz_in * 0.030)
-            cap_p.append([p_spine, p_surf])
-            cap_uv.append([(0.0, iv / n_v), (0.2, iv / n_v)])
-        emit_grid_to_bmesh(bm_target, cap_p, cap_uv, mat_idx, normal_hint=(+1.0, 0.0, 0.0))
+    # Fold the old 34-channel face down onto the real 240 mm rear plane.
+    # Side returns mate the soft dark cheek at 1.092 m from the centre.
+    sections=[];coords=[]
+    for i,(x,z,nx,nz) in enumerate(u_samples):
+        top=crest_height_at_x(x)
+        land=-.00498 if nx>.99999 else .02302
+        if .00001<nx<=.99999:land=.02302-.028*(nx**2)
+        prof=[row[i] for row in grid_pts]
+        prof.extend((x+nx*d,h,z+nz*d) for d,h in [(land+.001,top-.061),(land,top-.090),(land,.508),(land+.0004,.452)])
+        prof.append(prof[0])
+        sections.append(prof)
+        coords.append([(i/total_u*total_len*2.1,j*1.4/n_v) for j in range(len(prof))])
+    closed_grid(bm_target,sections,coords,mat_idx)
+    for side in (-1,1):
+        cheek=[];maps=[]
+        for x,drop in [(.590,.006),(.602,0),(.78,0),(1.20,0),(1.75,0),(2.32,0),(2.352,0),(2.364,.004)]:
+            h=min(crest_height_at_x(x)-.091,1.18-.36*(x-.09)/2.38-.018)-drop
+            path=[(1.09202,.517),(1.098,.507),(1.106,.504),(1.165,.504),(1.175,.507),
+                  (1.17998,.516),(1.17998,h-.014),(1.175,h-.004),(1.164,h),(1.107,h),(1.09202,h-.009)]
+            path.append(path[0])
+            cheek.append([(x,y,zc+side*d) for d,y in path])
+            maps.append([(x*2.1,i*.090) for i in range(len(path))])
+        closed_grid(bm_target,cheek,maps,M_CHR)
 
 
 def finalize_mesh_obj(name, bm, materials, loc_bl=(0, 0, 0)):
@@ -529,14 +542,14 @@ for side in (-1.0, 1.0):
 
 # D. 9 High-Poly Cloth-Inflated Charcoal Nappa Leather Seat Cushions (`crown Y = 0.450 m`!)
 for i in range(3):
-    cz_i = zc + (i - 1) * 0.56
-    add_sculpted_booth_cushion(bm_booth, (0.51, 0.368, cz_i), 0.565, 0.155, 0.548, M_CHR, M_OXB, seed=i + 1)
+    cz_i = zc + (i - 1) * 0.484
+    add_sculpted_booth_cushion(bm_booth, (0.515, 0.368, cz_i), 0.534, 0.155, 0.477, M_CHR, M_OXB, seed=i + 1)
 for side_idx, side in enumerate((-1.0, 1.0)):
-    sz = zc + side * (half_w - 0.47)
-    add_sculpted_booth_cushion(bm_booth, (0.51, 0.368, sz), 0.565, 0.155, 0.542, M_CHR, M_OXB, seed=10 + side_idx)
+    sz = zc + side * (half_w - 0.427)
+    add_sculpted_booth_cushion(bm_booth, (0.515, 0.368, sz), 0.534, 0.155, 0.444, M_CHR, M_OXB, seed=10 + side_idx)
     for j in range(2):
-        cx_j = 1.14 + j * 0.80
-        add_sculpted_booth_cushion(bm_booth, (cx_j, 0.368, sz), 0.788, 0.155, 0.542, M_CHR, M_OXB, seed=20 + side_idx * 3 + j)
+        cx_j = 1.184 + j * 0.795
+        add_sculpted_booth_cushion(bm_booth, (cx_j, 0.368, sz), 0.784, 0.155, 0.444, M_CHR, M_OXB, seed=20 + side_idx * 3 + j)
 
 # E. Continuous Swept High-Poly U-Curve Channel-Tufted Oxblood Backrest!
 add_continuous_u_backrest(bm_booth, zc=zc, mat_idx=M_OXB, welt_idx=M_GLD)
@@ -568,12 +581,19 @@ build_cyl_part(bm_table, TM_MET, (lx, 0.832, lz), 0.042, 0.038, 0.014, segs=32)
 table_obj = finalize_mesh_obj("D189 Stage Side Booth Table", bm_table, table_mats, loc_bl=(3.2, 0.0, 0.0))
 
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
+if os.getenv('PDR_PREVIEW'):raise SystemExit(0)
 
 bpy.ops.object.select_all(action='DESELECT')
 booth_obj.select_set(True)
 table_obj.select_set(True)
 bpy.context.view_layer.objects.active = booth_obj
 
+# Triangulate only the end caps on the unsaved export copy.
+caps=bmesh.new()
+caps.from_mesh(booth_obj.data)
+bmesh.ops.triangulate(caps,faces=[f for f in caps.faces if len(f.verts)>4])
+caps.to_mesh(booth_obj.data);caps.free()
+booth_obj.data.update()
 bpy.ops.export_scene.gltf(
     filepath=str(OUT_GLB),
     export_format='GLB',

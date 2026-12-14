@@ -737,9 +737,9 @@
           "sourceKey": "material:SF_Antique_Bronze"
         },
         {
-          "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
           "slotName": "SF_Crystal_Chandelier_Rod",
-          "sourceKey": "material:SF_Crystal_Chandelier_Rod"
+          "sourceKey": "material:SF_Crystal_Chandelier_Rod",
+          "tombstone": true
         },
         {
           "defaultMaterialGuid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
@@ -752,9 +752,9 @@
           "sourceKey": "material:SF_Mesh_Glass_Side"
         },
         {
-          "defaultMaterialGuid": "01a2373e-9aaf-7a46-9741-23a0bb53f311",
           "slotName": "SF_Holo_Emitter_Diode",
-          "sourceKey": "material:SF_Holo_Emitter_Diode"
+          "sourceKey": "material:SF_Holo_Emitter_Diode",
+          "tombstone": true
         }
       ]
     },
@@ -1317,164 +1317,157 @@
       "sourceKey": "material:SF_Antique_Bronze"
     },
     {
-      "guid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
-      "kind": "material",
-      "name": "SF_Crystal_Chandelier_Rod",
-      "sourceIndex": 4,
-      "sourceKey": "material:SF_Crystal_Chandelier_Rod"
-    },
-    {
-      "guid": "01a2373e-9aaf-7a46-9741-23a0bb53f311",
-      "kind": "material",
-      "name": "SF_Holo_Emitter_Diode",
-      "sourceIndex": 5,
-      "sourceKey": "material:SF_Holo_Emitter_Diode"
-    },
-    {
       "guid": "01a21b34-64fc-778c-a42d-5ff2c73bc270",
       "kind": "material",
       "name": "SF_Mesh_Glass",
-      "sourceIndex": 6,
+      "sourceIndex": 4,
       "sourceKey": "material:SF_Mesh_Glass"
     },
     {
       "guid": "01a2368a-a776-7229-933a-6cc5b7915225",
       "kind": "material",
       "name": "SF_Mesh_Glass_Side",
-      "sourceIndex": 7,
+      "sourceIndex": 5,
       "sourceKey": "material:SF_Mesh_Glass_Side"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff3b707031f",
       "kind": "material",
       "name": "SF_Forged_Steel",
-      "sourceIndex": 8,
+      "sourceIndex": 6,
       "sourceKey": "material:SF_Forged_Steel"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff491464fa4",
       "kind": "material",
       "name": "SF_Structural_Rebar",
-      "sourceIndex": 9,
+      "sourceIndex": 7,
       "sourceKey": "material:SF_Structural_Rebar"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff55fa59652",
       "kind": "material",
       "name": "SF_Obsidian_Marble",
-      "sourceIndex": 10,
+      "sourceIndex": 8,
       "sourceKey": "material:SF_Obsidian_Marble"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff693fdaf6f",
       "kind": "material",
       "name": "SF_Oxblood_Leather",
-      "sourceIndex": 11,
+      "sourceIndex": 9,
       "sourceKey": "material:SF_Oxblood_Leather"
+    },
+    {
+      "guid": "01a21b34-64fc-778c-a42d-5ff11963fac4",
+      "kind": "material",
+      "name": "SF_Crystal_Chandelier_Rod",
+      "sourceIndex": 10,
+      "sourceKey": "material:SF_Crystal_Chandelier_Rod"
     },
     {
       "guid": "01a21c9b-f99a-7777-9bfb-e22a720abbb8",
       "kind": "material",
       "name": "SF_Patinated_Bronze_Plate",
-      "sourceIndex": 12,
+      "sourceIndex": 11,
       "sourceKey": "material:SF_Patinated_Bronze_Plate"
     },
     {
       "guid": "01a21c98-281e-7d6e-b482-2afd54a702e8",
       "kind": "material",
       "name": "SF_Smoked_Folded_Metal",
-      "sourceIndex": 13,
+      "sourceIndex": 12,
       "sourceKey": "material:SF_Smoked_Folded_Metal"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5fefee4d65b8",
       "kind": "material",
       "name": "SF_Warm_Gold_LED",
-      "sourceIndex": 14,
+      "sourceIndex": 13,
       "sourceKey": "material:SF_Warm_Gold_LED"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff97440cb8e",
       "kind": "material",
       "name": "SF_Deco_Carpet",
-      "sourceIndex": 15,
+      "sourceIndex": 14,
       "sourceKey": "material:SF_Deco_Carpet"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffa94695fde",
       "kind": "material",
       "name": "SF_Emerald_Felt",
-      "sourceIndex": 16,
+      "sourceIndex": 15,
       "sourceKey": "material:SF_Emerald_Felt"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffcf5a8ecb4",
       "kind": "material",
       "name": "SF_Holo_Gold_Chips",
-      "sourceIndex": 17,
+      "sourceIndex": 16,
       "sourceKey": "material:SF_Holo_Gold_Chips"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffb8db8c642",
       "kind": "material",
       "name": "SF_Holo_Cyan_Pillar",
-      "sourceIndex": 18,
+      "sourceIndex": 17,
       "sourceKey": "material:SF_Holo_Cyan_Pillar"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-609ee58e35ed",
       "kind": "material",
       "name": "SF_Roulette_Antiglare_Print",
-      "sourceIndex": 19,
+      "sourceIndex": 18,
       "sourceKey": "material:SF_Roulette_Antiglare_Print"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-609f4e4b1350",
       "kind": "material",
       "name": "SF_Roulette_Enamel_Numbers",
-      "sourceIndex": 20,
+      "sourceIndex": 19,
       "sourceKey": "material:SF_Roulette_Enamel_Numbers"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a0b63be8ce",
       "kind": "material",
       "name": "SF_Roulette_Rotor_Black_Ceramic",
-      "sourceIndex": 21,
+      "sourceIndex": 20,
       "sourceKey": "material:SF_Roulette_Rotor_Black_Ceramic"
     },
     {
       "guid": "01a21eb7-2386-7e17-bf4d-60a1bd1bc0c0",
       "kind": "material",
       "name": "SF_Roulette_Porcelain_Ball",
-      "sourceIndex": 22,
+      "sourceIndex": 21,
       "sourceKey": "material:SF_Roulette_Porcelain_Ball"
     },
     {
       "guid": "01a21ca0-2b2c-7d73-a81b-fc060214b6fd",
       "kind": "material",
       "name": "SF_Brushed_Graphite_Jamb",
-      "sourceIndex": 23,
+      "sourceIndex": 22,
       "sourceKey": "material:SF_Brushed_Graphite_Jamb"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ff8e2e72c06",
       "kind": "material",
       "name": "SF_Honed_Warm_Mineral",
-      "sourceIndex": 24,
+      "sourceIndex": 23,
       "sourceKey": "material:SF_Honed_Warm_Mineral"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffd31e97ace",
       "kind": "material",
       "name": "SF_Afterimage_Sign",
-      "sourceIndex": 25,
+      "sourceIndex": 24,
       "sourceKey": "material:SF_Afterimage_Sign"
     },
     {
       "guid": "01a21b34-64fc-778c-a42d-5ffef3c5ff29",
       "kind": "material",
       "name": "SF_Vent_Cavity",
-      "sourceIndex": 26,
+      "sourceIndex": 25,
       "sourceKey": "material:SF_Vent_Cavity"
     },
     {

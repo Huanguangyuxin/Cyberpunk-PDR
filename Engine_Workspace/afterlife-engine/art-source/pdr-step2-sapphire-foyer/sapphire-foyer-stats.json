@@ -1,5 +1,5 @@
 {
-  "totalTris": 120220,
+  "totalTris": 132512,
   "objects": {
     "SF_BRIDGE_TRUSS": {
       "tris": 9932,
@@ -20,8 +20,8 @@
       }
     },
     "SF_BRIDGE_BALUSTRADE": {
-      "tris": 46004,
-      "materials": 8,
+      "tris": 58296,
+      "materials": 6,
       "engineBoundsM": {
         "x": [
           -13.98,

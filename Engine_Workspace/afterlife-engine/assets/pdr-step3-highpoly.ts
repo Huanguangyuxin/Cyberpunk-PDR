@@ -1,10 +1,7 @@
 /**
- * Step 3 High-Poly Architectural Stairwell Luminaires, Dynamic 2F Holographic Barrier,
- * and Scene-Wide Low-Poly Prop Replacements:
- *
- *  1. Dynamic GPU `input.frameTime` Holographic Force-Field Barrier (`cyberpunk_pdr::holo_barrier`)
- *     bound to `SF_BRIDGE_BALUSTRADE` (`SF_Mesh_Glass` & `SF_Mesh_Glass_Side`), paired with
- *     high-poly CNC micro-collimator emitter pods & sapphire-cyan diodes in `PDR-Step2-Sapphire-Foyer.glb`.
+ * Step 3 architectural stairwell luminaires, gallery glazing and prop upgrades.
+ *  1. SF_BRIDGE_BALUSTRADE uses bronze hardware and closed laminated panes.
+ *     Keep the historical material key for compatibility with authored packs.
  *  2. High-Poly West & East 2F Enclosed Stairwells (`STEP3_STAIRWELL_ARCH` in `PDR-Step3-Props-Stairs.glb`):
  *     - Continuous swept ergonomic brushed-bronze handrails + concealed under-rail warm linear LEDs
  *     - 6x 32-flute warm-amber crystal & dark-gunmetal vertical stairwell sconces
@@ -51,7 +48,7 @@ export function holoBarrierMaterial() {
       alphaMode: 0,
     },
     renderState: {
-      cullMode: 'none',
+      cullMode: 'back',
       depthWriteEnabled: false,
       blend: {
         color: {srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add'},
@@ -200,7 +197,7 @@ export async function installStep3HighPolyAndHolo(
       });
     }
 
-    // 1. Bind dynamic GPU holographic force-field shader to SF_BRIDGE_BALUSTRADE glass panels
+    // 1. Bind the cyan force field to both bridge and side galleries.
     holoMatHandle = (await assets.load(assets.parseGuid(holoBarrierGuid), 'material')).unwrap();
     const balustradeRows = Array.from(world.query({read: [Name, MeshFilter, MeshRenderer]}).unwrap(), r => ({
       entity: r.entity,

@@ -32,7 +32,7 @@ import type {EntityHandle, World} from '@forgeax/engine/ecs';
 import {packInterleavedVertexAttributes} from '@forgeax/engine/geometry';
 import {Layer, MeshFilter, MeshRenderer, Visibility, VisibilityStateValue} from '@forgeax/engine/render';
 import {Name, Transform, worldDespawnScene} from '@forgeax/engine/scene';
-import type {AssetHandle, MeshAsset} from '@forgeax/engine/types';
+import type {AssetHandle, MaterialValue, MeshAsset} from '@forgeax/engine/types';
 import {readableMesh} from './pdr-mesh-channels';
 import {partitionEntityIntoRingWings} from './pdr-ring-wing-partition';
 import type {mountSuiteDoors} from './pdr-suite-doors';
@@ -60,6 +60,18 @@ export const STEP6_HOLO_DIGIT_GUIDS = [
 
 /** World-placed Step 6 architectural & suite high-poly assemblies kept active on Layer 0. */
 export const STEP6_WORLD_PLACED_NODES = [
+  'S6_V61_VIP1__WING_WEST',
+  'S6_V61_VIP1__WING_EAST',
+  'S6_V61_VIP2__WING_WEST',
+  'S6_V61_VIP2__WING_EAST',
+  'S6_V61_MEP__WING_WEST',
+  'S6_V61_MEP__WING_EAST',
+  'S6_V61_MEP__WING_FRONT',
+  'S6_V61_MEP__WING_REAR',
+  'S6_V61_TRIM__WING_WEST',
+  'S6_V61_TRIM__WING_EAST',
+  'S6_V61_TRIM__WING_FRONT',
+  'S6_V61_TRIM__WING_REAR',
   'S6_STREET_VESTIBULE_SHELL',
   'S6_SIDE_PORTAL_FRAMES',
   'S6_ENTRANCE_THRESHOLD',
@@ -352,6 +364,38 @@ export async function installStep6ArchitecturalProps(
   const restoreCallbacks: Array<() => void> = [];
   const worldPlacedFound: string[] = [];
   const despawnedLegacy: string[] = [];
+  const defaults = new Map<string,AssetHandle<'material'>>();
+  const finishes = new Map<AssetHandle<'material'>,AssetHandle<'material'>>();
+  function finish(source:AssetHandle<'material'>, slot:string, mep:boolean) {
+    if(!mep && slot==='S6_Folded_Blackened_Steel')return source;
+    const existing=finishes.get(source);
+    if(existing)return existing;
+    const patch:Record<string,MaterialValue>|null = slot==='S6_Smoked_Reeded_Glass'
+      ? {roughness:.31,clearcoat:.10,clearcoatRoughness:.33,specular:.19,baseColor:[.022,.034,.045,1]}
+      : slot==='S6_Brushed_Champagne_Bronze'
+      ? {roughness:.34,metallic:.72,emissive:[1,.55,.20],emissiveIntensity:.047,baseColor:[.62,.385,.16,1]}
+      : mep && slot==='S6_Folded_Blackened_Steel'
+      ? {roughness:.60,clearcoat:.035,clearcoatRoughness:.5,metallic:.45,specular:.24}
+      : null;
+    if(!patch)return source;
+    const h=assets.copy(source).unwrap();
+    finishes.set(source,h);
+    const values=assets.read(h).unwrap().values;
+    assets.update(h,{values:{...values,...patch}}).unwrap();
+    return h;
+  }
+  let reader:AssetHandle<'material'>|undefined;
+  let lastPulse=-1, pulse=0;
+  // Use one instance of the original cyan slot to avoid pulsing the existing door optics.
+  function updateReader(seconds:number, eye:ArrayLike<number>){
+    if(!reader || (Math.abs(eye[0])<14 && (eye[1]<3.6||Math.abs(eye[0])<6.8||eye[2]>-18)))return;
+    const frame=Math.floor(seconds*8);
+    if(frame===lastPulse)return;
+    lastPulse=frame;
+    pulse=1.42+.36*Math.sin(frame*Math.PI/16);
+    const material=assets.read(reader).unwrap();
+    assets.update(reader,{values:{...material.values,emissiveIntensity:pulse}}).unwrap();
+  }
   let despawnedDonors = 0;
   let strippedBatchTriangles = 0;
   let suiteDoorUpgrade = {upgradedLeaves: 0, despawnedSubParts: 0};
@@ -367,6 +411,11 @@ export async function installStep6ArchitecturalProps(
       worldDespawnScene(world, sceneRoot).unwrap();
       sceneRoot = null;
     }
+    if(reader){assets.release(reader).unwrap();reader=undefined;}
+    for (const handle of defaults.values()) assets.release(handle).unwrap();
+    defaults.clear();
+    for (const h of finishes.values()) assets.release(h).unwrap();
+    finishes.clear();
     if (sceneAsset !== null) {
       assets.release(sceneAsset).unwrap();
       sceneAsset = null;
@@ -424,6 +473,33 @@ export async function installStep6ArchitecturalProps(
             restoreCallbacks.push(partitioned.restore);
           }
         }
+        // Install on the detached row snapshot before the first live occlusion query.
+        if(r.name.startsWith('S6_V61_') && !world.hasComponent(r.entity,Visibility)){
+          world.addComponent(r.entity,{component:Visibility,data:{state:VisibilityStateValue.inherited}}).unwrap();
+        }
+        if(r.name.startsWith('S6_V61_')){
+          const mep=r.name.startsWith('S6_V61_MEP');
+          const slots=assets.read(r.mesh).unwrap().materialSlots;
+          const index=slots.findIndex(slot=>slot.slotName==='S6_Cyber_Telemetry_Cyan');
+          if(index<0 && r.name.startsWith('S6_V61_VIP'))throw Error('Missing reader optics');
+          // Imported glTF can have zero overrides. A partial array with holes is invalid.
+          const materials:AssetHandle<'material'>[]=[];
+          for(const [i,slot] of slots.entries()){
+            const ref=r.materials[i]||slot.defaultMaterial;
+            if(!ref)throw Error('Missing finish material '+slot.slotName);
+            let handle:AssetHandle<'material'>;
+            if(typeof ref==='string'){
+              const cached=defaults.get(ref);
+              handle=cached??(await assets.load(assets.parseGuid(ref),'material')).unwrap();
+              if(!cached)defaults.set(ref,handle);
+            }else handle=ref as AssetHandle<'material'>;
+            if(i===index){
+              reader??=assets.copy(handle).unwrap();
+              materials.push(reader);
+            }else materials.push(finish(handle,slot.slotName,mep));
+          }
+          world.set(r.entity,MeshRenderer,{materials}).unwrap();
+        }
         worldPlacedFound.push(r.name);
         continue;
       }
@@ -437,7 +513,9 @@ export async function installStep6ArchitecturalProps(
         despawnedLegacy.push(r.name);
         continue;
       }
-      if (HIDE_LEGACY_COLLIDER_SEATS_RE.test(r.name)) {
+      // Entirely dedicated to the former keypad, scanner glass and plaque LEDs.
+      const oldFace = /^PDR\/P2R_VIP_BATCH_(?:W_FRONT|W_REAR|E_REAR)_(?:CYAN DIODE|RECESSED SCREEN GLASS|CHAMPAGNE OPAL)$/.test(r.name);
+      if (oldFace || HIDE_LEGACY_COLLIDER_SEATS_RE.test(r.name)) {
         const prevVis = world.get(r.entity, Visibility);
         const savedState = prevVis.ok ? prevVis.value.state : undefined;
         if (prevVis.ok) {
@@ -509,6 +587,15 @@ export async function installStep6ArchitecturalProps(
           Math.abs(cx) >= 17.515 && Math.abs(cx) <= 17.65 && cy <= 2.45 && nearSuiteDoorwayZ(cz, 1.32);
       }
 
+      // Step 6 precedes the botanical E04 +82 mm correction. Test original room centres.
+      // Both rotated embossed type and fixed casings are in shared material batches.
+      if (/^PDR\/P2R_VIP_BATCH_(?:(?:W_FRONT|W_REAR|E_REAR)_(?:COPPER|GUN)|[WE]0[14]_INTERIOR_(?:CHAMPAGNE OPAL|COPPER))$/.test(r.name)) {
+        const prior = dropFn;
+        dropFn = (si,x,y,z) => !!prior?.(si,x,y,z) ||
+          (Math.abs(x) > 17.49 && Math.abs(x) < 17.556 && y > 1.06 && y < 1.84 &&
+            (x < 0 ? Math.min(Math.abs(z+7.475),Math.abs(z+29.675))
+                   : Math.min(Math.abs(z+27.875),Math.abs(z+42.875))) < .115);
+      }
       if (dropFn) {
         const srcRes = assets.read(r.mesh);
         if (srcRes.ok && srcRes.value.kind === 'mesh') {
@@ -536,11 +623,13 @@ export async function installStep6ArchitecturalProps(
     }
 
     return {
+      updateReader,
       solidColliderNames: STEP6_SOLID_COLLIDER_NAMES,
       retiredColliderNames: STEP6_RETIRED_COLLIDER_NAMES,
       retiredRendererNames: STEP6_RETIRED_RENDERER_NAMES,
       read: () => ({
         source: 'art-source/pdr-step6-architectural-props/PDR-Step6-Architectural-Props.blend -> assets/PDR-Step6-Architectural-Props.glb',
+        readerIntensity:pulse,
         worldPlacedNodes: [...worldPlacedFound],
         despawnedDonors,
         despawnedLegacyNodes: [...despawnedLegacy],

@@ -97,3 +97,52 @@ def lighting_uv(group,x,height,z):
     v=np.clip((height-bottom)/(top-bottom),0,1)
     centre=base+(crown-base)*v
     return ((abs(x)-centre)/(foot+(width-foot)*v)+.5,v)
+
+def fit_shoes(scene):
+    """Build the six shoes and louvres in their original slots at installed height."""
+    import bmesh,math
+    from mathutils import Vector
+    objects=[scene.objects['Fan blade '+s] for s in ('plinth shoes','uplight housing','footlight glass')]
+    parts=[bmesh.new() for _ in objects]
+    def loft(mesh,sections):
+        rows=[[mesh.verts.new(p) for p in ring] for ring in sections]
+        for a,b in zip(rows,rows[1:]):
+            for j in range(len(a)):mesh.faces.new([a[j-1],a[j],b[j],b[j-1]])
+        for r in (rows[0],rows[-1]):mesh.faces.new(r)
+    def plan(w,d,r):
+        for i in range(4):
+            for j in range(4):
+                a=(i+j/3)*math.pi/2
+                yield ((1 if i in (0,3) else -1)*(w-r)+r*math.cos(a),
+                       (1 if i<2 else -1)*(d-r)+r*math.sin(a))
+    for side in (-1,1):
+        for base,_,_,_,foot,_,depth in BLADES:
+            # Closed profile following the ridge and its two unequal shoulders.
+            rim=[(-foot/2-.011,-.101),(foot/2+.011,-.101),(foot/2+.014,.008),
+                 (foot/2+.008,.021),(-foot*.11,.336),(-foot/2-.008,.032),(-foot/2-.014,.020)]
+            # Rear support follows the ridge up to the recessed optical tray.
+            rim=[(x,min(d,.170)) for x,d in rim]
+            loft(parts[0],[[(side*(base+x*(1-t)), -(depth+d*(1-t)),z) for x,d in rim]
+                           for z,t in [(.445,.044),(.451,.044),(.454,0),(.462,0),(.465,.012),
+                                       (.511,.012),(.513,0),(.522,0),(.525,.006)]])
+            cx=side*(base-.138)
+            half=foot*.283
+            # 45 degree audience cut. No opaque geometry above the glass.
+            path=[(.18,.448),(.183,.445),(.373,.445),(.374,.450),(.374,.454),(.383,.454),(.386,.457),(.386,.513),(.377,.522),
+                  (.366,.522),(.362,.518),(.362,.510),(.191,.510),(.191,.517),
+                  (.188,.519),(.182,.519),(.180,.517)]
+            loft(parts[1],[[(cx+dx,-(depth+d+(.28-d)*k),h+(.482-h)*k) for d,h in path]
+                           for dx,k in [(-half,.023),(-half+.002,0),(half-.002,0),(half,.023)]])
+            loft(parts[2],[[(cx+x,-(depth+.2765+d),z) for x,d in plan(half-.006-t,.0845-t,.006-t)]
+                            for z,t in [(.510,0),(.5205,0),(.522,.001),(.5229,.0028)]])
+    for mesh,obj in zip(parts,objects):
+        bmesh.ops.recalc_face_normals(mesh,faces=list(mesh.faces))
+        uv=mesh.loops.layers.uv.verify()
+        for f in mesh.faces:
+            f.normal_update()
+            k=max(range(3),key=lambda i:abs(f.normal[i]))
+            for l in f.loops:l[uv].uv=tuple(l.vert.co[i]*2 for i in range(3) if i!=k)
+        # The cap is a concave section on the folded lip.
+        bmesh.ops.triangulate(mesh,faces=[f for f in mesh.faces if len(f.verts)>4])
+        mesh.to_mesh(obj.data);mesh.free();obj.data.update()
+    assert sum(len(p.vertices)-2 for obj in objects for p in obj.data.polygons)<=4500

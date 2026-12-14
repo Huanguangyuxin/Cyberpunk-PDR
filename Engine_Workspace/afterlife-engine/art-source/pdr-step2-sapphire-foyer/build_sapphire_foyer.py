@@ -8,7 +8,7 @@ Assets authored in this file (matching Black Sapphire visual boards 02 & 05):
   1. SF_BRIDGE_TRUSS       : Column-free full-span exposed forged-steel & rebar Warren truss +
                              wall cantilever haunch brackets + cross-transom soffit under y = 3.65 m bridge.
   2. SF_BRIDGE_BALUSTRADE  : Sculpted satin-bronze & obsidian bridge fascia + fluted bronze newel posts +
-                             illuminated etched-gold-mesh glass balustrades (South & North bridge rails).
+                             cyan holographic glass balustrades (bridge and side galleries).
   3. SF_CASINO_PLINTH      : Stepped black-obsidian marble casino stage (2 climbable 0.12 m steps, lit
                              bronze nosings, framed Art-Deco geometric carpet deck).
   4. SF_CASINO_FEATURE_WALL: Patinated bronze slab field, deep rolled-metal sides and a single radial bronze fan.
@@ -336,60 +336,26 @@ def make_forged_steel_textures():
             (base_tex, normal_tex, make_image('SF_SatinBrace_ORM', bar_orm, non_color=True)))
 
 
-def cv_blur(a, passes=2):
-    """Small separable wrap-around blur (pre-filter for grazing-angle mesh glass)."""
-    out = a.astype(np.float32)
-    for _ in range(passes):
-        out = (np.roll(out, 1, 0) + 2 * out + np.roll(out, -1, 0)) * 0.25
-        out = (np.roll(out, 1, 1) + 2 * out + np.roll(out, -1, 1)) * 0.25
-    return out
-
 def make_mesh_glass_textures(soft=False):
-    """Warm illuminated etched-gold architectural wire-mesh glass (matching bridge board 02)."""
-    n = 512
-    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-    # A single laminated etch. Rounded strand profiles survive minification;
-    # preserve mean opacity and luminance when replacing the former two sheets.
-    def wire(coord,pitch,width):
-        dist=np.abs((coord+.5*pitch) % pitch-.5*pitch)
-        t=np.clip((width+.8-dist)/1.6,0,1)
-        return t*t*(3-2*t)
-    # Each 0.93 m-high panel retains a fine laminated etch at arm's length.
-    # The horizontal spacing is 77.5 mm; the other dimension varies with bay width.
-    pitch_x, pitch_y = n / 24, n / 12
-    # Side galleries are seen at grazing angles: pre-filter strands (wider, softer)
-    # so anisotropic minification cannot beat against the pixel grid.
-    wscale = 1.7 if soft else 1.0
-    gx = wire(xx, pitch_x, wscale * 2.15 * pitch_x / 16)
-    gy = wire(yy, pitch_y, wscale * 1.7 * pitch_y / 16)
-    if soft:
-        gx = cv_blur(gx)
-        gy = cv_blur(gy)
-    strands = 1 - (1 - gx) * (1 - gy)
-    if soft:
-        strands = 0.55 * strands + 0.45 * strands.mean()
-    # The glass carries a diffuse bronze veil between the strands. Trade peak
-    # contrast for this veil without changing mean wire coverage or base tint.
-    mesh_w = .17 + .66 * (.70 * strands + .30 * strands.mean())
-    v_norm = yy / float(n)
-    edge_glow = np.exp(-v_norm * 5.0) * 1.15 + np.exp(-(1.0 - v_norm) * 6.5) * 0.85 + 0.22
-    lit = np.clip(mesh_w * edge_glow + edge_glow * 0.28, 0.0, 1.0)
-
-    r = np.clip(24 + lit * 220, 0, 255).astype(np.uint8)
-    g = np.clip(18 + lit * 165, 0, 255).astype(np.uint8)
-    b = np.clip(14 + lit * 92, 0, 255).astype(np.uint8)
-    single_alpha=np.clip((85+lit*145)/255.,0.,1.)
-    a=np.rint((1-(1-single_alpha)**2)*255).astype(np.uint8)
-    rgba = np.dstack([r, g, b, a])
-    emis = np.dstack([
-        np.clip(lit * 240, 0, 255).astype(np.uint8),
-        np.clip(lit * 172, 0, 255).astype(np.uint8),
-        np.clip(lit * 82, 0, 255).astype(np.uint8),
-    ])
-    return (
-        make_image('SF_MeshGlassSide_Base' if soft else 'SF_MeshGlass_Base', rgba),
-        make_image('SF_MeshGlassSide_Emissive' if soft else 'SF_MeshGlass_Emissive', emis),
-    )
+    """Static Blender/glTF preview of the runtime's metric cyan hex lattice."""
+    w, h = 1536, 512
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    u, v = (xx+.5) / w, (yy+.5) / h
+    x = u * (2.82 if soft else 2.55) * 7.5
+    y = v * .872 * 7.5
+    root = math.sqrt(3)
+    def metric(dx, dy):
+        ax, ay = abs(dx), abs(dy)
+        return np.maximum(ax, (ax + root * ay) * .5)
+    d = np.minimum(metric((x+.5)%1-.5, (y+root/2)%root-root/2),
+                   metric(x%1-.5, y%root-root/2))
+    wire = np.clip((d-.471)/.020, 0., 1.)
+    rim = np.exp(-np.minimum(v, 1-v)*32.) + .5*np.exp(-np.minimum(u, 1-u)*38.)
+    light = np.clip(.72*wire+.8*rim, 0., 1.)
+    rgba = np.dstack([3+light*116, 12+light*214, 20+light*235, 12+light*105]).astype(np.uint8)
+    emis = np.dstack([light*78, light*221, light*255]).astype(np.uint8)
+    stem = 'SF_MeshGlassSide' if soft else 'SF_MeshGlass'
+    return make_image(stem+'_Base', rgba), make_image(stem+'_Emissive', emis)
 
 
 def make_holo_pillar_texture():
@@ -549,10 +515,10 @@ MATS = {
     'rebar': make_pbr_mat('SF_Structural_Rebar', (0.14, 0.15, 0.17), 0.68, 0.72, textures=bar_tex),
     'bronze': make_pbr_mat('SF_Champagne_Bronze', (0.52, 0.36, 0.17), 0.28, 0.92),
     'antique_bronze': make_pbr_mat('SF_Antique_Bronze', (0.26, 0.18, 0.09), 0.38, 0.88),
-    'mesh_glass': make_pbr_mat('SF_Mesh_Glass', (0.35, 0.26, 0.15), 0.23, 0.25,
+    'mesh_glass': make_pbr_mat('SF_Mesh_Glass', (0.07, 0.84, 1.0), 0.23, 0.25,
                                alpha_tex=mesh_glass_base, emission=mesh_glass_emis, emission_strength=0.95,
                                coat=0.40, blend_alpha=True),
-    'mesh_glass_side': make_pbr_mat('SF_Mesh_Glass_Side', (0.35, 0.26, 0.15), 0.32, 0.20,
+    'mesh_glass_side': make_pbr_mat('SF_Mesh_Glass_Side', (0.07, 0.84, 1.0), 0.32, 0.20,
                                     alpha_tex=mesh_glass_side_base, emission=mesh_glass_side_emis, emission_strength=0.65,
                                     coat=0.20, blend_alpha=True),
     'warm_led': make_pbr_mat('SF_Warm_Gold_LED', (0.95, 0.72, 0.36), 0.18, 0.0,
@@ -566,8 +532,6 @@ MATS = {
                               blend_alpha=True),
     'holo_gold': make_pbr_mat('SF_Holo_Gold_Chips', (0.95, 0.72, 0.24), 0.16, 0.30,
                               emission=(1.0, 0.74, 0.24), emission_strength=1.9),
-    'emitter_cyan': make_pbr_mat('SF_Holo_Emitter_Diode', (0.08, 0.84, 1.0), 0.18, 0.0,
-                                 emission=(0.08, 0.84, 1.0), emission_strength=1.55),
     'sign_header': make_pbr_mat('SF_Afterimage_Sign', (0.10, 0.10, 0.10), 0.20, 0.35,
                                 emission=sign_tex, emission_strength=1.55, coat=0.6),
     'void_cavity': make_pbr_mat('SF_Vent_Cavity', (0.012, 0.014, 0.016), 0.92, 0.10),
@@ -822,6 +786,14 @@ class SapphireBuilder:
                 u_ax, v_ax, sgn = 0, 2, -math.copysign(1.0, ny)
             else:
                 u_ax, v_ax, sgn = 0, 1, math.copysign(1.0, nz)
+            if f.material_index in (self.mat_idx.get('mesh_glass'), self.mat_idx.get('mesh_glass_side')):
+                # Map each pane independently. Clamp-to-edge glow must terminate at its own posts.
+                for channel, axis in enumerate((u_ax, v_ax)):
+                    low = min(p.co[axis] for p in f.verts)
+                    span = max(p.co[axis] for p in f.verts) - low
+                    for loop in f.loops:
+                        loop[uv_layer].uv[channel] = (loop.vert.co[axis] - low) / span
+                continue
             for loop in f.loops:
                 co = loop.vert.co
                 loop[uv_layer].uv = (co[u_ax] * sgn * uv_scale, co[v_ax] * uv_scale)
@@ -926,11 +898,14 @@ def build_bridge_truss():
         b.add_box_e((26.20, 0.035, 0.09), (0.0, 3.29, z_led), mat='bronze', bevel=0.004, segments=1)
         b.add_box_e((26.00, 0.014, 0.070), (0.0, 3.272, z_led), mat='bridge_diffuser')
 
-    return b.build(uv_scale=1.5)
+    obj=b.build(uv_scale=1.5)
+    import runpy
+    runpy.run_path(str(ROOT / 'truss_saddles.py'))['replace'](obj)
+    return obj
 
 
 # ===========================================================================
-# 2. SF_BRIDGE_BALUSTRADE: Black Sapphire Sculpted Fascia & Illuminated Gold-Mesh Glass Rails
+# 2. SF_BRIDGE_BALUSTRADE: Bronze hardware and cyan holographic glazing
 #    Directly modeled after Board 02 (02-sapphire-2f-mezzanine-bridge-ceiling.jpg)
 # ===========================================================================
 def build_bridge_balustrade():
@@ -952,69 +927,13 @@ def build_bridge_balustrade():
         b.add_box_e((span_x - 0.12, 0.032, 0.045), (cx, 3.47, z_edge + nz_out * 0.072), mat='bronze', bevel=0.004, segments=1)
         b.add_box_e((span_x - 0.24, 0.040, 0.018), (cx, 3.31, z_edge + nz_out * 0.078), mat='bridge_diffuser')
 
-    # ---- High-Tech Cyberpunk x Black Sapphire Holographic Barrier Balustrades (y = 3.65..4.78 m) ----
-    # South rail: full gallery+bridge edge x in [-13.4, +13.4] at z = -19.83
-    # North rail: bridge opening x in [-8.32, +8.32] at z = -22.57 (meets West/East gallery rails cleanly!)
-    rail_runs = [
-        (-19.83, [-13.4, -10.8, -8.32, -5.55, -2.78, 0.0, 2.78, 5.55, 8.32, 10.8, 13.4], 1.0),
-        (-22.57, [-8.32, -5.55, -2.78, 0.0, 2.78, 5.55, 8.32], -1.0),
-    ]
-    for z_rail, post_xs, nz_out in rail_runs:
-        x_lo, x_hi = post_xs[0], post_xs[-1]
-        total_w = x_hi - x_lo
-        mid_x = 0.5 * (x_lo + x_hi)
-        # Armored dark-gunmetal mounting spine + stepped brushed-bronze emitter shoe track
-        b.add_box_e((total_w + 0.04, 0.068, 0.162), (mid_x, y_deck + 0.034, z_rail), mat='dark_steel', bevel=0.008, segments=2)
-        b.add_box_e((total_w, 0.062, 0.128), (mid_x, y_deck + 0.092, z_rail), mat='bronze', bevel=0.008, segments=2)
-        b.add_box_e((total_w - 0.16, 0.026, 0.062), (mid_x, y_deck + 0.122, z_rail), mat='bridge_diffuser')
-        # Continuous ergonomic brushed-bronze top cap handrail + dark-gunmetal optical receiver spine
-        b.add_box_e((total_w + 0.08, 0.066, 0.146), (mid_x, y_deck + 1.106, z_rail), mat='bronze', bevel=0.015, segments=3, smooth=True)
-        b.add_box_e((total_w + 0.02, 0.036, 0.116), (mid_x, y_deck + 1.060, z_rail), mat='dark_steel', bevel=0.006, segments=2)
-        b.add_box_e((total_w - 0.12, 0.024, 0.064), (mid_x, y_deck + 1.044, z_rail), mat='bridge_diffuser')
+    import runpy
+    build_run = runpy.run_path(str(ROOT / 'gallery_rail.py'))['build_run']
+    bridge_posts = [-8.32, -5.55, -2.78, 0.0, 2.78, 5.55, 8.32]
+    build_run(b, y_deck, -19.83, [-13.4, -10.8, *bridge_posts, 10.8, 13.4])
+    build_run(b, y_deck, -22.57, bridge_posts)
 
-        # Cybernetic Art-Deco champagne-bronze & dark-titanium emitter pylons
-        for px in post_xs:
-            is_major = abs(abs(px) - 8.32) < 0.05 or abs(px) < 0.05 or abs(abs(px) - 13.4) < 0.05
-            pw = 0.19 if is_major else 0.118
-            pd = 0.21 if is_major else 0.146
-            # Tiered antique-bronze & gunmetal pedestal foot
-            b.add_box_e((pw + 0.065, 0.085, pd + 0.065), (px, y_deck + 0.042, z_rail), mat='antique_bronze', bevel=0.010, segments=2)
-            b.add_box_e((pw + 0.032, 0.055, pd + 0.032), (px, y_deck + 0.105, z_rail), mat='dark_steel', bevel=0.007, segments=2)
-            # Main fluted bronze post core + recessed dark-gunmetal armor side-plates
-            b.add_box_e((pw, 1.02, pd), (px, y_deck + 0.57, z_rail), mat='bronze', bevel=0.012, segments=2)
-            b.add_box_e((pw + 0.014, 0.84, pd * 0.62), (px, y_deck + 0.58, z_rail), mat='dark_steel', bevel=0.006, segments=2)
-            # Vertical glowing crystal/cyan optical core on major pylons, status diodes on minor pylons
-            if is_major:
-                b.add_box_e((0.052, 0.84, pd + 0.018), (px, y_deck + 0.58, z_rail), mat='crystal_rod', bevel=0.006, segments=2)
-                b.add_box_e((0.026, 0.72, pd + 0.026), (px, y_deck + 0.58, z_rail), mat='emitter_cyan', bevel=0.004, segments=1)
-            else:
-                for dy_led in (0.26, 0.90):
-                    b.add_box_e((0.044, 0.036, pd + 0.016), (px, y_deck + dy_led, z_rail), mat='emitter_cyan', bevel=0.004, segments=1)
-            # Stepped capital crown on top of post
-            b.add_box_e((pw + 0.052, 0.058, pd + 0.052), (px, y_deck + 1.122, z_rail), mat='bronze', bevel=0.010, segments=2)
-
-        # Holographic force-field infill panels + CNC micro-collimator emitter pods between every pair of posts
-        for i in range(len(post_xs) - 1):
-            xa, xb = post_xs[i] + 0.09, post_xs[i + 1] - 0.09
-            pw = xb - xa
-            if pw < 0.2:
-                continue
-            # Side-cheek optical clamp brackets gripping left & right edges of the force-field
-            for x_cheek, dir_x in ((xa + 0.012, 1.0), (xb - 0.012, -1.0)):
-                b.add_box_e((0.028, 0.90, 0.068), (x_cheek, y_deck + 0.585, z_rail), mat='dark_steel', bevel=0.004, segments=1)
-                b.add_box_e((0.014, 0.80, 0.038), (x_cheek + dir_x * 0.010, y_deck + 0.585, z_rail), mat='emitter_cyan')
-            # Precision CNC collimator projector pods along bottom emitter rail & top phase-lock rail
-            n_pods = max(3, int(round(pw / 0.44)))
-            for k in range(n_pods):
-                ux = xa + (k + 0.5) * (pw / n_pods)
-                b.add_box_e((0.11, 0.032, 0.098), (ux, y_deck + 0.126, z_rail), mat='dark_steel', bevel=0.004, segments=1)
-                b.add_box_e((0.068, 0.014, 0.044), (ux, y_deck + 0.141, z_rail), mat='emitter_cyan')
-                b.add_box_e((0.095, 0.026, 0.090), (ux, y_deck + 1.042, z_rail), mat='dark_steel', bevel=0.004, segments=1)
-            y0, y1 = y_deck + 0.125, y_deck + 1.045
-            b.add_uv_quad_e((xa, y0, z_rail), (xb, y0, z_rail),
-                            (xb, y1, z_rail), (xa, y1, z_rail), (0, 0, 1), mat='mesh_glass')
-
-    # ---- Unified Longitudinal West & East 2F Side Gallery Fascia + Holographic Barrier Balustrades ----
+    # ---- Side galleries share their first post with the bridge ----
     gal_post_zs = [-22.57, -25.61, -28.66, -31.70, -34.75, -37.79, -40.84, -43.88]
     z_fas_hi, z_fas_lo = -22.64, -43.94
     span_z = z_fas_hi - z_fas_lo
@@ -1032,62 +951,7 @@ def build_bridge_balustrade():
         b.add_box_e((0.045, 0.032, span_z - 0.12), (x_edge + nx_out * 0.072, 3.47, mid_z_fas), mat='bronze', bevel=0.004, segments=1)
         b.add_box_e((0.020, 0.056, span_z - 0.24), (x_edge + nx_out * 0.078, 3.31, mid_z_fas), mat='bridge_diffuser')
 
-        # Continuous longitudinal armored gunmetal emitter spine + bronze shoe & ergonomic top handrail
-        z_shoe_hi = gal_post_zs[0] - 0.105
-        z_shoe_lo = gal_post_zs[-1]
-        rail_len = z_shoe_hi - z_shoe_lo
-        rail_mid_z = 0.5 * (z_shoe_hi + z_shoe_lo)
-        b.add_box_e((0.162, 0.068, rail_len + 0.04), (x_rail, y_deck + 0.034, rail_mid_z), mat='dark_steel', bevel=0.008, segments=2)
-        b.add_box_e((0.128, 0.062, rail_len), (x_rail, y_deck + 0.092, rail_mid_z), mat='bronze', bevel=0.008, segments=2)
-        b.add_box_e((0.062, 0.026, rail_len - 0.14), (x_rail, y_deck + 0.122, rail_mid_z), mat='bridge_diffuser')
-        b.add_box_e((0.146, 0.066, rail_len + 0.08), (x_rail, y_deck + 1.106, rail_mid_z), mat='bronze', bevel=0.015, segments=3, smooth=True)
-        b.add_box_e((0.116, 0.036, rail_len + 0.02), (x_rail, y_deck + 1.060, rail_mid_z), mat='dark_steel', bevel=0.006, segments=2)
-        b.add_box_e((0.064, 0.024, rail_len - 0.12), (x_rail, y_deck + 1.044, rail_mid_z), mat='bridge_diffuser')
-
-        # Cybernetic Art-Deco gallery emitter pylons (skip idx=0 since bridge corner post sits at -22.57)
-        for idx, pz in enumerate(gal_post_zs):
-            if idx == 0:
-                continue
-            is_major = idx in (2, 4, 6, 7)
-            pd_x = 0.21 if is_major else 0.146
-            pw_z = 0.19 if is_major else 0.118
-            b.add_box_e((pd_x + 0.065, 0.085, pw_z + 0.065), (x_rail, y_deck + 0.042, pz), mat='antique_bronze', bevel=0.010, segments=2)
-            b.add_box_e((pd_x + 0.032, 0.055, pw_z + 0.032), (x_rail, y_deck + 0.105, pz), mat='dark_steel', bevel=0.007, segments=2)
-            b.add_box_e((pd_x, 1.02, pw_z), (x_rail, y_deck + 0.57, pz), mat='bronze', bevel=0.012, segments=2)
-            b.add_box_e((pd_x * 0.62, 0.84, pw_z + 0.014), (x_rail, y_deck + 0.58, pz), mat='dark_steel', bevel=0.006, segments=2)
-            if is_major:
-                b.add_box_e((pd_x + 0.018, 0.84, 0.052), (x_rail, y_deck + 0.58, pz), mat='crystal_rod', bevel=0.006, segments=2)
-                b.add_box_e((pd_x + 0.026, 0.72, 0.026), (x_rail, y_deck + 0.58, pz), mat='emitter_cyan', bevel=0.004, segments=1)
-            else:
-                for dy_led in (0.26, 0.90):
-                    b.add_box_e((pd_x + 0.016, 0.036, 0.044), (x_rail, y_deck + dy_led, pz), mat='emitter_cyan', bevel=0.004, segments=1)
-            b.add_box_e((pd_x + 0.052, 0.058, pw_z + 0.052), (x_rail, y_deck + 1.122, pz), mat='bronze', bevel=0.010, segments=2)
-
-        # Holographic force-field infill panels + CNC micro-collimator emitter pods along West/East gallery
-        y0, y1 = y_deck + 0.125, y_deck + 1.045
-        for i in range(len(gal_post_zs) - 1):
-            za = gal_post_zs[i] - (0.105 if i == 0 else 0.09)
-            zb = gal_post_zs[i + 1] + 0.09
-            plen = za - zb
-            if plen < 0.2:
-                continue
-            for z_cheek, dir_z in ((za - 0.012, -1.0), (zb + 0.012, 1.0)):
-                b.add_box_e((0.068, 0.90, 0.028), (x_rail, y_deck + 0.585, z_cheek), mat='dark_steel', bevel=0.004, segments=1)
-                b.add_box_e((0.038, 0.80, 0.014), (x_rail, y_deck + 0.585, z_cheek + dir_z * 0.010), mat='emitter_cyan')
-            n_pods = max(4, int(round(plen / 0.46)))
-            for k in range(n_pods):
-                uz = za - (k + 0.5) * (plen / n_pods)
-                b.add_box_e((0.098, 0.032, 0.11), (x_rail, y_deck + 0.126, uz), mat='dark_steel', bevel=0.004, segments=1)
-                b.add_box_e((0.044, 0.014, 0.068), (x_rail, y_deck + 0.141, uz), mat='emitter_cyan')
-                b.add_box_e((0.090, 0.026, 0.095), (x_rail, y_deck + 1.042, uz), mat='dark_steel', bevel=0.004, segments=1)
-            if nx_out > 0:
-                b.add_uv_quad_e((x_rail, y0, za), (x_rail, y0, zb),
-                                (x_rail, y1, zb), (x_rail, y1, za),
-                                (nx_out, 0, 0), mat='mesh_glass_side')
-            else:
-                b.add_uv_quad_e((x_rail, y0, zb), (x_rail, y0, za),
-                                (x_rail, y1, za), (x_rail, y1, zb),
-                                (nx_out, 0, 0), mat='mesh_glass_side')
+        build_run(b, y_deck, x_rail, [-z for z in gal_post_zs], longitudinal=True)
 
     return b.build(uv_scale=1.2)
 

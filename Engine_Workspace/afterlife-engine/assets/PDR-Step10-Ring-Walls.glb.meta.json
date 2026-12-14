@@ -10,7 +10,9 @@
         "S10_RING_STONE_WALL_SLABS"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

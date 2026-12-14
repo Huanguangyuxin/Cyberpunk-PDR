@@ -1,5 +1,5 @@
 // Generated from the selected GLB mesh nodes by art-source/d189-phase2-ring/build.py.
-export const RING_MESH_COUNT = 1122;
+export const RING_MESH_COUNT = 994;
 export const RING_SOLID_NODES: readonly string[] = [
   "P2R_RING_FLOOR",
   "P2R_RING_WALL_W",

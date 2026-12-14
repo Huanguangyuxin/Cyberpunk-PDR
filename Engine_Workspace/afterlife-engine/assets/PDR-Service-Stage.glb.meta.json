@@ -1,0 +1,539 @@
+{
+  "importSettings": {
+    "defaultSceneIndex": 0,
+    "diagnostics": {
+      "matrixTrsCoexistNodes": [],
+      "nodeNames": [
+        "AB ARRAY E",
+        "AB ARRAY W",
+        "AB D052 Shell",
+        "AB D053 Amber",
+        "AB Decks",
+        "AB Reserve hardware",
+        "AB_SSB_TABLE_DE1",
+        "AB_SSB_TABLE_DE3",
+        "AB_SSB_TABLE_DE5",
+        "AB_SSB_TABLE_DW1",
+        "AB_SSB_TABLE_DW3",
+        "AB_SSB_TABLE_DW5",
+        "AB_TEA_E01__WING_EAST",
+        "AB_TEA_E04__WING_EAST",
+        "AB_TEA_W01__WING_WEST",
+        "AB_TEA_W04__WING_WEST",
+        "AB_TERRACE_VIP_E1",
+        "AB_TERRACE_VIP_E2",
+        "AB_TERRACE_VIP_W1",
+        "AB_TERRACE_VIP_W2"
+      ],
+      "unsupportedExtensions": []
+    }
+  },
+  "importer": "gltf",
+  "kind": "external-asset-package",
+  "schemaVersion": 1,
+  "source": "PDR-Service-Stage.glb",
+  "sourceOverrideDescriptors": [
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB Suspension"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB D052 Shell"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB D053 Amber"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB Decks"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB Reserve hardware"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:AB Ice service"
+    }
+  ],
+  "sourceOverrides": {
+    "mesh:AB D052 Shell": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ae9d824e9b",
+          "slotName": "AB D052 Shell",
+          "sourceKey": "material:AB D052 Shell"
+        }
+      ]
+    },
+    "mesh:AB D053 Amber": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22afce397264",
+          "slotName": "AB D053 Amber",
+          "sourceKey": "material:AB D053 Amber"
+        }
+      ]
+    },
+    "mesh:AB Decks": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22acb4d4f3a5",
+          "slotName": "Brushed nickel",
+          "sourceKey": "material:Brushed nickel"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b0edb58b8d",
+          "slotName": "Ice blue marker",
+          "sourceKey": "material:Ice blue marker"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ab75992632",
+          "slotName": "Carbon satin",
+          "sourceKey": "material:Carbon satin"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ad73ea1c78",
+          "slotName": "Pale bronze",
+          "sourceKey": "material:Pale bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b12b8655c9",
+          "slotName": "Ink enamel",
+          "sourceKey": "material:Ink enamel"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b288100624",
+          "slotName": "Soft touch",
+          "sourceKey": "material:Soft touch"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b3dbd95df9",
+          "slotName": "Honey marker",
+          "sourceKey": "material:Honey marker"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b4abb2d01e",
+          "slotName": "AB Dark optical glass",
+          "sourceKey": "material:AB Dark optical glass"
+        }
+      ]
+    },
+    "mesh:AB Ice service": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ab75992632",
+          "slotName": "Carbon satin",
+          "sourceKey": "material:Carbon satin"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ad73ea1c78",
+          "slotName": "Pale bronze",
+          "sourceKey": "material:Pale bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b288100624",
+          "slotName": "Soft touch",
+          "sourceKey": "material:Soft touch"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b12b8655c9",
+          "slotName": "Ink enamel",
+          "sourceKey": "material:Ink enamel"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22acb4d4f3a5",
+          "slotName": "Brushed nickel",
+          "sourceKey": "material:Brushed nickel"
+        }
+      ]
+    },
+    "mesh:AB Reserve hardware": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ab75992632",
+          "slotName": "Carbon satin",
+          "sourceKey": "material:Carbon satin"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ad73ea1c78",
+          "slotName": "Pale bronze",
+          "sourceKey": "material:Pale bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b288100624",
+          "slotName": "Soft touch",
+          "sourceKey": "material:Soft touch"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22b12b8655c9",
+          "slotName": "Ink enamel",
+          "sourceKey": "material:Ink enamel"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22acb4d4f3a5",
+          "slotName": "Brushed nickel",
+          "sourceKey": "material:Brushed nickel"
+        }
+      ]
+    },
+    "mesh:AB Suspension": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ab75992632",
+          "slotName": "Carbon satin",
+          "sourceKey": "material:Carbon satin"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22acb4d4f3a5",
+          "slotName": "Brushed nickel",
+          "sourceKey": "material:Brushed nickel"
+        },
+        {
+          "defaultMaterialGuid": "01a2718a-0e36-77bc-8367-22ad73ea1c78",
+          "slotName": "Pale bronze",
+          "sourceKey": "material:Pale bronze"
+        }
+      ]
+    }
+  },
+  "subAssets": [
+    {
+      "guid": "01a2718a-0e35-7135-9594-cc15aa19be1f",
+      "kind": "mesh",
+      "name": "AB Suspension",
+      "sourceIndex": 0,
+      "sourceKey": "mesh:AB Suspension"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22a63b2e2f7c",
+      "kind": "mesh",
+      "name": "AB D052 Shell",
+      "sourceIndex": 1,
+      "sourceKey": "mesh:AB D052 Shell"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22a78a38b134",
+      "kind": "mesh",
+      "name": "AB D053 Amber",
+      "sourceIndex": 2,
+      "sourceKey": "mesh:AB D053 Amber"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22a801545cb9",
+      "kind": "mesh",
+      "name": "AB Decks",
+      "sourceIndex": 3,
+      "sourceKey": "mesh:AB Decks"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22a98d864243",
+      "kind": "mesh",
+      "name": "AB Reserve hardware",
+      "sourceIndex": 4,
+      "sourceKey": "mesh:AB Reserve hardware"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22aaedaa2d83",
+      "kind": "mesh",
+      "name": "AB Ice service",
+      "sourceIndex": 5,
+      "sourceKey": "mesh:AB Ice service"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22ab75992632",
+      "kind": "material",
+      "name": "Carbon satin",
+      "sourceIndex": 0,
+      "sourceKey": "material:Carbon satin"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22acb4d4f3a5",
+      "kind": "material",
+      "name": "Brushed nickel",
+      "sourceIndex": 1,
+      "sourceKey": "material:Brushed nickel"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22ad73ea1c78",
+      "kind": "material",
+      "name": "Pale bronze",
+      "sourceIndex": 2,
+      "sourceKey": "material:Pale bronze"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22ae9d824e9b",
+      "kind": "material",
+      "name": "AB D052 Shell",
+      "sourceIndex": 3,
+      "sourceKey": "material:AB D052 Shell"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22afce397264",
+      "kind": "material",
+      "name": "AB D053 Amber",
+      "sourceIndex": 4,
+      "sourceKey": "material:AB D053 Amber"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b0edb58b8d",
+      "kind": "material",
+      "name": "Ice blue marker",
+      "sourceIndex": 5,
+      "sourceKey": "material:Ice blue marker"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b12b8655c9",
+      "kind": "material",
+      "name": "Ink enamel",
+      "sourceIndex": 6,
+      "sourceKey": "material:Ink enamel"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b288100624",
+      "kind": "material",
+      "name": "Soft touch",
+      "sourceIndex": 7,
+      "sourceKey": "material:Soft touch"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b3dbd95df9",
+      "kind": "material",
+      "name": "Honey marker",
+      "sourceIndex": 8,
+      "sourceKey": "material:Honey marker"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b4abb2d01e",
+      "kind": "material",
+      "name": "AB Dark optical glass",
+      "sourceIndex": 9,
+      "sourceKey": "material:AB Dark optical glass"
+    },
+    {
+      "guid": "01a2718a-0e36-77bc-8367-22b51784c246",
+      "kind": "scene",
+      "name": "Scene",
+      "sourceIndex": 0,
+      "sourceKey": "scene:Scene"
+    }
+  ]
+}

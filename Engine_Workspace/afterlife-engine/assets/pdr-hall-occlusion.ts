@@ -65,8 +65,8 @@ function isOccludableOuterAssetName(name:string):boolean {
     return !name.includes('2F_VIP_');
   }
   if (
-    /^S6_SUITE_(?:INTERIOR_FURNITURE|MEDIA_CONSOLES|PORTAL_ARCHITRAVES)__WING_/.test(name) ||
-    /^S(?:9|10)_RING_.*__WING_REAR$/.test(name)
+    /^S6_SUITE_(?:INTERIOR_FURNITURE|MEDIA_CONSOLES|PORTAL_ARCHITRAVES)(?:__WING_|\/wing-)/.test(name) ||
+    /^S(?:9|10)_RING_.*(?:__WING_REAR|\/wing-REAR)$/.test(name)
   ) {
     return true;
   }
@@ -85,11 +85,23 @@ function footprint(bounds:ArrayLike<number>,m:ArrayLike<number>):Footprint {
 export function installHallOcclusion(world:World,assets:AssetRegistry) {
   type Row={entity:EntityHandle; box:Footprint; scale:[number,number,number]; hidden:boolean};
   const rows:Row[]=[];
+  // Only new, purely visual wing groups. The upper VIP jambs are inside the main hall footprint.
+  const finishes:{entity:EntityHandle; name:string; upper:boolean; hidden:boolean; initial:number}[]=[];
+  let priorRing=true,priorGallery=true;
   let ready=false,lastX=Infinity,lastY=Infinity,lastZ=Infinity;
   function collect(){
     for(const r of world.query({read:[Name,GlobalTransform,Transform,MeshFilter,MeshRenderer]}).unwrap()){
       // Only static visual fitout geometry without physics colliders. Moving leaves and rigs keep their native culling.
       const name=r.get(Name).value;
+      if(/^S6_V61_(VIP[12]|MEP|TRIM)__WING_(WEST|EAST|FRONT|REAR)$/.test(name) ||
+         /^AB_TEA_[WE]0[14]__WING_(WEST|EAST)$/.test(name)){
+        if(world.hasComponent(r.entity,Collider)||world.hasComponent(r.entity,RigidBody))throw Error('Visual-only finish has a body: '+name);
+        const old=world.get(r.entity,Visibility);
+        if(!old.ok)throw Error('Missing initialized finish visibility: '+name);
+        const initial=old.ok?old.value.state:VisibilityStateValue.inherited;
+        if(initial!==VisibilityStateValue.hidden)finishes.push({entity:r.entity,name,upper:name.startsWith('S6_V61_VIP2'),hidden:false,initial});
+        continue;
+      }
       if(!isOccludableOuterAssetName(name))continue;
       if(world.hasComponent(r.entity,Collider) || world.hasComponent(r.entity,RigidBody))continue;
       const mesh=assets.read(r.get(MeshFilter).assetHandle);
@@ -115,6 +127,17 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
       const dx=x-lastX,dy=y-lastY,dz=z-lastZ;
       if(dx*dx+dy*dy+dz*dz<4e-4)return;
       lastX=x;lastY=y;lastZ=z;
+      const ring=cutaway||Math.abs(x)>=13.6||z>=-.45||z<=-43.55;
+      const gallery=cutaway||(y>3.6&&Math.abs(x)>6.8&&z< -18);
+      if(ring!==priorRing||gallery!==priorGallery){
+        priorRing=ring; priorGallery=gallery;
+        for(const f of finishes){
+          const hidden=!(f.upper?gallery:ring);
+          if(f.hidden===hidden)continue;
+          world.set(f.entity,Visibility,{state:hidden?VisibilityStateValue.hidden:f.initial}).unwrap();
+          f.hidden=hidden;
+        }
+      }
       for(const row of rows){
         const hidden=hiddenByArchitecture(x,y,z,row.box);
         if(hidden===row.hidden)continue;
@@ -125,7 +148,7 @@ export function installHallOcclusion(world:World,assets:AssetRegistry) {
         row.hidden=true;
       }
     },
-    read:()=>({candidates:rows.length,hidden:rows.filter(row=>row.hidden).length}),
-    dispose:()=>{for(const row of rows)if(row.hidden)show(row);},
+    read:()=>({finishCount:finishes.length,finishHidden:finishes.filter(f=>world.get(f.entity,Visibility).unwrap().state===VisibilityStateValue.hidden).length,candidates:rows.length,hidden:rows.filter(row=>row.hidden).length}),
+    dispose:()=>{for(const f of finishes)if(f.hidden)world.set(f.entity,Visibility,{state:f.initial}).unwrap();for(const row of rows)if(row.hidden)show(row);},
   };
 }

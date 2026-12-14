@@ -11,7 +11,7 @@
       ],
       "unsupportedExtensions": []
     },
-    "compressionMode": "auto",
+    "compressionMode": "uastc",
     "mipmap": true
   },
   "importer": "gltf",

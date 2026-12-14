@@ -47,7 +47,7 @@ fn evaluate_surface(input: SurfaceInput) -> SurfaceData {
 
   // Uniform metric coordinates (metres) on both transverse bridge (|n.z|>0.5) & side galleries (|n.x|>0.5)
   let along = select(input.positionWS.z, input.positionWS.x, abs(rawN.z) > 0.5);
-  let up = v * 0.93;
+  let up = v * 0.872;
   let metricPos = vec2<f32>(along, up);
 
   // 1. Fresnel angle response: crystal-clear facing straight on, luminous force-field sheen at oblique angles

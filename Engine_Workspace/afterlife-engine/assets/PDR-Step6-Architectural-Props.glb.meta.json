@@ -26,10 +26,24 @@
         "S6_SUITE_DOOR_LEAF",
         "S6_SUITE_INTERIOR_FURNITURE",
         "S6_SUITE_MEDIA_CONSOLES",
-        "S6_SUITE_PORTAL_ARCHITRAVES"
+        "S6_SUITE_PORTAL_ARCHITRAVES",
+        "S6_V61_VIP1__WING_WEST",
+        "S6_V61_VIP1__WING_EAST",
+        "S6_V61_VIP2__WING_WEST",
+        "S6_V61_VIP2__WING_EAST",
+        "S6_V61_MEP__WING_WEST",
+        "S6_V61_MEP__WING_EAST",
+        "S6_V61_MEP__WING_FRONT",
+        "S6_V61_MEP__WING_REAR",
+        "S6_V61_TRIM__WING_WEST",
+        "S6_V61_TRIM__WING_EAST",
+        "S6_V61_TRIM__WING_FRONT",
+        "S6_V61_TRIM__WING_REAR"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",
@@ -955,6 +969,486 @@
       },
       "semantic": "mesh-material-slot-defaults",
       "sourceKey": "mesh:S6_SUITE_PORTAL_ARCHITRAVES_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_VIP1__WING_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_VIP1__WING_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_VIP2__WING_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_VIP2__WING_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_MEP__WING_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_MEP__WING_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_MEP__WING_FRONT_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_MEP__WING_REAR_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_TRIM__WING_WEST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_TRIM__WING_EAST_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_TRIM__WING_FRONT_mesh"
+    },
+    {
+      "payloadSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "materialSlotDefaultOverrides": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "materialSlots": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "defaultMaterialGuid": {
+                  "type": "string"
+                },
+                "slotName": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceKey": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slotName"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "semantic": "mesh-material-slot-defaults",
+      "sourceKey": "mesh:S6_V61_TRIM__WING_REAR_mesh"
     }
   ],
   "sourceOverrides": {
@@ -1634,6 +2128,319 @@
           "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
         }
       ]
+    },
+    "mesh:S6_V61_MEP__WING_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        }
+      ]
+    },
+    "mesh:S6_V61_MEP__WING_FRONT_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        }
+      ]
+    },
+    "mesh:S6_V61_MEP__WING_REAR_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        }
+      ]
+    },
+    "mesh:S6_V61_MEP__WING_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69871dc3a760",
+          "slotName": "S6_Brushed_304_Stainless",
+          "sourceKey": "material:S6_Brushed_304_Stainless"
+        }
+      ]
+    },
+    "mesh:S6_V61_TRIM__WING_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_V61_TRIM__WING_FRONT_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_V61_TRIM__WING_REAR_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_V61_TRIM__WING_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        }
+      ]
+    },
+    "mesh:S6_V61_VIP1__WING_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        }
+      ]
+    },
+    "mesh:S6_V61_VIP1__WING_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        }
+      ]
+    },
+    "mesh:S6_V61_VIP2__WING_EAST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        }
+      ]
+    },
+    "mesh:S6_V61_VIP2__WING_WEST_mesh": {
+      "materialSlots": [
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698efe427f5a",
+          "slotName": "S6_Smoked_Fluted_Walnut",
+          "sourceKey": "material:S6_Smoked_Fluted_Walnut"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697e28319c27",
+          "slotName": "S6_Folded_Blackened_Steel",
+          "sourceKey": "material:S6_Folded_Blackened_Steel"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-697fed7c3d2d",
+          "slotName": "S6_Brushed_Champagne_Bronze",
+          "sourceKey": "material:S6_Brushed_Champagne_Bronze"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698646067576",
+          "slotName": "S6_Anodized_Gunmetal",
+          "sourceKey": "material:S6_Anodized_Gunmetal"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-6985979660b8",
+          "slotName": "S6_Smoked_Reeded_Glass",
+          "sourceKey": "material:S6_Smoked_Reeded_Glass"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-69809bd4625e",
+          "slotName": "S6_Honed_Black_Obsidian",
+          "sourceKey": "material:S6_Honed_Black_Obsidian"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698f70330109",
+          "slotName": "S6_Cyber_Telemetry_Cyan",
+          "sourceKey": "material:S6_Cyber_Telemetry_Cyan"
+        },
+        {
+          "defaultMaterialGuid": "01a23b7c-5d89-7a59-bb06-698372e93388",
+          "slotName": "S6_Recessed_Warm_Amber_LED",
+          "sourceKey": "material:S6_Recessed_Warm_Amber_LED"
+        }
+      ]
     }
   },
   "subAssets": [
@@ -1797,6 +2604,90 @@
       "name": "S6_SUITE_PORTAL_ARCHITRAVES_mesh",
       "sourceIndex": 22,
       "sourceKey": "mesh:S6_SUITE_PORTAL_ARCHITRAVES_mesh"
+    },
+    {
+      "guid": "01a270b3-c740-7309-a74d-d147dcbf71f9",
+      "kind": "mesh",
+      "name": "S6_V61_VIP1__WING_WEST_mesh",
+      "sourceIndex": 23,
+      "sourceKey": "mesh:S6_V61_VIP1__WING_WEST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52c7d9d55fa6",
+      "kind": "mesh",
+      "name": "S6_V61_VIP1__WING_EAST_mesh",
+      "sourceIndex": 24,
+      "sourceKey": "mesh:S6_V61_VIP1__WING_EAST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52c85a3525f6",
+      "kind": "mesh",
+      "name": "S6_V61_VIP2__WING_WEST_mesh",
+      "sourceIndex": 25,
+      "sourceKey": "mesh:S6_V61_VIP2__WING_WEST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52c96cd778dd",
+      "kind": "mesh",
+      "name": "S6_V61_VIP2__WING_EAST_mesh",
+      "sourceIndex": 26,
+      "sourceKey": "mesh:S6_V61_VIP2__WING_EAST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52ca2b8ac083",
+      "kind": "mesh",
+      "name": "S6_V61_MEP__WING_WEST_mesh",
+      "sourceIndex": 27,
+      "sourceKey": "mesh:S6_V61_MEP__WING_WEST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52cb49817f95",
+      "kind": "mesh",
+      "name": "S6_V61_MEP__WING_EAST_mesh",
+      "sourceIndex": 28,
+      "sourceKey": "mesh:S6_V61_MEP__WING_EAST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52cce9f1eb6b",
+      "kind": "mesh",
+      "name": "S6_V61_MEP__WING_FRONT_mesh",
+      "sourceIndex": 29,
+      "sourceKey": "mesh:S6_V61_MEP__WING_FRONT_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52cd0115c1ff",
+      "kind": "mesh",
+      "name": "S6_V61_MEP__WING_REAR_mesh",
+      "sourceIndex": 30,
+      "sourceKey": "mesh:S6_V61_MEP__WING_REAR_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52ce7de13276",
+      "kind": "mesh",
+      "name": "S6_V61_TRIM__WING_WEST_mesh",
+      "sourceIndex": 31,
+      "sourceKey": "mesh:S6_V61_TRIM__WING_WEST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52cf10525a93",
+      "kind": "mesh",
+      "name": "S6_V61_TRIM__WING_EAST_mesh",
+      "sourceIndex": 32,
+      "sourceKey": "mesh:S6_V61_TRIM__WING_EAST_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52d08a6993ee",
+      "kind": "mesh",
+      "name": "S6_V61_TRIM__WING_FRONT_mesh",
+      "sourceIndex": 33,
+      "sourceKey": "mesh:S6_V61_TRIM__WING_FRONT_mesh"
+    },
+    {
+      "guid": "01a270b3-c741-748a-a20f-52d1a464fa8e",
+      "kind": "mesh",
+      "name": "S6_V61_TRIM__WING_REAR_mesh",
+      "sourceIndex": 34,
+      "sourceKey": "mesh:S6_V61_TRIM__WING_REAR_mesh"
     },
     {
       "guid": "01a23b7c-5d89-7a59-bb06-697e28319c27",

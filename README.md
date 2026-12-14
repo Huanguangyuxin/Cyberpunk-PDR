@@ -2,15 +2,17 @@
 
 ![AFTERIMAGE 宣传封面](Deliverables/R8-AFTERIMAGE/AFTERIMAGE.png)
 
-## 2026-12-07 当前发行版（v53 · 包厢高模软体沙发 + 全场零门槛无缝精修 + 双页新手指引 + Windows 优化版）
+## 2026-12-14 当前发行版（v63 · 包体瘦身 -34.6% + 帧率提档 + 酒水/舞台/VIP茶几精修版）
 
-[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [Windows 一键流式启动器](双击启动-Windows高性能流式版.bat) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-07/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
+[下载单文件 HTML](Deliverables/Cyberpunk-PDR.html) · [Windows 一键流式启动器](双击启动-Windows高性能流式版.bat) · [SHA-256 校验](Deliverables/Cyberpunk-PDR.html.sha256) · [验收记录](Deliverables/R8-AFTERIMAGE/2026-12-14/verify.json) · [舞台实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/舞台.jpg) · [赌桌实拍](Deliverables/R8-AFTERIMAGE/2026-11-30/赌桌.jpg)
 
-使用 Git LFS 下载完整 HTML 后，用支持 WebGPU 的桌面 Chrome 或 Edge 打开。单文件为 `947,640,443` 字节（SHA-256 `ea73d5638d8363cee97ea3c09ac49bb56a48779ec652c8ad76d1c3941530b54f`），本机断网冷启动约 48 秒。**Windows 用户推荐优先双击仓库根目录的 `双击启动-Windows高性能流式版.bat`**（无需安装 Node.js 或 Python，直接通过 Windows 内置 PowerShell 提供本地 HTTP 206 流式加载与多核并行 BC7 纹理转码，内存占用减半、启动更快）。
+使用 Git LFS 下载完整 HTML 后，直接双击或用 `file://` 在支持 WebGPU 的桌面 Chrome 或 Edge 打开。单文件体积由 `904 MB` 降至 `633,945,021` 字节（`605 MB`，SHA-256 `4e0ea47b65d3139554dae2686acbc472040e01d0e56bb9c3cee40fa28f95c758`）。**Windows 用户推荐优先双击仓库根目录的 `双击启动-Windows高性能流式版.bat`**（无需安装 Node.js 或 Python，直接通过 Windows 内置 PowerShell 提供本地 HTTP 206 流式加载与多核并行 BC7 纹理转码，内存占用更低、启动更快）。
 
-[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 376 项运行文件，清单 SHA-256 为 `4c36f690f3edc4f63b6e9e4cdabf464b2c50d401763e5846f8e0af4270d803ec`。
+[浏览器发行目录](Engine_Workspace/afterlife-engine/dist)包含 `376` 项运行文件（`476 MB` / `497,909,627` 字节，清单 SHA-256 `d43f2ed39f92f0b33d316fc985756b2d1ad035985a6cc610c09618143ddbf158`）。
 
-项目使用 ForgeaX 0.6.0。本版在保留完整舞台、双零轮盘动态结算、吧台水幕与主厅灯光的基础上，已完成：
+项目使用 ForgeaX 0.6.0。本版在保留完整舞台、双零轮盘动态结算、吧台水幕与主厅灯光的基础上，新增并完成了：
+- **包体与内存瘦身 + 帧率提升 + 1F VIP 茶几材质精修（`v63`）**：清理 `D189-Phase2-Ring.glb` `128` 项退役隐藏网格、合并 `Club_Upper` `62` 张重复内嵌贴图、辅助 2K 平铺贴图降至 1K、地毯从 `421,284` 面减至 `18,948` 面并补齐 `UASTC + mipmap` 压缩，包体缩减 `34.6%`（`dist` `728 → 476 MB`，单文件 HTML `904 → 605 MB`）、Worker 内存峰值下降 `0.80 GB`；剔除地毯与实墙外聚光灯阴影投射并精简默认隐性重型后处理，聚光灯阴影 Draw Call 降 `34.5%`、同负载实测四机位帧率提升 `+6.8% ~ +32.5%`；1F VIP 包厢醒酒器/威士忌杯升级为物理透射水晶玻璃（透出琥珀色酒液），茶具升级为深烟青釉瓷；
+- **酒水服务台与舞台系统接入、门饰脚灯与移动跳跃校准（`v54–v62`）**：接入 A/B 酒水吧台量杯/酒瓶与茶几冰桶托盘、舞台四路控台/双盘细节与两侧阵列吊框、34 组连桥双弧抱箍、6 套三叶脚灯与 VIP 门牌/读卡器，并将步行/冲刺速度提升至 `3.2 / 5.6 m/s` 与全帧率统一跳跃重力；
 - **包厢高模软体沙发重制、全场零门槛过渡与接缝/穿模根治（`v53`）**：重制 1F 四间 VIP 包厢全粒面苯胺牛皮充气坐垫、16 道 S 型翻顶拉槽靠背、L 型贵妃榻、捏角丝绒抱枕与 8 把旋转桶形单人扶手椅，升级 2F VIP 桶椅与 1F 主厅连续 U 形弧顶卡座并豁免 `BOOTH_` 动态减面；取消全馆门洞凸起门槛与黑色横挡条，改为深色玄武岩平滑羽化过渡；闭合回廊四角 90° 阳角缝隙并根治 15 扇植物景窗柱体切入皮椅问题；
 - **全屏半透明双页欢迎与按键指南（`v51→v52`）**：进场自动呈现全屏半透明「欢迎来到『残影 AFTERIMAGE』酒吧」欢迎致辞，向右翻页可查看完整漫游与场景功能快捷键（已移除无用的 `G` 键），右上角常驻「操作指南 · ?」按钮（按 `?` 随时呼出或收起）；
 - **Windows 专项性能优化（`v49`）**：新增双向保守隔墙遮挡（主厅自动隐藏 94 项实墙外高模）与植物微风视距休眠（主厅节省 80% 植物 CPU 顶点更新）、Windows 核显自动识别与平滑降档（核显自动启用 `1280×720` 均衡采样与 `mipSkip=1` 省显存档并在画质面板给出切换独显指引，独显维持 `1920×1080` 满血画质）、DirectX 12 首次着色器冷编译防超时保护及零依赖 `双击启动-Windows高性能流式版.bat`；

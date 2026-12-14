@@ -12,7 +12,9 @@
         "STEP3_STAIRWELL_ARCH"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

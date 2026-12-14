@@ -14,7 +14,9 @@
         "S9_RING_SPINE_MIRROR_DECK"
       ],
       "unsupportedExtensions": []
-    }
+    },
+    "compressionMode": "uastc",
+    "mipmap": true
   },
   "importer": "gltf",
   "kind": "external-asset-package",

@@ -64,10 +64,12 @@ export function installSuiteHqLights(world: World) {
       62,
     );
 
+    // In W04 the previous pool originated against the chandelier diffuser.
+    const loungeInset = code === 'W04' ? 4.80 : 3.70;
     // B) Sculpting architectural spot across the leather sofa wrinkles, 17-flute chairs & semi-polished floor
     spawnSpot(
       `HQ_${code}_LOUNGE_SCULPT_KEY`,
-      [s * (far - 3.70), 2.94, -centre + s * 0.48],
+      [s * (far - loungeInset), 2.94, -centre + s * 0.48],
       unit([s * 0.42, -0.84, -s * 0.34]),
       salon ? 64 : 72,
       salon ? [0.92, 0.94, 0.86] : [1.0, 0.74, 0.44],

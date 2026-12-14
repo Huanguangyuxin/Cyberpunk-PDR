@@ -1,0 +1,173 @@
+{
+  "version": "v63",
+  "date": "2026-12-14",
+  "distSha256": "d43f2ed39f92f0b33d316fc985756b2d1ad035985a6cc610c09618143ddbf158",
+  "distArtifacts": 376,
+  "distBytes": 497909627,
+  "singleHtmlFile": "AFTERIMAGE-20261214-v63瘦身提帧与VIP精修版.html",
+  "singleHtmlSha256": "4e0ea47b65d3139554dae2686acbc472040e01d0e56bb9c3cee40fa28f95c758",
+  "singleHtmlBytes": 633945021,
+  "singleHtmlFileUrlSmoke": {
+    "collision": {
+      "ready": true,
+      "admitted": 256,
+      "expected": 256,
+      "pending": 0
+    },
+    "errors": [],
+    "witness": {
+      "ready": true,
+      "resourceHits": 1900,
+      "resourceMisses": [],
+      "externalRequests": []
+    }
+  },
+  "beforeAfter": {
+    "distBytes": {
+      "before728MB": 762678789,
+      "after476MB": 497909627
+    },
+    "singleHtmlBytes": {
+      "beforeV54_904MB": 947886080,
+      "afterV63_605MB": 633945021
+    },
+    "workerBackingStoragePeakGB": {
+      "before": 4.6457,
+      "after": 3.5788
+    },
+    "perFrameGpu": {
+      "submits": 49,
+      "totalDraws": 6650.8,
+      "spotShadowDraws": 3642.0,
+      "setBindGroup": 11414.9,
+      "setPipeline": 2964.0,
+      "activePasses": 47
+    }
+  },
+  "matchedLoadViewsFps": {
+    "00-hall": {
+      "mean": 13,
+      "samples": [
+        14,
+        12,
+        14,
+        13,
+        13,
+        12
+      ],
+      "occ": {
+        "finishCount": 16,
+        "finishHidden": 16,
+        "candidates": 208,
+        "hidden": 79
+      }
+    },
+    "01-node": {
+      "mean": 15.98,
+      "samples": [
+        16.9,
+        15,
+        16,
+        16,
+        16,
+        16
+      ],
+      "occ": {
+        "finishCount": 16,
+        "finishHidden": 16,
+        "candidates": 208,
+        "hidden": 80
+      }
+    },
+    "03-front": {
+      "mean": 14.5,
+      "samples": [
+        14,
+        13,
+        15,
+        16,
+        14,
+        15
+      ],
+      "occ": {
+        "finishCount": 16,
+        "finishHidden": 16,
+        "candidates": 208,
+        "hidden": 115
+      }
+    },
+    "04-stool": {
+      "mean": 15.67,
+      "samples": [
+        16,
+        16,
+        14,
+        16,
+        16,
+        16
+      ],
+      "occ": {
+        "finishCount": 16,
+        "finishHidden": 16,
+        "candidates": 208,
+        "hidden": 75
+      }
+    }
+  },
+  "interactions": {
+    "errors": [],
+    "walk": [
+      {
+        "name": "west",
+        "dz": 3.823,
+        "blocked": 0
+      },
+      {
+        "name": "east",
+        "dz": 4.039,
+        "blocked": 0
+      },
+      {
+        "name": "bar",
+        "dz": 3.733,
+        "blocked": 0
+      },
+      {
+        "name": "stage",
+        "dz": 4.053,
+        "blocked": 0
+      }
+    ],
+    "doors": {
+      "nearW04": {
+        "upgradedLeaves": 8,
+        "despawnedSubParts": 16
+      },
+      "farHall": {
+        "upgradedLeaves": 8,
+        "despawnedSubParts": 16
+      }
+    },
+    "reloadCollision": {
+      "ready": true,
+      "admitted": 256,
+      "expected": 256,
+      "pending": 0
+    },
+    "initialCollision": {
+      "ready": true,
+      "admitted": 256,
+      "expected": 256,
+      "pending": 0
+    }
+  },
+  "staticChecks": {
+    "tsc": "0 errors",
+    "vitest": "50 files / 155 tests passed",
+    "assetVerify": {
+      "ok": true,
+      "unknownAssetCount": 0,
+      "unmaterializedScriptablePackCount": 0
+    }
+  }
+}

@@ -647,6 +647,30 @@ export async function installStep9ObsidianCeiling(
     );
 
     for (const r of meshRows) {
+      // 18 mm clear plenum + 1.5 mm liner extend to 3.0045. Retain the original
+      // collision handle and top face. Only the visual underside moves, by 6 mm.
+      if (r.name === 'PDR/P2R_RING_CEILING' && options.hallCollisionSources) {
+        const original = readableMesh(assets.read(r.mesh).unwrap());
+        const position = new Float32Array(original.attributes.position as Float32Array);
+        let count = 0;
+        for (let i=1;i<position.length;i+=3) {
+          if (Math.abs(position[i]-3)<1e-5) {position[i]=3.006;count++;}
+        }
+        if (!count) throw Error('Unexpected ring backing datum');
+        const attributes = {...original.attributes,position};
+        const packed = packInterleavedVertexAttributes(attributes,position.length/3).unwrap();
+        const visual = assets.create({...original,attributes,vertices:packed.vertices}).unwrap();
+        createdMeshes.push(visual);
+        const sources=options.hallCollisionSources;
+        const prior=sources.get(r.entity);
+        if (!prior) sources.set(r.entity,r.mesh);
+        world.set(r.entity,MeshFilter,{assetHandle:visual}).unwrap();
+        undo.push(()=>{
+          if (!prior) sources.delete(r.entity);
+          if(world.hasComponent(r.entity,MeshFilter)) world.set(r.entity,MeshFilter,{assetHandle:r.mesh}).unwrap();
+        });
+        continue;
+      }
       // 1. Hide broken 2-piece 2F gallery grazer valance & diffuser AND 4 mismatched Ring Corridor soffit slabs
       if (
         r.name === 'Gallery grazer valance' ||

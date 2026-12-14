@@ -1,3 +1,5 @@
+import {installServiceStage} from './pdr-service-stage';
+import {serviceStageIds} from './pdr-service-stage-anchors';
 import {installRouletteSettlement} from './pdr-roulette-settlement';
 import {installSapphireFiveFixes} from './pdr-sapphire-five-fixes';
 import {detachRetiredHallRenderers, fitBarStools, installStep1HighPoly} from './pdr-step1-highpoly';
@@ -71,6 +73,7 @@ const floorRefs=(installed:boolean,planar:boolean)=>['M_FLOOR_TILE','M_DANCE_TIL
 }));
 import {OBSERVATION_BOOKMARKS as BOOKMARKS} from './pdr-observation-bookmarks';
 import {installUpperGalleryFitout} from './pdr-upper-gallery-fitout';
+import {excludeOuterAndFloorShadowCasters} from './pdr-outer-shadow-cull';
 import {collisionSourceNames} from './pdr-newlayout-collision-names';
 import {BODY, installPhysicalNavigation, isSolidMesh, shouldMouseLook} from './pdr-physical-navigation';
 import rapier3d from '@forgeax/engine/physics-rapier3d';
@@ -99,6 +102,7 @@ export const scene: Plugin.Object<{ readonly scene: string; readonly carpetScene
   readonly originalFloor:{readonly standard:readonly string[];readonly planar:readonly string[]};
   readonly installedFloor:{readonly standard:readonly string[];readonly planar:readonly string[]};
   readonly wb018Decor: string; readonly stageSign: string; readonly liquidTemplates: readonly string[];
+  readonly serviceStageMeshes: readonly string[];
   readonly headMeshes: readonly string[];
   readonly barStoolMesh: string;
   readonly rouletteSettlementMeshes:readonly string[];
@@ -792,6 +796,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         smokedBronzeMaterialGuid: config.step10SmokedBronzeMaterial,
       });
       yield step10RingWalls.dispose;
+      const serviceStage=await installServiceStage(world,assets,config.serviceStageMeshes,config.glassMaterial,config.liquidMaterials[2]);
+      yield serviceStage.dispose;
       // Register native collision after the final bridge, gallery and stair geometry is in place.
       // Camera resets also need the final landing positions.
       for (const camera of cameras) camera.saved.pos = Array.from(world.get(camera.entity, Transform).unwrap().pos);
@@ -819,6 +825,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
           rouletteSettlement.tick();
           const sceneElapsed=world.getResource(Time).elapsed;
           step5BaccaratTable.tick(sceneElapsed);
+          step6Props.updateReader(sceneElapsed,eye);
           botanicalMotion.tick(sceneElapsed, selected === 7 ? undefined : eye);
           phase2.suites.advance(world.getResource(Time).delta,collisionReady&&doorFirstPerson ? physical!.position() : undefined);
           phase2.tickEntranceDoor(dt, collisionReady && doorFirstPerson ? physical!.position() : undefined);
@@ -1003,6 +1010,8 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         for(const f of fixtures)if(link.names.includes(f.name)||(link.prefix!==null&&f.name.startsWith(link.prefix)))ownMasks.set(f.entity,((ownMasks.get(f.entity)??0xffffffff)&~(2**link.bit))>>>0);
       }
       for(const [entity,channels] of ownMasks){if(world.hasComponent(entity,ShadowParticipation))world.set(entity,ShadowParticipation,{channels}).unwrap();else world.addComponent(entity,{component:ShadowParticipation,data:{channels,cast:true,receive:true}}).unwrap();}
+      const outerShadowCull=excludeOuterAndFloorShadowCasters(world,assets,ownMasks);
+      yield outerShadowCull.restore;
       let shadowRequests:EntityHandle[]=[],shadowZone='',shadowState:boolean|null=null;
       chooseShadowLights=()=>{
         const zone='fixed';
@@ -1062,6 +1071,7 @@ const readScaleBounds = (rootNames: readonly string[]) => {
         setAmbient: (rgb:number[]) => {if(rgb.length!==3||!rgb.every(x=>Number.isFinite(x)&&x>=0))throw new Error('finite irradiance required');world.set(inspectionLight,Skylight,{ambientIrradiance:rgb}).unwrap();return rgb;},
         readHallSurfaces: () => ({retired: retiredHall.read(), replacements: step1HighPoly.read().replaced, step3HighPoly: step3HighPoly.read(), sapphireFoyer: sapphireFoyer.read(), hierarchy: hierarchy.read()}),
         readGlassGuards: () => guards.read(),
+        readServiceStage: serviceStage.read,
         readHallOcclusion: () => hallOcclusion.read(),
         readOtherScreens: () => otherScreens.read(),
         readPlants: () => plantRepair.read(),
@@ -1238,6 +1248,7 @@ export default definePack({
         step5HoloBeamCyan: {$asset:nativeFloorGuid('material/baccarat-holo-beam-cyan')},
         step5HoloBeamGold: {$asset:nativeFloorGuid('material/baccarat-holo-beam-gold')},
         step5HoloBeamCoral: {$asset:nativeFloorGuid('material/baccarat-holo-beam-coral')},
+        serviceStageMeshes:serviceStageIds.map(id=>({$asset:id})),
         step6ArchitecturalScene: {$asset:STEP6_SCENE_GUID},
         step8Botanicals: step8BotanicalAssetRefs(),
         step9ObsidianCeilingScene: {$asset:STEP9_OBSIDIAN_CEILING_SCENE_GUID},
